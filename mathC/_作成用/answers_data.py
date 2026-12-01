@@ -314,7 +314,11 @@ SHEETS.append(dict(no='③-2', title='1の $n$ 乗根', blocks=[
       '絶対値と偏角を比較して　$r^4=1$，$4\\theta=0^\\circ+360^\\circ\\times k$',
       'よって　$r=1$，$\\theta=90^\\circ\\times k$',
       '$0^\\circ\\leqq\\theta<360^\\circ$ より　$k=0,\\ 1,\\ 2,\\ 3$（$\\theta=0^\\circ,\\ 90^\\circ,\\ 180^\\circ,\\ 270^\\circ$）',
-      'したがって，$1$ の $4$ 乗根は　$1,\\ i,\\ -1,\\ -i$'])]),
+      'したがって，$1$ の $4$ 乗根は　$1,\\ i,\\ -1,\\ -i$'],
+      notes=[N('【長さと向きを比べる】', ['$z^4=r^4(\\cos4\\theta+i\\sin4\\theta)$，$1=1(\\cos0^\\circ+i\\sin0^\\circ)$',
+        '長さ：$r^4=1$ より　$r=1$　　向き：$0^\\circ$ と $360^\\circ$，$720^\\circ$，$1080^\\circ$ は同じ向き',
+        '(i) $4\\theta=0^\\circ$ → $\\theta=0^\\circ$　(ii) $4\\theta=360^\\circ$ → $\\theta=90^\\circ$　(iii) $4\\theta=720^\\circ$ → $\\theta=180^\\circ$　(iv) $4\\theta=1080^\\circ$ → $\\theta=270^\\circ$',
+        'θ を入れて　(i) $z=1\\times1=1$　(ii) $z=1\\times i=i$　(iii) $z=1\\times(-1)=-1$　(iv) $z=1\\times(-i)=-i$'], '12/1')])]),
   ('group', '問18', '', [
     it('', '問17で求めた $1$ の $4$ 乗根を表す点を，複素数平面上に図示せよ。また，それらの点を結んでできる図形は何か。', [
       '点 $1$ を $1$ つの頂点とする正方形'],
