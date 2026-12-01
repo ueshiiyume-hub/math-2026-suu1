@@ -336,8 +336,8 @@ body.portrait #inkback{left:12px;bottom:14px;height:54px;font-size:18px}
 <div id="ui"></div>
 <div id="jump"></div>
 <script>
-const VER = 'ver 1.3　2026-11-25';
-const SERIES = [{"f": "1-1_複素数平面", "no": "①-1", "t": "複素数平面", "v": "1.4_2026-11-25"}, {"f": "1-2_和差実数倍共役", "no": "①-2", "t": "和・差・実数倍・共役", "v": "1.4_2026-11-25"}, {"f": "1-3_絶対値", "no": "①-3", "t": "複素数の絶対値", "v": "1.4_2026-11-25"}, {"f": "1-4_極形式", "no": "①-4", "t": "複素数の極形式", "v": "1.7_2026-11-25"}, {"f": "1-4_極形式_練習編", "no": "①-4", "t": "極形式 練習編（問10）", "v": "1.6_2026-11-25"}, {"f": "2-1_掛け算と長さ向き", "no": "②-1", "t": "掛け算と長さ・向き", "v": "1.5_2026-11-25"}, {"f": "2-2_複素数の積", "no": "②-2", "t": "複素数の積", "v": "1.4_2026-11-25"}, {"f": "2-3_掛け算と回転", "no": "②-3", "t": "掛け算と回転", "v": "1.6_2026-11-25"}, {"f": "3-1_ド・モアブルの定理", "no": "③-1", "t": "ド・モアブルの定理", "v": "1.5_2026-11-25"}, {"f": "3-2_1のn乗根", "no": "③-2", "t": "1のn乗根", "v": "1.3_2026-11-25"}, {"f": "3-3_回転の応用", "no": "③-3", "t": "【発展】回転の応用", "v": "1.3_2026-11-25"}], ME = "3-2_1のn乗根";
+const VER = 'ver 1.6　2026-12-01';
+const SERIES = [{"f": "1-1_複素数平面", "no": "①-1", "t": "複素数平面", "v": "1.4_2026-11-25"}, {"f": "1-2_和差実数倍共役", "no": "①-2", "t": "和・差・実数倍・共役", "v": "1.4_2026-11-25"}, {"f": "1-3_絶対値", "no": "①-3", "t": "複素数の絶対値", "v": "1.4_2026-11-25"}, {"f": "1-4_極形式", "no": "①-4", "t": "複素数の極形式", "v": "1.7_2026-11-25"}, {"f": "1-4_極形式_練習編", "no": "①-4", "t": "極形式 練習編（問10）", "v": "1.6_2026-11-25"}, {"f": "2-1_掛け算と長さ向き", "no": "②-1", "t": "掛け算と長さ・向き", "v": "1.5_2026-11-25"}, {"f": "2-2_複素数の積", "no": "②-2", "t": "複素数の積", "v": "1.4_2026-11-25"}, {"f": "2-3_掛け算と回転", "no": "②-3", "t": "掛け算と回転", "v": "1.6_2026-11-25"}, {"f": "3-1_ド・モアブルの定理", "no": "③-1", "t": "ド・モアブルの定理", "v": "1.5_2026-11-25"}, {"f": "3-2_1のn乗根", "no": "③-2", "t": "1のn乗根", "v": "1.6_2026-12-01"}, {"f": "3-3_回転の応用", "no": "③-3", "t": "【発展】回転の応用", "v": "1.3_2026-11-25"}], ME = "3-2_1のn乗根";
 /* ====== 数学C の 部品 ====== */
 
 /* 数式：M`z = a + bi`（\ を そのまま 書ける）。KaTeX で かく */
@@ -570,7 +570,42 @@ const p2 = rootPage({title:'例　z³＝1 を 解く', n:3, shape:7, pos:['se','
       `${M`r`} は 正の 数 なので ${M`r=1`}。${M`\theta=120^\circ\times k`}。`,
       `${M`k=0,1,2`} で ${M`0^\circ,\ 120^\circ,\ 240^\circ`}。${M`k=3`} は ${M`360^\circ`} で ${M`k=0`} と 同じ 点に 戻るので、ここまで です。`,
       `${M`\cos120^\circ+i\sin120^\circ`}、${M`\cos240^\circ+i\sin240^\circ`} を 計算して、3つの 解。`,
-      `3つの 点は 円周を 3等分 する ので、<b>正三角形</b> の 頂点に なります。`]});
+      `3つの 点は 円周を 3等分 する ので、<b>正三角形</b> の 頂点に なります。（次の ページで くわしく）`]});
+
+/* 例 くわしく（12/1 の 板書）：z³＝r³(cos3θ＋i sin3θ) と 1＝1(cos0°＋i sin0°) を 比べる → r³＝1 で r＝1、
+   向きは 0° と 360°・720° が 同じ → (i) 3θ＝0° (ii) 3θ＝360° (iii) 3θ＝720° → θ＝0°, 120°, 240° */
+const g2b = PL({x0:-1.6, x1:1.6, y0:-1.6, y1:1.6, u:118, grid:false, ticks:false});
+/* 12/1 の 板書の 続き：θ を z＝1³(cosθ＋i sinθ) に 入れて 値を 出す（各 枠の 下に、番 n＋3） */
+const ZV = [[String.raw`z=1^3(\cos0^\circ`, String.raw`+i\sin0^\circ)`, String.raw`=1\times1=\DP{1}`],
+            [String.raw`z=1^3(\cos120^\circ`, String.raw`+i\sin120^\circ)`, String.raw`=\DP{-\tfrac{1}{2}+\tfrac{\sqrt{3}}{2}i}`],
+            [String.raw`z=1^3(\cos240^\circ`, String.raw`+i\sin240^\circ)`, String.raw`=\DP{-\tfrac{1}{2}-\tfrac{\sqrt{3}}{2}i}`]];
+const CASE = (k, n) => `<div class="pbox" data-s="${n}" style="font-size:21px;line-height:1.7;text-align:center;flex:1;padding-left:8px;padding-right:8px"><div class="pl2">(${['i','ii','iii'][k]})</div>${M(`3\\theta=\\IM{${360*k}^\\circ}`)}<br>${M(`\\theta=\\DP{${120*k}^\\circ}`)}`
+  + `<div data-s="${n + 3}" style="font-size:17px;line-height:1.6;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px">${ZV[k].map(t => M(t)).join('<br>')}</div></div>`;
+const p2b = HD(NO, '例　くわしく', SEC) + `<div class="bd">
+  <div class="l" style="gap:10px">
+    <div class="q" style="font-size:20px"><span class="tag">例</span>方程式 ${M`z^3=1`} を 解け。</div>
+    <div class="calc" style="font-size:21px;gap:2px">
+      <div>${M`z^3=\RE{r^3}(\cos\IM{3\theta}+i\sin\IM{3\theta})=1`}</div>
+      <div>${M`1=\RE{1}(\cos\IM{0^\circ}+i\sin\IM{0^\circ})`}</div>
+      <div data-s="1">長さ：${M`\RE{r^3=1}`}　より　${M`r=1`}</div>
+      <div data-s="2">向き：${M`\cos3\theta+i\sin3\theta=\cos\IM{0^\circ}+i\sin\IM{0^\circ}`}</div>
+      <div data-s="2" style="--d:.5s;font-size:19px">${M`0^\circ`} と ${M`\IM{360^\circ}`}、${M`\IM{720^\circ}`} は 同じ 向き</div>
+    </div>
+    <div style="display:flex;gap:10px">${CASE(0, 3)}${CASE(1, 4)}${CASE(2, 5)}</div>
+  </div>
+  <div class="r">${g2b.svg(UCIRC(g2b) + [0,1,2].map(k => g2b.seg(0, 0, ...PT(120*k), 3 + k, {c:'m'}) + g2b.dot(...PT(120*k), `${120*k}°`, 3 + k, {d:.4, pos:['se','nw','sw'][k]})).join('')
+    + [0,1,2].map(k => k ? g2b.ang(120*k, 3 + k, {r:24 + 14*k, lab:false, d:.2}) : '').join(''))}</div>
+</div>` + CAP([
+  `${M`z=r(\cos\theta+i\sin\theta)`} と おくと、ド・モアブルの定理で ${M`z^3=r^3(\cos3\theta+i\sin3\theta)`}。右辺の ${M`1`} も 極形式に します。`,
+  `<b class="re">長さ</b> を 比べて ${M`r^3=1`}。${M`r`} は 正の 数 なので ${M`r=1`}。`,
+  `<b class="im">向き</b> を 比べます。${M`3\theta`} は ${M`0^\circ`} だけで なく、1周 回った ${M`360^\circ`}、2周 回った ${M`720^\circ`} でも 同じ 向き です。`,
+  `(i) ${M`3\theta=0^\circ`} より ${M`\theta=0^\circ`}。`,
+  `(ii) ${M`3\theta=360^\circ`} より ${M`\theta=120^\circ`}。`,
+  `(iii) ${M`3\theta=720^\circ`} より ${M`\theta=240^\circ`}。3周（${M`1080^\circ`}）だと ${M`\theta=360^\circ`} で (i) と 同じ 点に 戻るので、解は この 3つ です。`,
+  `θ を ${M`z=r(\cos\theta+i\sin\theta)`} に 入れて 値を 出します。(i) ${M`r=1`}、${M`\theta=0^\circ`} で ${M`z=1\times1=1`}。`,
+  `(ii) ${M`\cos120^\circ=-\tfrac{1}{2}`}、${M`\sin120^\circ=\tfrac{\sqrt{3}}{2}`} より ${M`z=-\tfrac{1}{2}+\tfrac{\sqrt{3}}{2}i`}。`,
+  `(iii) ${M`\cos240^\circ=-\tfrac{1}{2}`}、${M`\sin240^\circ=-\tfrac{\sqrt{3}}{2}`} より ${M`z=-\tfrac{1}{2}-\tfrac{\sqrt{3}}{2}i`}。これで 3つの 解が そろいました。`
+]);
 
 const p3 = rootPage({title:'問17　1の4乗根', n:4, shape:null, pos:['se','ne','nw','se'],
   top:`<div class="q" style="font-size:26px"><span class="tag">問17</span>${M`1`} の ${M`4`} 乗根を 求めよ。</div>`,
@@ -582,7 +617,41 @@ const p3 = rootPage({title:'問17　1の4乗根', n:4, shape:null, pos:['se','ne
          [String.raw`\text{したがって、}1\text{ の }4\text{ 乗根は}\ \ \DP{1,\ i,\ -1,\ -i}`,6]],
   cm:[`${M`1`} の ${M`4`} 乗根 ＝ ${M`z^4=1`} の 解。例と 同じ 手順です。`, `ド・モアブルの定理で ${M`z^4`} は 長さ ${M`r^4`}、向き ${M`4\theta`}。`,
       `${M`1`} は 長さ ${M`1`}、向き ${M`0^\circ`}。`, `長さと 偏角を 比べます。偏角は ${M`+360^\circ\times k`}。`, `${M`r=1`}、${M`\theta=360^\circ\div4\times k=90^\circ\times k`}。`,
-      `${M`k=0,1,2,3`}。1回で ${M`90^\circ`} 回る 数 ── ②-1 で 見た ${M`i`} の 仲間です。`, `${M`1,\ i,\ -1,\ -i`}。どれも 4回 掛けると ${M`1`} に 戻ります。`]});
+      `${M`k=0,1,2,3`}。1回で ${M`90^\circ`} 回る 数 ── ②-1 で 見た ${M`i`} の 仲間です。`, `${M`1,\ i,\ -1,\ -i`}。どれも 4回 掛けると ${M`1`} に 戻ります。（次の ページで くわしく）`]});
+
+/* 問17 くわしく（12/1、例 くわしく と 同じ 板書の 流れ）：z⁴＝r⁴(cos4θ＋i sin4θ) と 1＝1(cos0°＋i sin0°) を 比べる → r＝1、
+   4θ＝0°・360°・720°・1080° → θ＝0°・90°・180°・270° → z に 入れて 1, i, −1, −i */
+const ZV4 = [['0', String.raw`1\times1=\DP{1}`], ['90', String.raw`1\times i=\DP{i}`], ['180', String.raw`1\times(-1)=\DP{-1}`], ['270', String.raw`1\times(-i)=\DP{-i}`]];
+const CASE4 = (k, n) => `<div class="pbox" data-s="${n}" style="font-size:19px;line-height:1.65;text-align:center;flex:1;padding-left:4px;padding-right:4px"><div class="pl2">(${['i','ii','iii','iv'][k]})</div>${M(`4\\theta=\\IM{${360*k}^\\circ}`)}<br>${M(`\\theta=\\DP{${90*k}^\\circ}`)}`
+  + `<div data-s="${n + 4}" style="font-size:15px;line-height:1.6;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px">${M(`z=1^4(\\cos${ZV4[k][0]}^\\circ`)}<br>${M(`+i\\sin${ZV4[k][0]}^\\circ)`)}<br>${M('=' + ZV4[k][1])}</div></div>`;
+const g3b = PL({x0:-1.6, x1:1.6, y0:-1.6, y1:1.6, u:118, grid:false, ticks:false});
+const p3b = HD(NO, '問17　くわしく', SEC) + `<div class="bd">
+  <div class="l" style="gap:10px">
+    <div class="q" style="font-size:20px"><span class="tag">問17</span>${M`1`} の ${M`4`} 乗根を 求めよ。（${M`z^4=1`} を 解く）</div>
+    <div class="calc" style="font-size:21px;gap:2px">
+      <div>${M`z^4=\RE{r^4}(\cos\IM{4\theta}+i\sin\IM{4\theta})=1`}</div>
+      <div>${M`1=\RE{1}(\cos\IM{0^\circ}+i\sin\IM{0^\circ})`}</div>
+      <div data-s="1">長さ：${M`\RE{r^4=1}`}　より　${M`r=1`}</div>
+      <div data-s="2">向き：${M`\cos4\theta+i\sin4\theta=\cos\IM{0^\circ}+i\sin\IM{0^\circ}`}</div>
+      <div data-s="2" style="--d:.5s;font-size:19px">${M`0^\circ`} と ${M`\IM{360^\circ}`}、${M`\IM{720^\circ}`}、${M`\IM{1080^\circ}`} は 同じ 向き</div>
+    </div>
+    <div style="display:flex;gap:8px">${CASE4(0, 3)}${CASE4(1, 4)}${CASE4(2, 5)}${CASE4(3, 6)}</div>
+  </div>
+  <div class="r">${g3b.svg(UCIRC(g3b) + [0,1,2,3].map(k => g3b.seg(0, 0, ...PT(90*k), 3 + k, {c:'m'}) + g3b.dot(...PT(90*k), `${90*k}°`, 3 + k, {d:.4, pos:['se','ne','nw','se'][k]})).join('')
+    + [1,2,3].map(k => g3b.ang(90*k, 3 + k, {r:22 + 12*k, lab:false, d:.2})).join(''))}</div>
+</div>` + CAP([
+  `${M`z=r(\cos\theta+i\sin\theta)`} と おくと、ド・モアブルの定理で ${M`z^4=r^4(\cos4\theta+i\sin4\theta)`}。右辺の ${M`1`} も 極形式に します。`,
+  `<b class="re">長さ</b> を 比べて ${M`r^4=1`}。${M`r`} は 正の 数 なので ${M`r=1`}。`,
+  `<b class="im">向き</b> を 比べます。${M`4\theta`} は ${M`0^\circ`} の ほか、1周・2周・3周 回った ${M`360^\circ`}、${M`720^\circ`}、${M`1080^\circ`} でも 同じ 向き です。`,
+  `(i) ${M`4\theta=0^\circ`} より ${M`\theta=0^\circ`}。`,
+  `(ii) ${M`4\theta=360^\circ`} より ${M`\theta=90^\circ`}。`,
+  `(iii) ${M`4\theta=720^\circ`} より ${M`\theta=180^\circ`}。`,
+  `(iv) ${M`4\theta=1080^\circ`} より ${M`\theta=270^\circ`}。4周（${M`1440^\circ`}）だと ${M`\theta=360^\circ`} で (i) と 同じ 点に 戻るので、ここまで です。`,
+  `θ を ${M`z=r(\cos\theta+i\sin\theta)`} に 入れます。(i) ${M`\cos0^\circ=1`}、${M`\sin0^\circ=0`} より ${M`z=1`}。`,
+  `(ii) ${M`\cos90^\circ=0`}、${M`\sin90^\circ=1`} より ${M`z=i`}。`,
+  `(iii) ${M`\cos180^\circ=-1`}、${M`\sin180^\circ=0`} より ${M`z=-1`}。`,
+  `(iv) ${M`\cos270^\circ=0`}、${M`\sin270^\circ=-1`} より ${M`z=-i`}。1 の 4乗根は ${M`1,\ i,\ -1,\ -i`} です。`
+]);
 
 /* 問18：図示して 図形を 答える */
 const g4 = PL({x0:-1.6, x1:1.6, y0:-1.6, y1:1.6, u:130, grid:false, ticks:false});
@@ -614,7 +683,8 @@ const p5 = HD(NO, 'まとめ', SEC) + `<div class="bd col" style="gap:20px">
 
 const DECK = {title:'③-2 1のn乗根', pages:[
   {name:'表紙', html:p0}, {name:'n 乗根', html:p1}, {name:'例　z³＝1 を 解く', html:p2},
-  {name:'問17　1の4乗根', html:p3}, {name:'問18　図示と 図形', html:p4}, {name:'まとめ', html:p5},
+  {name:'例　くわしく', html:p2b, add:'12/1'},
+  {name:'問17　1の4乗根', html:p3}, {name:'問17　くわしく', html:p3b, add:'12/1'}, {name:'問18　図示と 図形', html:p4}, {name:'まとめ', html:p5},
 ]};
 
 /* ====== 組み立て・操作（数学C） ======
