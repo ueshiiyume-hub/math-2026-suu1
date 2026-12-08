@@ -22,7 +22,7 @@ def page(name, title, js):
     ver += f"const SERIES = {json.dumps(ser, ensure_ascii=False)}, ME = {json.dumps(name, ensure_ascii=False)};\n"
     return (head.replace('{{TITLE}}', title) + BODY + ver + rd('parts.js')
             + '\n/* ====== このプリントの スライド ====== */\n' + js + '\n'
-            + rd('engine.js') + '\n' + rd('ink.js') + '\n</script>\n</body>\n</html>\n')
+            + rd('engine.js') + '\n' + rd('ink.js') + '\n' + rd('autoupdate.js') + '\n</script>\n</body>\n</html>\n')
 
 only = sys.argv[2:]   # 名前を 書けば その デッキ だけ
 os.makedirs(OUT, exist_ok=True)

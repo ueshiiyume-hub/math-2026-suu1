@@ -4,7 +4,7 @@ OUT = sys.argv[1]
 rd = lambda f: open(os.path.join(B, f), encoding='utf-8').read()
 head = rd('head.html').replace('</style>', rd('extra.css') + '\n' + rd('ink.css') + '\n</style>')
 core = rd('core.js') + '\n' + rd('words.js')
-engine = rd('engine.js') + '\n' + rd('ink.js')   # 手書き
+engine = rd('engine.js') + '\n' + rd('ink.js') + '\n' + rd('autoupdate.js')   # 手書き・自動更新
 
 TAIL_BODY = '''<body>
 <div id="bg"></div>

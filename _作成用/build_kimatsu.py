@@ -10,7 +10,7 @@ head = rd('head.html').replace('</style>', rd('extra.css') + '\n' + rd('kimatsu.
 head = head[:head.index('</head>')] + '</head>\n'
 head = head.replace('</head>', rd('theme.html') + '\n</head>')   # 明るい／暗い の ボタン
 core = rd('core.js') + '\n' + rd('kimatsu.js')
-engine = rd('engine.js') + '\n' + rd('ink.js')   # 手書き
+engine = rd('engine.js') + '\n' + rd('ink.js') + '\n' + rd('autoupdate.js')   # 手書き・自動更新
 
 TAIL_BODY = '''<body>
 <div id="bg"></div>
