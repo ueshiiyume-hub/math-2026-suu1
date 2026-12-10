@@ -1,0 +1,371 @@
+"""学年末考査まで ①（No.1〜4）：①-1 三角比、①-2 三平方の定理、①-3・①-4 特別角の三角比 の デッキ（2026-12-10）
+build_gakunen.py が 読みこむ。部品は gakunen.js（TRI・ROWS・BOX・DEF・SEGARR など）"""
+
+def add(decks):
+    decks['1-1_三角比'] = ('①-1 三角比', D11)
+    decks['1-2_三平方の定理'] = ('①-2 三平方の定理', D12)
+    decks['1-3_特別角の三角比'] = ('①-3・①-4 特別角の三角比', D13)
+
+# 共通：標準の 向き（A 左下・C 右下・B 上）の 3：4：5 の 三角形
+COMMON = r'''
+const STD = {A:[50,300], B:[410,30], C:[410,300]};
+const POL1 = fpol(`${SIN()} ＝ ？`, FRC('縦','斜'), '辺の 比');
+/* プリント問題の 1問（向きが ちがう ときは 左に プリントの 向き → 右に そろえた 向き） */
+function QS(o){
+  const R = !!o.std, b = R ? 1 : 0;
+  const T = R ? o.std : o.orig;
+  const hl = [['tat',b+1,b+3],['sha',b+1,b+3],['yok',b+3,b+5],['sha',b+3,b+5],['tat',b+5,b+7],['yok',b+5,b+7]];
+  let fig = '';
+  if(R){
+    fig += TRI(Object.assign({}, o.orig, {x:o.orig.x||10, y:o.orig.y||70}));
+    fig += TURN(o.tx||300, o.ty||170, 1);
+    fig += TRI(Object.assign({}, T, {s:1, tags:{sha:1,tat:1,yok:1}, hl}));
+  } else {
+    fig += TRI(Object.assign({}, T, {tags:{sha:0,tat:0,yok:0}, hl}));
+  }
+  const L = o.L, A = o.ans;
+  const rows = ROWS([[SIN(), BOX(A[0], b+2, A[0].includes('＝')?'wide':'')], [COS(), BOX(A[1], b+4, A[1].includes('＝')?'wide':'')], [TAN(), BOX(A[2], b+6, A[2].includes('＝')?'wide':'')]], {x:o.rx||(R?760:640), y:30, gap:22, fs:o.fs||40});
+  const nt = o.notes || [];
+  const cms = [
+    `${o.no}　${SIN()}・${COS()}・${TAN()} を 求めよう。　` + (R ? `着目する 角 A と 直角が 下に ない ので、まず <b>向きを そろえる</b>。` : `角 A と 直角が 下に ある。　この 向きの まま 読める！`),
+    ...(R ? [`A と 直角（C）を 下に した。　直角の 向かいが <b>斜</b>、A の 向かいが <b>縦</b>、のこりが <b>横</b>。`] : []),
+    `${SIN()} は <b>縦 ÷ 斜</b>。　縦は ${L.tat}、斜は ${L.sha}。`,
+    `${SIN()} ＝ ${A[0]}。${nt[0]||''}`,
+    `${COS()} は <b>横 ÷ 斜</b>。　横は ${L.yok}、斜は ${L.sha}。`,
+    `${COS()} ＝ ${A[1]}。${nt[1]||''}`,
+    `${TAN()} は <b>縦 ÷ 横</b>。　縦は ${L.tat}、横は ${L.yok}。`,
+    `${TAN()} ＝ ${A[2]}。${nt[2]||''}　<b>完成！</b>`];
+  return GSL(ptag(o.tag) + fig + rows, cms);
+}
+'''
+
+D11 = COMMON + r'''
+const KK = GK + '　①-1';
+/* なぜ「比」？：角 A が 同じ なら 大きさが ちがっても 縦÷斜 は 同じ */
+const gt1 = TRI({P:{A:[20,170],B:[156,68],C:[156,170]}, w:200, h:200, x:40, y:130, sides:[['A','B','5','sha'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'A'}], on:{tat:1,sha:1}, vx:false, ld:24});
+const gt2 = TRI({P:{A:[20,230],B:[224,77],C:[224,230]}, w:260, h:260, x:290, y:70, sides:[['A','B','10','sha'],['B','C','6','tat'],['C','A','8','yok']], angs:[{v:'A'}], on:{tat:1,sha:1}, vx:false, ld:24});
+const gt3 = TRI({P:{A:[20,290],B:[292,86],C:[292,290]}, w:320, h:320, x:610, y:10, sides:[['A','B','15','sha'],['B','C','9','tat'],['C','A','12','yok']], angs:[{v:'A'}], on:{tat:1,sha:1}, vx:false, ld:24});
+const gwhy = GSL(GHD('角 A が 同じ 直角三角形') + gt1 + gt2 + gt3
+  + NOTE(`${FRC('3','5')}`, 2, 'left:118px;top:338px;font-size:34px')
+  + NOTE(`${FRC('6','10')} ＝ ${FRC('3','5')}`, 2, 'left:352px;top:338px;font-size:34px')
+  + NOTE(`${FRC('9','15')} ＝ ${FRC('3','5')}`, 2, 'left:712px;top:338px;font-size:34px')
+  + NOTE(`角 A が 決まれば<br>${FRC('縦','斜')} は <b>決まる</b>`, 3, 'left:950px;top:150px;font-size:30px;line-height:1.6')
+  + NOTE(`この 比 ＝ <b>三角比</b>`, 4, 'left:950px;top:330px;font-size:30px'), [
+  `角 A の 大きさが <b>同じ</b> 直角三角形を 3つ 並べたよ。　大きさは ちがう。`,
+  `どれも <b>縦</b> と <b>斜</b> に 注目しよう。`,
+  `縦 ÷ 斜 を 計算すると…　${FRC('3','5')}、${FRC('6','10')}、${FRC('9','15')}。　約分すると <b>全部 ${FRC('3','5')}</b>！`,
+  `三角形を 大きく しても 比は 変わらない。　つまり <b>角 A が 決まれば 比が 決まる</b>。`,
+  `この 「角で 決まる 辺の 比」 に 名前を つけたのが <b>三角比</b>。　次で 名前を 覚えよう！`]);
+
+/* 辺の 呼び方 */
+const gnames = GSL(GHD('辺の 呼び方')
+  + TRI({P:STD, x:40, y:70, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:1,tat:2,yok:3}, on:{sha:1,tat:2,yok:3}})
+  + `<div class="gpan" style="left:640px;top:70px;gap:34px;font-size:34px">
+      <div class="grw" data-s="1"><span class="ctag ct-sha">斜</span><span>直角の 向かい（いちばん 長い）</span></div>
+      <div class="grw" data-s="2"><span class="ctag ct-tat">縦</span><span>角 A の 向かい</span></div>
+      <div class="grw" data-s="3"><span class="ctag ct-yok">横</span><span>角 A と 直角の 間</span></div>
+      <div class="grw" data-s="4" style="font-size:30px;margin-top:16px"><span>着目する 角 と 直角 を <b style="color:var(--accent)">下</b> に して 見る</span></div></div>`, [
+  `三角比では、直角三角形の 3つの 辺に 名前を つけて 呼ぶよ。　着目する 角は <b>A</b>。`,
+  `<b>斜</b>：直角の 向かいの 辺。　いちばん 長い 辺 だよ。`,
+  `<b>縦</b>：着目する 角 A の 向かいの 辺。`,
+  `<b>横</b>：のこりの 辺。　角 A と 直角の 間に ある。`,
+  `見る ときは、<b>着目する 角 と 直角 を 下</b> に そろえる。　そう すれば 縦・横 が その まま たて・よこ に 見える。`]);
+
+/* 定義 */
+const gdefs = GSL(GHD('三角比の 定義')
+  + TRI({P:STD, x:40, y:70, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0},
+         hl:[['tat',1,2],['sha',1,2],['yok',2,3],['sha',2,3],['tat',3,4],['yok',3,4]]})
+  + ROWS([[SIN(), DEF('縦','斜',1,1,'tat','sha')], [COS(), DEF('横','斜',2,2,'yok','sha')], [TAN(), DEF('縦','横',3,3,'tat','yok')]], {x:640, y:12, gap:14, fs:42}), [
+  `プリントの 色の 枠に 書きこもう。　3つの 三角比 ${SIN()}・${COS()}・${TAN()} は、辺の <b>比</b>（わり算）で 決める。`,
+  `${SIN()}（サイン）は <b>縦 ÷ 斜</b>。`,
+  `${COS()}（コサイン）は <b>横 ÷ 斜</b>。`,
+  `${TAN()}（タンジェント）は <b>縦 ÷ 横</b>。　斜が 出て こない のは ${TAN()} だけ。`]);
+
+/* 覚え方：筆記体の s・c・t の 書き順。先に 書く 辺が 分母（①）、あとが 分子（②） */
+const MP = {A:[30,200], B:[250,35], C:[250,200]};
+const gmini = (x, arrs, s) => TRI({P:MP, w:300, h:240, x, y:40, angs:[{v:'A'}], vx:false, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],
+  extra:(P,cen)=>arrs.map((a,i)=>SEGARR(P[a[0]],P[a[1]],cen,22,'c'+(i+1),s,i===1)).join('')});
+const gmemo = GSL(GHD('覚え方（筆記体の 書き順）')
+  + gmini(30, [['A','B'],['B','C']], 1) + gmini(420, [['B','A'],['A','C']], 2) + gmini(810, [['A','C'],['C','B']], 3)
+  + NOTE(`<span class="fn" style="font-size:44px;font-family:cursive">s</span>　${SIN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 斜</span>')}`, 1, 'left:70px;top:300px;font-size:32px')
+  + NOTE(`<span class="fn" style="font-size:44px;font-family:cursive">c</span>　${COS()} ＝ ${FRC('<span style="color:#4a8fe0">② 横</span>','<span style="color:#e0904a">① 斜</span>')}`, 2, 'left:460px;top:300px;font-size:32px')
+  + NOTE(`<span class="fn" style="font-size:44px;font-family:cursive">t</span>　${TAN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 横</span>')}`, 3, 'left:850px;top:300px;font-size:32px'), [
+  `覚え方の 1つ。　頭文字を <b>筆記体</b> で 書く 順番に 辺を なぞる。　<b>先に なぞる 辺が 分母（①）</b>、あとが 分子（②）。`,
+  `<b>s</b>：A から 斜を のぼって ①、縦を おりて ②。　${SIN()} ＝ 縦/斜。`,
+  `<b>c</b>：上から 斜を おりて ①、横へ ②。　${COS()} ＝ 横/斜。`,
+  `<b>t</b>：横を 進んで ①、縦を のぼって ②。　${TAN()} ＝ 縦/横。`]);
+
+/* 例⑴ */
+const gex1 = GSL(GHD('例⑴')
+  + TRI({P:STD, x:40, y:70, sides:[['A','B','5','sha'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0},
+         hl:[['tat',1,3],['sha',1,3],['yok',3,5],['sha',3,5],['tat',5,7],['yok',5,7]]})
+  + ROWS([[SIN(), BOX(FRC('3','5'),2)], [COS(), BOX(FRC('4','5'),4)], [TAN(), BOX(FRC('3','4'),6)]], {x:640, y:30, gap:22, fs:42}), [
+  `例⑴　角 A と 直角が 下に ある。　斜は 5、縦は 3、横は 4。`,
+  `${SIN()} は <b>縦 ÷ 斜</b>。　縦の 3 と 斜の 5。`,
+  `${SIN()} ＝ ${FRC('3','5')}。`,
+  `${COS()} は <b>横 ÷ 斜</b>。　横の 4 と 斜の 5。`,
+  `${COS()} ＝ ${FRC('4','5')}。`,
+  `${TAN()} は <b>縦 ÷ 横</b>。　縦の 3 と 横の 4。`,
+  `${TAN()} ＝ ${FRC('3','4')}。　<b>完成！</b>`]);
+
+/* 例⑵：角 B。B と 直角を 下に 回して 読む */
+const gex2 = GSL(GHD('例⑵')
+  + TRI({P:{A:[30,200],B:[250,35],C:[250,200]}, w:300, h:240, x:10, y:90, sides:[['A','B','5','sha'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'B', cls:'b2', lab:'B'}], ld:24})
+  + TURN(300, 190, 1)
+  + TRI({P:{A:[40,30],B:[220,270],C:[40,270]}, w:300, h:320, x:400, y:30, s:1, sides:[['A','B','5','sha'],['A','C','4','tat'],['C','B','3','yok']], angs:[{v:'B', cls:'b2', lab:'B'}], tags:{sha:2,tat:2,yok:2},
+         hl:[['tat',3,5],['sha',3,5],['yok',5,7],['sha',5,7],['tat',7,9],['yok',7,9]]})
+  + ROWS([[SIN('B'), BOX(FRC('4','5'),4)], [COS('B'), BOX(FRC('3','5'),6)], [TAN('B'), BOX(FRC('4','3'),8)]], {x:770, y:30, gap:22, fs:40}), [
+  `例⑵　こんどは <b>角 B</b> の 三角比。　この ままでは 角 B が 上に ある。`,
+  `B と 直角（C）が <b>下</b> に なる ように 回したよ。`,
+  `B の 向かい AC が <b>縦</b>（4）、のこりの CB が <b>横</b>（3）。　斜は 5 の まま。`,
+  `${SIN('B')} は 縦 ÷ 斜。　縦の 4 と 斜の 5。`, `${SIN('B')} ＝ ${FRC('4','5')}。`,
+  `${COS('B')} は 横 ÷ 斜。　横の 3 と 斜の 5。`, `${COS('B')} ＝ ${FRC('3','5')}。`,
+  `${TAN('B')} は 縦 ÷ 横。　縦の 4 と 横の 3。`, `${TAN('B')} ＝ ${FRC('4','3')}。　<b>完成！</b>`]);
+
+/* プリント問題①-1A */
+const PT = 'プリント問題①-1A', PTH = `プリント問題①-1${UP('A')}`;
+const gph = probHead(PTH, `次の 直角三角形${UP('ABC')}において，${SIN()}，${COS()}，${TAN()} の 値を 求めよ。`, ['⑴','⑵','⑶','⑷','⑸','⑹','⑺']);
+const gSS = (o) => ({P:STD, x:40, y:70, angs:[{v:'A', lab:'A'}], ...o});
+const gq1 = QS({no:'⑴', tag:PTH, orig:gSS({sides:[['A','B','13','sha'],['B','C','5','tat'],['C','A','12','yok']], P:{A:[50,300],B:[410,150],C:[410,300]}}), L:{sha:'13',tat:'5',yok:'12'}, ans:[FRC('5','13'),FRC('12','13'),FRC('5','12')]});
+const gq2 = QS({no:'⑵', tag:PTH, orig:gSS({sides:[['A','B','4','sha'],['B','C','√7','tat'],['C','A','3','yok']], P:{A:[60,300],B:[330,15],C:[330,300]}}), L:{sha:'4',tat:SQ('7'),yok:'3'}, ans:[FRC(SQ('7'),'4'),FRC('3','4'),FRC(SQ('7'),'3')]});
+const gq3 = QS({no:'⑶', tag:PTH, orig:gSS({sides:[['A','B','15','sha'],['B','C','9','tat'],['C','A','12','yok']]}), L:{sha:'15',tat:'9',yok:'12'},
+  ans:[`${FRC('9','15')} ＝ ${FRC('3','5')}`,`${FRC('12','15')} ＝ ${FRC('4','5')}`,`${FRC('9','12')} ＝ ${FRC('3','4')}`], notes:['　3 で 約分。','　3 で 約分。','　3 で 約分。']});
+const gsm = (P, sides, o={}) => ({P, w:300, h:300, sides, angs:[{v:'A', lab:'A'}], ld:24, ...o});
+const gq4 = QS({no:'⑷', tag:PTH, orig:gsm({A:[30,80],C:[260,80],B:[260,180]}, [['A','B','13','sha'],['B','C','5','tat'],['C','A','12','yok']], {y:60}),
+  std:{P:{A:[20,250],B:[300,133],C:[300,250]}, w:360, h:300, x:400, y:50, sides:[['A','B','13','sha'],['B','C','5','tat'],['C','A','12','yok']], angs:[{v:'A', lab:'A'}]},
+  L:{sha:'13',tat:'5',yok:'12'}, ans:[FRC('5','13'),FRC('12','13'),FRC('5','12')], rx:820});
+const gq5 = QS({no:'⑸', tag:PTH, orig:gsm({B:[126,30],C:[190,30],A:[190,250]}, [['A','B','25','sha'],['B','C','7','tat'],['C','A','24','yok']], {y:70}),
+  std:{P:{A:[20,250],B:[360,150],C:[360,250]}, w:400, h:300, x:400, y:50, sides:[['A','B','25','sha'],['B','C','7','tat'],['C','A','24','yok']], angs:[{v:'A', lab:'A'}]},
+  L:{sha:'25',tat:'7',yok:'24'}, ans:[FRC('7','25'),FRC('24','25'),FRC('7','24')], rx:820});
+const gq6 = QS({no:'⑹', tag:PTH, orig:gsm({B:[60,40],C:[100,170],A:[288,114]}, [['A','B','3','sha'],['B','C','√3','tat'],['C','A','√6','yok']], {y:80}),
+  std:{P:{A:[30,280],B:[290,96],C:[290,280]}, w:340, h:320, x:400, y:40, sides:[['A','B','3','sha'],['B','C','√3','tat'],['C','A','√6','yok']], angs:[{v:'A', lab:'A'}]},
+  L:{sha:'3',tat:SQ('3'),yok:SQ('6')}, ans:[FRC(SQ('3'),'3'),FRC(SQ('6'),'3'),`${FRC(SQ('3'),SQ('6'))} ＝ ${FRC('1',SQ('2'))}`], notes:['','','　√3 で 約分（√6 ＝ √2 × √3）。'], rx:770, fs:36});
+const gq7 = QS({no:'⑺', tag:PTH, orig:gsm({A:[250,50],B:[30,220],C:[250,220]}, [['A','B','17','sha'],['B','C','15','tat'],['C','A','8','yok']], {y:60}),
+  std:{P:{A:[60,320],B:[230,20],C:[230,320]}, w:300, h:350, x:420, y:10, sides:[['A','B','17','sha'],['B','C','15','tat'],['C','A','8','yok']], angs:[{v:'A', lab:'A'}]},
+  L:{sha:'17',tat:'15',yok:'8'}, ans:[FRC('15','17'),FRC('8','17'),FRC('15','8')], rx:780});
+
+/* プリント問題①-1B：同じ 三角形で A と B。B から 見ると 縦と 横が 入れかわる */
+const PB1 = 'プリント問題①-1B', PB1H = `プリント問題①-1${UP('B')}`;
+const gqb = GSL(ptag(PB1H)
+  + TRI({P:STD, x:30, y:70, sides:[['A','B','5','sha'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'A', lab:'A'},{v:'B', cls:'b2', lab:'B', s:4}],
+         hl:[['tat',1,4],['yok',1,4],['sha',1,4]]})
+  + `<svg class="gtri sv" data-s="4" width="480" height="360" style="left:30px;top:70px"><text class="gtag gtag-tat" x="230" y="366">縦</text><text class="gtag gtag-yok" x="476" y="165">横</text></svg>`
+  + ROWS([[SIN(), BOX(FRC('3','5'),1)], [COS(), BOX(FRC('4','5'),2)], [TAN(), BOX(FRC('3','4'),3)]], {x:530, y:30, gap:22, fs:36})
+  + ROWS([[SIN('B'), BOX(FRC('4','5'),5,'gb2')], [COS('B'), BOX(FRC('3','5'),6,'gb2')], [TAN('B'), BOX(FRC('4','3'),7,'gb2')]], {x:850, y:30, gap:22, fs:36, pc:'pr2'})
+  + NOTE(`${SIN()} ＝ ${COS('B')}　${COS()} ＝ ${SIN('B')}`, 8, 'left:580px;top:410px;font-size:32px'), [
+  `${PB1H}　同じ 三角形で、角 A と 角 B の 両方の 三角比を 求めよう。`,
+  `まず 角 A。　縦 3、横 4、斜 5 なので ${SIN()} ＝ ${FRC('3','5')}。`,
+  `${COS()} ＝ ${FRC('4','5')}。`,
+  `${TAN()} ＝ ${FRC('3','4')}。`,
+  `こんどは 角 B から 見る。　B の 向かいの <b>AC が 縦</b>（4）、<b>BC が 横</b>（3）。　縦と 横が <b>入れかわる</b>！`,
+  `${SIN('B')} ＝ 縦/斜 ＝ ${FRC('4','5')}。`,
+  `${COS('B')} ＝ 横/斜 ＝ ${FRC('3','5')}。`,
+  `${TAN('B')} ＝ 縦/横 ＝ ${FRC('4','3')}。`,
+  `くらべると ${SIN()} と ${COS('B')}、${COS()} と ${SIN('B')} が 同じ。　縦と 横が 入れかわる から だね。　<b>完成！</b>`]);
+
+const DECK = {title:'①-1 三角比', pages:[
+  {name:'表紙', html:coverF(KK, '<span class="mk">三角比</span>', '直角三角形の 辺の 比', `${FN('sin')}・${FN('cos')}・${FN('tan')} を 覚えよう`, POL1, '辺の 比')},
+  {name:'なぜ 比？', html:gwhy}, {name:'辺の 呼び方', html:gnames}, {name:'定義', html:gdefs}, {name:'覚え方', html:gmemo},
+  {name:'例⑴', html:gex1}, {name:'例⑵', html:gex2},
+  {name:PT, html:gph}, {name:'⑴', html:gq1}, {name:'⑵', html:gq2}, {name:'⑶', html:gq3}, {name:'⑷', html:gq4}, {name:'⑸', html:gq5}, {name:'⑹', html:gq6}, {name:'⑺', html:gq7},
+  {name:PB1, html:gqb},
+  {name:'終', html:endF(KK + '　三角比', POL1)}
+], groups:{}};
+'''
+
+D12 = COMMON + r'''
+const KK = GK + '　①-2';
+const POL2 = fpol(`3${P2} ＋ 4${P2}`, `5${P2}`, '三平方の定理');
+/* 辺の 上の 正方形（方眼つき）：p0・p1 は 辺の 両端、r は 三角形の のこりの 頂点（その 反対側に のせる） */
+function SQG(p0, p1, r, cnt, cls, s, num, sub){
+  const t=_V(p0,p1); let n=[-t[1],t[0]]; const m=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2];
+  if(n[0]*(r[0]-m[0])+n[1]*(r[1]-m[1])>0) n=[-n[0],-n[1]];
+  const q1=[p1[0]+n[0],p1[1]+n[1]], q0=[p0[0]+n[0],p0[1]+n[1]];
+  let g=`<g class="sv" data-s="${s}"><polygon class="gsq ${cls}" points="${[p0,p1,q1,q0].map(_p).join(' ')}"/>`;
+  for(let k=1;k<cnt;k++){ const a=[p0[0]+t[0]*k/cnt,p0[1]+t[1]*k/cnt], b=[p0[0]+n[0]*k/cnt,p0[1]+n[1]*k/cnt];
+    g+=`<line class="ggd" x1="${a[0]}" y1="${a[1]}" x2="${a[0]+n[0]}" y2="${a[1]+n[1]}"/><line class="ggd" x1="${b[0]}" y1="${b[1]}" x2="${b[0]+t[0]}" y2="${b[1]+t[1]}"/>`; }
+  const c=[(p0[0]+q1[0])/2,(p0[1]+q1[1])/2];
+  return g + `<text class="gsqn" x="${c[0]}" y="${c[1]-10}">${num}</text><text class="gsqs" x="${c[0]}" y="${c[1]+22}">${sub}</text></g>`;
+}
+const SQP = {A:[170,300], B:[330,180], C:[330,300]};
+const gpy = GSL(GHD('三平方の定理')
+  + TRI({P:SQP, w:520, h:470, x:40, y:10, vx:false, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],
+         extra:(P)=>SQG(P.B,P.C,P.A,3,'gq-tat',1,'9','3 × 3')+SQG(P.C,P.A,P.B,4,'gq-yok',2,'16','4 × 4')+SQG(P.A,P.B,P.C,5,'gq-sha',3,'25','5 × 5')})
+  + NOTE(`<span style="color:#86a83c">9</span> ＋ <span style="color:#00a05a">16</span> ＝ <span style="color:#c0504d">25</span>`, 4, 'left:640px;top:90px;font-size:44px')
+  + `<div class="gknote lh" data-s="5" style="left:620px;top:220px"><span class="gpyb">斜${P2} ＝ 縦${P2} ＋ 横${P2}</span></div>`, [
+  `直角三角形の 3つの 辺には、きれいな 関係が ある。　3・4・5 の 三角形で 見て みよう。`,
+  `縦（3）の 上に 正方形。　ます目は 3 × 3 ＝ <b>9</b>。`,
+  `横（4）の 上の 正方形は 4 × 4 ＝ <b>16</b>。`,
+  `斜（5）の 上の 正方形は 5 × 5 ＝ <b>25</b>。`,
+  `9 ＋ 16 ＝ 25。　小さい 2つの 正方形を あわせると、いちばん 大きい 正方形に なる！`,
+  `これが <b>三平方の定理</b>。　<b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b>。　プリントの 枠に 書きこもう。`]);
+
+/* 例⑴：斜が x */
+const T13 = {A:[50,300], B:[390,104], C:[390,300]};
+const gpe1 = GSL(GHD('例⑴')
+  + TRI({P:T13, x:40, y:70, sides:[['A','B','x','sha',28,'q'],['B','C','1','tat'],['C','A','√3','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0}, hl:[['sha',1,6],['tat',2,3],['yok',2,3]]})
+  + ROWS([[`x${P2}`, `1${P2} ＋ (${SQ('3')})${P2}`, '', 2], [`x${P2}`, '1 ＋ 3', '', 3], [`x${P2}`, '4', '', 4], ['x', '2', 'gans', 5]], {x:600, y:40, gap:20, fs:42})
+  + NOTE(`x ＞ 0 より`, 5, 'left:900px;top:400px;font-size:26px;color:var(--muted)'), [
+  `例⑴　x の 値を 求めよう。　x は 直角の 向かい ＝ <b>斜</b>。`,
+  `斜が x。　三平方の定理 <b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b> に 入れる。`,
+  `縦は 1、横は ${SQ('3')}。　${M(`x${P2} ＝ 1${P2} ＋ (`)}${SQ('3')}${M(`)${P2}`)}。`,
+  `1${P2} ＝ 1、(${SQ('3')})${P2} ＝ 3。`,
+  `たして ${M(`x${P2} ＝ 4`)}。`,
+  `2乗して 4 に なる 数。　長さ なので 正の 方。　<b>x ＝ 2</b>。　<b>完成！</b>`]);
+
+/* 例⑵：縦が x */
+const gpe2 = GSL(GHD('例⑵')
+  + TRI({P:STD, x:40, y:70, sides:[['A','B','5','sha'],['B','C','x','tat',28,'q'],['C','A','4','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0}, hl:[['sha',1,3],['tat',2,8],['yok',2,3]]})
+  + ROWS([[`5${P2}`, `x${P2} ＋ 4${P2}`, '', 2], ['25', `x${P2} ＋ 16`, '', 3], ['25 − 16', `x${P2}`, '', 4], [`x${P2}`, '9', '', 5], ['x', '±3', '', 6], ['x', '3', 'gans', 7]], {x:600, y:6, gap:6, fs:38})
+  + NOTE(`長さ は 正`, 7, 'left:900px;top:420px;font-size:26px;color:var(--muted)'), [
+  `例⑵　こんどは x が <b>縦</b>。　斜は 5、横は 4。`,
+  `斜は 5。　三平方の定理 <b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b> に 入れる。`,
+  `${M(`5${P2} ＝ x${P2} ＋ 4${P2}`)}。`,
+  `2乗を 計算して ${M(`25 ＝ x${P2} ＋ 16`)}。`,
+  `16 を 左へ 移項して ${M(`25 − 16 ＝ x${P2}`)}。`,
+  `${M(`x${P2} ＝ 9`)}。`,
+  `2乗して 9 に なる 数は ${M('x ＝ ±3')}（3 と −3）。`,
+  `x は 長さ なので 正。　<b>x ＝ 3</b>。　<b>完成！</b>`]);
+
+/* プリント問題①-2A */
+const PA = 'プリント問題①-2A', PAH = `プリント問題①-2${UP('A')}`;
+const gpha = probHead(PAH, `次の x の 値を 求めよ。`, ['⑴','⑵']);
+const gpa1 = GSL(ptag(PAH)
+  + TRI({P:STD, x:40, y:70, sides:[['A','B','x','sha',28,'q'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0}, hl:[['sha',1,5],['tat',2,3],['yok',2,3]]})
+  + ROWS([[`x${P2}`, `3${P2} ＋ 4${P2}`, '', 2], [`x${P2}`, '25', '', 3], ['x', '5', 'gans', 4]], {x:620, y:60, gap:26, fs:44})
+  + NOTE(`x ＞ 0 より`, 4, 'left:900px;top:330px;font-size:26px;color:var(--muted)'), [
+  `⑴　x は 直角の 向かい ＝ <b>斜</b>。`,
+  `斜が x。　<b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b> に 入れる。`,
+  `${M(`x${P2} ＝ 3${P2} ＋ 4${P2}`)}。`,
+  `9 ＋ 16 ＝ 25。　${M(`x${P2} ＝ 25`)}。`,
+  `長さ なので 正。　<b>x ＝ 5</b>。　<b>完成！</b>`]);
+const T110 = {A:[50,300], B:[380,190], C:[380,300]};
+const gpa2 = GSL(ptag(PAH)
+  + TRI({P:T110, x:40, y:70, sides:[['A','B','√10','sha'],['B','C','1','tat'],['C','A','x','yok',28,'q']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0}, hl:[['sha',1,3],['yok',2,6],['tat',2,3]]})
+  + ROWS([[`(${SQ('10')})${P2}`, `x${P2} ＋ 1${P2}`, '', 2], ['10', `x${P2} ＋ 1`, '', 3], [`x${P2}`, '9', '', 4], ['x', '3', 'gans', 5]], {x:600, y:40, gap:20, fs:42})
+  + NOTE(`x ＞ 0 より`, 5, 'left:900px;top:400px;font-size:26px;color:var(--muted)'), [
+  `⑵　こんどは x が <b>横</b>。　斜は ${SQ('10')}、縦は 1。`,
+  `<b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b> に 入れる。`,
+  `${M('(')}${SQ('10')}${M(`)${P2} ＝ x${P2} ＋ 1${P2}`)}。`,
+  `(${SQ('10')})${P2} ＝ 10。　${M(`10 ＝ x${P2} ＋ 1`)}。`,
+  `1 を 移項して ${M(`x${P2} ＝ 9`)}。`,
+  `長さ なので 正。　<b>x ＝ 3</b>。　<b>完成！</b>`]);
+
+/* プリント問題①-2B：まず 足りない 辺を 三平方の定理で → 三角比 */
+const PBb = 'プリント問題①-2B', PBH = `プリント問題①-2${UP('B')}`;
+const gphb = probHead(PBH, `次の 直角三角形${UP('ABC')}において，${SIN()}，${COS()}，${TAN()} の 値を 求めよ。`, ['⑴','⑵']);
+const QHL = b => [['tat',b+1,b+3],['sha',b+1,b+3],['yok',b+3,b+5],['sha',b+3,b+5],['tat',b+5,b+7],['yok',b+5,b+7]];
+const T30 = {A:[50,280], B:[350,107], C:[350,280]};
+const UNK = (x, y, t, s) => `<g class="gwv" data-wa="0" data-wb="${s}">${SVL(x, y, '?', 'q')}</g><g class="sv" data-s="${s}">${SVL(x, y, t, 'q')}</g>`;
+const gpb1 = GSL(ptag(PBH)
+  + TRI({P:T30, x:40, y:80, sides:[['A','B','2','sha'],['B','C','1','tat'],['C','A','','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0}, hl:[['yok',1,3],...QHL(2)],
+         extra:()=>UNK(200, 308, '√3', 2)})
+  + ROWS([[`${UP('AC')}${P2}`, `2${P2} − 1${P2} ＝ 3`, '', 1], [UP('AC'), SQ('3'), '', 2]], {x:600, y:14, gap:8, fs:34, pc:'pr3'})
+  + ROWS([[SIN(), BOX(FRC('1','2'),4)], [COS(), BOX(FRC(SQ('3'),'2'),6)], [TAN(), BOX(FRC('1',SQ('3')),8)]], {x:600, y:150, gap:12, fs:34, pc:'pr4'}), [
+  `⑴　横 ${UP('AC')} の 長さが わからない。　まず 三平方の定理で 求めよう。`,
+  `${M(`2${P2} ＝ 1${P2} ＋ `)}${UP('AC')}${M(P2)} より ${UP('AC')}${M(`${P2} ＝ 2${P2} − 1${P2} ＝ 3`)}。`,
+  `長さ なので 正。　${UP('AC')} ＝ ${SQ('3')}。　これで 3つの 辺が そろった！`,
+  `${SIN()} は 縦 ÷ 斜。　縦は 1、斜は 2。`, `${SIN()} ＝ ${FRC('1','2')}。`,
+  `${COS()} は 横 ÷ 斜。　横は ${SQ('3')}、斜は 2。`, `${COS()} ＝ ${FRC(SQ('3'),'2')}。`,
+  `${TAN()} は 縦 ÷ 横。　縦は 1、横は ${SQ('3')}。`, `${TAN()} ＝ ${FRC('1',SQ('3'))}。　<b>完成！</b>`]);
+const gpb2 = GSL(ptag(PBH)
+  + TRI({P:{B:[30,200], A:[263,200], C:[91.7,97.1]}, w:300, h:260, x:10, y:110, right:'C', sides:[['A','B','','sha'],['B','C','3','tat'],['C','A','5','yok']], angs:[{v:'A', lab:'A'}], ld:24})
+  + TURN(300, 200, 1)
+  + TRI({P:{A:[30,280], B:[330,100], C:[330,280]}, w:430, h:320, x:390, y:60, s:1, sides:[['A','B','','sha'],['B','C','3','tat'],['C','A','5','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:1,tat:1,yok:1}, tdr:{sha:100}, hl:[['sha',2,4],...QHL(3)],
+         extra:()=>UNK(158, 162, '√34', 3)})
+  + ROWS([[`${UP('AB')}${P2}`, `3${P2} ＋ 5${P2} ＝ 34`, '', 2], [UP('AB'), SQ('34'), '', 3]], {x:770, y:14, gap:8, fs:30, pc:'pr3'})
+  + ROWS([[SIN(), BOX(FRC('3',SQ('34')),5)], [COS(), BOX(FRC('5',SQ('34')),7)], [TAN(), BOX(FRC('3','5'),9)]], {x:770, y:140, gap:10, fs:32, pc:'pr4'}), [
+  `⑵　角 A が 右下、直角が 上。　まず <b>向きを そろえる</b>。`,
+  `A と 直角を 下に した。　縦は 3、横は 5。　斜 ${UP('AB')} が わからない。`,
+  `三平方の定理で ${UP('AB')}${M(`${P2} ＝ 3${P2} ＋ 5${P2} ＝ 34`)}。`,
+  `長さ なので 正。　${UP('AB')} ＝ ${SQ('34')}。`,
+  `${SIN()} は 縦 ÷ 斜。　縦は 3、斜は ${SQ('34')}。`, `${SIN()} ＝ ${FRC('3',SQ('34'))}。`,
+  `${COS()} は 横 ÷ 斜。　横は 5、斜は ${SQ('34')}。`, `${COS()} ＝ ${FRC('5',SQ('34'))}。`,
+  `${TAN()} は 縦 ÷ 横。　縦は 3、横は 5。`, `${TAN()} ＝ ${FRC('3','5')}。　<b>完成！</b>`]);
+
+const DECK = {title:'①-2 三平方の定理', pages:[
+  {name:'表紙', html:coverF(KK, '<span class="mk">三平方</span>の定理', '直角三角形の 3つの 辺の 関係', '足りない 辺を 求めよう', POL2, '三平方の定理')},
+  {name:'三平方の定理', html:gpy}, {name:'例⑴', html:gpe1}, {name:'例⑵', html:gpe2},
+  {name:PA, html:gpha}, {name:'⑴', html:gpa1}, {name:'⑵', html:gpa2},
+  {name:PBb, html:gphb}, {name:'⑴ ', html:gpb1}, {name:'⑵ ', html:gpb2},
+  {name:'終', html:endF(KK + '　三平方の定理', POL2)}
+]};
+'''
+
+D13 = COMMON + r'''
+const KK = GK + '　①-3・①-4';
+const POL3 = fpol('30°・45°・60°', `1 ： 2 ： ${SQ('3')}`, '比を 覚える');
+/* ①-3 正三角形を 半分に 折る → 30°・60° の 三角形 */
+const geq = GSL(GHD('正三角形を 半分に')
+  + `<svg class="gtri" width="560" height="460" style="left:40px;top:10px">
+      <g class="sv" data-s="1"><polygon class="gedge" points="80,400 360,400 220,157.5"/>${SVL(130,270,'2')}${SVL(310,270,'2')}<text class="galab deg" x="128" y="380">60°</text></g>
+      <g class="gwv" data-wa="1" data-wb="3">${SVL(220,432,'2')}<text class="galab deg" x="312" y="380">60°</text><text class="galab deg" x="220" y="205">60°</text></g>
+      <g class="sv" data-s="2"><line x1="220" y1="157.5" x2="220" y2="400" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 6"/></g></svg>`
+  + TRI({P:{A:[360,400], B:[220,157.5], C:[220,400]}, w:560, h:460, x:40, y:10, s:3, cls:'ghalf', vx:false, sides:[['A','B','',''],['B','C','√3','tat',30,'q gsv4'],['C','A','1','yok']], angs:[{v:'A', lab:'60°', ld:56},{v:'B', lab:'30°', ld:62, r:40}], on:{yok:3}})
+  + NOTE(`${M(`2${P2} − 1${P2} ＝ 3`)} → ${SQ('3')}`, 4, 'left:620px;top:120px;font-size:30px;color:var(--muted)')
+  + NOTE(`<span class="gratio">1 ： 2 ： ${SQ('3')}</span>`, 5, 'left:620px;top:240px'), [
+  `①-3　特別な 角（30°・45°・60°）の 直角三角形。　まず 30° と 60°。`,
+  `1辺が 2 の <b>正三角形</b>。　角は 全部 60°。`,
+  `てっぺんから まっすぐ 下に 折る（半分に する）。`,
+  `右半分を 見る。　底辺は 半分の <b>1</b>、角は <b>30°・60°・90°</b>。`,
+  `高さは 三平方の定理で ${M(`2${P2} − 1${P2} ＝ 3`)} → <b>${SQ('3')}</b>。`,
+  `30°・60° の 直角三角形の 辺は <b>1 ： 2 ： ${SQ('3')}</b>。　絶対に 覚える！`]);
+/* 正方形を 対角線で 切る → 45° の 三角形 */
+const gsqr = GSL(GHD('正方形を 対角線で')
+  + `<svg class="gtri" width="560" height="460" style="left:40px;top:10px">
+      <g class="sv" data-s="1"><polygon class="gedge" points="110,140 340,140 340,370 110,370"/>${SVL(225,112,'1')}${SVL(80,255,'1')}${SVL(368,255,'1')}${SVL(225,400,'1')}</g>
+      <g class="sv" data-s="2"><line x1="110" y1="370" x2="340" y2="140" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 6"/></g></svg>`
+  + TRI({P:{A:[110,370], B:[340,140], C:[340,370]}, w:560, h:460, x:40, y:10, s:3, vx:false, sides:[['A','B','√2','sha',28,'q'],['B','C','',''],['C','A','','']], angs:[{v:'A', lab:'45°', ld:58},{v:'B', lab:'45°', ld:58}], on:{tat:3,yok:3}})
+  + NOTE(`${M(`1${P2} ＋ 1${P2} ＝ 2`)} → ${SQ('2')}`, 4, 'left:620px;top:120px;font-size:30px;color:var(--muted)')
+  + NOTE(`<span class="gratio">1 ： 1 ： ${SQ('2')}</span>`, 5, 'left:620px;top:240px'), [
+  `つぎは 45°。　1辺が 1 の <b>正方形</b> から 作る。`,
+  `正方形の 4つの 辺は 全部 1。`,
+  `対角線で 切る。`,
+  `下の 三角形は 角が <b>45°・45°・90°</b>。　縦も 横も 1。`,
+  `斜めの 辺は 三平方の定理で ${M(`1${P2} ＋ 1${P2} ＝ 2`)} → <b>${SQ('2')}</b>。`,
+  `45° の 直角三角形の 辺は <b>1 ： 1 ： ${SQ('2')}</b>。　これも 覚える！`]);
+
+/* ①-4 特別角の 三角比の 表 */
+const S30 = {A:[20,130], B:[200,26], C:[200,130]}, S45 = {A:[20,130], B:[130,20], C:[130,130]}, S60 = {A:[20,140], B:[80,36], C:[80,140]};
+const mt = (P, sd, ang, x, y, w, h, hl) => TRI({P, w, h, x, y, vx:false, sides:sd, angs:[{v:'A', lab:ang, ld:46, r:24}], ld:20, hl, cls:'gsmall'});
+const ORD = [['30','sin'],['30','cos'],['30','tan'],['45','sin'],['45','cos'],['45','tan'],['60','sin'],['60','cos'],['60','tan']];
+const HLF = (deg, k) => ORD.flatMap(([d,f],i)=> d!==deg ? [] : (f==='sin'?[['tat',k+i,k+i+1],['sha',k+i,k+i+1]] : f==='cos'?[['yok',k+i,k+i+1],['sha',k+i,k+i+1]] : [['tat',k+i,k+i+1],['yok',k+i,k+i+1]]));
+const VAL = {'30':{sin:FRC('1','2'),cos:FRC(SQ('3'),'2'),tan:FRC('1',SQ('3'))}, '45':{sin:FRC('1',SQ('2')),cos:FRC('1',SQ('2')),tan:'1'}, '60':{sin:FRC(SQ('3'),'2'),cos:FRC('1','2'),tan:SQ('3')}};
+const TBL = (x, y, stepOf) => `<div class="gtbl" style="left:${x}px;top:${y}px"><div class="gth">${'A'}</div><div class="gth">30°</div><div class="gth">45°</div><div class="gth">60°</div>`
+  + ['sin','cos','tan'].map(f=>`<div class="gth gfn">${FN(f)}A</div>` + ['30','45','60'].map(d=>`<div class="gtc">${stepOf(d,f)!=null?`<span class="lh" data-s="${stepOf(d,f)}">${VAL[d][f]}</span>`:VAL[d][f]}</div>`).join('')).join('') + `</div>`;
+const TRIS = k => mt(S30, [['A','B','2','sha'],['B','C','1','tat'],['C','A','√3','yok']], '30°', 20, 30, 260, 160, HLF('30',k))
+  + mt(S45, [['A','B','√2','sha'],['B','C','1','tat'],['C','A','1','yok']], '45°', 20, 200, 200, 160, HLF('45',k))
+  + mt(S60, [['A','B','2','sha'],['B','C','√3','tat'],['C','A','1','yok']], '60°', 240, 200, 160, 170, HLF('60',k));
+const NM = {sin:['縦','斜'], cos:['横','斜'], tan:['縦','横']};
+const SIDES = {'30':{縦:'1',横:SQ('3'),斜:'2'}, '45':{縦:'1',横:'1',斜:SQ('2')}, '60':{縦:SQ('3'),横:'1',斜:'2'}};
+const gtb = GSL(TRIS(1) + TBL(470, 20, (d,f)=>ORD.findIndex(o=>o[0]===d&&o[1]===f)+1), [
+  `①-4　30°・45°・60° の 三角比を 表に まとめよう。　左の 三角形を 見ながら 埋める。`,
+  ...ORD.map(([d,f])=>`${FN(f)} ${d}° ＝ ${NM[f][0]} ÷ ${NM[f][1]} ＝ ${SIDES[d][NM[f][0]]} ÷ ${SIDES[d][NM[f][1]]} ＝ ${VAL[d][f]}。` + (d==='60'&&f==='tan' ? '　<b>完成！</b>' : ''))]);
+
+/* プリント問題①-4A：同じ 表を 自分で */
+const P4A = 'プリント問題①-4A', P4AH = `プリント問題①-4${UP('A')}`;
+const g4a = GSL(ptag(P4AH) + TRIS(99) + TBL(470, 40, (d,f)=>({'30':1,'45':2,'60':3})[d]), [
+  `${P4AH}　30°，45°，60° の 三角比の 表を 完成させよう。　まず 何も 見ずに 書いて みてね。`,
+  `30° の 列：${FN('sin')} ＝ ${VAL['30'].sin}、${FN('cos')} ＝ ${VAL['30'].cos}、${FN('tan')} ＝ ${VAL['30'].tan}。`,
+  `45° の 列：${FN('sin')} ＝ ${VAL['45'].sin}、${FN('cos')} ＝ ${VAL['45'].cos}、${FN('tan')} ＝ 1。`,
+  `60° の 列：${FN('sin')} ＝ ${VAL['60'].sin}、${FN('cos')} ＝ ${VAL['60'].cos}、${FN('tan')} ＝ ${SQ('3')}。　<b>完成！</b>`]);
+
+/* プリント問題①-4B */
+const P4B = 'プリント問題①-4B', P4BH = `プリント問題①-4${UP('B')}`;
+const g4b = GSL(ptag(P4BH)
+  + mt(S30, [['A','B','2','sha'],['B','C','1','tat'],['C','A','√3','yok']], '30°', 20, 30, 260, 160, [['tat',1,3],['sha',1,3]])
+  + mt(S45, [['A','B','√2','sha'],['B','C','1','tat'],['C','A','1','yok']], '45°', 20, 200, 200, 160, [['yok',3,5],['sha',3,5]])
+  + mt(S60, [['A','B','2','sha'],['B','C','√3','tat'],['C','A','1','yok']], '60°', 240, 200, 160, 170, [['tat',5,7],['yok',5,7]])
+  + ROWS([[`⑴　${FN('sin')} 30°`, BOX(FRC('1','2'),2)], [`⑵　${FN('cos')} 45°`, BOX(FRC('1',SQ('2')),4)], [`⑶　${FN('tan')} 60°`, BOX(SQ('3'),6)]], {x:560, y:30, gap:22, fs:40}), [
+  `${P4BH}　次の 三角比の 値を 求めよう。　表を 覚えて いれば すぐ だけど、三角形からも 出せる。`,
+  `⑴ ${FN('sin')} 30° は 30° の 三角形の 縦 ÷ 斜。　縦 1、斜 2。`, `${FN('sin')} 30° ＝ ${FRC('1','2')}。`,
+  `⑵ ${FN('cos')} 45° は 45° の 三角形の 横 ÷ 斜。　横 1、斜 ${SQ('2')}。`, `${FN('cos')} 45° ＝ ${FRC('1',SQ('2'))}。`,
+  `⑶ ${FN('tan')} 60° は 60° の 三角形の 縦 ÷ 横。　縦 ${SQ('3')}、横 1。`, `${FN('tan')} 60° ＝ ${SQ('3')}。　<b>完成！</b>`]);
+
+const DECK = {title:'①-3・①-4 特別角の三角比', pages:[
+  {name:'表紙', html:coverF(KK, '<span class="mk">特別角</span>の三角比', '30°・45°・60° の 直角三角形', '辺の 比 と 三角比の 表', POL3, '比を 覚える')},
+  {name:'30°・60°', html:geq}, {name:'45°', html:gsqr}, {name:'三角比の 表', html:gtb},
+  {name:P4A, html:g4a}, {name:P4B, html:g4b},
+  {name:'終', html:endF(KK + '　特別角の三角比', POL3)}
+]};
+'''

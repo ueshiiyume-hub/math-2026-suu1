@@ -102,7 +102,26 @@ h1 .mk{background:linear-gradient(transparent 62%,var(--r-bg) 62%);padding:0 4px
 </main>
 <script>
 /* カードの一覧（menus.py が書きこむ） */
-const ITEMS = [];
+const ITEMS = [
+ {
+  "href": "1-1_三角比.html?v=1.0_2026-12-10",
+  "no": "①-1",
+  "title": "三角比",
+  "desc": "sin・cos・tan、向きを そろえて 読む"
+ },
+ {
+  "href": "1-2_三平方の定理.html?v=1.0_2026-12-10",
+  "no": "①-2",
+  "title": "三平方の定理",
+  "desc": "斜² ＝ 縦² ＋ 横²、足りない 辺を 求める"
+ },
+ {
+  "href": "1-3_特別角の三角比.html?v=1.0_2026-12-10",
+  "no": "①-3・①-4",
+  "title": "特別角の 三角比",
+  "desc": "1：2：√3、1：1：√2 と 三角比の 表"
+ }
+];
 const tapes = ['pink','mint','yellow','lav','blue'];
 document.getElementById('list').innerHTML = ITEMS.length ? ITEMS.map((it,i)=>`
   <a class="card ${it.cls||''}" href="${it.href}" style="transform:rotate(${i%2?1.2:-1.2}deg)">

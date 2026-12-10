@@ -1,0 +1,41 @@
+"""学年末考査まで（三角比）：授業プリントの 解説スライドを作る（2026-12-10）
+使い方: python build_gakunen.py <出力フォルダ（学年末考査/jugyo）>
+目次（学年末考査/jugyo/目次.html）は menus.py で 作る。
+２学期期末（build_kimatsu.py）と デッキ番号（①-1 など）が かさなる ので、プリントの No.（PNO_OVERRIDE）・終わりの パネルの 並び（SERIES_LIST）は ここで 別に 持つ"""
+import os, sys, json
+B = os.path.dirname(os.path.abspath(__file__))
+OUT = sys.argv[1]
+rd = lambda f: open(os.path.join(B, f), encoding='utf-8').read()
+head = rd('head.html').replace('</style>', rd('extra.css') + '\n' + rd('kimatsu.css') + '\n' + rd('gakunen.css') + '\n' + rd('ink.css') + '\n</style>')
+head = head[:head.index('</head>')] + '</head>\n'
+head = head.replace('</head>', rd('theme.html') + '\n</head>')
+core = rd('core.js') + '\n' + rd('kimatsu.js') + '\n' + rd('gakunen.js')
+engine = rd('engine.js') + '\n' + rd('ink.js') + '\n' + rd('autoupdate.js')
+TAIL_BODY = '''<body>
+<div id="bg"></div>
+<div id="stage"></div>
+<div id="bar"></div>
+<div class="ui" id="ui"></div>
+<div id="jump"></div>
+<script>
+'''
+# 学年末の プリントの No.（プリント右上の No. と 同じ。デッキ番号は DECK.title の はじめ）
+PNO = {'①-1': '1・2', '①-2': '3', '①-3・①-4': '4'}
+def page(title, deck_js):
+    h = head.replace('<title>2次関数のグラフ</title>', f'<title>{title}</title>')
+    return h + TAIL_BODY + core + f'\nconst PNO_OVERRIDE = {json.dumps(PNO, ensure_ascii=False)};\n/* ====== このプリントのスライド ====== */\n' + deck_js + '\n' + engine + '\n</script>\n</body>\n</html>\n'
+
+decks = {}
+sys.path.insert(0, B)
+import decks_gk1; decks_gk1.add(decks)      # ① 三角比（No.1〜4）
+
+VERS = json.load(open(os.path.join(B, 'versions.json'), encoding='utf-8'))
+os.makedirs(OUT, exist_ok=True)
+SERIES_LIST = [('1-1_三角比', '①-1', '三角比'), ('1-2_三平方の定理', '①-2', '三平方の定理'), ('1-3_特別角の三角比', '①-3・①-4', '特別角の 三角比')]
+SER = [dict(f=f, no=no, t=tt, v=VERS.get(f, {}).get('v', '') + '_' + VERS.get(f, {}).get('date', '')) for f, no, tt in SERIES_LIST if f in decks]
+for fn, (title, js) in decks.items():
+    vv = VERS.get(fn, {'v': '1.0', 'date': ''})
+    js = "const VER = '<i class=\"nv\">ver</i> " + vv['v'] + "　" + vv['date'] + "';\n" + js
+    js = f"const SERIES = {json.dumps(SER, ensure_ascii=False)}, ME = {json.dumps(fn, ensure_ascii=False)};\n" + js
+    open(os.path.join(OUT, fn + '.html'), 'w', encoding='utf-8').write(page(title, js))
+print('ok', len(decks), 'files')

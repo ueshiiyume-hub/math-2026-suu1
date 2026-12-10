@@ -2,7 +2,8 @@
 const stage = document.getElementById('stage');
 /* プリントの No.（数学Ⅲ と 同じ ように、2026-11-25 先生の 指示）：デッキ番号（DECK.title の はじめ）→ プリント右上の No.。
    表紙の 見出し（kicker）の 後ろと、左下の ページ番号の 右に 出す。新しい プリントを 足したら ここにも 足す */
-const PNO = {'①-1':'1','①-2':'1・2','①-3':'2','①-4':'3・4','①-5':'5','①-6':'6','②-1':'7','②-2':'8','②-3':'9','③-1':'10・11','③-2':'12','③-3':'13〜15','③-4':'16'};
+/* 学年末考査まで など ほかの 考査の デッキは PNO_OVERRIDE（デッキの JS で 定義）を 使う（デッキ番号が かさなる ため、2026-12-10） */
+const PNO = (typeof PNO_OVERRIDE!=='undefined') ? PNO_OVERRIDE : {'①-1':'1','①-2':'1・2','①-3':'2','①-4':'3・4','①-5':'5','①-6':'6','②-1':'7','②-2':'8','②-3':'9','③-1':'10・11','③-2':'12','③-3':'13〜15','③-4':'16'};
 const DNO = (DECK.title||'').split(/[\s　]/)[0], PN = PNO[DNO];
 if(PN && DECK.pages[0]) DECK.pages[0].html = DECK.pages[0].html.replace(/(<div class="kicker">[\s\S]*?)(<\/div>)/, `$1<span class="pnk">プリント No.${PN}</span>$2`);
 (()=>{ const st=document.createElement('style'); st.textContent=`.pnk{display:inline-block;margin-left:.7em;padding:0 .55em;border:2px solid currentColor;border-radius:6px;font-size:.82em;line-height:1.35;vertical-align:.08em}
