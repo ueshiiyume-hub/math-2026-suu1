@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript 入門</title>
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>JavaScript 入門 ― はじめての プログラミング</h1>
+
+  <p class="lead">プログラミングを したことが なくても 大丈夫。1ページに 1つずつ、ボタンを 押して 確かめながら 進みます。</p>
+
+  <table>
+    <tr><th>HTML</th><td>中身（何が 書いて あるか）</td><td>家で いうと 柱や 部屋</td></tr>
+    <tr><th>CSS</th><td>見た目（色・大きさ・ならび方）</td><td>壁紙や 家具</td></tr>
+    <tr><th>JavaScript</th><td><strong>動き</strong>（押したら 〜 する、計算する）</td><td>電気の スイッチ</td></tr>
+  </table>
+
+  <h2>進め方</h2>
+  <ol>
+    <li>ページを 開いて、黒い 枠の <strong>プログラムを 読む</strong></li>
+    <li>ボタンを 押すと 何が 起きるか <strong>予想する</strong></li>
+    <li>黄色い 枠の ボタンを <strong>押して 確かめる</strong></li>
+    <li>「日本語に すると…」を 開いて <strong>答え合わせ</strong></li>
+    <li>「ためしてみよう」：ファイルを メモ帳で 開いて <strong>書きかえる</strong> → 保存 → ブラウザで 更新（F5）</li>
+  </ol>
+
+  <h2>もくじ</h2>
+  <ol>
+    <li><a href="01_ボタンで命令.html">ボタンを 押すと…</a>（命令・alert）</li>
+    <li><a href="02_命令をまとめる.html">命令を まとめる・上から 順番</a>（function）</li>
+    <li><a href="03_文字を書きかえる.html">ページの 文字を 書きかえる</a>（id・textContent）</li>
+    <li><a href="04_色や大きさを変える.html">色や 大きさを 変える</a>（style）</li>
+    <li><a href="05_変数_数を覚える箱.html">数を 覚える 箱（変数）</a>（let・数学の ＝ との ちがい）</li>
+    <li><a href="06_計算する.html">計算する</a>（＋ − ＊ ／）</li>
+    <li><a href="07_入力を使う.html">入力を 使う</a>（value・Number）</li>
+    <li><a href="08_もしも_if.html">もしも 〜 なら</a>（if・else）</li>
+    <li><a href="09_ランダム_おみくじ.html">でたらめな 数（おみくじ）</a>（Math.random）</li>
+    <li><a href="10_くりかえし_for.html">くりかえす</a>（for）</li>
+    <li><a href="11_完成見本_数あてゲーム.html">完成見本：数あて ゲーム</a>（①〜⑩ の 組み合わせ）</li>
+    <li><a href="12_練習_自分のJS.html">練習：自分の JavaScript</a>（ひな形）</li>
+  </ol>
+
+  <h2>うまく 動かない ときは</h2>
+  <div class="point">
+    <p><strong>いちばん 多い まちがい：全角の 文字</strong>。プログラムの 記号は すべて <strong>半角</strong>（日本語入力を 切る）。<br>
+       ✕ <code>（</code> <code>）</code> <code>”</code> <code>；</code> <code>＝</code> <code>　</code>（全角スペース）
+       → ○ <code>(</code> <code>)</code> <code>"</code> <code>;</code> <code>=</code> <code> </code></p>
+    <p>ほかに よく ある もの：<br>
+       ・<code>( )</code> や <code>{ }</code> や <code>" "</code> の 閉じわすれ（開いたら 必ず 閉じる）<br>
+       ・名前の つづりちがい（<code>getElementByid</code> ✕ → <code>getElementById</code> ○。大文字・小文字も 区別する）<br>
+       ・保存を わすれて 更新して いる</p>
+    <p>それでも わからない ときは、キーボードの <strong>F12</strong>（Mac は ⌘＋⌥＋I）→「Console（コンソール）」。
+       赤い 文字が まちがいの 場所を 教えて くれます（右はしに 何行目か）。</p>
+  </div>
+
+  <p><a href="../index.html">← HTML・CSS・JavaScript 入門の 目次へ</a></p>
+</body>
+</html>

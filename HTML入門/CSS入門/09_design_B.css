@@ -1,0 +1,48 @@
+/* デザイン B：夜の 色・縦に ならぶ・ネオン風 */
+body {
+  margin: 0;
+  font-family: monospace;
+  background-color: #11131a;
+  color: #d8e1ff;
+  line-height: 1.8;
+}
+header {
+  text-align: center;
+  padding: 50px 10px 30px;
+  background: linear-gradient(135deg, #3b1d60, #0b3a5b);
+}
+header h1 {
+  margin: 0;
+  font-size: 44px;
+  color: #7df9ff;
+  text-shadow: 0 0 12px #7df9ff;
+  letter-spacing: 4px;
+}
+nav {
+  text-align: center;
+  padding: 12px;
+  border-bottom: 1px solid #333a55;
+}
+nav a {
+  color: #ff79c6;
+  margin: 0 14px;
+  text-decoration: none;
+}
+nav a:hover { color: white; }
+main {
+  max-width: 560px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+.card {
+  border: 1px solid #7df9ff;
+  border-radius: 0;
+  padding: 6px 20px;
+  margin-bottom: 24px;
+  display: flow-root;   /* 中の float（ねこ）が はみ出さない ように */
+  box-shadow: 0 0 10px rgba(125, 249, 255, 0.3);
+}
+.card h2 { color: #ff79c6; }
+.card h2::before { content: "> "; color: #7df9ff; }
+.card img { width: 90px; float: right; filter: hue-rotate(180deg); }
+footer { text-align: center; color: #555c7a; padding: 30px; }

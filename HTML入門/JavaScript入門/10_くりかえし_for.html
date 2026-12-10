@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ⑩ くりかえす（for）</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>⑩ くりかえす（for）</h1>
+  <p class="lead">同じ 命令を 10回、100回… 何回も 書くのは 大変。<strong>くりかえし</strong> を 使えば 1か所で すみます。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <button onclick="naraberu()">星を 10個 ならべる</button>
+    <p id="hoshi" class="dekai"></p>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;button onclick="naraberu()"&gt;星を 10個 ならべる&lt;/button&gt;
+&lt;p id="hoshi" class="dekai"&gt;&lt;/p&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>function naraberu() {
+  let moji = "";
+
+  for (let i = 1; i &lt;= 10; i = i + 1) {
+    moji = moji + "★";
+  }
+
+  document.getElementById("hoshi").textContent = moji;
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>let moji = "";</code></td><td>空っぽの 文字の 箱を 作る</td></tr>
+      <tr><td><code>for ( let i = 1;  i &lt;= 10;  i = i + 1 ) { … }</code></td><td>i を 1 から 始めて、i が 10 以下の 間、i を 1 ずつ 増やしながら { } を くりかえす（＝10回）</td></tr>
+      <tr><td><code>moji = moji + "★";</code></td><td>箱の 文字の 後ろに ★ を 1つ 足す</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>くりかえしの 回数は <code>i &lt;= 10</code> の 10 を 変える だけ。100回でも 1000回でも 同じ 長さ。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li>10 を 100 に</li>
+    <li><code>"★"</code> を <code>i + " "</code> に すると？（1 2 3 … 10）</li>
+    <li>九九の 2の段を 出す：<code>moji = moji + (2 * i) + " ";</code></li>
+  </ol>
+
+  <p class="nav"><a href="09_ランダム_おみくじ.html">← ⑨ でたらめな 数（おみくじ）</a><a href="index.html">目次</a><a href="11_完成見本_数あてゲーム.html">⑪ 完成見本：数あて ゲーム →</a></p>
+
+  <script>
+    function naraberu() {
+      let moji = "";
+
+      for (let i = 1; i <= 10; i = i + 1) {
+        moji = moji + "★";
+      }
+
+      document.getElementById("hoshi").textContent = moji;
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. ボタンを 2回 押すと、星は 20個に なる？
+-->

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ⑪ 完成見本：数あて ゲーム</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>⑪ 完成見本：数あて ゲーム</h1>
+  <p class="lead">①〜⑩ で 習った ものだけで ゲームが 作れます。どの 行が、何回目で 習った ものか 探しながら 読もう。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <p>1〜100 の ひみつの 数を 当てよう</p>
+    <input id="yosou" size="5">
+    <button onclick="kotaeru()">こたえる</button>
+    <p id="hint" class="dekai">？</p>
+    <p>こたえた 回数：<span id="kaisu">0</span> 回</p>
+    <button onclick="saisho()">はじめから</button>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;p&gt;1〜100 の ひみつの 数を 当てよう&lt;/p&gt;
+&lt;input id="yosou" size="5"&gt;
+&lt;button onclick="kotaeru()"&gt;こたえる&lt;/button&gt;
+&lt;p id="hint" class="dekai"&gt;？&lt;/p&gt;
+&lt;p&gt;こたえた 回数：&lt;span id="kaisu"&gt;0&lt;/span&gt; 回&lt;/p&gt;
+&lt;button onclick="saisho()"&gt;はじめから&lt;/button&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>let himitsu = Math.floor(Math.random() * 100) + 1;
+let kaisu = 0;
+
+function kotaeru() {
+  let n = Number(document.getElementById("yosou").value);
+  kaisu = kaisu + 1;
+  document.getElementById("kaisu").textContent = kaisu;
+
+  if (n === himitsu) {
+    document.getElementById("hint").textContent = "あたり！ " + kaisu + " 回";
+    document.getElementById("hint").style.color = "red";
+  } else if (n &lt; himitsu) {
+    document.getElementById("hint").textContent = n + " より 大きい ↑";
+    document.getElementById("hint").style.color = "blue";
+  } else {
+    document.getElementById("hint").textContent = n + " より 小さい ↓";
+    document.getElementById("hint").style.color = "green";
+  }
+}
+
+function saisho() {
+  himitsu = Math.floor(Math.random() * 100) + 1;
+  kaisu = 0;
+  document.getElementById("kaisu").textContent = kaisu;
+  document.getElementById("hint").textContent = "？";
+  document.getElementById("hint").style.color = "black";
+  document.getElementById("yosou").value = "";
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>let himitsu = Math.floor(Math.random() * 100) + 1;</code></td><td>1〜100 の でたらめな 数を 箱に（⑤ 箱・⑨ でたらめ）</td></tr>
+      <tr><td><code>let kaisu = 0;  kaisu = kaisu + 1;</code></td><td>こたえた 回数を 数える（⑤）</td></tr>
+      <tr><td><code>Number(document.getElementById("yosou").value)</code></td><td>入力された 数（⑦）</td></tr>
+      <tr><td><code>if … else if … else</code></td><td>あたり／もっと 大きい／もっと 小さい の 3つに 分ける（⑧）</td></tr>
+      <tr><td><code>.textContent = …　.style.color = …</code></td><td>文字と 色を 変える（③・④）</td></tr>
+      <tr><td><code>function saisho() { … }</code></td><td>「はじめから」：ひみつの 数を 決め直して、表示を もとに もどす（②）</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>大きな プログラムも、小さな 命令の 組み合わせ。うまく いく コツは「1行 書いたら、すぐ 動かして 確かめる」。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li>1〜10 の ゲームに する（変える ところは 2か所）</li>
+    <li>あたりの とき「すごい！」も alert で 出す</li>
+    <li>10回 こたえても 当たらなかったら「ゲームオーバー」と 出す（if を 足す）</li>
+  </ol>
+
+  <p class="nav"><a href="10_くりかえし_for.html">← ⑩ くりかえす（for）</a><a href="index.html">目次</a><a href="12_練習_自分のJS.html">練習：自分の JavaScript →</a></p>
+
+  <script>
+    let himitsu = Math.floor(Math.random() * 100) + 1;
+    let kaisu = 0;
+
+    function kotaeru() {
+      let n = Number(document.getElementById("yosou").value);
+      kaisu = kaisu + 1;
+      document.getElementById("kaisu").textContent = kaisu;
+
+      if (n === himitsu) {
+        document.getElementById("hint").textContent = "あたり！ " + kaisu + " 回";
+        document.getElementById("hint").style.color = "red";
+      } else if (n < himitsu) {
+        document.getElementById("hint").textContent = n + " より 大きい ↑";
+        document.getElementById("hint").style.color = "blue";
+      } else {
+        document.getElementById("hint").textContent = n + " より 小さい ↓";
+        document.getElementById("hint").style.color = "green";
+      }
+    }
+
+    function saisho() {
+      himitsu = Math.floor(Math.random() * 100) + 1;
+      kaisu = 0;
+      document.getElementById("kaisu").textContent = kaisu;
+      document.getElementById("hint").textContent = "？";
+      document.getElementById("hint").style.color = "black";
+      document.getElementById("yosou").value = "";
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. いちばん 少ない 回数で 当てる には、最初に いくつを 入れると よい？
+-->

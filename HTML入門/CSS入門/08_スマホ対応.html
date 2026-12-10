@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホで 正しい 大きさで 見せる ための 1行 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS ⑧ スマホ対応</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; }
+    .narabi {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+    }
+    .koma {
+      flex: 1;
+      background-color: lightgreen;
+      padding: 20px;
+      text-align: center;
+    }
+    .info::after {
+      content: "いまは 広い 画面（PC）";
+    }
+
+    /* 画面の はばが 600px 以下の ときだけ */
+    @media (max-width: 600px) {
+      .narabi {
+        flex-direction: column;
+      }
+      .koma {
+        background-color: lightpink;
+      }
+      .info::after {
+        content: "いまは せまい 画面（スマホ）";
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>スマホ対応（メディアクエリ）</h1>
+  <p class="info"></p>
+  <div class="narabi">
+    <div class="koma">1</div>
+    <div class="koma">2</div>
+    <div class="koma">3</div>
+  </div>
+  <p>ブラウザの はばを 小さく したり 大きく したり して みよう。スマホでも 開いて みよう。</p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. はばを せまく すると、緑の 箱は どう なる？
+  Q2. @media (max-width: 600px) の 600 を 900 に すると？
+  Q3. <p class="info"></p> の 中は 空っぽ。なのに 文字が 出るのは なぜ？（::after と content）
+-->

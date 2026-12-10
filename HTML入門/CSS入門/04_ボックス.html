@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS ④ 箱（ボックス）</title>
+  <style>
+    body {
+      background-color: #eeeeee;
+    }
+    .hako {
+      background-color: white;
+      width: 300px;
+      padding: 30px;                 /* 内側の すき間 */
+      border: 10px solid orange;     /* 枠：太さ 種類 色 */
+      margin: 40px;                  /* 外側の すき間 */
+    }
+    .hako2 {
+      background-color: white;
+      width: 300px;
+      padding: 5px 40px;             /* 上下 5px、左右 40px */
+      border: 4px dashed steelblue;  /* 点線 */
+      margin: 0 auto;                /* 左右 auto ＝ まん中に */
+    }
+    .hako3 {
+      background-color: white;
+      height: 80px;
+      border-bottom: 6px double green;  /* 下の 枠 だけ */
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h1>すべての 要素は「箱」</h1>
+
+  <div class="hako">padding（内側）・border（枠）・margin（外側）</div>
+  <div class="hako2">左右 auto で まん中</div>
+  <div class="hako3">width が ないと 横いっぱい</div>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 1つ目の 箱で、オレンジの 枠と 文字の 間の すき間は どれ？ 枠の 外の すき間は どれ？
+  Q2. padding を 0 に すると？ margin を 0 に すると？
+  Q3. solid・dashed・double の ほかに dotted も ある。どんな 線？
+  Q4. 1つ目の 箱の 横はばは、全部で 何 px？（width ＋ 左右の padding ＋ 左右の border）
+      ヒント：ブラウザで 右クリック →「検証」で 箱の 大きさが 見られる
+-->

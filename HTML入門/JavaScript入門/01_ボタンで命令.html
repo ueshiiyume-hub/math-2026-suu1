@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ① ボタンを 押すと…</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>① ボタンを 押すと…</h1>
+  <p class="lead">プログラムは コンピュータへの <strong>命令</strong>。まずは「ボタンを 押したら メッセージを 出して」と 命令して みよう。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <button onclick="alert('こんにちは！')">あいさつ</button>
+    <button onclick="alert('今日は いい 天気ですね')">天気</button>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;button onclick="alert('こんにちは！')"&gt;あいさつ&lt;/button&gt;
+&lt;button onclick="alert('今日は いい 天気ですね')"&gt;天気&lt;/button&gt;</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>onclick="…"</code></td><td>押されたら（クリック されたら）、… の 命令を する</td></tr>
+      <tr><td><code>alert('こんにちは！')</code></td><td>「こんにちは！」と 書いた 小さな 画面（メッセージ）を 出す</td></tr>
+      <tr><td><code>' '</code></td><td>文字は ' ' で はさむ（はさまないと、命令の 名前と まちがえられる）</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>JavaScript（ジャバスクリプト）は、ブラウザに 命令する ための ことば。
+    HTML の ボタンに <code>onclick="命令"</code> と 書く だけで、押した ときの 動きを 決められます。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは 「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li><code>'こんにちは！'</code> を 自分の 名前に 変えて 保存 → ブラウザで 更新（F5）→ ボタンを 押す</li>
+    <li>ボタンを もう 1つ 作って、ちがう メッセージを 出す</li>
+    <li><code>'</code> を 1つ 消すと どう なる？（1文字 まちがえる だけで 動かなく なる。プログラムは とても 正直）</li>
+  </ol>
+
+  <p class="nav"><span></span><a href="index.html">目次</a><a href="02_命令をまとめる.html">② 命令を まとめる・上から 順番 →</a></p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 「天気」の ボタンを 押すと、何と 出る？
+  Q2. alert を alart に まちがえると どう なる？
+-->

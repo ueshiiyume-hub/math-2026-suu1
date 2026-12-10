@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS ⑦ ホバーと 動き</title>
+  <style>
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: steelblue;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .btn:hover {                       /* マウスが 乗った とき */
+      background-color: orange;
+    }
+
+    .yukkuri {
+      display: inline-block;
+      padding: 12px 24px;
+      background-color: steelblue;
+      color: white;
+      border-radius: 8px;
+      transition: 0.5s;                /* 0.5秒 かけて 変わる */
+    }
+    .yukkuri:hover {
+      background-color: orange;
+      transform: scale(1.3) rotate(-5deg);
+    }
+
+    .fuwa {
+      width: 60px;
+      height: 60px;
+      background-color: hotpink;
+      border-radius: 50%;
+      animation: fuwafuwa 1.5s infinite alternate;
+    }
+    @keyframes fuwafuwa {              /* 動きに 名前を つけて 決める */
+      from { transform: translateY(0); }
+      to   { transform: translateY(40px); }
+    }
+
+    li:nth-child(odd) { background-color: #eef; }   /* 1・3・5…番目 */
+    li:first-child    { font-weight: bold; }        /* 最初 */
+  </style>
+</head>
+<body>
+  <h1>ホバーと 動き</h1>
+
+  <h3>:hover（マウスを 乗せて みよう）</h3>
+  <a class="btn" href="#">すぐ 変わる</a>
+
+  <h3>transition（ゆっくり 変わる）</h3>
+  <span class="yukkuri">ゆっくり 変わる</span>
+
+  <h3>animation（ずっと 動く）</h3>
+  <div class="fuwa"></div>
+
+  <h3>何番目？（:nth-child）</h3>
+  <ul>
+    <li>いちばん</li><li>に</li><li>さん</li><li>よん</li><li>ご</li>
+  </ul>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. :hover は、スマホでは どう なる？（マウスが ない）
+  Q2. transition: 0.5s を 3s に すると？
+  Q3. alternate を 消すと、ピンクの 丸の 動きは どう 変わる？
+  Q4. odd を even に すると、色が つく 行は？
+-->

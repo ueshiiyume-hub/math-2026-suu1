@@ -1,10 +1,10 @@
 """生徒が 一括ダウンロード する html_nyumon.zip を 作る。
 python make_zip.py   （この フォルダで 実行。ファイルを 足したり 直したり したら 毎回）
-zip の 中は HTML入門/ フォルダ 1つ。README.md・make_zip.py・zip 自身は 入れない。"""
+zip の 中は HTML入門/ フォルダ 1つ。README.md・make_zip.py・JavaScript入門/make_js.py・zip 自身は 入れない。"""
 import os, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "html_nyumon.zip")
-SKIP = {"README.md", "make_zip.py", "html_nyumon.zip"}
+SKIP = {"README.md", "make_zip.py", "html_nyumon.zip", os.path.join("JavaScript入門", "make_js.py")}
 files = []
 for root, dirs, names in os.walk(HERE):
     dirs.sort()

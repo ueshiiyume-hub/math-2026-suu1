@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ③ ページの 文字を 書きかえる</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>③ ページの 文字を 書きかえる</h1>
+  <p class="lead">alert は 毎回 閉じるのが めんどう。こんどは <strong>ページの 中の 文字</strong> を 書きかえて みよう。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <p id="tenki">今日の 天気は？</p>
+    <button onclick="hare()">晴れ</button>
+    <button onclick="ame()">雨</button>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;p id="tenki"&gt;今日の 天気は？&lt;/p&gt;
+&lt;button onclick="hare()"&gt;晴れ&lt;/button&gt;
+&lt;button onclick="ame()"&gt;雨&lt;/button&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>function hare() {
+  document.getElementById("tenki").textContent = "今日は 晴れ ☀";
+}
+
+function ame() {
+  document.getElementById("tenki").textContent = "今日は 雨 ☂";
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>document.getElementById("tenki")</code></td><td>ページの 中から、id が tenki の ところを 見つける</td></tr>
+      <tr><td><code>.textContent = "今日は 晴れ ☀"</code></td><td>その 文字を「今日は 晴れ ☀」に 書きかえる</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>長いけれど、<strong>決まり文句</strong>。「id で 見つけて、文字を 入れかえる」と 読めば よい。</p>
+    <p>HTML の <code>id="tenki"</code> と、プログラムの <code>"tenki"</code> が 同じ だから つながる。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li>「くもり」の ボタンを 足す（HTML に ボタン、JavaScript に function を 1つずつ）</li>
+    <li><code>"tenki"</code> を <code>"tenk"</code> に まちがえると、ボタンを 押した とき どう なる？</li>
+    <li>「今日の 天気は？」の 行の 下に もう 1つ <code>&lt;p id="kion"&gt;</code> を 作り、晴れなら「25℃」、雨なら「18℃」と 出す</li>
+  </ol>
+
+  <p class="nav"><a href="02_命令をまとめる.html">← ② 命令を まとめる・上から 順番</a><a href="index.html">目次</a><a href="04_色や大きさを変える.html">④ 色や 大きさを 変える →</a></p>
+
+  <script>
+    function hare() {
+      document.getElementById("tenki").textContent = "今日は 晴れ ☀";
+    }
+
+    function ame() {
+      document.getElementById("tenki").textContent = "今日は 雨 ☂";
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 「晴れ」を 押した あと「雨」を 押すと、文字は どう なる？
+-->

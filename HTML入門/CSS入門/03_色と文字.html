@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS ③ 色と 文字</title>
+  <style>
+    .c1 { color: tomato; }                 /* 色の 名前 */
+    .c2 { color: #1e90ff; }                /* 16進数（# と 6けた） */
+    .c3 { color: rgb(0, 160, 80); }        /* 赤・緑・青 を 0〜255 で */
+    .c4 { color: rgba(0, 0, 0, 0.3); }     /* 最後は すけ具合（0〜1） */
+
+    .big    { font-size: 32px; }
+    .small  { font-size: 12px; }
+    .bold   { font-weight: bold; }
+    .italic { font-style: italic; }
+    .center { text-align: center; }
+    .right  { text-align: right; }
+    .mincho { font-family: serif; }
+    .gyou   { line-height: 2.5; }
+    .sen    { text-decoration: underline wavy red; }
+  </style>
+</head>
+<body>
+  <h1>色と 文字</h1>
+
+  <h2>色の 書き方</h2>
+  <p class="c1">tomato（トマト色）</p>
+  <p class="c2">#1e90ff</p>
+  <p class="c3">rgb(0, 160, 80)</p>
+  <p class="c4">rgba(0, 0, 0, 0.3)</p>
+
+  <h2>文字</h2>
+  <p class="big">大きい 文字</p>
+  <p class="small">小さい 文字</p>
+  <p class="bold">太い 文字</p>
+  <p class="italic">ななめの 文字</p>
+  <p class="center">まん中に そろえる</p>
+  <p class="right">右に そろえる</p>
+  <p class="mincho">明朝体（serif）</p>
+  <p class="gyou">行の 間を 広く。行の 間を 広く。行の 間を 広く。行の 間を 広く。行の 間を 広く。行の 間を 広く。行の 間を 広く。行の 間を 広く。</p>
+  <p class="sen">波線を 引く</p>
+  <p class="big bold c1">クラスは スペースで 区切って 2つ 以上 つけられる</p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. #ff0000 は 何色？ #000000 と #ffffff は？（前から 2けたずつ 赤・緑・青）
+  Q2. rgb(255, 255, 0) は 何色？
+  Q3. rgba の 最後を 1 に すると？ 0 に すると？
+  Q4. いちばん 下の 段落には クラスが 3つ。どんな 見た目に なる？
+-->
