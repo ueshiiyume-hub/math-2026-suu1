@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パスの 練習 ― about</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <h1>about（pages フォルダの 中）</h1>
+
+<pre class="tree">path_renshu/
+├── index.html
+├── css/
+│   └── style.css
+├── img/
+│   └── hoshi.svg
+└── pages/
+    ├── <span class="now">about.html</span>   ← いま ここ
+    └── hobby/
+        └── game.html</pre>
+
+  <p><img src="../img/hoshi.svg" alt="星" width="60"></p>
+
+  <table>
+    <tr><th>リンク</th><th>ソースに 書いた パス</th></tr>
+    <tr><td><a href="../index.html">トップへ</a></td><td><code>../index.html</code></td></tr>
+    <tr><td><a href="hobby/game.html">game.html へ</a></td><td><code>hobby/game.html</code></td></tr>
+    <tr><td><a href="./about.html">この ページ（自分）</a></td><td><code>./about.html</code></td></tr>
+  </table>
+
+  <p>CSS も 画像も、1つ 上の フォルダに あるので <code>../</code> を つけて います。</p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. CSS の href を "css/style.css"（../ なし）に すると どう なる？
+  Q2. トップの index.html と くらべて、パスが どう 変わった？
+-->

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パスの 練習 ― game</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <h1>game（pages/hobby フォルダの 中）</h1>
+
+<pre class="tree">path_renshu/
+├── index.html
+├── css/
+│   └── style.css
+├── img/
+│   └── hoshi.svg
+└── pages/
+    ├── about.html
+    └── hobby/
+        └── <span class="now">game.html</span>   ← いま ここ</pre>
+
+  <p>
+    <img src="../../img/hoshi.svg" alt="星" width="60">
+    <img src="../../../img/neko.svg" alt="ねこ" width="75">
+  </p>
+
+  <table>
+    <tr><th>リンク</th><th>ソースに 書いた パス</th></tr>
+    <tr><td><a href="../about.html">about.html へ</a></td><td><code>../about.html</code></td></tr>
+    <tr><td><a href="../../index.html">トップへ</a></td><td><code>../../index.html</code></td></tr>
+    <tr><td><a href="../../../index.html">HTML入門の 目次へ</a></td><td><code>../../../index.html</code></td></tr>
+    <tr><td><a href="https://ja.wikipedia.org/wiki/Hypertext_Markup_Language" target="_blank">ウィキペディア「HTML」</a></td><td><code>https://ja.wikipedia.org/…</code>（絶対パス＝URL）</td></tr>
+  </table>
+
+  <p>ねこの 画像は path_renshu の 外（HTML入門/img/neko.svg）に あるので、<code>../</code> を 3つ。</p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. ../ を 1つ 減らして ../../img/neko.svg に すると、ねこは 出る？
+  Q2. 最後の リンクは、フォルダごと コピーしても 行き先が 変わらない。なぜ？
+-->
