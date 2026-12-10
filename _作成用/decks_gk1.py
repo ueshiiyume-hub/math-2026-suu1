@@ -45,17 +45,17 @@ const KK = GK + '　①-1';
 const gt1 = TRI({P:{A:[20,170],B:[156,68],C:[156,170]}, w:200, h:200, x:40, y:130, sides:[['A','B','5','sha'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'A'}], on:{tat:1,sha:1}, vx:false, ld:24});
 const gt2 = TRI({P:{A:[20,230],B:[224,77],C:[224,230]}, w:260, h:260, x:290, y:70, sides:[['A','B','10','sha'],['B','C','6','tat'],['C','A','8','yok']], angs:[{v:'A'}], on:{tat:1,sha:1}, vx:false, ld:24});
 const gt3 = TRI({P:{A:[20,290],B:[292,86],C:[292,290]}, w:320, h:320, x:610, y:10, sides:[['A','B','15','sha'],['B','C','9','tat'],['C','A','12','yok']], angs:[{v:'A'}], on:{tat:1,sha:1}, vx:false, ld:24});
-const gwhy = GSL(GHD('角 A が 同じ 直角三角形') + gt1 + gt2 + gt3
+const gwhy = GSL(GHD('参考：角 A が 同じ 直角三角形') + gt1 + gt2 + gt3
   + NOTE(`${FRC('3','5')}`, 2, 'left:118px;top:338px;font-size:34px')
   + NOTE(`${FRC('6','10')} ＝ ${FRC('3','5')}`, 2, 'left:352px;top:338px;font-size:34px')
   + NOTE(`${FRC('9','15')} ＝ ${FRC('3','5')}`, 2, 'left:712px;top:338px;font-size:34px')
   + NOTE(`角 A が 決まれば<br>${FRC('縦','斜')} は <b>決まる</b>`, 3, 'left:950px;top:150px;font-size:30px;line-height:1.6')
   + NOTE(`この 比 ＝ <b>三角比</b>`, 4, 'left:950px;top:330px;font-size:30px'), [
-  `角 A の 大きさが <b>同じ</b> 直角三角形を 3つ 並べたよ。　大きさは ちがう。`,
+  `<b>参考</b>：なぜ 「比」 なの？　角 A の 大きさが <b>同じ</b> 直角三角形を 3つ 並べたよ。　大きさは ちがう。`,
   `どれも <b>縦</b> と <b>斜</b> に 注目しよう。`,
   `${FRC('縦','斜')} を 計算すると…　${FRC('3','5')}、${FRC('6','10')}、${FRC('9','15')}。　約分すると <b>全部 ${FRC('3','5')}</b>！`,
   `三角形を 大きく しても 比は 変わらない。　つまり <b>角 A が 決まれば 比が 決まる</b>。`,
-  `この 「角で 決まる 辺の 比」 に 名前を つけたのが <b>三角比</b>。　次で 名前を 覚えよう！`]);
+  `この 「角で 決まる 辺の 比」 に 名前を つけたのが <b>三角比</b>。`]);
 
 /* 辺の 呼び方 */
 const gnames = GSL(GHD('辺の 呼び方')
@@ -65,7 +65,7 @@ const gnames = GSL(GHD('辺の 呼び方')
       <div class="grw" data-s="2"><span class="ctag ct-tat">縦</span><span>角 A の 向かい</span></div>
       <div class="grw" data-s="3"><span class="ctag ct-yok">横</span><span>角 A と 直角の 間</span></div>
       <div class="grw" data-s="4" style="font-size:30px;margin-top:16px"><span>着目する 角 と 直角 を <b style="color:var(--accent)">下</b> に して 見る</span></div></div>`, [
-  `三角比では、直角三角形の 3つの 辺に 名前を つけて 呼ぶよ。　着目する 角は <b>A</b>。`,
+  `ここで 辺の 呼び方を 確認しよう。　着目する 角は <b>A</b>。`,
   `<b>斜</b>：直角の 向かいの 辺。　いちばん 長い 辺 だよ。`,
   `<b>縦</b>：着目する 角 A の 向かいの 辺。`,
   `<b>横</b>：のこりの 辺。　角 A と 直角の 間に ある。`,
@@ -167,10 +167,12 @@ const gqb = GSL(ptag(PB1H)
 
 const DECK = {title:'①-1 三角比', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">三角比</span>', '直角三角形の 辺の 比', `${FN('sin')}・${FN('cos')}・${FN('tan')} を 覚えよう`, POL1, '辺の 比')},
-  {name:'なぜ 比？', html:gwhy}, {name:'辺の 呼び方', html:gnames}, {name:'定義', html:gdefs}, {name:'参考：覚え方', html:gmemo},
-  {name:'例⑴', html:gex1}, {name:'例⑵', html:gex2},
-  {name:PT, html:gph}, {name:'⑴', html:gq1}, {name:'⑵', html:gq2}, {name:'⑶', html:gq3}, {name:'⑷', html:gq4}, {name:'⑸', html:gq5}, {name:'⑹', html:gq6}, {name:'⑺', html:gq7},
+  {name:'定義', html:gdefs}, {name:'例⑴', html:gex1},
+  {name:PT, html:gph}, {name:'⑴', html:gq1}, {name:'⑵', html:gq2}, {name:'⑶', html:gq3},
+  {name:'辺の 呼び方', html:gnames}, {name:'例⑵', html:gex2},
+  {name:'①-1A ⑷', html:gq4}, {name:'①-1A ⑸', html:gq5}, {name:'①-1A ⑹', html:gq6}, {name:'①-1A ⑺', html:gq7},
   {name:PB1, html:gqb},
+  {name:'参考：なぜ 比？', html:gwhy}, {name:'参考：覚え方', html:gmemo},
   {name:'終', html:endF(KK + '　三角比', POL1)}
 ], groups:{}};
 '''
