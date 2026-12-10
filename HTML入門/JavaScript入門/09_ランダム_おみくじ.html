@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ⑨ でたらめな 数（おみくじ）</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>⑨ でたらめな 数（おみくじ）</h1>
+  <p class="lead">毎回 ちがう 結果に したい ときは、コンピュータに <strong>でたらめな 数</strong>（乱数）を 出して もらいます。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <p id="kuji" class="dekai">？</p>
+    <button onclick="hiku()">おみくじを ひく</button>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;p id="kuji" class="dekai"&gt;？&lt;/p&gt;
+&lt;button onclick="hiku()"&gt;おみくじを ひく&lt;/button&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>function hiku() {
+  let n = Math.floor(Math.random() * 3);
+
+  if (n === 0) {
+    document.getElementById("kuji").textContent = "大吉";
+  } else if (n === 1) {
+    document.getElementById("kuji").textContent = "吉";
+  } else {
+    document.getElementById("kuji").textContent = "凶";
+  }
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>Math.random()</code></td><td>0 以上 1 未満の でたらめな 数（0.372… など）</td></tr>
+      <tr><td><code>Math.random() * 3</code></td><td>それを 3倍 → 0 以上 3 未満</td></tr>
+      <tr><td><code>Math.floor( … )</code></td><td>小数を 切り捨て → <strong>0, 1, 2 の どれか</strong></td></tr>
+      <tr><td><code>else if ( … )</code></td><td>そう でなく、もし … なら</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p><code>Math.floor(Math.random() * 3)</code> は「0, 1, 2 から 1つ」の <strong>決まり文句</strong>。</p>
+    <p><code>* 6</code> に すれば 0〜5 の 6通り。<code>+ 1</code> すれば サイコロ（1〜6）。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li>「中吉」を 足して 4種類に（<code>* 4</code> と、else if を 1つ 足す）</li>
+    <li>サイコロに する（<code>Math.floor(Math.random() * 6) + 1</code> を そのまま 表示）</li>
+    <li>大吉の とき だけ 文字を 赤く</li>
+  </ol>
+
+  <p class="nav"><a href="08_もしも_if.html">← ⑧ もしも 〜 なら（if）</a><a href="index.html">目次</a><a href="10_くりかえし_for.html">⑩ くりかえす（for） →</a></p>
+
+  <script>
+    function hiku() {
+      let n = Math.floor(Math.random() * 3);
+
+      if (n === 0) {
+        document.getElementById("kuji").textContent = "大吉";
+      } else if (n === 1) {
+        document.getElementById("kuji").textContent = "吉";
+      } else {
+        document.getElementById("kuji").textContent = "凶";
+      }
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 何回か ひいて みよう。「大吉」が 出る 確率は？
+-->

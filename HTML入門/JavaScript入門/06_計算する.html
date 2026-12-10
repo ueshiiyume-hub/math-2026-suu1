@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ⑥ 計算する</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>⑥ 計算する</h1>
+  <p class="lead">コンピュータは 計算が 得意。かけ算の 記号は <code>×</code> では なく <code>*</code> です。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <p>1個 120円の パンを 3個 買うと…</p>
+    <button onclick="keisan()">計算する</button>
+    <p id="kotae" class="dekai"></p>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;p&gt;1個 120円の パンを 3個 買うと…&lt;/p&gt;
+&lt;button onclick="keisan()"&gt;計算する&lt;/button&gt;
+&lt;p id="kotae" class="dekai"&gt;&lt;/p&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>function keisan() {
+  let nedan = 120;
+  let kosu = 3;
+  let goukei = nedan * kosu;
+  document.getElementById("kotae").textContent = "合計 " + goukei + " 円";
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>let nedan = 120;</code></td><td>箱 nedan に 120 を 入れる</td></tr>
+      <tr><td><code>let goukei = nedan * kosu;</code></td><td>nedan × kosu を 計算して、箱 goukei に 入れる</td></tr>
+      <tr><td><code>"合計 " + goukei + " 円"</code></td><td>文字と 数を ＋ で つなげる → 「合計 360 円」</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>計算の 記号：<code>+</code> たす　<code>-</code> ひく　<code>*</code> かける　<code>/</code> わる　<code>( )</code> かっこ</p>
+    <p>文字（<code>" "</code> で はさんだ もの）と ＋ で つなぐと、<strong>計算せずに くっつく</strong>。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li>個数を 5 に 変える</li>
+    <li>消費税 10% を 入れる（<code>nedan * kosu * 1.1</code>）</li>
+    <li><code>"合計 " + 1 + 2</code> を 表示すると？ <code>"合計 " + (1 + 2)</code> だと？</li>
+  </ol>
+
+  <p class="nav"><a href="05_変数_数を覚える箱.html">← ⑤ 数を 覚える 箱（変数）</a><a href="index.html">目次</a><a href="07_入力を使う.html">⑦ 入力を 使う →</a></p>
+
+  <script>
+    function keisan() {
+      let nedan = 120;
+      let kosu = 3;
+      let goukei = nedan * kosu;
+      document.getElementById("kotae").textContent = "合計 " + goukei + " 円";
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. ボタンを 押すと 何と 出る？ 自分で 計算して から 押そう。
+-->

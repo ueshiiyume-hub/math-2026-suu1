@@ -1,0 +1,137 @@
+/* JavaScript 入門の 共通の 見た目。読まなくて よい */
+body {
+  font-family: sans-serif;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+  line-height: 1.8;
+  color: #333;
+  background-color: #fffdf6;
+}
+h1 {
+  background-color: #b8860b;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 26px;
+}
+h2 {
+  border-left: 8px solid #b8860b;
+  padding-left: 10px;
+  margin-top: 36px;
+  font-size: 20px;
+}
+.lead {
+  font-size: 18px;
+}
+.demo {
+  background-color: white;
+  border: 3px solid #f0c040;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 20px;
+}
+.demo::before {
+  content: "▼ ここで 動かして みよう";
+  display: block;
+  font-size: 13px;
+  color: #b8860b;
+  font-weight: bold;
+}
+.demo button {
+  font-size: 18px;
+  padding: 8px 18px;
+  margin: 4px 4px 4px 0;
+  border: none;
+  border-radius: 8px;
+  background-color: #3a6ea5;
+  color: white;
+  cursor: pointer;
+}
+.demo button:hover { background-color: #2b5482; }
+.demo button:active { transform: scale(0.96); }
+.demo input {
+  font-size: 18px;
+  padding: 4px 8px;
+}
+.dekai {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 10px 0;
+  min-height: 1.3em;
+}
+pre.code {
+  background-color: #1e2a33;
+  color: #e6edf3;
+  padding: 26px 18px 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: auto;
+  position: relative;
+}
+pre.code .lbl {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  font-size: 12px;
+  color: #ffd166;
+  font-family: sans-serif;
+}
+details {
+  background-color: #f3f6fa;
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #3a6ea5;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 8px;
+  background-color: white;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background-color: #e8eef5; }
+td code {
+  white-space: pre-wrap;
+  color: #c0392b;
+}
+code {
+  background-color: #eee;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.point {
+  background-color: #fff3d6;
+  border: 2px solid #f0b54a;
+  border-radius: 10px;
+  padding: 4px 18px;
+  margin: 18px 0;
+}
+.point::before {
+  content: "💡 ポイント";
+  font-weight: bold;
+  display: block;
+  margin-top: 8px;
+}
+.chuui {
+  font-size: 14px;
+  color: #777;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+  border-top: 1px solid #ddd;
+  padding-top: 12px;
+}

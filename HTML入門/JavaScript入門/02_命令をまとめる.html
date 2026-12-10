@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ② 命令を まとめる・上から 順番</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>② 命令を まとめる・上から 順番</h1>
+  <p class="lead">命令を いくつか まとめて <strong>名前</strong> を つけられます。まとめた 命令は <strong>上から 順番に</strong> 1つずつ 動きます。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <button onclick="asa()">朝の あいさつ</button>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;button onclick="asa()"&gt;朝の あいさつ&lt;/button&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>function asa() {
+  alert("おはよう");
+  alert("今日は 数学の 小テスト");
+  alert("がんばろう！");
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>function asa() { … }</code></td><td>「asa」と いう 名前で、命令を まとめる（function ＝ 命令の まとまり）</td></tr>
+      <tr><td><code>{ } の 中</code></td><td>まとめた 命令。上から 順番に 1つずつ する</td></tr>
+      <tr><td><code>;</code></td><td>命令の 終わりの しるし（日本語の 「。」）</td></tr>
+      <tr><td><code>onclick="asa()"</code></td><td>押されたら、asa の 命令を する</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>名前（asa）は 自分で 決めて よい（英字で）。<code>hello</code> でも <code>ohayou</code> でも OK。
+    ただし <strong>function の 名前と onclick の 名前を そろえる</strong>。</p>
+    <p>文字を はさむ のは <code>" "</code> でも <code>' '</code> でも よい。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li>alert の 行の 順番を 入れかえると？</li>
+    <li>alert の 行を 1行 足して、4回 出る ように する</li>
+    <li>名前を <code>asa</code> から <code>yoru</code> に 変える。どこと どこを 変えないと 動かない？</li>
+  </ol>
+
+  <p class="nav"><a href="01_ボタンで命令.html">← ① ボタンを 押すと…</a><a href="index.html">目次</a><a href="03_文字を書きかえる.html">③ ページの 文字を 書きかえる →</a></p>
+
+  <script>
+    function asa() {
+      alert("おはよう");
+      alert("今日は 数学の 小テスト");
+      alert("がんばろう！");
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. ボタンを 押すと、メッセージは 何回 出る？ どの 順番？
+-->

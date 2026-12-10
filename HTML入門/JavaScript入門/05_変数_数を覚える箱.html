@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ⑤ 数を 覚える 箱（変数）</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>⑤ 数を 覚える 箱（変数）</h1>
+  <p class="lead">押した 回数を 数えたい。そのためには、数を 覚えて おく <strong>箱</strong>（変数）が 要ります。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <p>押した 回数：<span id="kaisu">0</span> 回</p>
+    <button onclick="osu()">押す</button>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;p&gt;押した 回数：&lt;span id="kaisu"&gt;0&lt;/span&gt; 回&lt;/p&gt;
+&lt;button onclick="osu()"&gt;押す&lt;/button&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>let kazu = 0;
+
+function osu() {
+  kazu = kazu + 1;
+  document.getElementById("kaisu").textContent = kazu;
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>let kazu = 0;</code></td><td>「kazu」と いう 名前の 箱を 作って、0 を 入れて おく</td></tr>
+      <tr><td><code>kazu = kazu + 1;</code></td><td>いまの kazu に 1 を 足して、その 答えを kazu に 入れ直す</td></tr>
+      <tr><td><code>.textContent = kazu</code></td><td>箱の 中身（数）を 表示する。<code>" "</code> で はさまない！</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p><strong>数学の ＝ と ちがう！</strong> プログラムの <code>=</code> は「右の 答えを、左の 箱に 入れる」。</p>
+    <p>数学なら <code>x = x + 1</code> は ありえない 式だけど、プログラムでは「x を 1 増やす」と いう 意味。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li><code>+ 1</code> を <code>+ 10</code> に。<code>* 2</code>（2倍）に すると？（0 から 始まると…？ 最初を 1 に して みよう）</li>
+    <li>「1 へらす」の ボタンを 足す（function を 1つ 足す）</li>
+    <li><code>.textContent = kazu</code> を <code>.textContent = "kazu"</code> に すると、何と 出る？</li>
+  </ol>
+
+  <p class="nav"><a href="04_色や大きさを変える.html">← ④ 色や 大きさを 変える</a><a href="index.html">目次</a><a href="06_計算する.html">⑥ 計算する →</a></p>
+
+  <script>
+    let kazu = 0;
+
+    function osu() {
+      kazu = kazu + 1;
+      document.getElementById("kaisu").textContent = kazu;
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 3回 押すと、何と 出る？
+  Q2. let kazu = 0; を function の { } の 中に 入れると、どう なる？
+-->

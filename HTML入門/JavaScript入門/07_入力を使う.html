@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ⑦ 入力を 使う</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>⑦ 入力を 使う</h1>
+  <p class="lead">人が 入力した 文字や 数を、プログラムで 使って みよう。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <input id="namae" placeholder="名前を 入れてね">
+    <button onclick="aisatsu()">あいさつ</button>
+    <p id="kekka"></p>
+
+    <input id="kazu1" size="4"> ＋ <input id="kazu2" size="4">
+    <button onclick="tasu()">計算</button>
+    <p id="kotae"></p>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;input id="namae" placeholder="名前を 入れてね"&gt;
+&lt;button onclick="aisatsu()"&gt;あいさつ&lt;/button&gt;
+&lt;p id="kekka"&gt;&lt;/p&gt;
+
+&lt;input id="kazu1" size="4"&gt; ＋ &lt;input id="kazu2" size="4"&gt;
+&lt;button onclick="tasu()"&gt;計算&lt;/button&gt;
+&lt;p id="kotae"&gt;&lt;/p&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>function aisatsu() {
+  let namae = document.getElementById("namae").value;
+  document.getElementById("kekka").textContent = "こんにちは、" + namae + "さん！";
+}
+
+function tasu() {
+  let a = Number(document.getElementById("kazu1").value);
+  let b = Number(document.getElementById("kazu2").value);
+  document.getElementById("kotae").textContent = a + b;
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>document.getElementById("namae").value</code></td><td>id が namae の 入力らんに 書かれた もの</td></tr>
+      <tr><td><code>let namae = …;</code></td><td>それを 箱 namae に 入れる</td></tr>
+      <tr><td><code>Number( … )</code></td><td>文字を 数に 変える</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>入力らんの 中身は、数を 書いても いつも <strong>「文字」</strong>。</p>
+    <p><code>Number( )</code> が ないと、2 と 3 は "2" と "3" の まま くっついて <strong>「23」</strong> に なって しまう（⑥ の ＋ と 同じ）。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li><code>Number( )</code> を 2つ とも 消して、2 と 3 を 足すと？</li>
+    <li>数の らんに「あ」を 入れると 何と 出る？（NaN ＝ 数じゃない）</li>
+    <li>かけ算の ボタンも 作る</li>
+  </ol>
+
+  <p class="nav"><a href="06_計算する.html">← ⑥ 計算する</a><a href="index.html">目次</a><a href="08_もしも_if.html">⑧ もしも 〜 なら（if） →</a></p>
+
+  <script>
+    function aisatsu() {
+      let namae = document.getElementById("namae").value;
+      document.getElementById("kekka").textContent = "こんにちは、" + namae + "さん！";
+    }
+
+    function tasu() {
+      let a = Number(document.getElementById("kazu1").value);
+      let b = Number(document.getElementById("kazu2").value);
+      document.getElementById("kotae").textContent = a + b;
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 名前に「たろう」と 入れて 押すと、何と 出る？
+-->

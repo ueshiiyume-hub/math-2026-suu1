@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ⑧ もしも 〜 なら（if）</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>⑧ もしも 〜 なら（if）</h1>
+  <p class="lead">「もし あたり なら こう、そう でなければ こう」。場合 分けが できると、ゲームが 作れます。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <p>ひみつの 数（1〜10）を 当てよう</p>
+    <input id="yosou" size="4">
+    <button onclick="kotaeru()">こたえる</button>
+    <p id="kekka" class="dekai"></p>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;p&gt;ひみつの 数（1〜10）を 当てよう&lt;/p&gt;
+&lt;input id="yosou" size="4"&gt;
+&lt;button onclick="kotaeru()"&gt;こたえる&lt;/button&gt;
+&lt;p id="kekka" class="dekai"&gt;&lt;/p&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>let himitsu = 7;
+
+function kotaeru() {
+  let n = Number(document.getElementById("yosou").value);
+
+  if (n === himitsu) {
+    document.getElementById("kekka").textContent = "あたり！";
+  } else {
+    document.getElementById("kekka").textContent = "はずれ…";
+  }
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>let himitsu = 7;</code></td><td>ひみつの 数 7 を 箱に 入れて おく</td></tr>
+      <tr><td><code>if ( n === himitsu ) { A }</code></td><td>もし n と himitsu が 等しい なら、A を する</td></tr>
+      <tr><td><code>else { B }</code></td><td>そう でなければ、B を する</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p><code>=</code>（1つ）は「箱に 入れる」。<code>===</code>（3つ）は「<strong>等しいか くらべる</strong>」。</p>
+    <p>くらべる 記号：<code>===</code> 等しい　<code>&lt;</code> より 小さい　<code>&gt;</code> より 大きい　<code>&lt;=</code> 以下　<code>&gt;=</code> 以上</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li>ひみつの 数を 変える</li>
+    <li>はずれの とき「もっと 大きい」「もっと 小さい」と 教える：<br><code>} else if (n &lt; himitsu) {</code> を 間に 入れて 3つに 分ける</li>
+    <li>あたりの とき、文字を 赤く する（④ の style.color）</li>
+  </ol>
+
+  <p class="nav"><a href="07_入力を使う.html">← ⑦ 入力を 使う</a><a href="index.html">目次</a><a href="09_ランダム_おみくじ.html">⑨ でたらめな 数（おみくじ） →</a></p>
+
+  <script>
+    let himitsu = 7;
+
+    function kotaeru() {
+      let n = Number(document.getElementById("yosou").value);
+
+      if (n === himitsu) {
+        document.getElementById("kekka").textContent = "あたり！";
+      } else {
+        document.getElementById("kekka").textContent = "はずれ…";
+      }
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 5 を 入れると？ 7 を 入れると？
+  Q2. === を = に まちがえると、どう なる？（なんでも あたりに なる！）
+-->

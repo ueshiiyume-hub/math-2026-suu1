@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript ④ 色や 大きさを 変える</title>
+  <!-- 見た目（この 教材 共通。読まなくて よい） -->
+  <link rel="stylesheet" href="kyozai.css">
+</head>
+<body>
+  <h1>④ 色や 大きさを 変える</h1>
+  <p class="lead">CSS で 習った <strong>見た目</strong> も、ボタンで 変えられます。</p>
+
+  <!-- ===== ここから 動かす 部分 ===== -->
+  <div class="demo">
+    <p id="moji">この 文字の 見た目を 変えよう</p>
+    <button onclick="aka()">赤く</button>
+    <button onclick="ookiku()">大きく</button>
+    <button onclick="moto()">もとに もどす</button>
+  </div>
+  <!-- ===== ここまで ===== -->
+
+  <h2>この ページの プログラム</h2>
+  <p>ボタンを 押す 前に、まず 読んで <strong>何が 起きるか 予想</strong> しよう。</p>
+  <pre class="code"><span class="lbl">HTML の 部分</span>&lt;p id="moji"&gt;この 文字の 見た目を 変えよう&lt;/p&gt;
+&lt;button onclick="aka()"&gt;赤く&lt;/button&gt;
+&lt;button onclick="ookiku()"&gt;大きく&lt;/button&gt;
+&lt;button onclick="moto()"&gt;もとに もどす&lt;/button&gt;</pre>
+  <pre class="code"><span class="lbl">JavaScript の 部分（いちばん 下の &lt;script&gt; の 中）</span>function aka() {
+  document.getElementById("moji").style.color = "red";
+}
+
+function ookiku() {
+  document.getElementById("moji").style.fontSize = "40px";
+}
+
+function moto() {
+  document.getElementById("moji").style.color = "black";
+  document.getElementById("moji").style.fontSize = "20px";
+}</pre>
+
+  <details>
+    <summary>日本語に すると…（予想 してから 開こう）</summary>
+    <table>
+      <tr><th>プログラム</th><th>意味</th></tr>
+      <tr><td><code>document.getElementById("moji")</code></td><td>id が moji の ところを 見つける（③ と 同じ）</td></tr>
+      <tr><td><code>.style.color = "red"</code></td><td>文字の 色を 赤に（CSS の <code>color: red;</code> と 同じ）</td></tr>
+      <tr><td><code>.style.fontSize = "40px"</code></td><td>文字の 大きさを 40px に（CSS の <code>font-size: 40px;</code> と 同じ）</td></tr>
+    </table>
+  </details>
+
+  <div class="point">
+    <p>CSS の <code>font-size</code> は、JavaScript では <code>fontSize</code>。
+    <strong>「-」を 消して、次の 字を 大文字に</strong> する。<code>background-color</code> → <code>backgroundColor</code>。</p>
+  </div>
+
+  <h2>ためしてみよう</h2>
+  <p class="chuui">この ファイルを メモ帳（VS Code など）で 開いて 書きかえ、保存 → ブラウザで 更新（F5）。
+  変えるのは いちばん 下の &lt;script&gt; の 中 と、「ここから 動かす 部分」の 中。上の 黒い 枠は 説明用の 写し なので 変わりません。</p>
+  <ol>
+    <li><code>"red"</code> を <code>"blue"</code> や <code>"#ff9900"</code> に</li>
+    <li>「背景を 黄色に」の ボタンを 足す（<code>.style.backgroundColor = "yellow"</code>）</li>
+    <li>「もとに もどす」で、背景も もどす</li>
+  </ol>
+
+  <p class="nav"><a href="03_文字を書きかえる.html">← ③ ページの 文字を 書きかえる</a><a href="index.html">目次</a><a href="05_変数_数を覚える箱.html">⑤ 数を 覚える 箱（変数） →</a></p>
+
+  <script>
+    function aka() {
+      document.getElementById("moji").style.color = "red";
+    }
+
+    function ookiku() {
+      document.getElementById("moji").style.fontSize = "40px";
+    }
+
+    function moto() {
+      document.getElementById("moji").style.color = "black";
+      document.getElementById("moji").style.fontSize = "20px";
+    }
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 「赤く」→「大きく」の 順に 押すと、文字は どう なる？ 赤は 消える？
+-->
