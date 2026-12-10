@@ -1427,6 +1427,11 @@ body.dark .gtbl .gth,[data-theme="dark"] .gtbl .gth{background:#1f3a48}
 .gkcard .gref{position:absolute;left:330px;top:20px;padding:2px 14px;border:2px solid var(--muted);border-radius:999px;font-size:20px;font-weight:700;color:var(--muted)}
 .gpref{display:inline-block;padding:10px 22px;border-radius:8px;background:#d9edf6;font-size:30px;font-weight:700}
 body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
+.gmust{position:absolute;left:618px;top:2px;width:380px;height:476px;border:5px solid #d6455d;border-radius:18px;pointer-events:none}
+.gstamp{position:absolute;left:1018px;top:110px;width:148px;white-space:nowrap;padding:12px 4px;border:4px double #d6455d;border-radius:12px;text-align:center;font-size:22px;line-height:1.3;color:#d6455d;background:var(--paper)}
+.gstamp b{display:block;margin-top:4px;font-size:38px;font-weight:900;line-height:1.2}
+.gstamp.show{transform:rotate(3deg)}
+.portrait .gkcard .gmust,.portrait .gkcard .gstamp{display:none}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2362,8 +2367,8 @@ function SVL(x, y, t, cls=''){
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.3_2026-12-10"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.1_2026-12-10"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.1_2026-12-10"}], ME = "1-1_三角比";
-const VER = '<i class="nv">ver</i> 1.3　2026-12-10';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.4_2026-12-10"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.1_2026-12-10"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.1_2026-12-10"}], ME = "1-1_三角比";
+const VER = '<i class="nv">ver</i> 1.4　2026-12-10';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};
 const POL1 = fpol(`${SIN()} ＝ ？`, FRC('縦','斜'), '辺の 比');
@@ -2430,11 +2435,15 @@ const gnames = GSL(GHD('辺の 呼び方')
 const gdefs = GSL(GHD('三角比の 定義')
   + TRI({P:STD, x:40, y:70, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0},
          hl:[['tat',1,2],['sha',1,2],['yok',2,3],['sha',2,3],['tat',3,4],['yok',3,4]]})
-  + ROWS([[SIN(), DEF('縦','斜',1,1,'tat','sha')], [COS(), DEF('横','斜',2,2,'yok','sha')], [TAN(), DEF('縦','横',3,3,'tat','yok')]], {x:640, y:12, gap:14, fs:42}), [
+  + ROWS([[SIN(), DEF('縦','斜',1,1,'tat','sha')], [COS(), DEF('横','斜',2,2,'yok','sha')], [TAN(), DEF('縦','横',3,3,'tat','yok')]], {x:640, y:12, gap:14, fs:42})
+  + NOTE(`よく 使う ので <b>名前</b> を つけた（便利）`, 4, 'left:66px;top:84px;font-size:20px')
+  + `<div class="gmust lh" data-s="5"></div><div class="gstamp lh" data-s="5">この３つは<br><b>絶対に<br>暗記！</b></div>`, [
   `プリントの 色の 枠に 書きこもう。　3つの 三角比 ${SIN()}・${COS()}・${TAN()} は、辺の <b>比</b>（わり算）で 決める。`,
   `${SIN()}（サイン）は <b>${FRC('縦','斜')}</b>。`,
   `${COS()}（コサイン）は <b>${FRC('横','斜')}</b>。`,
-  `${TAN()}（タンジェント）は <b>${FRC('縦','横')}</b>。　斜が 出て こない のは ${TAN()} だけ。`]);
+  `${TAN()}（タンジェント）は <b>${FRC('縦','横')}</b>。　斜が 出て こない のは ${TAN()} だけ。`,
+  `辺の 比は 三角形の 問題で 何度も 使う。　毎回「縦 わる 斜」と 言うのは 大変 なので、<b>便利な ように 名前を つけた</b> のが ${FN('sin')}・${FN('cos')}・${FN('tan')}。`,
+  `だから この 3つは <b>絶対に 暗記！</b>　${SIN()} ＝ ${FRC('縦','斜')}、${COS()} ＝ ${FRC('横','斜')}、${TAN()} ＝ ${FRC('縦','横')}。　ここから 先は 全部 この 3つを 使うよ。`]);
 
 /* 覚え方：筆記体の s・c・t の 書き順。先に 書く 辺が 分母（①）、あとが 分子（②） */
 const MP = {A:[30,200], B:[250,35], C:[250,200]};
