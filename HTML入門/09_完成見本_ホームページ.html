@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ねこ好きの ページ</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #fffaf2;
+      color: #333;
+      line-height: 1.7;
+    }
+    header {
+      background-color: #e8a24a;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+    header h1 {
+      margin: 0;
+    }
+    nav {
+      background-color: #5a3e1b;
+      text-align: center;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    section {
+      background-color: white;
+      border-radius: 10px;
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      border-left: 8px solid #e8a24a;
+      padding-left: 10px;
+    }
+    .center {
+      text-align: center;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: center;
+    }
+    th {
+      background-color: #fbe3c2;
+    }
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #888;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ねこ好きの ページ</h1>
+    <p>ようこそ！ ねこが 大好きな 高校生の ホームページです。</p>
+  </header>
+
+  <nav>
+    <a href="#jikoshokai">自己紹介</a>
+    <a href="#neko">うちの ねこ</a>
+    <a href="#nikki">日記</a>
+    <a href="#link">リンク</a>
+  </nav>
+
+  <main>
+
+    <section id="jikoshokai">
+      <h2>自己紹介</h2>
+      <p>はじめまして。<strong>ねこ</strong> と <strong>数学</strong> が 好きです。</p>
+      <ul>
+        <li>部活：バスケットボール部</li>
+        <li>好きな 食べ物：カレーライス</li>
+        <li>しゅみ：ねこの 写真を とる こと</li>
+      </ul>
+    </section>
+
+    <section id="neko">
+      <h2>うちの ねこ</h2>
+      <p class="center">
+        <img src="img/neko.svg" alt="ねこの イラスト" width="240">
+      </p>
+      <table>
+        <tr><th>名前</th><th>年れい</th><th>好きな もの</th></tr>
+        <tr><td>ミケ</td><td>3さい</td><td>かつおぶし</td></tr>
+        <tr><td>トラ</td><td>1さい</td><td>ひなたぼっこ</td></tr>
+      </table>
+    </section>
+
+    <section id="nikki">
+      <h2>日記</h2>
+      <h3>12月10日</h3>
+      <p>ミケが こたつから 出て こなかった。</p>
+      <h3>12月9日</h3>
+      <p>トラが 初めて <mark>おすわり</mark> を した！</p>
+    </section>
+
+    <section id="link">
+      <h2>リンク</h2>
+      <ol>
+        <li><a href="01_はじめてのページ.html">はじめての ページ</a></li>
+        <li><a href="08_色とデザイン.html">色と デザイン</a></li>
+        <li><a href="https://ja.wikipedia.org/wiki/ネコ" target="_blank">ウィキペディア「ネコ」</a></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 ねこ好きの ページ
+  </footer>
+
+</body>
+</html>
+
+<!--
+  予想してみよう（これまでの まとめ）
+  Q1. header・nav・main・section・footer は、画面の どの 部分？
+  Q2. 上の 「自己紹介」を クリックすると ページの どこに 飛ぶ？ href="#jikoshokai" と id="jikoshokai" の 関係は？
+  Q3. 色を 全部 自分の 好きな 色に 変えて みよう。どこを 変えれば よい？
+  Q4. section を 1つ 増やして、「好きな 教科」の コーナーを 作って みよう。nav にも リンクを 足そう。
+  Q5. &copy; は 画面で 何に なる？
+-->
