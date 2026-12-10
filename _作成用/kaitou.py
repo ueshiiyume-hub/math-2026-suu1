@@ -28,10 +28,14 @@ class Strike:
     def __init__(s, a): s.a = a
 ORANGE = (0.94, 0.48, 0.07)
 
+class Rm(str):
+    """立体の 文字（sin・cos・tan など。ふつうの 文字列の 英字は 斜体）2026-12-10"""
+
 def runs(text):
     out = []
+    up = isinstance(text, Rm)
     for c in text:
-        if c.isascii() and c.isalpha():
+        if c.isascii() and c.isalpha() and not up:
             k = 'I'
         elif FO['R'].has_glyph(ord(c)) and not ('　' <= c):
             k = 'R'

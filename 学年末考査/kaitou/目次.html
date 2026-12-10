@@ -102,7 +102,14 @@ h1 .mk{background:linear-gradient(transparent 62%,var(--r-bg) 62%);padding:0 4px
 </main>
 <script>
 /* カードの一覧（menus.py が書きこむ） */
-const ITEMS = [];
+const ITEMS = [
+ {
+  "href": "学年末考査まで%20No.1〜4%20解答.html?v=1.0_2026-12-10",
+  "no": "No.1〜4",
+  "title": "① 三角比 の 解答",
+  "desc": "①-1〜①-4　三角比の 定義、三平方の定理、特別角の 三角比"
+ }
+];
 const tapes = ['pink','mint','yellow','lav','blue'];
 document.getElementById('list').innerHTML = ITEMS.length ? ITEMS.map((it,i)=>`
   <a class="card ${it.cls||''}" href="${it.href}" style="transform:rotate(${i%2?1.2:-1.2}deg)">

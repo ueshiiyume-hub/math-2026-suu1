@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学年末考査まで No.1〜4 解答</title>
+<!-- プリントの 解答（kaitou.py が 作る）。プリントの ページを そのまま 背景に して、答えを 同じ 場所に 重ねる -->
+<style>
+:root{--bg:#eef1f4;--paper:#fff;--ink:#22303c;--muted:#5f6d7a;--r-bd:#c9d2db;--red:#a01c1c;--chip:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171c22;--paper:#232a32;--ink:#e6ebf0;--muted:#9aa7b4;--r-bd:#3a4552;--red:#ff8a80;--chip:#2b333c}}
+:root[data-theme="dark"]{--bg:#171c22;--paper:#232a32;--ink:#e6ebf0;--muted:#9aa7b4;--r-bd:#3a4552;--red:#ff8a80;--chip:#2b333c}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+#jump{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--r-bd);box-shadow:0 2px 6px rgba(0,0,0,.06);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#jump .ttl{font-weight:700;font-size:15px;margin-right:auto}
+#jump a,#jump button.b{font:inherit;font-size:14px;border:1.5px solid var(--r-bd);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;text-decoration:none;cursor:pointer;white-space:nowrap}
+#jump button.b.on{background:var(--red);border-color:var(--red);color:#fff}
+.lead{max-width:900px;margin:14px auto 0;padding:0 16px;font-size:14px;color:var(--muted);line-height:1.7}
+.lead b{color:var(--red)}
+.top{display:block;max-width:900px;margin:6px auto 0;padding:0 16px;font-size:14px;color:var(--muted)}
+.wrap{max-width:900px;margin:0 auto;padding:12px 16px 40px}
+.zoom .wrap{max-width:none;overflow-x:auto}
+.sheet{position:relative;width:100%;margin:0 auto 22px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);border-radius:2px}
+.zoom .sheet{width:200%;max-width:1700px}
+.sheet img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.sheet img.ans{transition:opacity .15s}
+.hit{position:absolute;border:0;background:transparent;padding:0;margin:0;cursor:pointer;border-radius:4px}
+.hit:focus-visible{outline:2px solid #3b78c2}
+/* かくした 答え：場所が 分かるように 点線の 枠だけ 出す */
+.hit.shut{background:rgba(255,250,240,.88);border:1.5px dashed #c97a1f}
+.hit.shut::after{content:"？";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c97a1f;font-weight:700;font-size:clamp(10px,2.2vw,18px)}
+.no{font-size:13px;color:var(--muted);margin:0 0 4px 2px}
+</style>
+<!-- 明るい／暗い の 切りかえ（スマホでも 押せる ボタン）。選んだ ものは この サイト 全体で 覚える -->
+<style>
+#themebtn{position:fixed;z-index:26;top:10px;width:40px;height:40px;border-radius:50%;border:2px solid var(--r-bd);background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#themebtn.l{left:12px} #themebtn.r{right:12px}
+#themebtn.inj{position:static;width:32px;height:32px;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  try{ var t=localStorage.getItem('theme'); if(t) d.dataset.theme=t; }catch(e){}
+  function isDark(){ return d.dataset.theme ? d.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  window.toggleTheme=function(){ d.dataset.theme = isDark() ? 'light' : 'dark'; try{ localStorage.setItem('theme', d.dataset.theme); }catch(e){} paint(); };
+  function paint(){ var b=document.getElementById('themebtn'); if(b){ b.textContent = isDark() ? '☀' : '🌙'; b.title = isDark() ? '明るく する' : '暗く する'; } }
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.createElement('button'); b.id='themebtn'; b.className=window.THEME_BTN_SIDE||'l';
+    b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); toggleTheme(); });
+    var j=document.getElementById('jump');   // スライドでは 左下の「目次」の 横に 置く
+    if(j){ b.className='inj'; j.insertBefore(b, j.querySelector('.tocp')); } else document.body.appendChild(b);
+    paint();
+  });
+})();
+</script>
+
+</head>
+<body>
+<div id="jump">
+  <span class="ttl">学年末考査まで No.1〜4 解答</span>
+  <span id="nos"></span>
+  <button class="b" id="hide" type="button">答えを かくす</button>
+  <button class="b" id="big" type="button">大きく</button>
+</div>
+<a class="top" href="目次.html">← 解答の 目次へ</a>
+<p class="lead"><b>赤い 字</b>が 答えです。プリントと 同じ 場所に 書いて あるよ。<br>
+「答えを かくす」を 押すと、答えの 場所が <span style="color:#c97a1f;font-weight:700">？</span> の 枠に なります。自分で 解いてから 枠を タップすると、その 枠の 答えが 見られます（もう一度 タップで かくす）。</p>
+<div class="wrap" id="wrap"></div>
+<script>
+const PAGES = [{"no": 1, "w": 595.2000122070312, "h": 841.9199829101562, "g": [{"f": "p1_01.svg", "label": "①-1 三角比の定義", "p": [[166.0, 106.8, 203.4, 131.5], [166.0, 135.2, 203.4, 159.9], [165.9, 163.5, 203.4, 188.2], [165.9, 191.9, 203.4, 216.6], [165.9, 220.5, 203.4, 245.2], [165.9, 248.9, 203.4, 273.6]]}, {"f": "p1_02.svg", "label": "①-1 例⑴", "p": [[239.2, 342.1, 279.0, 381.5], [328.7, 342.1, 368.5, 381.5], [418.0, 342.1, 457.8, 381.5]]}, {"f": "p1_03.svg", "label": "①-1 例⑵", "p": [[285.5, 499.5, 325.3, 538.8], [375.0, 499.5, 414.8, 538.9], [464.5, 499.5, 504.2, 538.8]]}, {"f": "p1_04.svg", "label": "プリント問題①-1A ⑴", "p": [[102, 677.1, 117.6, 700.3], [102, 713.1, 117.6, 736.3], [102, 749.1, 117.6, 772.3]]}, {"f": "p1_05.svg", "label": "プリント問題①-1A ⑵", "p": [[263, 675.2, 279.9, 700.3], [263, 713.1, 273.2, 736.3], [263, 747.2, 279.9, 772.3]]}, {"f": "p1_06.svg", "label": "プリント問題①-1A ⑶", "p": [[424, 677.1, 462.6, 700.3], [424, 713.1, 462.6, 736.3], [424, 749.1, 462.6, 772.3]]}]}, {"no": 2, "w": 595.2000122070312, "h": 841.9199829101562, "g": [{"f": "p2_07.svg", "label": "プリント問題①-1A ⑷", "p": [[102, 169.9, 117.6, 193.1], [102, 205.9, 117.6, 229.1], [102, 241.9, 117.6, 265.1]]}, {"f": "p2_08.svg", "label": "プリント問題①-1A ⑸", "p": [[343, 169.9, 358.6, 193.1], [343, 205.9, 358.6, 229.1], [343, 241.9, 358.6, 265.1]]}, {"f": "p2_09.svg", "label": "プリント問題①-1A ⑹", "p": [[102, 402.0, 118.9, 427.1], [102, 438.0, 118.9, 463.1], [102, 474.0, 148.6, 501.0]]}, {"f": "p2_10.svg", "label": "プリント問題①-1A ⑺", "p": [[343, 403.9, 358.6, 427.1], [343, 439.9, 358.6, 463.1], [343, 475.9, 358.6, 499.1]]}, {"f": "p2_11.svg", "label": "プリント問題①-1B", "p": [[292, 594.8, 340.3, 618.0], [292, 630.8, 342.3, 654.0], [292, 666.8, 340.9, 690.0], [420, 594.8, 468.3, 618.0], [420, 630.8, 470.3, 654.0], [420, 666.8, 468.9, 690.0]]}]}, {"no": 3, "w": 595.2000122070312, "h": 841.9199829101562, "g": [{"f": "p3_12.svg", "label": "①-2 三平方の定理", "p": [[101.5, 120, 156, 163], [177, 120, 307, 163]]}, {"f": "p3_13.svg", "label": "①-2 例⑴", "p": [[175.0, 227.1, 291.2, 252.6], [175.0, 254.2, 291.2, 279.7], [175.0, 281.2, 261.6, 306.8], [175.0, 311.9, 261.6, 337.4], [200.6, 341.5, 235.4, 349]]}, {"f": "p3_14.svg", "label": "①-2 例⑵", "p": [[404.9, 227.1, 521.2, 252.6], [404.9, 254.2, 521.2, 279.7], [404.9, 281.6, 521.2, 307.1], [404.9, 308.7, 491.5, 334.2], [404.9, 335.8, 491.5, 361.3], [404.9, 370.5, 491.5, 396.0], [322.6, 384.5, 391.4, 392]]}, {"f": "p3_15.svg", "label": "プリント問題①-2A ⑴", "p": [[182, 470, 263.5, 483.0], [182, 491.0, 271.1, 502.3]]}, {"f": "p3_16.svg", "label": "プリント問題①-2A ⑵", "p": [[414, 462, 485.7, 474.4], [414, 481.4, 440.9, 493.3], [414, 500.3, 495.7, 510.7]]}, {"f": "p3_17.svg", "label": "プリント問題①-2B ⑴", "p": [[118.4, 667.0, 181.6, 676], [110, 675.4, 120.2, 698.6], [110, 709.5, 126.9, 734.6], [110, 747.4, 126.9, 772.5]]}, {"f": "p3_18.svg", "label": "プリント問題①-2B ⑵", "p": [[338.7, 667.0, 405.3, 676], [340, 675.4, 362.3, 700.5], [340, 711.4, 362.3, 736.5], [340, 747.4, 350.2, 770.6]]}]}, {"no": 4, "w": 595.2000122070312, "h": 841.9199829101562, "g": [{"f": "p4_19.svg", "label": "①-4 特別角の三角比", "p": [[106.0, 334.8, 150.3, 368.8], [150.3, 334.8, 194.5, 368.8], [194.5, 334.8, 238.8, 368.8], [106.0, 368.8, 150.3, 402.5], [150.3, 368.8, 194.5, 402.5], [194.5, 368.8, 238.8, 402.5], [106.0, 402.5, 150.3, 436.8], [150.3, 402.5, 194.5, 436.8], [194.5, 402.5, 238.8, 436.8]]}, {"f": "p4_20.svg", "label": "プリント問題①-4A", "p": [[101.2, 487.2, 145.5, 521.2], [145.5, 487.2, 189.7, 521.2], [189.7, 487.2, 234.0, 521.2], [101.2, 521.2, 145.5, 555.0], [145.5, 521.2, 189.7, 555.0], [189.7, 521.2, 234.0, 555.0], [101.2, 555.0, 145.5, 589.2], [145.5, 555.0, 189.7, 589.2], [189.7, 555.0, 234.0, 589.2]]}, {"f": "p4_21.svg", "label": "プリント問題①-4B", "p": [[123, 641.8, 133.2, 665.0], [123, 677.8, 139.9, 702.9], [123, 718.7, 136.4, 732.1]]}]}];
+const V = '1.0_2026-12-10';
+const wrap = document.getElementById('wrap'), nos = document.getElementById('nos');
+const hits = [];
+PAGES.forEach((p, i) => {
+  const id = 'p' + p.no;
+  nos.insertAdjacentHTML('beforeend', `<a href="#${id}">No.${p.no}</a> `);
+  const pct = (v, w) => (v / w * 100).toFixed(3) + '%';
+  let h = `<div class="no">No.${p.no}</div><div class="sheet" id="${id}" style="aspect-ratio:${p.w}/${p.h}">`;
+  h += `<img src="svg/p${p.no}.svg?v=${V}" alt="プリント No.${p.no}" loading="${i ? 'lazy' : 'eager'}">`;
+  // 答えは 枠（穴うめの 箱・書く 行）ごとに、問題の SVG を その 枠の 形に 切りぬいて 重ねる
+  p.g.forEach(g => g.p.forEach(([x0, y0, x1, y1]) => {
+    const pad = 2, L = x0 - pad, T = y0 - pad, R = x1 + pad, B = y1 + pad;
+    h += `<img class="ans" src="svg/${g.f}?v=${V}" alt="" style="clip-path:inset(${pct(T, p.h)} ${pct(p.w - R, p.w)} ${pct(p.h - B, p.h)} ${pct(L, p.w)})">`;
+    h += `<button class="hit" type="button" aria-label="${g.label} の 答え" title="${g.label}" style="left:${pct(L, p.w)};top:${pct(T, p.h)};width:${pct(R - L, p.w)};height:${pct(B - T, p.h)}"></button>`;
+  }));
+  wrap.insertAdjacentHTML('beforeend', h + '</div>');
+});
+// 答えの 画像と、その 場所の ボタンを 組に する
+document.querySelectorAll('.sheet').forEach(s => {
+  const im = s.querySelectorAll('img.ans'), bt = s.querySelectorAll('.hit');
+  bt.forEach((b, k) => { hits.push({ b, im: im[k] }); });
+});
+function show(o, on) { o.im.style.opacity = on ? 1 : 0; o.b.classList.toggle('shut', !on); }
+hits.forEach(o => o.b.addEventListener('click', () => show(o, o.b.classList.contains('shut'))));
+const hideBtn = document.getElementById('hide');
+let hidden = false;
+function setHidden(v) {
+  hidden = v; hits.forEach(o => show(o, !v));
+  hideBtn.textContent = v ? '答えを 全部 見せる' : '答えを かくす';
+  hideBtn.classList.toggle('on', v);
+}
+hideBtn.addEventListener('click', () => setHidden(!hidden));
+const bigBtn = document.getElementById('big');
+function setBig(v) {
+  document.body.classList.toggle('zoom', v);
+  bigBtn.textContent = v ? 'もとの 大きさ' : '大きく';
+  bigBtn.classList.toggle('on', v);
+  try { localStorage.setItem('kaitou-big', v ? '1' : ''); } catch (e) {}
+}
+bigBtn.addEventListener('click', () => setBig(!document.body.classList.contains('zoom')));
+try { if (localStorage.getItem('kaitou-big')) setBig(true); } catch (e) {}
+</script>
+</body>
+</html>
