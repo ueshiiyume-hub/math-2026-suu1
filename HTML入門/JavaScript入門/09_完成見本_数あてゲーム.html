@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS ⑨ 完成見本：数あてゲーム</title>
+  <link rel="stylesheet" href="09_game.css">
+</head>
+<body>
+  <div class="game">
+    <h1>数あて ゲーム</h1>
+    <p>1 から 100 の 数を 1つ 決めたよ。何回で 当てられる？</p>
+
+    <div class="nyuryoku">
+      <input id="yosou" type="number" min="1" max="100" placeholder="1〜100">
+      <button id="kotae">こたえる</button>
+    </div>
+
+    <p id="hint" class="hint">数を 入れて「こたえる」を 押してね</p>
+    <p>回数：<span id="kaisu">0</span> 回</p>
+    <ul id="rireki"></ul>
+
+    <button id="mouichido" class="hidden">もう一度</button>
+  </div>
+
+  <!-- JavaScript も 別の ファイルに 書ける -->
+  <script src="09_game.js"></script>
+</body>
+</html>
+
+<!--
+  予想してみよう（これまでの まとめ）
+  Q1. HTML・CSS・JavaScript は それぞれ どの ファイル？ 役わりは？
+  Q2. 09_game.js を 開こう。01〜08 で 習った もの（変数・if・クリック・ランダム・classList）は どこ？
+  Q3. 1〜100 を 1〜1000 に 変えるには、どこと どこを 直す？
+  Q4. 「Enter キーでも こたえられる」ように するには？（ヒント："keydown" と event.key === "Enter"）
+-->

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS ① 書く 場所</title>
+
+  <!-- 書く 場所 ②：別の ファイル（01_style.css）を 読みこむ -->
+  <link rel="stylesheet" href="01_style.css">
+
+  <!-- 書く 場所 ③：<style> の 中 -->
+  <style>
+    h2 {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS を 書く 3つの 場所</h1>
+
+  <h2>この 見出しは &lt;style&gt; で 色を つけた</h2>
+
+  <p>この 段落は 01_style.css で 色を つけた。</p>
+
+  <!-- 書く 場所 ①：タグの 中に style="…" -->
+  <p style="color: red; font-size: 24px;">この 段落は style="…" で 直接 色を つけた。</p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 01_style.css を メモ帳で 開こう。そこに 何が 書いて ある？
+  Q2. <link …> の 行を 消すと、どこの 見た目が 変わる？
+  Q3. CSS の 形は「 だれに { 何を : どうする ; } 」。h2 { color: green; } を 日本語に すると？
+  Q4. 3つの うち、たくさんの ページで 同じ 見た目を 使いたい ときに 便利なのは どれ？
+-->

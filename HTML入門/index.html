@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HTML 完全入門</title>
+  <title>HTML・CSS・JavaScript 完全入門</title>
   <style>
     body { font-family: sans-serif; max-width: 760px; margin: 0 auto; padding: 20px; line-height: 1.7; color: #333; }
     h1 { background: steelblue; color: white; padding: 12px 16px; border-radius: 8px; }
@@ -12,11 +12,14 @@
     .dlbox { text-align: center; margin: 20px 0; }
     .how { background: #fff8e6; border: 2px solid #f0b54a; border-radius: 8px; padding: 10px 20px; }
     li { margin: 6px 0; }
+    .part { border-radius: 10px; padding: 4px 20px 10px; margin: 16px 0; }
+    .css { background: #fdecf3; } .js { background: #fdf5e0; }
+    .part h2 a { color: inherit; }
     code { background: #eee; padding: 1px 5px; border-radius: 4px; }
   </style>
 </head>
 <body>
-  <h1>HTML 完全入門 ― ソースを 読んで 予想しよう</h1>
+  <h1>HTML・CSS・JavaScript 完全入門 ― ソースを 読んで 予想しよう</h1>
 
   <div class="dlbox">
     <a class="dl" href="html_nyumon.zip" download>⬇ ファイルを まとめて ダウンロード（zip）</a>
@@ -34,7 +37,7 @@
     </ol>
   </div>
 
-  <h2>サンプル</h2>
+  <h2>① HTML（中身）</h2>
   <ol>
     <li><a href="01_はじめてのページ.html">はじめての ページ</a>（<code>html</code> <code>head</code> <code>body</code> <code>title</code>）</li>
     <li><a href="02_見出しと段落.html">見出しと 段落</a>（<code>h1</code>〜<code>h3</code> <code>p</code> <code>br</code>）</li>
@@ -48,5 +51,37 @@
     <li><a href="10_パスとフォルダ.html">パスと フォルダ</a>（相対パス・絶対パス・<code>../</code>、フォルダの 構造）→ <a href="path_renshu/index.html">練習用の サイト</a></li>
     <li><a href="11_練習_自分のページ.html">練習：自分の ページ</a>（ひな形。ここから 自分で 作る）</li>
   </ol>
+
+  <div class="part css">
+    <h2>② <a href="CSS入門/index.html">CSS（見た目）</a></h2>
+    <ol>
+      <li><a href="CSS入門/01_書く場所.html">書く 場所</a>（<code>style</code>・<code>&lt;style&gt;</code>・<code>&lt;link&gt;</code>）</li>
+      <li><a href="CSS入門/02_セレクタ.html">だれに？（セレクタ）</a>（タグ・<code>.クラス</code>・<code>#ID</code>）</li>
+      <li><a href="CSS入門/03_色と文字.html">色と 文字</a></li>
+      <li><a href="CSS入門/04_ボックス.html">箱（ボックス）</a>（<code>padding</code>・<code>border</code>・<code>margin</code>）</li>
+      <li><a href="CSS入門/05_背景と角丸と影.html">背景・角丸・影</a></li>
+      <li><a href="CSS入門/06_ならべる_flex.html">横に ならべる</a>（<code>flex</code>）</li>
+      <li><a href="CSS入門/07_ホバーと動き.html">ホバーと 動き</a></li>
+      <li><a href="CSS入門/08_スマホ対応.html">スマホ対応</a>（<code>@media</code>）</li>
+      <li>完成見本：同じ HTML で CSS だけ ちがう → <a href="CSS入門/09_完成見本_A.html">A</a> ／ <a href="CSS入門/09_完成見本_B.html">B</a></li>
+      <li><a href="CSS入門/10_練習_自分のCSS.html">練習：自分の CSS</a></li>
+    </ol>
+  </div>
+
+  <div class="part js">
+    <h2>③ <a href="JavaScript入門/index.html">JavaScript（動き）</a></h2>
+    <ol>
+      <li><a href="JavaScript入門/01_はじめてのJS.html">はじめての JavaScript</a>（コンソールの 見方も）</li>
+      <li><a href="JavaScript入門/02_変数と計算.html">変数と 計算</a></li>
+      <li><a href="JavaScript入門/03_ボタンとクリック.html">ボタンと クリック</a></li>
+      <li><a href="JavaScript入門/04_入力を使う.html">入力を 使う</a></li>
+      <li><a href="JavaScript入門/05_もしも_if.html">もしも（if）</a></li>
+      <li><a href="JavaScript入門/06_くりかえし_for.html">くりかえし（for）</a></li>
+      <li><a href="JavaScript入門/07_見た目を変える.html">見た目を 変える</a></li>
+      <li><a href="JavaScript入門/08_配列とランダム.html">配列と ランダム</a>（おみくじ）</li>
+      <li><a href="JavaScript入門/09_完成見本_数あてゲーム.html">完成見本：数あて ゲーム</a></li>
+      <li><a href="JavaScript入門/10_練習_自分のJS.html">練習：自分の JavaScript</a></li>
+    </ol>
+  </div>
 </body>
 </html>

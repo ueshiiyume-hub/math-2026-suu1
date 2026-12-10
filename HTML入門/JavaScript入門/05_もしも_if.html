@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>JS ⑤ もしも（if）</title>
+  <style>
+    input, button { font-size: 18px; padding: 4px 8px; }
+    #out { font-size: 28px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>もしも 〜 なら（if）</h1>
+  <p>テストの 点数（0〜100）を 入れよう</p>
+  <input id="ten" type="number" min="0" max="100">
+  <button id="btn">判定</button>
+  <p id="out"></p>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", function () {
+      let ten = Number(document.getElementById("ten").value);
+      let out = document.getElementById("out");
+
+      if (ten > 100 || ten < 0) {          // || ＝「または」
+        out.textContent = "0〜100 で 入れてね";
+        out.style.color = "gray";
+      } else if (ten >= 80) {              // >= ＝ 以上
+        out.textContent = "A：すばらしい！";
+        out.style.color = "red";
+      } else if (ten >= 50) {
+        out.textContent = "B：よく できました";
+        out.style.color = "orange";
+      } else {                             // どれでも ない とき
+        out.textContent = "C：つぎ がんばろう";
+        out.style.color = "blue";
+      }
+    });
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. 80 点、79 点、50 点、49 点 は それぞれ 何と 出る？
+  Q2. >= 80 を > 80 に すると、80 点は どう なる？
+  Q3. 100 点 ちょうどの ときだけ「満点！」と 出したい。どこに 何を 足す？
+      ヒント：「等しい」は === （＝ を 3つ）
+  Q4. else if の 順番を 入れかえて、>= 50 を 先に すると どう なる？
+-->

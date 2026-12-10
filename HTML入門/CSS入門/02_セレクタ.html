@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS ② だれに？（セレクタ）</title>
+  <style>
+    /* タグの 名前：全部の p に */
+    p {
+      color: gray;
+    }
+
+    /* クラス（.）：class="aka" が ついた ものに */
+    .aka {
+      color: red;
+    }
+
+    /* ID（#）：id="title" の 1つ だけに */
+    #title {
+      color: white;
+      background-color: navy;
+    }
+
+    /* 中の もの：.box の 中に ある span だけに */
+    .box span {
+      background-color: yellow;
+    }
+
+    /* まとめて：h2 と h3 の 両方に */
+    h2, h3 {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">セレクタ ＝「だれに」</h1>
+
+  <p>ふつうの 段落。</p>
+  <p class="aka">クラス aka の 段落。</p>
+  <p class="aka">これも クラス aka。クラスは 何回 使っても よい。</p>
+
+  <h2>見出し 2</h2>
+  <h3>見出し 3</h3>
+
+  <div class="box">
+    <p>box の 中の <span>span</span> は 黄色。</p>
+  </div>
+  <p>box の 外の <span>span</span> は そのまま。</p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. p は 灰色、.aka は 赤。class="aka" の p は 何色に なる？ なぜ？
+  Q2. . （ピリオド）と # （シャープ）の ちがいは？
+  Q3. 「box の 外の span」が 黄色に ならないのは なぜ？
+  Q4. 「ふつうの 段落」も 赤く したい。HTML の どこを 変える？
+-->

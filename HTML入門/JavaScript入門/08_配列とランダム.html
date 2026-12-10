@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>JS ⑧ 配列と ランダム</title>
+  <style>
+    body { text-align: center; font-family: sans-serif; }
+    #kuji { font-size: 72px; font-weight: bold; margin: 30px; }
+    button { font-size: 22px; padding: 10px 30px; }
+    li { list-style: none; }
+  </style>
+</head>
+<body>
+  <h1>おみくじ（配列と ランダム）</h1>
+  <p id="kuji">？</p>
+  <button id="btn">ひく</button>
+  <h3>これまでの 結果</h3>
+  <ul id="rireki"></ul>
+
+  <script>
+    // 配列 ＝ 番号つきの 箱の ならび。番号は 0 から
+    const kekka = ["大吉", "中吉", "小吉", "吉", "凶"];
+
+    document.getElementById("btn").addEventListener("click", function () {
+      // Math.random() ＝ 0 以上 1 未満の でたらめな 数
+      // × 5 して 小数を 切り捨て（Math.floor）→ 0〜4
+      let n = Math.floor(Math.random() * kekka.length);
+      let k = kekka[n];
+
+      document.getElementById("kuji").textContent = k;
+
+      // 新しい <li> を 作って 追加
+      let li = document.createElement("li");
+      li.textContent = k + "（" + n + "番）";
+      document.getElementById("rireki").prepend(li);
+    });
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. kekka[0] は 何？ kekka[4] は？ kekka.length は？
+  Q2. 「大吉」が 出る 確率は？ 「大吉」を 出やすく するには 配列を どう する？
+  Q3. 配列に "末吉" を 足すと、ほかに 直す ところは ある？（kekka.length に 注目）
+  Q4. prepend を append に すると、履歴の 並び方は？
+-->

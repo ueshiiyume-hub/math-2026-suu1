@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>JS ④ 入力を 使う</title>
+  <style>
+    input, button { font-size: 18px; padding: 4px 8px; }
+    .kekka { font-size: 22px; color: navy; }
+  </style>
+</head>
+<body>
+  <h1>入力を 使う</h1>
+
+  <h3>名前を 入れて あいさつ</h3>
+  <input id="namae" placeholder="名前">
+  <button id="btn1">あいさつ</button>
+  <p id="out1" class="kekka"></p>
+
+  <h3>足し算（わざと まちがえて ある）</h3>
+  <input id="a" size="5"> ＋ <input id="b" size="5">
+  <button id="btn2">計算</button>
+  <p id="out2" class="kekka"></p>
+
+  <h3>足し算（正しい）</h3>
+  <input id="c" size="5"> ＋ <input id="d" size="5">
+  <button id="btn3">計算</button>
+  <p id="out3" class="kekka"></p>
+
+  <script>
+    document.getElementById("btn1").addEventListener("click", function () {
+      let n = document.getElementById("namae").value;     // 入力された 文字
+      document.getElementById("out1").textContent = "こんにちは、" + n + "さん！";
+    });
+
+    document.getElementById("btn2").addEventListener("click", function () {
+      let a = document.getElementById("a").value;
+      let b = document.getElementById("b").value;
+      document.getElementById("out2").textContent = "答え：" + (a + b);
+    });
+
+    document.getElementById("btn3").addEventListener("click", function () {
+      let c = Number(document.getElementById("c").value);  // 数に 変える
+      let d = Number(document.getElementById("d").value);
+      document.getElementById("out3").textContent = "答え：" + (c + d);
+    });
+  </script>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. まちがえて ある 方で 2 ＋ 3 を 計算すると 何と 出る？
+  Q2. 正しい 方と くらべて、ちがう ところは どこ？ Number( ) は 何を して いる？
+  Q3. 正しい 方に「あ」を 入れると 何と 出る？（NaN ＝ Not a Number）
+  Q4. かけ算の 欄を 自分で 足して みよう。
+-->

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS ⑥ 横に ならべる（flex）</title>
+  <style>
+    .item {
+      background-color: lightsteelblue;
+      border: 2px solid steelblue;
+      padding: 10px;
+      margin: 4px;
+    }
+    .waku {
+      border: 2px dashed #aaa;
+      margin-bottom: 24px;
+    }
+
+    .yoko   { display: flex; }
+    .naka   { display: flex; justify-content: center; }
+    .aida   { display: flex; justify-content: space-between; }
+    .tate   { display: flex; flex-direction: column; align-items: center; }
+    .nobiru { display: flex; }
+    .nobiru .item { flex: 1; }
+    .nobiru .item.ookii { flex: 2; }
+    .oritatami { display: flex; flex-wrap: wrap; width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>横に ならべる（flex）</h1>
+
+  <h3>ふつう（display: flex なし）</h3>
+  <div class="waku">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>display: flex</h3>
+  <div class="waku yoko">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>justify-content: center</h3>
+  <div class="waku naka">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>justify-content: space-between</h3>
+  <div class="waku aida">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>flex-direction: column</h3>
+  <div class="waku tate">
+    <div class="item">A</div><div class="item">B</div><div class="item">C</div>
+  </div>
+
+  <h3>flex: 1 と flex: 2</h3>
+  <div class="waku nobiru">
+    <div class="item">A</div><div class="item ookii">B</div><div class="item">C</div>
+  </div>
+
+  <h3>flex-wrap: wrap（はばが 足りないと 折り返す）</h3>
+  <div class="waku oritatami">
+    <div class="item">1</div><div class="item">2</div><div class="item">3</div>
+    <div class="item">4</div><div class="item">5</div><div class="item">6</div>
+    <div class="item">7</div><div class="item">8</div><div class="item">9</div>
+  </div>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. display: flex を 書くのは、ならべたい 箱（A・B・C）？ それとも 外の 箱？
+  Q2. space-between の ほかに space-around・flex-end も ある。どう ならぶ？
+  Q3. flex: 1 と flex: 2 で、B の はばは A の 何倍？
+  Q4. 09 の 完成見本の メニューは、どれを 使えば 作れる？
+-->

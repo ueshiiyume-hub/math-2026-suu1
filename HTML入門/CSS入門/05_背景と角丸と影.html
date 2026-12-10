@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS ⑤ 背景・角丸・影</title>
+  <style>
+    .card {
+      width: 260px;
+      padding: 20px;
+      margin: 20px;
+      background-color: white;
+    }
+    .maru  { border-radius: 16px; border: 2px solid #999; }
+    .en    { width: 120px; height: 120px; padding: 0; border-radius: 50%; background-color: hotpink; }
+    .kage  { box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.3); }
+    .grad  { background: linear-gradient(to right, skyblue, pink); }
+    .moji  { text-shadow: 2px 2px 0 orange; font-size: 28px; font-weight: bold; }
+    .gazou {
+      height: 120px;
+      background-image: url("../img/neko.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <h1>背景・角丸・影</h1>
+  <div class="card maru">角を 丸く（border-radius）</div>
+  <div class="card en"></div>
+  <div class="card maru kage">影を つける（box-shadow）</div>
+  <div class="card maru grad">グラデーション</div>
+  <div class="card moji">文字の 影</div>
+  <div class="card gazou"></div>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. border-radius: 50% で、正方形は どんな 形に なる？
+  Q2. box-shadow: 4px 4px 12px … の 3つの 数は 何？ 1つずつ 変えて みよう。
+  Q3. to right を to bottom に すると グラデーションは？
+  Q4. いちばん 下の 箱の 画像は、HTML に <img> が ない のに 出て いる。どこで 指定した？
+      url("../img/neko.svg") の ../ は 何？（「パスと フォルダ」を 思い出そう）
+-->
