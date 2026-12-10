@@ -85,15 +85,17 @@ const gdefs = GSL(GHD('三角比の 定義')
 const MP = {A:[30,200], B:[250,35], C:[250,200]};
 const gmini = (x, arrs, s) => TRI({P:MP, w:300, h:240, x, y:40, angs:[{v:'A'}], vx:false, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],
   extra:(P,cen)=>arrs.map((a,i)=>SEGARR(P[a[0]],P[a[1]],cen,22,'c'+(i+1),s,i===1)).join('')});
-const gmemo = GSL(GHD('覚え方（筆記体の 書き順）')
+const gmemo = GSL(GHD('参考：よく 聞く 覚え方') + `<div class="gref">紹介 だけ</div>`
   + gmini(30, [['A','B'],['B','C']], 1) + gmini(420, [['B','A'],['A','C']], 2) + gmini(810, [['A','C'],['C','B']], 3)
-  + NOTE(`<span class="fn" style="font-size:44px;font-family:cursive">s</span>　${SIN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 斜</span>')}`, 1, 'left:70px;top:300px;font-size:32px')
-  + NOTE(`<span class="fn" style="font-size:44px;font-family:cursive">c</span>　${COS()} ＝ ${FRC('<span style="color:#4a8fe0">② 横</span>','<span style="color:#e0904a">① 斜</span>')}`, 2, 'left:460px;top:300px;font-size:32px')
-  + NOTE(`<span class="fn" style="font-size:44px;font-family:cursive">t</span>　${TAN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 横</span>')}`, 3, 'left:850px;top:300px;font-size:32px'), [
-  `覚え方の 1つ。　頭文字を <b>筆記体</b> で 書く 順番に 辺を なぞる。　<b>先に なぞる 辺が 分母（①）</b>、あとが 分子（②）。`,
+  + NOTE(`<span class="fn" style="font-size:40px;font-family:cursive">s</span>　${SIN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 斜</span>')}`, 1, 'left:70px;top:290px;font-size:30px')
+  + NOTE(`<span class="fn" style="font-size:40px;font-family:cursive">c</span>　${COS()} ＝ ${FRC('<span style="color:#4a8fe0">② 横</span>','<span style="color:#e0904a">① 斜</span>')}`, 2, 'left:460px;top:290px;font-size:30px')
+  + NOTE(`<span class="fn" style="font-size:40px;font-family:cursive">t</span>　${TAN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 横</span>')}`, 3, 'left:850px;top:290px;font-size:30px')
+  + `<div class="gknote lh" data-s="4" style="left:110px;top:392px"><span class="gpref">そのまま 覚えよう　${SIN()} ＝ ${FRC('縦','斜')}　${COS()} ＝ ${FRC('横','斜')}　${TAN()} ＝ ${FRC('縦','横')}</span></div>`, [
+  `<b>参考</b>：筆記体の 書き順で 覚える 方法を よく 聞くので、<b>紹介 だけ</b> して おくね。　頭文字を 筆記体で 書く 順に 辺を なぞり、先に なぞる 辺が 分母（①）、あとが 分子（②）。`,
   `<b>s</b>：A から 斜を のぼって ①、縦を おりて ②。　${SIN()} ＝ 縦/斜。`,
   `<b>c</b>：上から 斜を おりて ①、横へ ②。　${COS()} ＝ 横/斜。`,
-  `<b>t</b>：横を 進んで ①、縦を のぼって ②。　${TAN()} ＝ 縦/横。`]);
+  `<b>t</b>：横を 進んで ①、縦を のぼって ②。　${TAN()} ＝ 縦/横。`,
+  `でも この プリントでは、<b>${SIN()} ＝ 縦/斜、${COS()} ＝ 横/斜、${TAN()} ＝ 縦/横</b> を そのまま 覚えよう。`]);
 
 /* 例⑴ */
 const gex1 = GSL(GHD('例⑴')
@@ -165,7 +167,7 @@ const gqb = GSL(ptag(PB1H)
 
 const DECK = {title:'①-1 三角比', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">三角比</span>', '直角三角形の 辺の 比', `${FN('sin')}・${FN('cos')}・${FN('tan')} を 覚えよう`, POL1, '辺の 比')},
-  {name:'なぜ 比？', html:gwhy}, {name:'辺の 呼び方', html:gnames}, {name:'定義', html:gdefs}, {name:'覚え方', html:gmemo},
+  {name:'なぜ 比？', html:gwhy}, {name:'辺の 呼び方', html:gnames}, {name:'定義', html:gdefs}, {name:'参考：覚え方', html:gmemo},
   {name:'例⑴', html:gex1}, {name:'例⑵', html:gex2},
   {name:PT, html:gph}, {name:'⑴', html:gq1}, {name:'⑵', html:gq2}, {name:'⑶', html:gq3}, {name:'⑷', html:gq4}, {name:'⑸', html:gq5}, {name:'⑹', html:gq6}, {name:'⑺', html:gq7},
   {name:PB1, html:gqb},

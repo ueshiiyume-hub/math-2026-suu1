@@ -84,3 +84,6 @@ body.dark .gtbl .gth,[data-theme="dark"] .gtbl .gth{background:#1f3a48}
 .portrait .gkcard .gpan.pr3{left:70px!important;top:440px!important}
 .portrait .gkcard .gpan.pr4{left:70px!important;top:580px!important}
 .portrait .gkcard .gtbl{left:40px!important;top:420px!important}
+.gkcard .gref{position:absolute;left:330px;top:20px;padding:2px 14px;border:2px solid var(--muted);border-radius:999px;font-size:20px;font-weight:700;color:var(--muted)}
+.gpref{display:inline-block;padding:10px 22px;border-radius:8px;background:#d9edf6;font-size:30px;font-weight:700}
+body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
