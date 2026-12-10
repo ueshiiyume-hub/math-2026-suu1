@@ -1,0 +1,46 @@
+/* path_renshu の 全ページで 使う 見た目。
+   各ページの <link rel="stylesheet" href="…"> で 読みこむ */
+body {
+  font-family: sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.8;
+  background-color: #f7fbff;
+  color: #333;
+}
+h1 {
+  background-color: #3a6ea5;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+pre.tree {
+  background-color: #1e2a33;
+  color: #e6edf3;
+  padding: 12px 16px;
+  border-radius: 8px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+.now {
+  background-color: #e4572e;
+  color: white;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+code {
+  background-color: #e8eef5;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+table {
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #bbb;
+  padding: 6px 10px;
+}
+th {
+  background-color: #dbe7f3;
+}

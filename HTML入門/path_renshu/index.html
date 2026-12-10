@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パスの 練習 ― トップ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>パスの 練習 ― トップ</h1>
+
+<pre class="tree">path_renshu/
+├── <span class="now">index.html</span>   ← いま ここ
+├── css/
+│   └── style.css
+├── img/
+│   └── hoshi.svg
+└── pages/
+    ├── about.html
+    └── hobby/
+        └── game.html</pre>
+
+  <p><img src="img/hoshi.svg" alt="星" width="60"></p>
+
+  <table>
+    <tr><th>リンク</th><th>ソースに 書いた パス</th></tr>
+    <tr><td><a href="pages/about.html">about.html へ</a></td><td><code>pages/about.html</code></td></tr>
+    <tr><td><a href="pages/hobby/game.html">game.html へ</a></td><td><code>pages/hobby/game.html</code></td></tr>
+    <tr><td><a href="../10_パスとフォルダ.html">説明の ページへ もどる</a></td><td><code>../10_パスとフォルダ.html</code></td></tr>
+  </table>
+
+  <p>見た目（CSS）は <code>css/style.css</code> から 読みこんで います。</p>
+</body>
+</html>
+
+<!--
+  予想してみよう
+  Q1. <link rel="stylesheet" href="css/style.css"> を 消すと 見た目は どう なる？
+  Q2. 星の 画像の src を hoshi.svg だけに すると 表示される？ なぜ？
+-->
