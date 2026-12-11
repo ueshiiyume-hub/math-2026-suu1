@@ -28,7 +28,7 @@ python _作成用/menus.py .                         # 目次ページを作る�
 cd _作成用 && python kaitou.py 1-6 ../../2026_mathc_private/数学Ⅰ/2学期期末考査まで.pdf ../期末考査/kaitou "２学期期末考査まで No.1〜6 解答" 1.6_2026-10-30   # 解答ページ（答えは kaitou_no1-6.py に 書く。版を 上げたら menus.py の ?v= も 合わせる）
 cd _作成用 && python kaitou.py 7-9 ../../2026_mathc_private/数学Ⅰ/2学期期末考査まで.pdf ../期末考査/kaitou "２学期期末考査まで No.7〜9 解答" 1.1_2026-11-01 ../../2026_mathc_private/数学Ⅰ/数学Ⅰ_2学期期末考査まで_No7-9_解答.pdf   # No.7〜9（答えは kaitou_no7-9.py）。次の まとまりは kaitou_no◯-◯.py を 足して menus.py に カード
 cd _作成用 && python kaitou.py 10-16 ../../2026_mathc_private/数学Ⅰ/2学期期末考査まで.pdf ../期末考査/kaitou "２学期期末考査まで No.10〜16 解答" 1.1_2026-11-19 ../../2026_mathc_private/数学Ⅰ/数学Ⅰ_2学期期末考査まで_No10-16_解答.pdf   # No.10〜16（③ 2次不等式、答えは kaitou_no10-16.py。印刷された グラフ（画像）を GEO() で 読んで 塗り・白丸／黒丸を 重ねる）
-cd _作成用 && python kaitou.py gk1 ../../2026_mathc_private/数学Ⅰ/学年末考査まで/学年末考査まで①_三角比.pdf ../学年末考査/kaitou "学年末考査まで No.1〜4 解答" 1.0_2026-12-10 ../../2026_mathc_private/数学Ⅰ/学年末考査まで/学年末考査まで_No1-4_解答.pdf   # 学年末 ①（答えは kaitou_nogk1.py。②〜⑥ は kaitou_nogk2.py … を 足して menus.py の 学年末の 解答目次に カード。sin・cos・tan は Rm('sin ') で 立体）
+cd _作成用 && python kaitou.py gk1 ../../2026_mathc_private/数学Ⅰ/学年末考査まで/学年末考査まで①_三角比.pdf ../学年末考査/kaitou "学年末考査まで No.1〜4 解答" 1.1_2026-12-11 ../../2026_mathc_private/数学Ⅰ/学年末考査まで/学年末考査まで_No1-4_解答.pdf   # 学年末 ①（答えは kaitou_nogk1.py。②〜⑥ は kaitou_nogk2.py … を 足して menus.py の 学年末の 解答目次に カード。sin・cos・tan は Rm('sin ') で 立体）
 python _作成用/narrate.py 1-1_因数分解の復習          # 音声つきスライド（試作）。原稿 _作成用/narration/<デッキ>.txt を 直したら これだけ（直した スライドだけ 音声を 作り直す）
 ```
 
