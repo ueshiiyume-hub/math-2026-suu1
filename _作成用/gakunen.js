@@ -55,7 +55,9 @@ function TRI(o){
    DEF(上, 下, 番1, 番2, 上の色, 下の色) … 定義の 色の 枠（上・下） */
 const BOX = (t, s, cls='') => `<span class="gbx ${cls}">${s!=null?`<span class="lh" data-s="${s}">${t}</span>`:t}</span>`;
 const DEF = (a, b, s1, s2, c1, c2) => `<span class="gdf"><span class="gdb gc-${c1}">${s1!=null?`<span class="lh" data-s="${s1}">${a}</span>`:a}</span><span class="gdl"></span><span class="gdb gc-${c2}">${s2!=null?`<span class="lh" data-s="${s2}">${b}</span>`:b}</span></span>`;
-const ROWS = (rows, o={}) => `<div class="gpan ${o.pc||'pr1'}" style="left:${o.x||620}px;top:${o.y||40}px;gap:${o.gap||26}px${o.fs?';font-size:'+o.fs+'px':''}">${rows.map(r=>`<div class="grw${r[2]?' '+r[2]:''}"${r[3]!=null?` data-s="${r[3]}"`:''}><span class="gl">${r[0]}</span><span class="geq">＝</span><span class="gr">${r[1]}</span></div>`).join('')}</div>`;
+/* o.bg：プリントの 書きこむ 枠（色の 四角）を はじめから 出し、中の 式だけ その 番で 出す。r[4]＝枠の 幅（px） */
+const ROWS = (rows, o={}) => o.bg ? `<div class="gpan gbg ${o.pc||'pr1'}" style="left:${o.x||620}px;top:${o.y||40}px;gap:${o.gap||26}px${o.fs?';font-size:'+o.fs+'px':''}">${rows.map(r=>{ const a=r[3]!=null?` class="lh" data-s="${r[3]}"`:''; return `<div class="grw${r[2]?' '+r[2]:''}" style="${r[4]?'width:'+r[4]+'px':''}"><span class="gl"><span${a}>${r[0]}</span></span><span class="geq">＝</span><span class="gr"><span${a}>${r[1]}</span></span></div>`; }).join('')}</div>`
+  : `<div class="gpan ${o.pc||'pr1'}" style="left:${o.x||620}px;top:${o.y||40}px;gap:${o.gap||26}px${o.fs?';font-size:'+o.fs+'px':''}">${rows.map(r=>`<div class="grw${r[2]?' '+r[2]:''}"${r[3]!=null?` data-s="${r[3]}"`:''}><span class="gl">${r[0]}</span><span class="geq">＝</span><span class="gr">${r[1]}</span></div>`).join('')}</div>`;
 /* 小さな 見出し（カードの 左上）と メモ */
 const GHD = (t, s) => `<div class="gh"${s!=null?` data-s="${s}"`:''}>${t}</div>`;
 const NOTE = (t, s, css='') => `<div class="gknote lh" data-s="${s}" style="${css}">${t}</div>`;

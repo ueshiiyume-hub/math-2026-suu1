@@ -103,3 +103,7 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .grat .gri{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
 .grat .gri small{font-size:28px;margin-top:10px}
 .grat .grc{line-height:1.1}
+/* プリントの 書きこむ 枠の 色（①-2 例、12/12 先生の 指示） */
+.gpan.gbg .grw{background:#dce6f2;padding:6px 22px;box-sizing:border-box}
+.gpan.gbg .grw.gans,.gpan.gbg .grw.gbl{background:#dbeef4}
+body.dark .gpan.gbg .grw,[data-theme="dark"] .gpan.gbg .grw{background:#2a3a4e}

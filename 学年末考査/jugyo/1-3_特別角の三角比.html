@@ -1443,6 +1443,10 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .grat .gri{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
 .grat .gri small{font-size:28px;margin-top:10px}
 .grat .grc{line-height:1.1}
+/* プリントの 書きこむ 枠の 色（①-2 例、12/12 先生の 指示） */
+.gpan.gbg .grw{background:#dce6f2;padding:6px 22px;box-sizing:border-box}
+.gpan.gbg .grw.gans,.gpan.gbg .grw.gbl{background:#dbeef4}
+body.dark .gpan.gbg .grw,[data-theme="dark"] .gpan.gbg .grw{background:#2a3a4e}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2345,7 +2349,9 @@ function TRI(o){
    DEF(上, 下, 番1, 番2, 上の色, 下の色) … 定義の 色の 枠（上・下） */
 const BOX = (t, s, cls='') => `<span class="gbx ${cls}">${s!=null?`<span class="lh" data-s="${s}">${t}</span>`:t}</span>`;
 const DEF = (a, b, s1, s2, c1, c2) => `<span class="gdf"><span class="gdb gc-${c1}">${s1!=null?`<span class="lh" data-s="${s1}">${a}</span>`:a}</span><span class="gdl"></span><span class="gdb gc-${c2}">${s2!=null?`<span class="lh" data-s="${s2}">${b}</span>`:b}</span></span>`;
-const ROWS = (rows, o={}) => `<div class="gpan ${o.pc||'pr1'}" style="left:${o.x||620}px;top:${o.y||40}px;gap:${o.gap||26}px${o.fs?';font-size:'+o.fs+'px':''}">${rows.map(r=>`<div class="grw${r[2]?' '+r[2]:''}"${r[3]!=null?` data-s="${r[3]}"`:''}><span class="gl">${r[0]}</span><span class="geq">＝</span><span class="gr">${r[1]}</span></div>`).join('')}</div>`;
+/* o.bg：プリントの 書きこむ 枠（色の 四角）を はじめから 出し、中の 式だけ その 番で 出す。r[4]＝枠の 幅（px） */
+const ROWS = (rows, o={}) => o.bg ? `<div class="gpan gbg ${o.pc||'pr1'}" style="left:${o.x||620}px;top:${o.y||40}px;gap:${o.gap||26}px${o.fs?';font-size:'+o.fs+'px':''}">${rows.map(r=>{ const a=r[3]!=null?` class="lh" data-s="${r[3]}"`:''; return `<div class="grw${r[2]?' '+r[2]:''}" style="${r[4]?'width:'+r[4]+'px':''}"><span class="gl"><span${a}>${r[0]}</span></span><span class="geq">＝</span><span class="gr"><span${a}>${r[1]}</span></span></div>`; }).join('')}</div>`
+  : `<div class="gpan ${o.pc||'pr1'}" style="left:${o.x||620}px;top:${o.y||40}px;gap:${o.gap||26}px${o.fs?';font-size:'+o.fs+'px':''}">${rows.map(r=>`<div class="grw${r[2]?' '+r[2]:''}"${r[3]!=null?` data-s="${r[3]}"`:''}><span class="gl">${r[0]}</span><span class="geq">＝</span><span class="gr">${r[1]}</span></div>`).join('')}</div>`;
 /* 小さな 見出し（カードの 左上）と メモ */
 const GHD = (t, s) => `<div class="gh"${s!=null?` data-s="${s}"`:''}>${t}</div>`;
 const NOTE = (t, s, css='') => `<div class="gknote lh" data-s="${s}" style="${css}">${t}</div>`;
@@ -2378,7 +2384,7 @@ function SVL(x, y, t, cls=''){
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.5_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.3_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.3_2026-12-12"}], ME = "1-3_特別角の三角比";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.5_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.4_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.3_2026-12-12"}], ME = "1-3_特別角の三角比";
 const VER = '<i class="nv">ver</i> 1.3　2026-12-12';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};
