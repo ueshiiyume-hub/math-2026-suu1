@@ -107,3 +107,6 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .gpan.gbg .grw{background:#dce6f2;padding:6px 22px;box-sizing:border-box}
 .gpan.gbg .grw.gans,.gpan.gbg .grw.gbl{background:#dbeef4}
 body.dark .gpan.gbg .grw,[data-theme="dark"] .gpan.gbg .grw{background:#2a3a4e}
+/* 左辺と 右辺を 入れかえる（①-2 例⑵、12/12）：9 は オレンジ、x² は 青 */
+.gsw9,.gswx{transition:color .4s}
+.gsw9.on{color:#e07b00;font-weight:700}.gswx.on{color:#2a8bd0;font-weight:700}

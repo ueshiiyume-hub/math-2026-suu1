@@ -212,7 +212,9 @@ const gpe1 = GSL(GHD('例⑴')
 /* 例⑵：縦が x */
 const gpe2 = GSL(GHD('例⑵')
   + TRI({P:STD, x:40, y:70, sides:[['A','B','5','sha'],['B','C','x','tat',28,'q'],['C','A','4','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:0,tat:0,yok:0}, hl:[['sha',1,3],['tat',2,8],['yok',2,3]]})
-  + ROWS([[`5${P2}`, `x${P2} ＋ 4${P2}`, '', 2, 440], ['25', `x${P2} ＋ 16`, '', 3, 440], ['25 − 16', `x${P2}`, '', 4, 440], ['9', `x${P2}`, '', 5, 330], [`x${P2}`, '9', '', 6, 330], ['x', '3', 'gans', 7, 330]], {x:600, y:6, gap:8, fs:36, bg:1})
+  + ROWS([[`5${P2}`, `x${P2} ＋ 4${P2}`, '', 2, 440], ['25', `x${P2} ＋ 16`, '', 3, 440], ['25 − 16', `x${P2}`, '', 4, 440], [`<span class="gsw9" data-o="6">9</span>`, `<span class="gswx" data-o="6">x${P2}</span>`, '', 5, 330], [`<span class="gswx on">x${P2}</span>`, '<span class="gsw9 on">9</span>', '', 6, 330], ['x', '3', 'gans', 7, 330]], {x:600, y:6, gap:8, fs:36, bg:1})
+  + `<svg class="lh gswap" data-s="6" width="160" height="60" viewBox="0 0 160 60" style="position:absolute;left:684px;top:286px;overflow:visible"><defs><marker id="gswa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e07b00"/></marker><marker id="gswb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2a8bd0"/></marker></defs><path d="M42 2 C62 24, 96 22, 116 34" fill="none" stroke="#e07b00" stroke-width="4" stroke-linecap="round" marker-end="url(#gswa)"/><path d="M118 2 C98 24, 64 22, 44 34" fill="none" stroke="#2a8bd0" stroke-width="4" stroke-linecap="round" marker-end="url(#gswb)"/></svg>`
+  + NOTE(`左辺と 右辺を<br><b>入れかえる</b>`, 6, 'left:950px;top:300px;font-size:24px;line-height:1.4;color:var(--accent)')
   + NOTE(`x ＞ 0 より`, 7, 'left:960px;top:425px;font-size:26px;color:var(--muted)'), [
   `例⑵　こんどは x が <b>縦</b>。　斜は 5、横は 4。`,
   `斜は 5。　三平方の定理 <b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b> に 入れる。`,
@@ -220,7 +222,7 @@ const gpe2 = GSL(GHD('例⑵')
   `2乗を 計算して ${M(`25 ＝ x${P2} ＋ 16`)}。`,
   `16 を 左へ 移項して ${M(`25 − 16 ＝ x${P2}`)}。`,
   `計算して ${M(`9 ＝ x${P2}`)}。`,
-  `左右を 入れかえて ${M(`x${P2} ＝ 9`)}。　2乗して 9 に なる 数は 3 と −3。`,
+  `<b>左辺と 右辺を 入れかえる</b>。　<span style="color:#e07b00">9</span> は 右へ、<span style="color:#2a8bd0">x${P2}</span> は 左へ。　${M(`x${P2} ＝ 9`)}。　2乗して 9 に なる 数は 3 と −3。`,
   `x は 長さ なので 正（x ＞ 0）。　<b>x ＝ 3</b>。　<b>完成！</b>`]);
 
 /* プリント問題①-2A */
