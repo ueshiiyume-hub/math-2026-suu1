@@ -98,3 +98,8 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .rt .ov{height:1.1em;line-height:1.1em}
 .rts{width:.62em}
 .rts path{stroke-width:calc(var(--rw) * 1.1)}
+/* 特別角の 比が 1つずつ 出る（①-3、12/12） */
+.grat{display:flex;align-items:baseline;gap:18px;font-size:72px;font-weight:700;color:var(--ink)}
+.grat .gri{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.grat .gri small{font-size:28px;margin-top:10px}
+.grat .grc{line-height:1.1}

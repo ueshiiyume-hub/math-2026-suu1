@@ -1438,6 +1438,11 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .rt .ov{height:1.1em;line-height:1.1em}
 .rts{width:.62em}
 .rts path{stroke-width:calc(var(--rw) * 1.1)}
+/* 特別角の 比が 1つずつ 出る（①-3、12/12） */
+.grat{display:flex;align-items:baseline;gap:18px;font-size:72px;font-weight:700;color:var(--ink)}
+.grat .gri{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}
+.grat .gri small{font-size:28px;margin-top:10px}
+.grat .grc{line-height:1.1}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2373,8 +2378,8 @@ function SVL(x, y, t, cls=''){
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.5_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.3_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.2_2026-12-12"}], ME = "1-3_特別角の三角比";
-const VER = '<i class="nv">ver</i> 1.2　2026-12-12';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.5_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.3_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.3_2026-12-12"}], ME = "1-3_特別角の三角比";
+const VER = '<i class="nv">ver</i> 1.3　2026-12-12';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};
 const POL1 = fpol(`${SIN()} ＝ ？`, FRC('縦','斜'), '辺の 比');
@@ -2408,8 +2413,48 @@ function QS(o){
 
 const KK = GK + '　①-3・①-4';
 const POL3 = fpol('30°・45°・60°', `1 ： 2 ： ${SQ('3')}`, '比を 覚える');
-/* ①-3 正三角形を 半分に 折る → 30°・60° の 三角形 */
-const geq = GSL(GHD('正三角形を 半分に')
+/* ①-3 特別角の 直角三角形：辺の 長さが 1つずつ 出る（12/12 先生の 指示。導き方（正三角形・正方形）は 最後に 参考） */
+const RC = {sha:'#c0504d', tat:'#86a83c', yok:'#00a05a'};
+function SPT(P, angA, angB, labs){
+  const ks=['A','B','C'], sd={sha:['A','B'], tat:['B','C'], yok:['C','A']};
+  const ex = () => Object.entries(labs).map(([r,[t,st]])=>{ const [a,b]=sd[r].map(k=>P[k]), c=P[ks.find(k=>!sd[r].includes(k))];
+    const m=[(a[0]+b[0])/2,(a[1]+b[1])/2], tv=_U(_V(a,b)); let n=[-tv[1],tv[0]]; if(n[0]*(c[0]-m[0])+n[1]*(c[1]-m[1])>0) n=[-n[0],-n[1]];
+    return `<g class="sv" data-s="${st}">${SVL(m[0]+n[0]*34, m[1]+n[1]*34, t, 'q')}</g>`; }).join('');
+  const on = {}; Object.entries(labs).forEach(([r,[t,st]])=>on[r]=st);
+  return TRI({P, w:520, h:420, x:60, y:40, vx:false, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],
+    angs:[{v:'A', lab:angA, ld:64, r:40},{v:'B', lab:angB, ld:60, r:32}], tags:{sha:0,tat:0,yok:0}, td:84, on, extra:ex});
+}
+/* 右の 比：[ [数, 役割, 番], … ] → 1 ： 2 ： √3 が 1つずつ（下に 小さく 縦・斜・横） */
+const RAT = (items, s4) => `<div class="gknote" style="left:640px;top:130px"><div class="grat">` + items.map(([t,r,st],i)=>
+  `${i?`<span class="lh grc" data-s="${st}">：</span>`:''}<span class="lh gri" data-s="${st}"><b style="color:${RC[r]}">${t}</b><small style="color:${RC[r]}">${ROLE[r]}</small></span>`).join('') + `</div></div>`
+  + NOTE(`この 形を <b>覚える</b>！`, s4, 'left:700px;top:340px;font-size:34px');
+const g30 = GSL(GHD('30° の 直角三角形')
+  + SPT({A:[40,300], B:[386,100], C:[386,300]}, '30°', '60°', {tat:['1',1], sha:['2',2], yok:['√3',3]})
+  + RAT([['1','tat',1],['2','sha',2],[SQ('3'),'yok',3]], 4), [
+  `①-3　特別な 角の 直角三角形。　まず <b>30°</b>。　30° と 直角が 下に ある 形で 見る。`,
+  `30° の 向かいの <b>縦</b> が <b>1</b>。`,
+  `いちばん 長い <b>斜</b> が <b>2</b>。`,
+  `のこりの <b>横</b> が <b>${SQ('3')}</b>。`,
+  `30° の 直角三角形は <b>1 ： 2 ： ${SQ('3')}</b>。　この 形を そのまま 覚えよう！`]);
+const g45 = GSL(GHD('45° の 直角三角形')
+  + SPT({A:[80,300], B:[330,50], C:[330,300]}, '45°', '45°', {tat:['1',1], yok:['1',2], sha:['√2',3]})
+  + RAT([['1','tat',1],['1','yok',2],[SQ('2'),'sha',3]], 4), [
+  `つぎは <b>45°</b>。　もう 1つの 角も 45° なので、縦と 横が 同じ 長さ。`,
+  `<b>縦</b> が <b>1</b>。`,
+  `<b>横</b> も <b>1</b>。`,
+  `いちばん 長い <b>斜</b> が <b>${SQ('2')}</b>。`,
+  `45° の 直角三角形は <b>1 ： 1 ： ${SQ('2')}</b>。　これも 覚えよう！`]);
+const g60 = GSL(GHD('60° の 直角三角形')
+  + SPT({A:[150,320], B:[320,26], C:[320,320]}, '60°', '30°', {yok:['1',1], sha:['2',2], tat:['√3',3]})
+  + RAT([['1','yok',1],['2','sha',2],[SQ('3'),'tat',3]], 4), [
+  `さいごは <b>60°</b>。　60° と 直角が 下に ある 形。　30° の 三角形を 立てた 形 だよ。`,
+  `<b>横</b> が <b>1</b>。`,
+  `いちばん 長い <b>斜</b> が <b>2</b>。`,
+  `<b>縦</b> が <b>${SQ('3')}</b>。`,
+  `60° の 直角三角形も <b>1 ： 2 ： ${SQ('3')}</b>。　30° と 同じ 三角形。　縦と 横が 入れかわる だけ！`]);
+
+/* 参考：正三角形を 半分に 折る → 30°・60° の 三角形 */
+const geq = GSL(GHD('参考：正三角形を 半分に')
   + `<svg class="gtri" width="560" height="460" style="left:40px;top:10px">
       <g class="sv" data-s="1"><polygon class="gedge" points="80,400 360,400 220,157.5"/>${SVL(130,270,'2')}${SVL(310,270,'2')}<text class="galab deg" x="128" y="380">60°</text></g>
       <g class="gwv" data-wa="1" data-wb="3">${SVL(220,432,'2')}<text class="galab deg" x="312" y="380">60°</text><text class="galab deg" x="220" y="205">60°</text></g>
@@ -2417,26 +2462,26 @@ const geq = GSL(GHD('正三角形を 半分に')
   + TRI({P:{A:[360,400], B:[220,157.5], C:[220,400]}, w:560, h:460, x:40, y:10, s:3, cls:'ghalf', vx:false, sides:[['A','B','',''],['B','C','√3','tat',30,'q gsv4'],['C','A','1','yok']], angs:[{v:'A', lab:'60°', ld:56},{v:'B', lab:'30°', ld:62, r:40}], on:{yok:3}})
   + NOTE(`${M(`2${P2} − 1${P2} ＝ 3`)} → ${SQ('3')}`, 4, 'left:620px;top:120px;font-size:30px;color:var(--muted)')
   + NOTE(`<span class="gratio">1 ： 2 ： ${SQ('3')}</span>`, 5, 'left:620px;top:240px'), [
-  `①-3　特別な 角（30°・45°・60°）の 直角三角形。　まず 30° と 60°。`,
+  `<b>参考</b>：なぜ 1 ： 2 ： ${SQ('3')} に なるの？　正三角形から 作って みよう。`,
   `1辺が 2 の <b>正三角形</b>。　角は 全部 60°。`,
   `てっぺんから まっすぐ 下に 折る（半分に する）。`,
   `右半分を 見る。　底辺は 半分の <b>1</b>、角は <b>30°・60°・90°</b>。`,
   `高さは 三平方の定理で ${M(`2${P2} − 1${P2} ＝ 3`)} → <b>${SQ('3')}</b>。`,
-  `30°・60° の 直角三角形の 辺は <b>1 ： 2 ： ${SQ('3')}</b>。　絶対に 覚える！`]);
+  `だから 30°・60° の 直角三角形の 辺は <b>1 ： 2 ： ${SQ('3')}</b>。`]);
 /* 正方形を 対角線で 切る → 45° の 三角形 */
-const gsqr = GSL(GHD('正方形を 対角線で')
+const gsqr = GSL(GHD('参考：正方形を 対角線で')
   + `<svg class="gtri" width="560" height="460" style="left:40px;top:10px">
       <g class="sv" data-s="1"><polygon class="gedge" points="110,140 340,140 340,370 110,370"/>${SVL(225,112,'1')}${SVL(80,255,'1')}${SVL(368,255,'1')}${SVL(225,400,'1')}</g>
       <g class="sv" data-s="2"><line x1="110" y1="370" x2="340" y2="140" stroke="var(--accent)" stroke-width="3" stroke-dasharray="8 6"/></g></svg>`
   + TRI({P:{A:[110,370], B:[340,140], C:[340,370]}, w:560, h:460, x:40, y:10, s:3, vx:false, sides:[['A','B','√2','sha',28,'q'],['B','C','',''],['C','A','','']], angs:[{v:'A', lab:'45°', ld:58},{v:'B', lab:'45°', ld:58}], on:{tat:3,yok:3}})
   + NOTE(`${M(`1${P2} ＋ 1${P2} ＝ 2`)} → ${SQ('2')}`, 4, 'left:620px;top:120px;font-size:30px;color:var(--muted)')
   + NOTE(`<span class="gratio">1 ： 1 ： ${SQ('2')}</span>`, 5, 'left:620px;top:240px'), [
-  `つぎは 45°。　1辺が 1 の <b>正方形</b> から 作る。`,
+  `<b>参考</b>：45° の 三角形は、1辺が 1 の <b>正方形</b> から 作れる。`,
   `正方形の 4つの 辺は 全部 1。`,
   `対角線で 切る。`,
   `下の 三角形は 角が <b>45°・45°・90°</b>。　縦も 横も 1。`,
   `斜めの 辺は 三平方の定理で ${M(`1${P2} ＋ 1${P2} ＝ 2`)} → <b>${SQ('2')}</b>。`,
-  `45° の 直角三角形の 辺は <b>1 ： 1 ： ${SQ('2')}</b>。　これも 覚える！`]);
+  `だから 45° の 直角三角形の 辺は <b>1 ： 1 ： ${SQ('2')}</b>。`]);
 
 /* ①-4 特別角の 三角比の 表 */
 const S30 = {A:[20,130], B:[200,26], C:[200,130]}, S45 = {A:[20,130], B:[130,20], C:[130,130]}, S60 = {A:[20,140], B:[80,36], C:[80,140]};
@@ -2477,8 +2522,9 @@ const g4b = GSL(ptag(P4BH)
 
 const DECK = {title:'①-3・①-4 特別角の三角比', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">特別角</span>の三角比', '30°・45°・60° の 直角三角形', '辺の 比 と 三角比の 表', POL3, '比を 覚える')},
-  {name:'30°・60°', html:geq}, {name:'45°', html:gsqr}, {name:'三角比の 表', html:gtb},
+  {name:'30°', html:g30}, {name:'45°', html:g45}, {name:'60°', html:g60}, {name:'三角比の 表', html:gtb},
   {name:P4A, html:g4a}, {name:P4B, html:g4b},
+  {name:'参考：正三角形', html:geq}, {name:'参考：正方形', html:gsqr},
   {name:'終', html:endF(KK + '　特別角の三角比', POL3)}
 ]};
 
