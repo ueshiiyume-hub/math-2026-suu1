@@ -1432,6 +1432,7 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .gstamp b{display:block;margin-top:4px;font-size:38px;font-weight:900;line-height:1.2}
 .gstamp.show{transform:rotate(3deg)}
 .portrait .gkcard .gmust,.portrait .gkcard .gstamp{display:none}
+.gpyp{display:inline-block}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2367,8 +2368,8 @@ function SVL(x, y, t, cls=''){
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.4_2026-12-10"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.1_2026-12-10"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.1_2026-12-10"}], ME = "1-2_三平方の定理";
-const VER = '<i class="nv">ver</i> 1.1　2026-12-10';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.4_2026-12-10"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.2_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.1_2026-12-10"}], ME = "1-2_三平方の定理";
+const VER = '<i class="nv">ver</i> 1.2　2026-12-12';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};
 const POL1 = fpol(`${SIN()} ＝ ？`, FRC('縦','斜'), '辺の 比');
@@ -2402,29 +2403,17 @@ function QS(o){
 
 const KK = GK + '　①-2';
 const POL2 = fpol(`3${P2} ＋ 4${P2}`, `5${P2}`, '三平方の定理');
-/* 辺の 上の 正方形（方眼つき）：p0・p1 は 辺の 両端、r は 三角形の のこりの 頂点（その 反対側に のせる） */
-function SQG(p0, p1, r, cnt, cls, s, num, sub){
-  const t=_V(p0,p1); let n=[-t[1],t[0]]; const m=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2];
-  if(n[0]*(r[0]-m[0])+n[1]*(r[1]-m[1])>0) n=[-n[0],-n[1]];
-  const q1=[p1[0]+n[0],p1[1]+n[1]], q0=[p0[0]+n[0],p0[1]+n[1]];
-  let g=`<g class="sv" data-s="${s}"><polygon class="gsq ${cls}" points="${[p0,p1,q1,q0].map(_p).join(' ')}"/>`;
-  for(let k=1;k<cnt;k++){ const a=[p0[0]+t[0]*k/cnt,p0[1]+t[1]*k/cnt], b=[p0[0]+n[0]*k/cnt,p0[1]+n[1]*k/cnt];
-    g+=`<line class="ggd" x1="${a[0]}" y1="${a[1]}" x2="${a[0]+n[0]}" y2="${a[1]+n[1]}"/><line class="ggd" x1="${b[0]}" y1="${b[1]}" x2="${b[0]+t[0]}" y2="${b[1]+t[1]}"/>`; }
-  const c=[(p0[0]+q1[0])/2,(p0[1]+q1[1])/2];
-  return g + `<text class="gsqn" x="${c[0]}" y="${c[1]-10}">${num}</text><text class="gsqs" x="${c[0]}" y="${c[1]+22}">${sub}</text></g>`;
-}
-const SQP = {A:[170,300], B:[330,180], C:[330,300]};
+/* 三平方の定理：色の ついた 斜・縦・横 の 直角三角形 と、公式が 1つずつ 出る（12/12 先生の 指示：面積の 図は 使わない） */
+const PYP = (t, c, s) => `<span class="lh gpyp" data-s="${s}" style="color:${c}">${t}</span>`;
 const gpy = GSL(GHD('三平方の定理')
-  + TRI({P:SQP, w:520, h:470, x:40, y:10, vx:false, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],
-         extra:(P)=>SQG(P.B,P.C,P.A,3,'gq-tat',1,'9','3 × 3')+SQG(P.C,P.A,P.B,4,'gq-yok',2,'16','4 × 4')+SQG(P.A,P.B,P.C,5,'gq-sha',3,'25','5 × 5')})
-  + NOTE(`<span style="color:#86a83c">9</span> ＋ <span style="color:#00a05a">16</span> ＝ <span style="color:#c0504d">25</span>`, 4, 'left:640px;top:90px;font-size:44px')
-  + `<div class="gknote lh" data-s="5" style="left:620px;top:220px"><span class="gpyb">斜${P2} ＝ 縦${P2} ＋ 横${P2}</span></div>`, [
-  `直角三角形の 3つの 辺には、きれいな 関係が ある。　3・4・5 の 三角形で 見て みよう。`,
-  `縦（3）の 上に 正方形。　ます目は 3 × 3 ＝ <b>9</b>。`,
-  `横（4）の 上の 正方形は 4 × 4 ＝ <b>16</b>。`,
-  `斜（5）の 上の 正方形は 5 × 5 ＝ <b>25</b>。`,
-  `9 ＋ 16 ＝ 25。　小さい 2つの 正方形を あわせると、いちばん 大きい 正方形に なる！`,
-  `これが <b>三平方の定理</b>。　<b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b>。　プリントの 枠に 書きこもう。`]);
+  + TRI({P:STD, x:40, y:70, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']], angs:[{v:'A', lab:'A'}], tags:{sha:1,tat:2,yok:3}, on:{sha:1,tat:2,yok:3}})
+  + `<div class="gknote" style="left:600px;top:150px"><span class="gpyb">${PYP(`斜${P2}`,'#c0504d',1)} ${PYP('＝','inherit',2)} ${PYP(`縦${P2}`,'#86a83c',2)} ${PYP('＋','inherit',3)} ${PYP(`横${P2}`,'#00a05a',3)}</span></div>`
+  + NOTE(`直角三角形 なら いつでも 成り立つ`, 4, 'left:640px;top:330px;font-size:30px'), [
+  `直角三角形の 3つの 辺には、きれいな 関係が ある。`,
+  `まず <b>斜</b>（直角の 向かい、いちばん 長い 辺）。　その 2乗 <b>斜${P2}</b>。`,
+  `<b>斜${P2}</b> は <b>縦${P2}</b>（縦の 2乗）と…`,
+  `<b>横${P2}</b>（横の 2乗）を たした もの に 等しい。　<b>斜${P2} ＝ 縦${P2} ＋ 横${P2}</b>。`,
+  `これが <b>三平方の定理</b>。　直角三角形 なら いつでも 成り立つ。　プリントの 枠に 書きこもう。`]);
 
 /* 例⑴：斜が x */
 const T13 = {A:[50,300], B:[390,104], C:[390,300]};

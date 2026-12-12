@@ -92,3 +92,4 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .gstamp b{display:block;margin-top:4px;font-size:38px;font-weight:900;line-height:1.2}
 .gstamp.show{transform:rotate(3deg)}
 .portrait .gkcard .gmust,.portrait .gkcard .gstamp{display:none}
+.gpyp{display:inline-block}
