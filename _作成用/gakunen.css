@@ -93,3 +93,8 @@ body.dark .gpref,[data-theme="dark"] .gpref{background:#1f3a48}
 .gstamp.show{transform:rotate(3deg)}
 .portrait .gkcard .gmust,.portrait .gkcard .gstamp{display:none}
 .gpyp{display:inline-block}
+/* √ を 縦長に しない（12/12 先生の 指示）：行の 高さに 引きのばされない ように 行間を つめ、√ の 幅を 広く */
+.rt{vertical-align:-.1em}
+.rt .ov{height:1.1em;line-height:1.1em}
+.rts{width:.62em}
+.rts path{stroke-width:calc(var(--rw) * 1.1)}
