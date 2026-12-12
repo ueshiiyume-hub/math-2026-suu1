@@ -26,8 +26,8 @@ i.up{font-style:normal}
 .grw.show{opacity:1;transform:none}
 .grw .gl{min-width:3.1em;text-align:right}
 .grw .geq{color:var(--ink)}
-.gfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .08em}
-.gfr>span{padding:0 .18em}
+.gfr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;margin:0 .08em}
+.gfr>span{padding:0 .18em;display:block}
 .gfr>span:first-child{border-bottom:3px solid currentColor;padding-bottom:.04em}
 .gfr>span:last-child{padding-top:.04em}
 .gbx{display:inline-flex;align-items:center;justify-content:center;min-width:110px;min-height:84px;padding:4px 12px;border-radius:6px;background:#d9edf6;color:var(--accent)}
