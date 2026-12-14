@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スリザーリンク</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 数学C のサイトと同じ色（薄い緑・ゴシック体・まっすぐなカード） */
+:root{
+  --bg:#f6f9f7; --paper:#ffffff; --ink:#2d3833; --muted:#6b7a72;
+  --main:#8cc5a5; --deep:#3f7d5e; --pale:#eaf4ee; --line:#c6dfd0;
+  --dot:#2d3833; --edge:#2f6b4c; --cross:#b06a5b; --bad:#d13b3b; --hi:#f08a24; --hipale:rgba(240,138,36,.16);
+  --ans:rgba(63,125,94,.35); --ok:#2f8a57;
+  --shadow:0 1px 2px rgba(40,70,55,.05),0 4px 14px rgba(40,70,55,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1f2623; --paper:#29312d; --ink:#e6eee9; --muted:#a3b3aa;
+    --main:#7fb99a; --deep:#a8d8bd; --pale:#2f3d36; --line:#40524a;
+    --dot:#e6eee9; --edge:#9fdcbb; --cross:#e09a8b; --bad:#ff6b6b; --hi:#ffad5c; --hipale:rgba(255,173,92,.18);
+    --ans:rgba(168,216,189,.35); --ok:#7fd3a2;
+    --shadow:0 1px 2px rgba(0,0,0,.2),0 4px 14px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1f2623; --paper:#29312d; --ink:#e6eee9; --muted:#a3b3aa;
+  --main:#7fb99a; --deep:#a8d8bd; --pale:#2f3d36; --line:#40524a;
+  --dot:#e6eee9; --edge:#9fdcbb; --cross:#e09a8b; --bad:#ff6b6b; --hi:#ffad5c; --hipale:rgba(255,173,92,.18);
+  --ans:rgba(168,216,189,.35); --ok:#7fd3a2;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 4px 14px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:400;line-height:1.7}
+main{max-width:960px;margin:0 auto;padding:56px 16px 80px}
+.toplink{display:inline-block;margin-bottom:20px;font-size:14px;color:var(--deep);text-decoration:none;border-bottom:1px solid var(--line)}
+.kicker{display:inline-block;font-size:14px;font-weight:500;letter-spacing:.2em;color:var(--deep);border-bottom:2px solid var(--main);padding-bottom:6px}
+h1{font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:.06em;margin:16px 0 4px}
+.lead{color:var(--muted);font-size:15px;margin:0 0 24px}
+h2{font-size:24px;font-weight:700;margin:56px 0 6px;padding-left:12px;border-left:6px solid var(--main);scroll-margin-top:16px}
+h2 .num{color:var(--deep);margin-right:.4em}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:.4em 0}
+b.k{color:var(--deep)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.nav a{font-size:14px;color:var(--deep);text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:6px 12px}
+.nav a:hover{background:var(--pale)}
+.panel{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--main);box-shadow:var(--shadow);padding:18px 20px}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
+.rules ol{margin:0;padding-left:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:8px 0 8px 44px;font-size:17px;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border-bottom:0}
+.rules li::before{content:counter(r);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--paper);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rules li small{display:block;color:var(--muted);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:16px}
+.fig{background:var(--paper);border:1px solid var(--line);padding:12px;text-align:center}
+.fig .cap{font-size:14px;margin-top:4px}
+.fig .tag{display:inline-block;font-weight:700;font-size:14px;padding:0 8px;margin-bottom:4px}
+.tag.ok{color:var(--ok);border:1.5px solid var(--ok)}
+.tag.ng{color:var(--bad);border:1.5px solid var(--bad)}
+svg.bd{display:block;margin:0 auto;max-width:100%;height:auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+svg.bd .dt{fill:var(--dot)}
+svg.bd .cl{font-family:"Noto Sans JP",sans-serif;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+svg.bd .cl.bad{fill:var(--bad)}
+svg.bd .cl.done{fill:var(--muted)}
+svg.bd .ln{stroke:var(--edge);stroke-linecap:round}
+svg.bd .ln.new{stroke:var(--hi)}
+svg.bd .ln.bad{stroke:var(--bad)}
+svg.bd .ln.ans{stroke:var(--ans)}
+svg.bd .ln.ng{stroke:var(--bad)}
+svg.bd .cx{stroke:var(--cross);stroke-linecap:round}
+svg.bd .cx.new{stroke:var(--hi)}
+svg.bd .hc{fill:var(--hipale);stroke:var(--hi);stroke-width:2.5}
+svg.bd .hv{fill:none;stroke:var(--hi);stroke-width:3}
+svg.bd .bv{fill:var(--bad)}
+svg.bd.play{cursor:pointer}
+/* 操作 */
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.how div{background:var(--paper);border:1px solid var(--line);padding:12px 14px;font-size:15px}
+.how b{display:block;color:var(--deep);font-size:16px}
+/* 例題（1歩ずつ） */
+.ex{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.stepbox{min-height:170px}
+.stepno{font-size:13px;letter-spacing:.15em;color:var(--deep);font-weight:500}
+.steptxt{font-size:18px;margin:6px 0 14px}
+.steptxt .s{font-size:15px;color:var(--muted);display:block;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.b{font:inherit;font-size:15px;padding:8px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:40px}
+button.b:hover{background:var(--pale)}
+button.b.pr{background:var(--deep);border-color:var(--deep);color:var(--paper);font-weight:700}
+button.b.pr:hover{filter:brightness(1.08)}
+button.b:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;margin-top:12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--deep)}
+/* コツ */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tip{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column}
+.tip .lv{font-size:13px;color:var(--deep);letter-spacing:.1em;font-weight:500}
+.tip p{font-size:15px}
+.tip .pair{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0 4px}
+.tip .arr{color:var(--hi);font-size:22px;font-weight:700}
+/* 問題 */
+.lvhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.stars{color:var(--hi);letter-spacing:.1em;font-size:18px}
+.probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.probs.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.prob{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--main);box-shadow:var(--shadow);padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.prob.solved{border-left-color:var(--ok)}
+.prob .ttl{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.prob .ttl .mk{font-size:14px;color:var(--ok);font-weight:700}
+.prob .msg{min-height:1.7em;font-size:14px;color:var(--muted);text-align:center}
+.prob .msg.good{color:var(--ok);font-weight:700}
+.prob .msg.warn{color:var(--bad)}
+.prob .btns{justify-content:center}
+.prob button.b{font-size:14px;padding:6px 10px;min-height:38px}
+.note{font-size:14px;color:var(--muted)}
+.progress{font-size:14px;color:var(--muted)}
+.foot{margin-top:56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+#themebtn{position:fixed;z-index:26;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;box-shadow:var(--shadow)}
+@media (max-width:640px){
+  .rules,.ex{grid-template-columns:1fr}
+  .rules li{font-size:16px}
+  .steptxt{font-size:17px}
+  h2{font-size:21px}
+}
+@media print{
+  #themebtn,.nav,.btns,.prob .msg,.toplink,.dots,.noprint{display:none!important}
+  body{background:#fff;color:#000}
+  .prob,.panel,.tip,.fig{box-shadow:none;break-inside:avoid}
+  h2{break-after:avoid}
+}
+</style>
+<script>
+(function(){
+  var d=document.documentElement;
+  try{ var t=localStorage.getItem('theme'); if(t) d.dataset.theme=t; }catch(e){}
+  function isDark(){ return d.dataset.theme ? d.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+  window.toggleTheme=function(){ d.dataset.theme = isDark() ? 'light' : 'dark'; try{ localStorage.setItem('theme', d.dataset.theme); }catch(e){} paint(); };
+  function paint(){ var b=document.getElementById('themebtn'); if(b){ b.textContent = isDark() ? '☀' : '☾'; b.title = isDark() ? '明るくする' : '暗くする'; } }
+  document.addEventListener('DOMContentLoaded',function(){
+    var b=document.createElement('button'); b.id='themebtn';
+    b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); toggleTheme(); });
+    document.body.appendChild(b); paint();
+  });
+})();
+</script>
+</head>
+<body>
+<main>
+<a class="toplink" href="../index.html">← 数学C のトップへ</a><br>
+<span class="kicker">数学C　論理パズル</span>
+<h1>スリザーリンク</h1>
+<p class="lead">点をつないで 1本の輪を作るパズルです。ルールは 3つだけ。数字を手がかりに、理由をつけて線を決めていきましょう。</p>
+<nav class="nav">
+  <a href="#rule">1 ルール</a><a href="#how">2 操作</a><a href="#ex">3 例題</a><a href="#tips">4 コツ</a><a href="#lv1">5 問題★〜★★★★★</a>
+</nav>
+
+<h2 id="rule"><span class="num">1</span>ルール</h2>
+<p class="sub">となりあう点（たて・よこ）を線でつないでいきます。</p>
+<div class="panel rules">
+  <ol>
+    <li>線をつないで <b class="k">1本の輪</b>（ループ）を作ります。<small>輪は 1つだけです。とちゅうで切れてはいけません。</small></li>
+    <li>数字は、そのマスの <b class="k">まわり 4辺のうち、線が引かれる本数</b>です。<small>数字のないマスは何本でもかまいません（0〜3本）。</small></li>
+    <li>線は <b class="k">枝分かれ・交差はしません</b>。<small>どの点も、線は 0本か 2本です。</small></li>
+  </ol>
+  <div id="figRule"></div>
+</div>
+<div class="figs" id="figNG"></div>
+
+<h2 id="how"><span class="num">2</span>操作</h2>
+<p class="sub">このページの問題は、そのまま画面で解けます。</p>
+<div class="how">
+  <div><b>辺をタップ</b>線 → × → 消す の順に変わります</div>
+  <div><b>×の意味</b>「ここは線が入らない」と決まったしるしです</div>
+  <div><b>赤い数字</b>まわりの線が多すぎる（または足りなくなる）しるしです</div>
+  <div><b>答え合わせ</b>まちがった線を赤で教えてくれます</div>
+</div>
+<p class="note">パソコンでは右クリックで × をつけられます。とちゅうまでの線はこの端末に保存されます。</p>
+
+<h2 id="ex"><span class="num">3</span>例題　いっしょに解こう</h2>
+<p class="sub">「次へ」を押すと 1歩ずつ進みます。どの線も、理由があって決まります。</p>
+<div class="panel ex">
+  <div id="exBoard"></div>
+  <div>
+    <div class="stepbox">
+      <div class="stepno" id="exNo"></div>
+      <div class="steptxt" id="exTxt"></div>
+    </div>
+    <div class="btns">
+      <button class="b" id="exPrev">← 前へ</button>
+      <button class="b pr" id="exNext">次へ →</button>
+      <button class="b" id="exReset">はじめから</button>
+    </div>
+    <div class="dots" id="exDots"></div>
+  </div>
+</div>
+
+<h2 id="tips"><span class="num">4</span>コツ（よく使う形）</h2>
+<p class="sub">左の形を見つけたら、右のようにすぐ決まります。なぜそうなるか、ルールから説明してみましょう。</p>
+<div class="tips" id="tipList"></div>
+
+<div id="levels"></div>
+
+<p class="foot">問題はすべて答えが 1通りに決まることを確かめてあります。★〜★★★★は例題とコツだけで解けます。★★★★★は「仮に線を引いてみて、うまくいかなければ×」と考える場面があります。</p>
+</main>
+
+<script>
+var PUZ = {{DATA}};
+var LEVELS = [
+  {id:'入門', stars:1, note:'4×4。数字が多めです。0 と点のルールから始めましょう。'},
+  {id:'初級', stars:2, note:'5×5。コツの形を探してみましょう。'},
+  {id:'中級', stars:3, note:'6×6。数字が少なくなります。'},
+  {id:'上級', stars:4, note:'7×7。「点は 0本か 2本」をフルに使います。'},
+  {id:'挑戦', stars:5, note:'7×7。仮に線を引いてみて、矛盾を見つける場面があります。'}
+];
+
+/* ---------- 盤の部品 ---------- */
+function edgeCount(R,C){ return (R+1)*C + R*(C+1); }
+function H(R,C,r,c){ return r*C+c; }                 // 横の辺：上から r 本目の線、左から c 番目
+function V(R,C,r,c){ return (R+1)*C + r*(C+1)+c; }   // 縦の辺：上から r 段目、左から c 本目
+function ends(R,C,e){
+  var nh=(R+1)*C;
+  if(e<nh){ var r=Math.floor(e/C), c=e%C; return [[r,c],[r,c+1]]; }
+  e-=nh; var r2=Math.floor(e/(C+1)), c2=e%(C+1); return [[r2,c2],[r2+1,c2]];
+}
+function cellEdges(R,C,r,c){ return [H(R,C,r,c),H(R,C,r+1,c),V(R,C,r,c),V(R,C,r,c+1)]; }
+function vertEdges(R,C,r,c){
+  var L=[]; if(c>0)L.push(H(R,C,r,c-1)); if(c<C)L.push(H(R,C,r,c)); if(r>0)L.push(V(R,C,r-1,c)); if(r<R)L.push(V(R,C,r,c)); return L;
+}
+/* 文字で辺を書く："h1,2"＝横 r=1 c=2、"v0,3"＝縦 r=0 c=3 */
+function E(R,C,s){ return s.split(' ').filter(Boolean).map(function(t){ var k=t[0], a=t.slice(1).split(',').map(Number); return k==='h'?H(R,C,a[0],a[1]):V(R,C,a[0],a[1]); }); }
+/* マスの集まりのまわりの線 */
+function boundary(R,C,cells){
+  var S={}; cells.forEach(function(x){S[x[0]+','+x[1]]=1;});
+  var st=new Array(edgeCount(R,C)).fill(0);
+  for(var e=0;e<st.length;e++){
+    var p=ends(R,C,e),a,b;
+    if(p[0][0]===p[1][0]){ a=[p[0][0]-1,p[0][1]]; b=[p[0][0],p[0][1]]; }
+    else { a=[p[0][0],p[0][1]-1]; b=[p[0][0],p[0][1]]; }
+    st[e]=(!!S[a[0]+','+a[1]])!==(!!S[b[0]+','+b[1]])?1:0;
+  }
+  return st;
+}
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){ var x=document.createElementNS(NS,t); for(var k in a)x.setAttribute(k,a[k]); if(p)p.appendChild(x); return x; }
+
+/* 盤をかく。o: {R,C,clues,st(0空 1線 2×),cls{辺:クラス},hc[[r,c]],hv[[r,c]],ans,size,clip} */
+function draw(svg,o){
+  var R=o.R,C=o.C,s=o.size||48,m=s*0.36,W=C*s+2*m,Hh=R*s+2*m;
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  svg.setAttribute('viewBox','0 0 '+W+' '+Hh);
+  svg.setAttribute('width',W); svg.setAttribute('class',(svg.getAttribute('class')||'bd').replace(/\s*$/,''));
+  var X=function(c){return m+c*s;}, Y=function(r){return m+r*s;};
+  (o.hc||[]).forEach(function(h){ el('rect',{x:X(h[1])+3,y:Y(h[0])+3,width:s-6,height:s-6,rx:6,class:'hc'},svg); });
+  var lw=s*0.11;
+  if(o.ans) o.ans.forEach(function(v,e){ if(v===1){ var p=ends(R,C,e); el('line',{x1:X(p[0][1]),y1:Y(p[0][0]),x2:X(p[1][1]),y2:Y(p[1][0]),class:'ln ans','stroke-width':lw*1.9},svg);} });
+  var st=o.st||[];
+  for(var e=0;e<edgeCount(R,C);e++){
+    var p=ends(R,C,e), x1=X(p[0][1]),y1=Y(p[0][0]),x2=X(p[1][1]),y2=Y(p[1][0]), k=(o.cls&&o.cls[e])||'';
+    if(st[e]===1) el('line',{x1:x1,y1:y1,x2:x2,y2:y2,class:'ln '+k,'stroke-width':lw},svg);
+    else if(st[e]===2){ var cx=(x1+x2)/2, cy=(y1+y2)/2, d=s*0.09;
+      el('path',{d:'M'+(cx-d)+' '+(cy-d)+'L'+(cx+d)+' '+(cy+d)+'M'+(cx+d)+' '+(cy-d)+'L'+(cx-d)+' '+(cy+d),class:'cx '+k,'stroke-width':s*0.045},svg); }
+  }
+  for(var r=0;r<=R;r++) for(var c=0;c<=C;c++){
+    var deg=vertEdges(R,C,r,c).filter(function(e){return st[e]===1;}).length;
+    el('circle',{cx:X(c),cy:Y(r),r:s*0.065,class:(o.check&&deg>2)?'bv':'dt'},svg);
+  }
+  (o.hv||[]).forEach(function(h){ el('circle',{cx:X(h[1]),cy:Y(h[0]),r:s*0.2,class:'hv'},svg); });
+  if(o.clues) for(var r2=0;r2<R;r2++) for(var c2=0;c2<C;c2++){
+    var n=o.clues[r2][c2]; if(n<0) continue;
+    var k2='cl';
+    if(o.check){ var es=cellEdges(R,C,r2,c2), y=0,u=0; es.forEach(function(e){ if(st[e]===1)y++; else if(st[e]!==2)u++; });
+      if(y>n || y+u<n) k2+=' bad'; else if(y===n && u===0) k2+=' done'; }
+    var t=el('text',{x:X(c2)+s/2,y:Y(r2)+s/2+1,class:k2,'font-size':s*0.5},svg); t.textContent=n;
+  }
+  return {X:X,Y:Y,s:s,m:m};
+}
+function cluesFrom(R,C,st,only){
+  var a=[]; for(var r=0;r<R;r++){ var row=[]; for(var c=0;c<C;c++){ var n=cellEdges(R,C,r,c).filter(function(e){return st[e]===1;}).length; row.push(only&&!only[r+','+c]?-1:n);} a.push(row);} return a;
+}
+function blank(R,C){ return new Array(edgeCount(R,C)).fill(0); }
+function mk(parent,cls){ var s=document.createElementNS(NS,'svg'); s.setAttribute('class',cls||'bd'); parent.appendChild(s); return s; }
+
+/* ---------- 1 ルールの図 ---------- */
+(function(){
+  var R=3,C=3, st=boundary(R,C,[[0,0],[0,1],[1,1],[2,1],[2,2]]);
+  draw(mk(document.getElementById('figRule')),{R:R,C:C,st:st,clues:cluesFrom(R,C,st),size:56});
+  var box=document.getElementById('figNG');
+  function fig(tag,ok,cap,o){
+    var d=document.createElement('div'); d.className='fig';
+    d.innerHTML='<span class="tag '+(ok?'ok':'ng')+'">'+tag+'</span>';
+    draw(mk(d),Object.assign({size:40},o));
+    var c=document.createElement('div'); c.className='cap'; c.innerHTML=cap; d.appendChild(c); box.appendChild(d);
+  }
+  var b=blank(3,3); E(3,3,'h0,0 h0,1 v0,0 v0,2 h1,0 h1,1 v1,1 v2,1').forEach(function(e){b[e]=1;});
+  var cls={}; E(3,3,'v1,1 v2,1').forEach(function(e){cls[e]='ng';});
+  fig('だめ',false,'枝分かれ<br><small>1つの点に線が 3本</small>',{R:3,C:3,st:b,cls:cls,hv:[[1,1]]});
+  var x=blank(2,2); E(2,2,'h1,0 h1,1 v0,1 v1,1 v0,0 h0,0 v1,2 h2,1').forEach(function(e){x[e]=1;});
+  var clsx={}; E(2,2,'h1,0 h1,1 v0,1 v1,1').forEach(function(e){clsx[e]='ng';});
+  fig('だめ',false,'交差<br><small>1つの点に線が 4本</small>',{R:2,C:2,st:x,cls:clsx,hv:[[1,1]],size:52});
+  var d=blank(3,3); E(3,3,'h0,0 v0,0 h1,0 v0,1 h2,2 v2,2 h3,2 v2,3').forEach(function(e){d[e]=1;});
+  fig('だめ',false,'輪が 2つ<br><small>輪は 1つだけ</small>',{R:3,C:3,st:d});
+  var f=blank(3,3); E(3,3,'h0,0 h0,1 v0,2 v1,2 h2,2').forEach(function(e){f[e]=1;});
+  fig('だめ',false,'切れている<br><small>行き止まりはだめ</small>',{R:3,C:3,st:f,hv:[[0,0],[2,3]]});
+})();
+
+/* ---------- 3 例題 ---------- */
+(function(){
+  var R=3,C=3, clues=[[0,0,-1],[1,-1,3],[3,-1,2]];
+  function L(s){return E(R,C,s);}
+  var steps=[
+    {t:'問題です。数字は「まわりに引く線の本数」。数字のないマスは何本でもかまいません。'},
+    {t:'<b class="k">0 のまわり</b>は線が 1本もありません。→ 全部 ×', x:L('h0,0 h0,1 h1,0 h1,1 v0,0 v0,1 v0,2'), hc:[[0,0],[0,1]]},
+    {t:'<b class="k">点を見る</b>：線は 0本か 2本。行き止まりになる辺は ×。<span class="s">○の点は、まわりの辺が 1つしか残っていません。そこに線を引くと行き止まりになる → ×</span>',
+      x:L('v1,0 v1,1 h0,2 v0,3'), hv:[[1,0],[1,1],[0,2],[0,3]]},
+    {t:'左の <b class="k">1</b>：残りは下の辺だけです。→ 線', y:L('h2,0'), hc:[[1,0]]},
+    {t:'○の点に線が 1本入りました。出口は 1つしかありません。→ 線。その先の点も同じです', y:L('v2,0 h3,0'), hv:[[2,0],[3,0]]},
+    {t:'左下の <b class="k">3</b>：もう 3本そろいました。→ 残りの右の辺は ×', x:L('v2,1'), hc:[[2,0]]},
+    {t:'○の点：入ってきた線の出口は 1つだけです。→ 線', y:L('h2,1 h3,1'), hv:[[2,1],[3,1]]},
+    {t:'右の <b class="k">3</b>：○の点では、上の辺と左の辺は「両方線」か「両方 ×」です。<span class="s">両方 × だと 3本になりません → 両方線。右上の点も同じ理由で、右の辺も線。これで 3本 → 下の辺は ×</span>',
+      y:L('h1,2 v1,2 v1,3'), x:L('h2,2'), hc:[[1,2]], hv:[[1,2],[1,3]]},
+    {t:'○の点：線が 2本そろいました。→ 残りの辺は ×。<span class="s">すると右下の 2 は、残りの 2辺が線です。</span>', x:L('v2,2'), y:L('h3,2 v2,3'), hv:[[2,2]], hc:[[2,2]]},
+    {t:'1本の輪ができました。数字も全部合っています。<span class="s">どの線も「ルールからそうなるしかない」と決めました。これがスリザーリンクの解き方です。</span>', done:1}
+  ];
+  var box=document.getElementById('exBoard'), svg=mk(box), i=0;
+  var dots=document.getElementById('exDots'); steps.forEach(function(){ dots.appendChild(document.createElement('i')); });
+  function show(){
+    var st=blank(R,C), cls={};
+    for(var k=0;k<=i;k++){ (steps[k].y||[]).forEach(function(e){st[e]=1; if(k===i)cls[e]='new';}); (steps[k].x||[]).forEach(function(e){st[e]=2; if(k===i)cls[e]='new';}); }
+    var S=steps[i];
+    draw(svg,{R:R,C:C,clues:clues,st:st,cls:cls,hc:S.hc,hv:S.hv,size:64,check:S.done});
+    document.getElementById('exNo').textContent='STEP '+i+' / '+(steps.length-1);
+    document.getElementById('exTxt').innerHTML=S.t;
+    document.getElementById('exPrev').disabled=i===0; document.getElementById('exNext').disabled=i===steps.length-1;
+    [].forEach.call(dots.children,function(d,k){ d.className=k<=i?'on':''; });
+  }
+  document.getElementById('exPrev').onclick=function(){ if(i>0){i--;show();} };
+  document.getElementById('exNext').onclick=function(){ if(i<steps.length-1){i++;show();} };
+  document.getElementById('exReset').onclick=function(){ i=0; show(); };
+  show();
+})();
+
+/* ---------- 4 コツ ---------- */
+(function(){
+  var list=document.getElementById('tipList');
+  function tip(title,lv,txt,R,C,clues,before,after,opt){
+    var d=document.createElement('div'); d.className='tip';
+    d.innerHTML='<div class="lv">'+lv+'</div><h3>'+title+'</h3>';
+    var pr=document.createElement('div'); pr.className='pair'; d.appendChild(pr);
+    var b=blank(R,C), a=blank(R,C), cls={};
+    (before.y?E(R,C,before.y):[]).forEach(function(e){b[e]=1;a[e]=1;});
+    (before.x?E(R,C,before.x):[]).forEach(function(e){b[e]=2;a[e]=2;});
+    (after.y?E(R,C,after.y):[]).forEach(function(e){a[e]=1;cls[e]='new';});
+    (after.x?E(R,C,after.x):[]).forEach(function(e){a[e]=2;cls[e]='new';});
+    var sz=(opt&&opt.size)||Math.min(44,118/(C+0.72));
+    var hv=opt&&opt.hv;
+    draw(mk(pr),{R:R,C:C,clues:clues,st:b,size:sz,hv:hv});
+    var ar=document.createElement('span'); ar.className='arr'; ar.textContent='→'; pr.appendChild(ar);
+    draw(mk(pr),{R:R,C:C,clues:clues,st:a,cls:cls,size:sz,hv:hv});
+    var p=document.createElement('p'); p.innerHTML=txt; d.appendChild(p); list.appendChild(d);
+  }
+  var N=-1;
+  tip('0 のまわり','基本 1','0 のまわりは全部 × です。',1,1,[[0]],{},{x:'h0,0 h1,0 v0,0 v0,1'},{size:56});
+  tip('線はとちゅうで止まらない','基本 2','線が 1本入った点で、残りの辺が 1つだけ → その辺は線です。',2,2,[[N,N],[N,N]],{y:'h1,0',x:'v0,1 v1,1'},{y:'h1,1'},{hv:[[1,1]]});
+  tip('線が入れない点','基本 3','点のまわりで、残りの辺が 1つだけ（ほかは ×）→ その辺も ×。<br><small>そこに線を引くと行き止まりになります。</small>',2,2,[[N,N],[N,N]],{x:'h1,0 v0,1 h1,1'},{x:'v1,1'},{hv:[[1,1]]});
+  tip('線が 2本そろった点','基本 4','線が 2本入った点の、残りの辺は ×（枝分かれしないため）。',2,2,[[N,N],[N,N]],{y:'h1,0 v0,1'},{x:'h1,1 v1,1'},{hv:[[1,1]]});
+  tip('角の 3','形 1','すみ（盤の角）の 3 は、外側の 2辺が線です。<br><small>角の点は「両方線」か「両方 ×」。両方 × だと 3本引けません。</small>',2,2,[[3,N],[N,N]],{},{y:'h0,0 v0,0'});
+  tip('角の 1','形 2','すみの 1 は、外側の 2辺が × です。<br><small>両方線だと 2本になってしまいます。</small>',2,2,[[1,N],[N,N]],{},{x:'h0,0 v0,0'});
+  tip('3 と 0 がとなり','形 3','0 との間は × です。だから 3 の残りの 3辺が線になります。',1,2,[[3,0]],{},{x:'v0,1 h0,1 h1,1 v0,2',y:'h0,0 h1,0 v0,0'});
+  tip('3 が 2つ並ぶ','形 4','3 3 と横に並ぶと、間・左・右のたて 3本が線です。<br><small>間の線の上と下に続く辺は ×。</small>',3,2,[[N,N],[3,3],[N,N]],{},{y:'v1,0 v1,1 v1,2',x:'v0,1 v2,1'});
+  tip('小さな輪を作らない','形 5','ここに線を引くと、ほかの線を残したまま小さな輪が閉じてしまいます。→ ×',2,2,[[N,N],[N,N]],{y:'h0,0 v0,0 h1,0 v1,2'},{x:'v0,1'});
+})();
+
+/* ---------- 5 問題 ---------- */
+var SAVE='slither_v1_';
+function load(k){ try{ var v=localStorage.getItem(SAVE+k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+function save(k,v){ try{ localStorage.setItem(SAVE+k,JSON.stringify(v)); }catch(e){} }
+(function(){
+  var root=document.getElementById('levels'), counters=[];
+  LEVELS.forEach(function(L,li){
+    var ps=PUZ.filter(function(p){return p.name===L.id;});
+    var h=document.createElement('h2'); h.id='lv'+(li+1);
+    h.innerHTML='<span class="num">5-'+(li+1)+'</span>'+L.id+'　<span class="stars">'+'★'.repeat(L.stars)+'</span>';
+    root.appendChild(h);
+    var sub=document.createElement('p'); sub.className='sub'; sub.innerHTML=L.note+'　<span class="progress"></span>'; root.appendChild(sub);
+    var grid=document.createElement('div'); grid.className='probs'+(ps.length&&ps[0].C>=6?' big':''); root.appendChild(grid);
+    var cnt={el:sub.querySelector('.progress'),n:ps.length,done:{}}; counters.push(cnt);
+    ps.forEach(function(P,pi){ board(grid,P,L.id+'-'+(pi+1),L.id+' '+(pi+1),cnt); });
+  });
+  function upd(c){ var k=Object.keys(c.done).filter(function(x){return c.done[x];}).length; c.el.textContent='（'+k+' / '+c.n+' 問 正解）'; }
+  counters.forEach(upd);
+  function board(grid,P,key,title,cnt){
+    var R=P.R,C=P.C,n=edgeCount(R,C);
+    var card=document.createElement('div'); card.className='prob';
+    card.innerHTML='<div class="ttl"><span>'+title+'　<small style="font-weight:400;color:var(--muted)">'+R+'×'+C+'</small></span><span class="mk"></span></div>';
+    var svg=mk(card,'bd play');
+    var msg=document.createElement('div'); msg.className='msg'; card.appendChild(msg);
+    var bt=document.createElement('div'); bt.className='btns'; card.appendChild(bt);
+    function B(t,f,cl){ var b=document.createElement('button'); b.className='b'+(cl?' '+cl:''); b.textContent=t; b.onclick=f; bt.appendChild(b); return b; }
+    grid.appendChild(card);
+    var st=load(key)||new Array(n).fill(0), hist=[], cls={}, showAns=false, geo;
+    if(st.length!==n) st=new Array(n).fill(0);
+    function solved(){ for(var e=0;e<n;e++){ if((st[e]===1)!==(P.sol[e]===1)) return false; } return true; }
+    function render(){
+      geo=draw(svg,{R:R,C:C,clues:P.clues,st:st,cls:cls,check:true,ans:showAns?P.sol:null,size:48});
+      var ok=solved(); card.classList.toggle('solved',ok);
+      card.querySelector('.mk').textContent=ok?'✓ 正解':'';
+      cnt.done[key]=ok; upd(cnt);
+      if(ok){ msg.className='msg good'; msg.textContent='正解です！ 1本の輪ができました 🎉'; }
+    }
+    function set(e,v){ hist.push([e,st[e]]); if(hist.length>300)hist.shift(); st[e]=v; cls={}; msg.className='msg'; msg.textContent=''; save(key,st); render(); }
+    function pick(ev){
+      var pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+      var q=pt.matrixTransform(svg.getScreenCTM().inverse()), best=-1, bd=1e9;
+      for(var e=0;e<n;e++){
+        var p=ends(R,C,e), x1=geo.X(p[0][1]),y1=geo.Y(p[0][0]),x2=geo.X(p[1][1]),y2=geo.Y(p[1][0]);
+        var dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((q.x-x1)*dx+(q.y-y1)*dy)/(dx*dx+dy*dy)));
+        var d=Math.hypot(q.x-(x1+t*dx),q.y-(y1+t*dy)); if(d<bd){bd=d;best=e;}
+      }
+      return bd<geo.s*0.42?best:-1;
+    }
+    svg.addEventListener('click',function(ev){ var e=pick(ev); if(e<0)return; set(e,(st[e]+1)%3); });
+    svg.addEventListener('contextmenu',function(ev){ ev.preventDefault(); var e=pick(ev); if(e<0)return; set(e,st[e]===2?0:2); });
+    B('答え合わせ',function(){
+      if(solved()){ render(); return; }
+      var wrong=[], left=0; cls={};
+      for(var e=0;e<n;e++){ if(st[e]===1&&P.sol[e]!==1){wrong.push(e);cls[e]='bad';} if(st[e]===2&&P.sol[e]===1){wrong.push(e);cls[e]='bad';} if(P.sol[e]===1&&st[e]!==1)left++; }
+      render();
+      if(wrong.length){ msg.className='msg warn'; msg.textContent='赤いところがちがいます（'+wrong.length+'か所）'; }
+      else { msg.className='msg'; msg.textContent='ここまで正しいです。あと '+left+'本'; }
+    },'pr');
+    B('1つ戻す',function(){ var h=hist.pop(); if(!h)return; st[h[0]]=h[1]; cls={}; msg.textContent=''; save(key,st); render(); });
+    B('全部消す',function(){ if(!st.some(function(v){return v;}))return; hist=[]; st=new Array(n).fill(0); cls={}; msg.textContent=''; save(key,st); render(); });
+    var ab=B('答えを見る',function(){ showAns=!showAns; ab.textContent=showAns?'答えを隠す':'答えを見る'; render(); });
+    render();
+  }
+})();
+</script>
+</body>
+</html>

@@ -26,6 +26,7 @@ def make(path, title, back_href, back_label, kicker, h1, lead, items):
 make('index.html', '数学C 解説スライド', None, None,
      '数学C', '解説スライド', '単元を選んでください', [
   {'href':'complex/index.html', 'no':'複素数平面', 'title':'複素数平面', 'desc':'①-1〜③-3　点・極形式・積と回転・ド・モアブル'},
+  {'href':'slither/index.html', 'no':'論理パズル', 'title':'スリザーリンク', 'desc':'ルール・例題・コツ・問題 15問（★〜★★★★★）　画面で 解ける'},
 ])
 
 # 複素数平面（スライドが できたら ここに 足す。no は プリントと 同じ「①-1」）
