@@ -50,6 +50,8 @@ b.k{color:var(--deep)}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .nav a{font-size:14px;color:var(--deep);text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:6px 12px}
 .nav a:hover{background:var(--pale)}
+.pdfs{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 18px}
+.pdfs a{color:var(--deep);font-weight:500}
 .panel{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--main);box-shadow:var(--shadow);padding:18px 20px}
 .rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}
 .rules ol{margin:0;padding-left:0;list-style:none;counter-reset:r}
@@ -160,6 +162,11 @@ button.b:disabled{opacity:.4;cursor:default}
 <nav class="nav">
   <a href="#rule">1 ルール</a><a href="#how">2 操作</a><a href="#ex">3 例題</a><a href="#tips">4 コツ</a><a href="#lv1">5 問題★〜★★★★★</a>
 </nav>
+<div class="panel pdfs">
+  <b>印刷用（A4）</b>
+  <a href="slither_mondai.pdf" target="_blank">問題 PDF（ルール・例題・コツ・問題 44問）</a>
+  <a href="slither_kaitou.pdf" target="_blank">解答 PDF</a>
+</div>
 
 <h2 id="rule"><span class="num">1</span>ルール</h2>
 <p class="sub">となりあう点（たて・よこ）を線でつないでいきます。</p>
@@ -207,17 +214,17 @@ button.b:disabled{opacity:.4;cursor:default}
 
 <div id="levels"></div>
 
-<p class="foot">問題はすべて答えが 1通りに決まることを確かめてあります。★〜★★★★は例題とコツだけで解けます。★★★★★は「仮に線を引いてみて、うまくいかなければ×」と考える場面があります。</p>
+<p class="foot">問題はすべて答えが 1通りに決まることを確かめてあります。輪は盤の全体を通り、数字は点対称（180°回すと同じ配置）に散らしてあります。紙で解くときは上の PDF を印刷してください。</p>
 </main>
 
 <script>
 var PUZ = {{DATA}};
 var LEVELS = [
-  {id:'入門', stars:1, note:'4×4。数字が多めです。0 と点のルールから始めましょう。'},
-  {id:'初級', stars:2, note:'5×5。コツの形を探してみましょう。'},
-  {id:'中級', stars:3, note:'6×6。数字が少なくなります。'},
-  {id:'上級', stars:4, note:'7×7。「点は 0本か 2本」をフルに使います。'},
-  {id:'挑戦', stars:5, note:'7×7。仮に線を引いてみて、矛盾を見つける場面があります。'}
+  {id:'入門', stars:1, note:'5×5。0 と「点は 0本か 2本」から始めましょう。'},
+  {id:'初級', stars:2, note:'6×6。コツの形（角の 3、3 と 3 など）を探しましょう。'},
+  {id:'中級', stars:3, note:'7×7。「仮に線を引いてみて、うまくいかなければ ×」と考える場面があります。'},
+  {id:'上級', stars:4, note:'8×8。'},
+  {id:'挑戦', stars:5, note:'10×10。じっくり取り組みましょう。'}
 ];
 
 /* ---------- 盤の部品 ---------- */
@@ -389,7 +396,7 @@ function save(k,v){ try{ localStorage.setItem(SAVE+k,JSON.stringify(v)); }catch(
     h.innerHTML='<span class="num">5-'+(li+1)+'</span>'+L.id+'　<span class="stars">'+'★'.repeat(L.stars)+'</span>';
     root.appendChild(h);
     var sub=document.createElement('p'); sub.className='sub'; sub.innerHTML=L.note+'　<span class="progress"></span>'; root.appendChild(sub);
-    var grid=document.createElement('div'); grid.className='probs'+(ps.length&&ps[0].C>=6?' big':''); root.appendChild(grid);
+    var grid=document.createElement('div'); grid.className='probs'+(ps.length&&ps[0].C>=7?' big':''); root.appendChild(grid);
     var cnt={el:sub.querySelector('.progress'),n:ps.length,done:{}}; counters.push(cnt);
     ps.forEach(function(P,pi){ board(grid,P,L.id+'-'+(pi+1),L.id+' '+(pi+1),cnt); });
   });

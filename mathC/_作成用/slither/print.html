@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 印刷用（A4 たて）。数学C の プリントの 緑 #4F6228 */
+@page{size:A4;margin:0}
+:root{
+  --ink:#1e2420; --muted:#5d6762; --deep:#4F6228; --pale:#EAF1DD; --line:#b9c7a3;
+  --dot:#1e2420; --edge:#2b3a14; --cross:#8a5a4f; --bad:#c62828; --hi:#E36C09; --hipale:rgba(227,108,9,.12);
+  --ans:rgba(79,98,40,.35); --ok:#4F6228; --paper:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:"Noto Sans JP","IPAGothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:11mm 12mm 10mm;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.hd>*{white-space:nowrap;flex-shrink:0}
+.hd{display:flex;align-items:flex-end;gap:10px;border-bottom:2px solid var(--deep);padding-bottom:5px;margin-bottom:5mm}
+.hd .badge{background:var(--deep);color:#fff;font-weight:700;font-size:15px;padding:3px 10px;letter-spacing:.05em}
+.hd .ttl{font-size:22px;font-weight:700;letter-spacing:.06em;line-height:1}
+.hd .lv{font-size:15px;font-weight:700;color:var(--deep)}
+.hd .st{color:var(--hi);letter-spacing:.08em;font-size:14px}
+.hd .name{margin-left:auto;display:flex;gap:0;font-size:13px}
+.hd .name span{border:1px solid var(--ink);padding:3px 6px;min-height:28px;display:flex;align-items:flex-end}
+.hd .name .w1{width:16mm;justify-content:flex-end}.hd .name .w2{width:16mm;justify-content:flex-end}.hd .name .w3{width:46mm}
+.pno{position:absolute;bottom:5mm;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+h2{font-size:17px;margin:4mm 0 2mm;padding-left:8px;border-left:5px solid var(--deep)}
+p{margin:1mm 0;font-size:13.5px;line-height:1.6}
+.k{color:var(--deep);font-weight:700}
+/* 盤 */
+svg.bd{display:block;margin:0 auto}
+svg.bd .dt{fill:var(--dot)}
+svg.bd .cl{font-family:"Noto Sans JP","IPAGothic",sans-serif;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+svg.bd .cl.done{fill:var(--ink)}
+svg.bd .ln{stroke:var(--edge);stroke-linecap:round}
+svg.bd .ln.new{stroke:var(--hi)}
+svg.bd .ln.ng{stroke:var(--bad)}
+svg.bd .cx{stroke:var(--cross);stroke-linecap:round}
+svg.bd .cx.new{stroke:var(--hi)}
+svg.bd .hc{fill:var(--hipale);stroke:var(--hi);stroke-width:2.5}
+svg.bd .hv{fill:none;stroke:var(--hi);stroke-width:3}
+svg.bd .bv{fill:var(--bad)}
+/* ルール */
+.rules{display:grid;grid-template-columns:1fr 54mm;gap:6mm;align-items:center;border:1px solid var(--line);border-left:5px solid var(--deep);padding:3mm 5mm}
+.rules ol{margin:0;padding-left:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;position:relative;padding:2mm 0 2mm 10mm;font-size:15px;border-bottom:1px dashed var(--line)}
+.rules li:last-child{border-bottom:0}
+.rules li::before{content:counter(r);position:absolute;left:0;top:2.2mm;width:7mm;height:7mm;border-radius:50%;background:var(--deep);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.rules small{display:block;color:var(--muted);font-size:12px}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}
+.fig{border:1px solid var(--line);padding:2mm;text-align:center}
+.fig .cap{font-size:12px;line-height:1.4}
+.fig .cap small{font-size:10.5px;color:var(--muted)}
+.fig .tag{display:inline-block;font-weight:700;font-size:11px;padding:0 6px;margin-bottom:1mm;color:var(--bad);border:1.2px solid var(--bad)}
+.exwrap{display:grid;grid-template-columns:72mm 1fr;gap:6mm;align-items:center;margin-top:2mm}
+.box{border:1px solid var(--line);padding:3mm 4mm}
+/* 例題の 解き方 */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+.step{border:1px solid var(--line);padding:2mm 3mm;display:flex;flex-direction:column;gap:1mm}
+.step .no{font-size:11px;font-weight:700;color:var(--deep);letter-spacing:.1em}
+.step .tx{font-size:11px;line-height:1.5}
+.step .tx .s{display:block;color:var(--muted);font-size:10px}
+.step .tx b.k{color:var(--deep)}
+/* コツ */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+.tip svg.bd{max-width:100%;height:auto}
+.tip{border:1px solid var(--line);padding:2mm 3mm}
+.tip .lv{font-size:10.5px;color:var(--deep);font-weight:700;letter-spacing:.08em}
+.tip h3{font-size:13.5px;margin:0 0 1mm}
+.tip .pair{display:flex;align-items:center;justify-content:center;gap:2mm;margin:1mm 0}
+.tip .arr{color:var(--hi);font-weight:700}
+.tip p{font-size:11px;line-height:1.5;margin:0}
+.tip p small{font-size:10px;color:var(--muted)}
+/* 問題 */
+.grid{flex:1;min-height:0;display:grid;gap:4mm;margin-bottom:5mm}
+.pb svg.bd{max-width:100%;max-height:100%}
+.pb{min-height:0;border:1px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center;padding:6mm 2mm 2mm}
+.pb .lab{position:absolute;top:1.5mm;left:2.5mm;font-size:13px;font-weight:700;color:var(--deep)}
+.pb .lab small{font-weight:400;color:var(--muted);font-size:10.5px;margin-left:4px}
+.pb .chk{position:absolute;top:1.5mm;right:2.5mm;width:6mm;height:6mm;border:1px solid var(--line)}
+.lead{font-size:12.5px;color:var(--muted);margin:-3mm 0 3mm}
+/* 解答 */
+.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;align-content:start}
+.agrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab svg.bd{max-width:100%;height:auto}
+.ab{border:1px solid var(--line);padding:1.5mm;text-align:center}
+.ab .lab{font-size:11px;font-weight:700;color:var(--deep);text-align:left}
+#stash{display:none}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<div id="stash">
+  <div id="figRule"></div><div id="figNG"></div>
+  <div id="exBoard"></div><div id="exNo"></div><div id="exTxt"></div><div id="exDots"></div>
+  <button id="exPrev"></button><button id="exNext"></button><button id="exReset"></button>
+  <div id="tipList"></div>
+</div>
+<script>
+var PUZ = {{DATA}};
+var MODE = '{{MODE}}';
+var LEVELS = {{LEVELS}};
+{{COMMON}}
+</script>
+<script>
+{{PRINT}}
+</script>
+</body>
+</html>
