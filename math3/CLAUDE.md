@@ -9,6 +9,7 @@
 ## フォルダ
 - `index.html`：数学Ⅲ の トップ（カードの 一覧）。`_作成用/menus.py` で 作る
 - `integral/`：積分法（プリント ①-1〜）。`index.html` が この単元の 目次
+- `HTML入門/`：HTML・CSS・JavaScript の 完全入門の サンプル（2026-12-10 作成、12/14 に 先生の 指示で 公開の いちばん上から ここへ 移した。数学Ⅲ の トップに カード）。`CSS入門/`・`JavaScript入門/`（プログラミング 未経験 向け）も。一括ダウンロードの `html_nyumon.zip`。**元は 非公開の `HTML入門/`**：直す ときは 非公開側を 直して（JavaScript の 01〜11 は `make_js.py`、zip は `make_zip.py`）、フォルダごと ここに コピー（`rm -rf math3/HTML入門 && cp -r ../2026_mathC_private/HTML入門 math3/HTML入門`）。中の リンクは 全部 相対パスなので 場所を 変えても 動く。build・menus.py の デッキでは ない（versions.json も 使わない）
 - `_作成用/`：数学Ⅲ 専用の 部品。数学Ⅰ の `../_作成用/`・数学C の `../mathC/_作成用/` は 使わない・書きかえない（必要なら ここへ コピー）
   - `build.py`：スライドを 作る。`decks_integral.py`：積分法の デッキ（`DECKS['ファイル名'] = (題, JS)`）
   - `head.html`・`slide.css`（見た目）・`engine.js`（進め方・目次）・`parts.js`（部品）・`ink.js`（手書き）

@@ -26,6 +26,7 @@ def make(path, title, back_href, back_label, kicker, h1, lead, items):
 make('index.html', '数学Ⅲ 解説スライド', None, None,
      '数学Ⅲ', '解説スライド', '単元を選んでください', [
   {'href':'integral/index.html', 'no':'積分法', 'title':'積分法', 'desc':'①-1〜④-4　不定積分の 公式・置換積分・部分積分・分数関数・三角関数'},
+  {'href':'HTML入門/index.html', 'no':'HTML', 'title':'HTML・CSS・JavaScript 入門', 'desc':'ホームページの 作り方。ソースを 読んで 予想 → 動かして 確かめる（一括ダウンロード あり）'},
 ])
 
 # 積分法（スライドが できたら ここに 足す。no は プリントと 同じ「①-1」）
