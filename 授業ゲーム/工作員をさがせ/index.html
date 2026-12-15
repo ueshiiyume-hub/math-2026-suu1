@@ -72,7 +72,7 @@ body.ctl #board{bottom:var(--dockH,34vh)}
 .pc.vup .tag{color:var(--crew)} .pc.vdn .tag{color:var(--sab)}
 .sub,.rcard p,.rcard .info,.rl p,.rl li,.h{word-break:keep-all;overflow-wrap:anywhere}
 .pc.rc{background:var(--crew2);border-color:var(--crew)} .pc.rs{background:var(--sab2);border-color:var(--sab)}
-.big{font-size:clamp(40px,8vw,150px);font-weight:900;line-height:1}
+.big{font-size:clamp(36px,min(8vw,11vh),150px);font-weight:900;line-height:1}
 .c-crew{color:var(--crew)} .c-sab{color:var(--sab)} .c-gold{color:var(--gold)}
 .pill{display:inline-block;padding:.3em 1.1em;border-radius:99px;background:var(--panel);border:2px solid var(--line);font-size:clamp(13px,1.5vw,26px)}
 .title{font-size:clamp(36px,7vw,130px);font-weight:900;letter-spacing:.06em;
@@ -81,7 +81,7 @@ body.ctl #board{bottom:var(--dockH,34vh)}
 .ship{width:clamp(120px,16vw,280px);animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
 .cards{display:flex;gap:1.6vw;perspective:1200px}
-.mc{width:clamp(80px,10vw,190px);aspect-ratio:2/3;position:relative;transform-style:preserve-3d;animation:flip .7s ease forwards;animation-delay:var(--d);}
+.mc{width:clamp(64px,min(10vw,16vh),190px);aspect-ratio:2/3;position:relative;transform-style:preserve-3d;animation:flip .7s ease forwards;animation-delay:var(--d);}
 @keyframes flip{to{transform:rotateY(180deg)}}
 .mc>div{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;font-size:clamp(18px,2.4vw,44px);font-weight:900}
 .mc .bk{background:repeating-linear-gradient(45deg,#1c2a63 0 10px,#16214f 10px 20px);border:3px solid #6f86ff}
@@ -154,6 +154,16 @@ select{font:inherit;padding:5px 8px;border-radius:8px;background:#101838;color:v
 .vb button{aspect-ratio:3/2!important;line-height:1.3}
 #secret .pad{display:grid;grid-template-columns:repeat(5,clamp(56px,8vw,96px));gap:12px}
 #secret .pad button,.vb button{background:#1a2147;color:var(--ink);border:2px solid #2a3570;font-size:clamp(22px,3vw,36px);font-weight:900;border-radius:14px;aspect-ratio:1;outline:none;-webkit-tap-highlight-color:transparent}
+#secret .pad{display:grid}
+.vb button.vR{color:var(--gold);border-color:var(--gold)}
+.mc .fr.F2{background:linear-gradient(160deg,#ff5a78,#8a0f28);color:#fff;line-height:1.1;text-align:center}
+.mc .fr.F2 small{font-size:.6em}
+.mc .fr.R{background:linear-gradient(160deg,#ffe39a,#e0a422);color:#3a2600}
+.legend{display:flex;gap:.6vw;flex-wrap:wrap;justify-content:center}
+.lg{min-width:clamp(56px,7vw,130px);padding:.5vh .6vw;border-radius:10px;border:2px solid var(--line);font-size:clamp(11px,1.2vw,22px);background:var(--panel)}
+.lg .en{display:block;font-size:1.7em}
+.lg.crew{color:var(--crew)} .lg.sab{color:var(--sab)}
+.lg.sp{border-color:currentColor;background:rgba(255,255,255,.07)}
 #secret .msg{color:var(--sab);min-height:1.5em;font-size:18px}
 </style>
 </head>
@@ -179,8 +189,14 @@ const ROLE={
   crew:{name:'乗組員',team:'crew'},
   analyst:{name:'解析官',team:'crew'},
   radio:{name:'通信士',team:'crew'},
-  sab:{name:'工作員',team:'sab'}
+  engineer:{name:'整備士',team:'crew'},
+  sab:{name:'工作員',team:'sab'},
+  boss:{name:'工作員長',team:'sab'}
 };
+const SPECIAL=['analyst','radio','engineer','boss'];
+const OPTKEY={analyst:'analyst',radio:'radio',engineer:'engineer',boss:'boss'};
+const isSab=i=>ROLE[S.players[i].role].team==='sab';
+const has=r=>S.players&&S.players.some(p=>p.role===r);
 const SHIP=`<svg class="ship" viewBox="0 0 200 120" aria-hidden="true">
  <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#9fb4ff"/><stop offset="1" stop-color="#e8eeff"/></linearGradient></defs>
  <path d="M20 60 Q60 25 130 32 L178 52 Q186 60 178 68 L130 88 Q60 95 20 60Z" fill="url(#g1)" opacity=".92"/>
@@ -225,12 +241,18 @@ function start(keepNames){
   const role=Array(n).fill('crew');
   sabs.forEach(i=>role[i]='sab');
   let k=0;
-  if(!MIR()&&S.opts.analyst) role[crews[k++]]='analyst';
-  if(!MIR()&&S.opts.radio) role[crews[k++]]='radio';
+  ['analyst','radio','engineer'].forEach(r=>{ if(S.opts[r]&&k<crews.length) role[crews[k++]]=r; });
+  if(S.opts.boss) role[sabs[0]]='boss';
   S.players=nm.map((name,i)=>({name,role:role[i]}));
+  // 暗号表の 対応（一の位 → 役職）。特別な 役職は 9・8・7・6、のこりは 偶数＝乗組員・奇数＝工作員
+  const sp=SPECIAL.filter(has);
+  S.legend=Array(10).fill(null);
+  sp.forEach((r,j)=>S.legend[9-j]=r);
+  for(let d=0;d<10;d++) if(!S.legend[d]) S.legend[d]=d%2?'sab':'crew';
+  S.repairUsed=false;
   // 役職の 情報
   S.info=S.players.map((p,i)=>{
-    if(p.role==='sab') return {mates:sabs.filter(j=>j!==i)};
+    if(ROLE[p.role].team==='sab') return {mates:sabs.filter(j=>j!==i)};
     if(p.role==='analyst'){
       const s=sabs[Math.floor(Math.random()*sabs.length)];
       const others=[...Array(n).keys()].filter(j=>j!==i&&j!==s);
@@ -269,8 +291,10 @@ function afterVote(){
   }
 }
 function openMission(){
-  const f=S.cards.filter(c=>c==='F').length;
-  S.reveal={cards:shuffle(S.cards),fails:f,ok:f<failNeed()};
+  const f=S.cards.reduce((a,c)=>a+(c==='F'?1:c==='F2'?2:0),0);
+  const rp=S.cards.filter(c=>c==='R').length;
+  const eff=Math.max(0,f-rp);
+  S.reveal={cards:shuffle(S.cards),fails:eff,raw:f,repairs:rp,ok:eff<failNeed()};
   S.phase='reveal';
 }
 function afterMission(){
@@ -324,8 +348,9 @@ function stage(){
   case 'code':
     return codeHtml();
   case 'night':{
-    const N=NIGHT[S.night?S.night.k:0];
-    return `<div class="pill">夜の 確認</div><div class="h" style="font-size:clamp(28px,4.6vw,84px)">${N.t}</div>
+    const N=nightSteps()[S.night?S.night.k:0];
+    return `<div class="pill">夜の 確認</div><div class="h" style="font-size:clamp(${N.info?'20px,3vw,52px':'28px,4.6vw,84px'})">${N.t}</div>
+     ${N.info?nightInfo(N.info):''}
      ${N.s?`<div class="big en c-gold" id="nc"></div>`:'<div class="sub">準備が できたら ゲーム開始</div>'}`;}
   case 'team':
     return `<div class="pill">第${S.round+1}ミッション：${MNAME[S.round]}</div>
@@ -344,12 +369,12 @@ function stage(){
      <div class="sub">隊員は 1人ずつ 端末へ。<b class="c-crew">成功</b> か <b class="c-sab">妨害</b> を 選ぶ。<br>ほかの人は 見ないで 待とう。</div>${roster('mission')}`;
   case 'reveal':{
     const R=S.reveal, n=R.cards.length, d=0.8;
-    const cs=R.cards.map((c,i)=>`<div class="mc" style="--d:${0.6+i*d}s"><div class="bk"></div><div class="fr ${c}">${c==='S'?'成功':'妨害'}</div></div>`).join('');
+    const cs=R.cards.map((c,i)=>`<div class="mc" style="--d:${0.6+i*d}s"><div class="bk"></div><div class="fr ${c}">${{S:'成功',F:'妨害',F2:'<span>大妨害<br><small>×2</small></span>',R:'修理'}[c]}</div></div>`).join('');
     const tEnd=0.6+n*d+0.4;
     return `<div class="pill">第${S.round+1}ミッション：${MNAME[S.round]}　結果</div>
      <div class="cards">${cs}</div>
      <div class="late" style="--d:${tEnd}s"><div class="big ${R.ok?'c-crew':'c-sab'}">${R.ok?'ミッション成功':'ミッション失敗'}</div>
-     <div class="sub" style="margin-top:1.4vh">妨害 ${R.fails}枚${(R.ok&&R.fails>0)?'（このミッションは 妨害 2枚 で 失敗）':''}</div></div>`;}
+     <div class="sub" style="margin-top:1.4vh">妨害 ${R.raw!=null?R.raw:R.fails}つ分${R.repairs?`・修理 ${R.repairs}枚 → 妨害 ${R.fails}つ分`:''}${(R.ok&&R.fails>0)?'（このミッションは 妨害 2つ分 で 失敗）':''}</div></div>`;}
   case 'end':{
     const w=S.winner==='crew';
     return `<div class="big ${w?'c-crew':'c-sab'}">${w?'乗組員の 勝利':'工作員の 勝利'}</div>
@@ -360,11 +385,32 @@ function stage(){
 }
 function codeHtml(){
   const P=S.players;
-  return `<div class="h">暗号表</div>
-   <div class="sub">自分の <b class="c-gold">秘密の数</b> ＋ 表の数 が　<b class="c-crew">偶数 → 乗組員</b>　／　<b class="c-sab">奇数 → 工作員</b><br><span style="font-size:.8em">例：秘密の数 3、表の数 5 → 3＋5＝8（偶数）→ 乗組員。計算は 心の 中で、声に 出さない。</span></div>
-   <div class="roster">${P.map((p,i)=>`<div class="pc">${esc(p.name)}<span class="en" style="display:block;font-size:2em;color:var(--gold)">${S.code[i]==null?'-':S.code[i]}</span></div>`).join('')}</div>`;
+  const sp=SPECIAL.some(has);
+  if(!sp) return `<div class="h">暗号表</div>
+   <div class="sub">自分の <b class="c-gold">秘密の数</b> ＋ 表の数 が　<b class="c-crew">偶数 → 乗組員</b>　／　<b class="c-sab">奇数 → 工作員</b><br><span style="font-size:.8em">例：秘密の数 3、表の数 5 → 3＋5＝8（偶数）→ 乗組員。計算は 心の 中で、声に 出さない。</span></div>${codeRow()}`;
+  const L=S.legend, ex=L[2];
+  return `<div class="h" style="font-size:clamp(20px,3vw,52px)">暗号表</div>
+   <div class="sub">自分の <b class="c-gold">秘密の数</b> ＋ 表の数 の <b class="c-gold">一の位</b> を、下の 対応表で 見る<br><span style="font-size:.8em">例：秘密の数 7、表の数 5 → 7＋5＝12 → 一の位 2 → ${ROLE[ex].name}。計算は 心の 中で、声に 出さない。</span></div>
+   <div class="legend">${L.map((r,d)=>`<div class="lg ${ROLE[r].team}${SPECIAL.includes(r)?' sp':''}"><span class="en">${d}</span>${ROLE[r].name}</div>`).join('')}</div>${codeRow()}`;
 }
-const NIGHT=[{t:'全員、目を 閉じて、顔を ふせてください',s:7},{t:'工作員は 目を 開けて、仲間の 工作員を 確認してください',s:10},{t:'工作員は 目を 閉じてください',s:4},{t:'全員、目を 開けてください',s:0}];
+function codeRow(){
+  const P=S.players;
+  return `<div class="roster">${P.map((p,i)=>`<div class="pc">${esc(p.name)}<span class="en" style="display:block;font-size:2em;color:var(--gold)">${S.code[i]==null?'-':S.code[i]}</span></div>`).join('')}</div>`;
+}
+function nightSteps(){
+  const st=[{t:'全員、目を 閉じて、顔を ふせてください',s:7},
+    {t:has('boss')?'工作員と 工作員長は 目を 開けて、仲間を 確認してください':'工作員は 目を 開けて、仲間の 工作員を 確認してください',s:10},
+    {t:has('boss')?'工作員と 工作員長は 目を 閉じてください':'工作員は 目を 閉じてください',s:4}];
+  if(has('analyst')) st.push({t:'解析官だけ 目を 開けて、画面を 見てください',s:9,info:'analyst'},{t:'解析官は 目を 閉じてください',s:3});
+  if(has('radio')) st.push({t:'通信士だけ 目を 開けて、画面を 見てください',s:9,info:'radio'},{t:'通信士は 目を 閉じてください',s:3});
+  st.push({t:'全員、目を 開けてください',s:0});
+  return st;
+}
+function nightInfo(kind){
+  const i=S.players.findIndex(p=>p.role===kind), inf=S.info[i], N=j=>esc(S.players[j].name);
+  if(kind==='analyst') return `<div class="sub">この 2人の うち、少なくとも 1人は 工作員</div><div class="h c-sab">${inf.pair.map(N).join('　・　')}</div>`;
+  return `<div class="sub">この 人は 確実に 乗組員</div><div class="h c-crew">${N(inf.trust)}</div>`;
+}
 function drawBoard(){
   const b=document.getElementById('board');
   b.innerHTML=topBar()+`<div class="stage">${stage()}</div>`+timerHtml();
@@ -390,7 +436,7 @@ function rulePages(){
 <p><b class="c-crew">乗組員チーム</b> は、工作員を 見ぬいて ミッションを 成功させたい。<br><b class="c-sab">工作員チーム</b> は、正体を かくして ミッションを 失敗させたい。</p>`,
 `<h2>チームと 人数</h2>
 ${MIR()?`<p>はじめに 1人ずつ 端末で <b class="c-gold">秘密の数</b>（0〜9）を 入れる。映った <b>暗号表</b> で、自分の 役職が わかる。<br>
-<b class="c-gold">秘密の数 ＋ 表の数</b> が <b class="c-crew">偶数 → 乗組員</b>、<b class="c-sab">奇数 → 工作員</b>。<br>そのあと 全員が 目を 閉じ、<b class="c-sab">工作員だけ 目を 開けて 仲間を 確認</b> する。</p>`
+${SPECIAL.some(r=>S.opts[r])?'<b class="c-gold">秘密の数 ＋ 表の数</b> の 一の位 を 対応表で 見る。':'<b class="c-gold">秘密の数 ＋ 表の数</b> が <b class="c-crew">偶数 → 乗組員</b>、<b class="c-sab">奇数 → 工作員</b>。'}<br>そのあと 全員が 目を 閉じ、<b class="c-sab">工作員だけ 目を 開けて 仲間を 確認</b> する。</p>`
 :`<p>役職は 端末で 1人ずつ こっそり 確かめる。<b class="c-sab">工作員は おたがいを 知っている</b>。乗組員は だれが 工作員か 知らない。</p>`}
 <table><tr><th>人数</th>${[5,6,7,8,9,10].map(n=>`<td>${n}</td>`).join('')}</tr>
 <tr><th class="c-crew">乗組員</th>${[5,6,7,8,9,10].map(n=>`<td>${n-SABN[n]}</td>`).join('')}</tr>
@@ -405,13 +451,18 @@ ${MIR()?`<p>はじめに 1人ずつ 端末で <b class="c-gold">秘密の数</b>
 <p>隊員は 1人ずつ 端末で <b class="c-crew">成功</b>（キー 1）か <b class="c-sab">妨害</b>（キー 2）を こっそり 選ぶ。画面には 出ない。</p>
 <ul><li>乗組員は <b class="c-crew">成功</b> しか 出せない（妨害を 押しても 成功に なる）</li>
 <li>工作員は どちらでも 出せる（わざと 成功も あり）</li>
+${S.opts.engineer?'<li><b class="c-gold">修理</b>（キー 3）は 整備士だけ、1回。修理 1枚で 妨害 1つ分を 打ち消す</li>':''}
 <li>カードは まぜて 公開。<b class="c-sab">妨害が 1枚でも あれば 失敗</b><br>（7人 以上の とき、第4ミッション だけは 妨害 2枚で 失敗）</li></ul>
 <p>だれが 妨害したかは わからない。結果と 投票から 推理しよう。</p>`,
-`<h2>勝ち負け${MIR()?'':'と 特別な 役職'}</h2>
+`<h2>勝ち負け${SPECIAL.some(r=>S.opts[r])?'と 特別な 役職':''}</h2>
 <p><b class="c-crew">ミッション 3回 成功 → 乗組員の 勝ち</b><br><b class="c-sab">ミッション 3回 失敗 → 工作員の 勝ち</b></p>
-${MIR()?'':`<ul><li><b class="c-crew">解析官</b>（乗組員）：はじめに 2人の 名前を 知る。「この 2人の うち 少なくとも 1人は 工作員」</li>
-<li><b class="c-crew">通信士</b>（乗組員）：はじめに 1人の 名前を 知る。「この 人は 確実に 乗組員」</li></ul>
-<p style="color:var(--muted)">※ 役職の 画面に 出た ことは、言っても かくしても よい（うそも あり）。</p>`}`
+${SPECIAL.some(r=>S.opts[r])?`<ul>
+${S.opts.analyst?`<li><b class="c-crew">解析官</b>（乗組員）：${MIR()?'夜に':'はじめに'} 2人の 名前を 知る。「この 2人の うち 少なくとも 1人は 工作員」</li>`:''}
+${S.opts.radio?`<li><b class="c-crew">通信士</b>（乗組員）：${MIR()?'夜に':'はじめに'} 1人の 名前を 知る。「この 人は 確実に 乗組員」</li>`:''}
+${S.opts.engineer?'<li><b class="c-crew">整備士</b>（乗組員）：ミッションで 1回 だけ「修理」を 出せる。妨害 1つ分を 打ち消す</li>':''}
+${S.opts.boss?'<li><b class="c-sab">工作員長</b>（工作員）：妨害が「大妨害」（妨害 2つ分）に なる</li>':''}
+</ul>
+<p style="color:var(--muted)">※ 自分の 役職は、言っても かくしても よい（うそも あり）。</p>`:''}`
   ];
 }
 function drawRules(){
@@ -442,7 +493,7 @@ function dockHtml(){
       <span>人数</span><span><select id="selN">${opts}</select> 人　<span class="dn">（班を 1人と 数えても よい）</span></span>
       <span>名前</span><div class="names">${ns}</div>
       <span>映し方</span><span><label class="opt"><input type="radio" name="md" value="mirror" ${MIR()?'checked':''}>複製（この 画面が そのまま 映る。先生も 参加できる）</label><label class="opt"><input type="radio" name="md" value="extend" ${MIR()?'':'checked'}>拡張（映す画面を 別に 開く）</label></span>
-      <span>役職</span><span>${MIR()?'<span class="dn">乗組員・工作員 だけ（解析官・通信士は 拡張の ときに 使える）</span>':`<label class="opt"><input type="checkbox" id="oA" ${S.opts.analyst?'checked':''}>解析官（乗組員）</label><label class="opt"><input type="checkbox" id="oR" ${S.opts.radio?'checked':''}>通信士（乗組員）</label>`}</span>
+      <span>特別な 役職</span><span><label class="opt"><input type="checkbox" id="oA" ${S.opts.analyst?'checked':''}>解析官（乗組員）</label><label class="opt"><input type="checkbox" id="oR" ${S.opts.radio?'checked':''}>通信士（乗組員）</label><label class="opt"><input type="checkbox" id="oE" ${S.opts.engineer?'checked':''}>整備士（乗組員）</label><label class="opt"><input type="checkbox" id="oB" ${S.opts.boss?'checked':''}>工作員長（工作員）</label></span>
       <span>音</span><span><label class="opt"><input type="checkbox" id="oV" ${S.opts.voice?'checked':''}>目を 閉じる 時間の 声を 読み上げる</label></span>
       <span></span><span><button class="b pri" data-a="start">ゲームを はじめる</button>
       <span class="dn">　${MIR()?'※ 秘密は 画面に 出ない ので、先生も 名前を 入れて 参加 できる。入力は マウスでは なく キーボードで（マウスの 矢印は 映る）。':'※ 映す画面は 別の ウインドウで 開き、プロジェクター（拡張画面）へ。役職は 手元の 画面に 出る ので、操作する 人は 参加 しない。'}</span></span></div>`;
@@ -463,9 +514,9 @@ function dockHtml(){
     break;
   case 'night':{
     const k=S.night?S.night.k:0;
-    body=`<div class="dbar"><span class="dn">声と 画面で 進む（工作員どうしが 顔を 確認する）</span><span class="sp"></span>
+    body=`<div class="dbar"><span class="dn">声と 画面で 進む（工作員どうしが 顔を 確認する${(has('analyst')||has('radio'))?'。解析官・通信士の 情報も 画面に 出る':''}）</span><span class="sp"></span>
       <button class="b sm ghost" data-a="toNight">もう一度</button>
-      <button class="b pri" data-a="go" ${k>=NIGHT.length-1?'':'disabled'}>ゲーム開始</button></div>`;
+      <button class="b pri" data-a="go" ${k>=nightSteps().length-1?'':'disabled'}>ゲーム開始</button></div>`;
     break;}
   case 'team':{
     const k=need();
@@ -502,7 +553,9 @@ function dockHtml(){
 function drawDock(){
   const d=document.getElementById('dock');
   d.innerHTML=dockHtml();
-  const h=Math.min(Math.max(d.scrollHeight+4,140),window.innerHeight*0.6);
+  d.style.height='auto';
+  const h=Math.min(Math.max(d.scrollHeight+4,110),window.innerHeight*0.6);
+  d.style.height='';
   document.body.style.setProperty('--dockH',h+'px');
 }
 function draw(){ drawBoard(); if(!IS_BOARD) drawDock(); tick(); }
@@ -529,8 +582,9 @@ function showNum(i){
     <button class="b ghost" id="sNo">もどる（Esc）</button>`);
   const put=d=>doneSecret(()=>{
     S.secret[i]=d; S.seen[i]=true;
-    const r=S.players[i].role==='sab'?1:0;
-    S.code[i]=2*Math.floor(Math.random()*5)+((d+r)%2);
+    const ds=[...Array(10).keys()].filter(x=>S.legend[x]===S.players[i].role);
+    const dr=ds[Math.floor(Math.random()*ds.length)];
+    S.code[i]=(dr-d+10)%10;
   });
   sec.querySelector('#sNo').onclick=()=>{secKey=null;closeSecret()};
   sec.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>put(+b.dataset.d));
@@ -539,14 +593,16 @@ function showNum(i){
 function roleCard(i){
   const p=S.players[i], r=ROLE[p.role], inf=S.info[i], N=j=>esc(S.players[j].name);
   let t='';
-  if(p.role==='sab') t=`<p>ミッションを <b class="c-sab">妨害</b> して 失敗させよう。正体が ばれない ように。</p>
-     <div class="info">仲間の 工作員：<span class="c-sab">${inf.mates.map(N).join('・')}</span></div>`;
+  if(r.team==='sab') t=`<p>ミッションを <b class="c-sab">妨害</b> して 失敗させよう。正体が ばれない ように。</p>
+     ${p.role==='boss'?'<p>あなたの 妨害は <b class="c-sab">大妨害</b>（妨害 2つ分）に なる。</p>':''}
+     <div class="info">仲間の 工作員：<span class="c-sab">${inf.mates.map(j=>N(j)+(S.players[j].role==='boss'?'（工作員長）':'')).join('・')}</span></div>`;
   else{
     t=`<p>ミッションを <b class="c-crew">成功</b> させよう。工作員を 見ぬいて、隊に 入れない ように。</p>`;
     if(p.role==='analyst') t+=`<div class="info">この 2人の うち、少なくとも 1人は 工作員：<br><span class="c-sab">${inf.pair.map(N).join('・')}</span></div>`;
+    if(p.role==='engineer') t+=`<div class="info">ミッションで 1回 だけ <span class="c-gold">修理</span>（キー 3）を 出せる。修理 1枚で 妨害 1つ分を 打ち消す。</div>`;
     if(p.role==='radio') t+=`<div class="info">この 人は 確実に 乗組員：<br><span class="c-crew">${N(inf.trust)}</span></div>`;
   }
-  const head=p.role==='crew'?'あなたは':(r.team==='crew'?'あなたは 乗組員チームの':'あなたは');
+  const head=(p.role==='crew'||p.role==='sab')?'あなたは':(r.team==='crew'?'あなたは 乗組員チームの':'あなたは 工作員チームの');
   return `<div class="rcard ${r.team}"><div class="rt">${esc(p.name)} さん　${head}</div><div class="rn ${r.team==='crew'?'c-crew':'c-sab'}">${r.name}</div>${t}</div>`;
 }
 function showRole(i){
@@ -560,17 +616,24 @@ function showRole(i){
 }
 function showMission(k){
   const i=S.team[k], p=S.players[i];
-  // 乗組員が 妨害を 押しても 成功（画面の 出かたは 同じ）
-  const put=c=>doneSecret(()=>{S.cards[k]=(c==='F'&&ROLE[p.role].team==='sab')?'F':'S';S.done[k]=true});
+  // 出せない カードを 押したら 成功（画面の 出かたは 同じ）
+  const eng=has('engineer');
+  const put=c=>doneSecret(()=>{
+    let v='S';
+    if(c==='F'&&ROLE[p.role].team==='sab') v=p.role==='boss'?'F2':'F';
+    if(c==='R'&&p.role==='engineer'&&!S.repairUsed){v='R';S.repairUsed=true}
+    S.cards[k]=v;S.done[k]=true;
+  });
   secret(`<div class="who">${esc(p.name)} さん</div>
-    <div class="h" style="font-size:clamp(20px,3vw,40px)">キーボードで　<span class="c-crew">1 ＝ 成功</span>　／　<span class="c-sab">2 ＝ 妨害</span></div>${warnHtml()}
-    <div class="vb"><button class="vS" id="cS">1<br>成功</button><button class="vF" id="cF">2<br>妨害</button></div>
-    <div class="warn">乗組員は 妨害を 押しても 成功に なります</div>
+    <div class="h" style="font-size:clamp(20px,3vw,40px)">キーボードで　<span class="c-crew">1 ＝ 成功</span>　／　<span class="c-sab">2 ＝ 妨害</span>${eng?'　／　<span class="c-gold">3 ＝ 修理</span>':''}</div>${warnHtml()}
+    <div class="vb"><button class="vS" id="cS">1<br>成功</button><button class="vF" id="cF">2<br>妨害</button>${eng?'<button class="vR" id="cR">3<br>修理</button>':''}</div>
+    <div class="warn">乗組員は 妨害を 押しても 成功に なります${eng?'。修理は 整備士だけ（1回）、ほかの 人が 押すと 成功':''}</div>
     <button class="b ghost" id="sNo">もどる（Esc）</button>`);
   sec.querySelector('#sNo').onclick=()=>{secKey=null;closeSecret()};
   sec.querySelector('#cS').onclick=()=>put('S');
   sec.querySelector('#cF').onclick=()=>put('F');
-  secKey=key=>{ if(key==='1') put('S'); else if(key==='2') put('F'); else if(key==='Escape'){secKey=null;closeSecret()} };
+  if(eng) sec.querySelector('#cR').onclick=()=>put('R');
+  secKey=key=>{ if(key==='1') put('S'); else if(key==='2') put('F'); else if(key==='3'&&eng) put('R'); else if(key==='Escape'){secKey=null;closeSecret()} };
 }
 let nightT=null;
 function speak(t){
@@ -580,7 +643,7 @@ function speak(t){
 function runNight(k){
   clearTimeout(nightT);
   if(S.phase!=='night') return;
-  const N=NIGHT[k];
+  const N=nightSteps()[k];
   commit(()=>{S.night={k,end:Date.now()+N.s*1000}},true);
   speak(N.t);
   if(N.s) nightT=setTimeout(()=>runNight(k+1),N.s*1000);
@@ -615,8 +678,7 @@ function act(a){
 }
 function readSetup(){
   document.querySelectorAll('[data-nm]').forEach(el=>{S.names[+el.dataset.nm]=el.value});
-  const a=document.getElementById('oA'),r=document.getElementById('oR');
-  if(a) S.opts.analyst=a.checked; if(r) S.opts.radio=r.checked;
+  [['oA','analyst'],['oR','radio'],['oE','engineer'],['oB','boss']].forEach(([id,k])=>{const el=document.getElementById(id); if(el) S.opts[k]=el.checked;});
   const v=document.getElementById('oV'); if(v) S.opts.voice=v.checked;
   const m=document.querySelector('input[name=md]:checked'); if(m) S.opts.mode=m.value;
 }
@@ -637,7 +699,7 @@ if(!IS_BOARD){
   d.addEventListener('change',e=>{
     if(e.target.id==='selN'){readSetup();S.n=+e.target.value;save();draw()}
     else if(e.target.name==='md'){readSetup();save();draw()}
-    else if(['oA','oR','oV'].includes(e.target.id)){readSetup();save()}
+    else if(['oA','oR','oE','oB','oV'].includes(e.target.id)){readSetup();save()}
   });
   d.addEventListener('input',e=>{ if(e.target.dataset.nm!=null){S.names[+e.target.dataset.nm]=e.target.value;save()} });
   window.addEventListener('message',e=>{ if(e.data&&e.data.t==='hello'){ if(!boardWin||boardWin.closed) boardWin=e.source; send(); } });
