@@ -129,7 +129,9 @@ body.ctl #dock{display:flex}
 .chip.done{background:#123a35;border-color:var(--crew);color:var(--crew)}
 .chip:disabled{opacity:.4;cursor:default}
 .setup{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:15px}
-.setup input[type=text]{width:120px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#101838;color:var(--ink);font:inherit;font-size:15px}
+.bulk summary{cursor:pointer;color:var(--muted);font-weight:500}
+.bulk textarea{display:block;width:min(560px,90vw);margin:6px 0;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#101838;color:var(--ink);font:inherit;font-size:15px}
+.setup input[type=text]{width:130px;font-size:16px!important;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#101838;color:var(--ink);font:inherit;font-size:15px}
 .names{display:flex;flex-wrap:wrap;gap:6px}
 label.opt{display:inline-flex;gap:6px;align-items:center;margin-right:16px;font-weight:500}
 select{font:inherit;padding:5px 8px;border-radius:8px;background:#101838;color:var(--ink);border:1px solid var(--line)}
@@ -351,7 +353,7 @@ function stage(){
     const N=nightSteps()[S.night?S.night.k:0];
     return `<div class="pill">夜の 確認</div><div class="h" style="font-size:clamp(${N.info?'20px,3vw,52px':'28px,4.6vw,84px'})">${N.t}</div>
      ${N.info?nightInfo(N.info):''}
-     ${N.s?`<div class="big en c-gold" id="nc"></div>`:'<div class="sub">準備が できたら ゲーム開始</div>'}`;}
+     ${!N.s?'<div class="sub">準備が できたら ゲーム開始</div>':S.opts.nightAuto?`<div class="big en c-gold" id="nc"></div>`:`<div class="sub" style="font-size:clamp(12px,1.3vw,22px)">${N.look?'（ゆっくり 10 数えてから）':''}<b class="c-gold">スペースキー</b> で 次へ</div>`}`;}
   case 'team':
     return `<div class="pill">第${S.round+1}ミッション：${MNAME[S.round]}</div>
      <div class="h">隊長 <span class="c-gold">${esc(P[S.leader].name)}</span> が <span class="c-gold">${need()}人</span> を 選ぶ</div>
@@ -398,12 +400,13 @@ function codeRow(){
   return `<div class="roster">${P.map((p,i)=>`<div class="pc">${esc(p.name)}<span class="en" style="display:block;font-size:2em;color:var(--gold)">${S.code[i]==null?'-':S.code[i]}</span></div>`).join('')}</div>`;
 }
 function nightSteps(){
-  const st=[{t:'全員、目を 閉じて、顔を ふせてください',s:7},
-    {t:has('boss')?'工作員と 工作員長は 目を 開けて、仲間を 確認してください':'工作員は 目を 開けて、仲間の 工作員を 確認してください',s:10},
-    {t:has('boss')?'工作員と 工作員長は 目を 閉じてください':'工作員は 目を 閉じてください',s:4}];
-  if(has('analyst')) st.push({t:'解析官だけ 目を 開けて、画面を 見てください',s:9,info:'analyst'},{t:'解析官は 目を 閉じてください',s:3});
-  if(has('radio')) st.push({t:'通信士だけ 目を 開けて、画面を 見てください',s:9,info:'radio'},{t:'通信士は 目を 閉じてください',s:3});
-  st.push({t:'全員、目を 開けてください',s:0});
+  const b=has('boss');
+  const st=[{t:'全員、目を 閉じて、顔を ふせてください',s:7,v:'close'},
+    {t:b?'工作員と 工作員長は 目を 開けて、仲間を 確認してください':'工作員は 目を 開けて、仲間の 工作員を 確認してください',s:10,v:b?'sab_open_boss':'sab_open',look:1},
+    {t:b?'工作員と 工作員長は 目を 閉じてください':'工作員は 目を 閉じてください',s:4,v:b?'sab_close_boss':'sab_close'}];
+  if(has('analyst')) st.push({t:'解析官だけ 目を 開けて、画面を 見てください',s:9,info:'analyst',v:'analyst_open',look:1},{t:'解析官は 目を 閉じてください',s:3,v:'analyst_close'});
+  if(has('radio')) st.push({t:'通信士だけ 目を 開けて、画面を 見てください',s:9,info:'radio',v:'radio_open',look:1},{t:'通信士は 目を 閉じてください',s:3,v:'radio_close'});
+  st.push({t:'全員、目を 開けてください',s:0,v:'all_open'});
   return st;
 }
 function nightInfo(kind){
@@ -419,7 +422,7 @@ function drawBoard(){
 function timerHtml(){ return S.timer?`<div class="timer en" id="tm"></div>`:''; }
 function tick(){
   const nc=document.getElementById('nc');
-  if(nc&&S.night) nc.textContent=Math.max(0,Math.ceil((S.night.end-Date.now())/1000));
+  if(nc&&S.night&&S.night.end) nc.textContent=Math.max(0,Math.ceil((S.night.end-Date.now())/1000));
   const el=document.getElementById('tm'); if(!el||!S.timer) return;
   let r=Math.max(0,Math.ceil((S.timer.end-Date.now())/1000));
   el.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
@@ -492,9 +495,10 @@ function dockHtml(){
     body=`<div class="setup">
       <span>人数</span><span><select id="selN">${opts}</select> 人　<span class="dn">（班を 1人と 数えても よい）</span></span>
       <span>名前</span><div class="names">${ns}</div>
+      <span></span><details class="bulk"><summary>名簿から まとめて 入れる（貼り付け）</summary><textarea id="bulk" rows="3" placeholder="1行に 1人、または「、」や 空白で 区切る（5〜10人）">${esc(S.names.slice(0,S.n).filter(Boolean).join('\n'))}</textarea><button class="b sm" data-a="bulk">この 名前で 入れる</button></details>
       <span>映し方</span><span><label class="opt"><input type="radio" name="md" value="mirror" ${MIR()?'checked':''}>複製（この 画面が そのまま 映る。先生も 参加できる）</label><label class="opt"><input type="radio" name="md" value="extend" ${MIR()?'':'checked'}>拡張（映す画面を 別に 開く）</label></span>
       <span>特別な 役職</span><span><label class="opt"><input type="checkbox" id="oA" ${S.opts.analyst?'checked':''}>解析官（乗組員）</label><label class="opt"><input type="checkbox" id="oR" ${S.opts.radio?'checked':''}>通信士（乗組員）</label><label class="opt"><input type="checkbox" id="oE" ${S.opts.engineer?'checked':''}>整備士（乗組員）</label><label class="opt"><input type="checkbox" id="oB" ${S.opts.boss?'checked':''}>工作員長（工作員）</label></span>
-      <span>音</span><span><label class="opt"><input type="checkbox" id="oV" ${S.opts.voice?'checked':''}>目を 閉じる 時間の 声を 読み上げる</label></span>
+      <span>目を 閉じる 時間</span><span><label class="opt"><input type="checkbox" id="oV" ${S.opts.voice?'checked':''}>指示を 声で 流す</label><label class="opt"><input type="checkbox" id="oN" ${S.opts.nightAuto?'checked':''}>自動で 進める（ふだんは スペースキーで 1つずつ）</label></span>
       <span></span><span><button class="b pri" data-a="start">ゲームを はじめる</button>
       <span class="dn">　${MIR()?'※ 秘密は 画面に 出ない ので、先生も 名前を 入れて 参加 できる。入力は マウスでは なく キーボードで（マウスの 矢印は 映る）。':'※ 映す画面は 別の ウインドウで 開き、プロジェクター（拡張画面）へ。役職は 手元の 画面に 出る ので、操作する 人は 参加 しない。'}</span></span></div>`;
     break;}
@@ -514,8 +518,12 @@ function dockHtml(){
     break;
   case 'night':{
     const k=S.night?S.night.k:0;
-    body=`<div class="dbar"><span class="dn">声と 画面で 進む（工作員どうしが 顔を 確認する${(has('analyst')||has('radio'))?'。解析官・通信士の 情報も 画面に 出る':''}）</span><span class="sp"></span>
-      <button class="b sm ghost" data-a="toNight">もう一度</button>
+    const last=nightSteps().length-1;
+    body=`<div class="dbar"><span class="dn">${S.opts.nightAuto?'声と 画面で 自動で 進む':'<b>スペースキー</b>（または Enter）で 1つずつ 進む。目を 閉じた ままで 押せる。R で もう一度 聞く'}（${k+1} / ${last+1}）</span><span class="sp"></span>
+      <button class="b sm" data-a="nPrev" ${k>0?'':'disabled'}>◀ 前へ</button>
+      <button class="b sm" data-a="nAgain">🔊 もう一度 聞く</button>
+      <button class="b sm" data-a="nNext" ${k<last?'':'disabled'}>次へ ▶</button>
+      <button class="b sm ghost" data-a="toNight">はじめから</button>
       <button class="b pri" data-a="go" ${k>=nightSteps().length-1?'':'disabled'}>ゲーム開始</button></div>`;
     break;}
   case 'team':{
@@ -553,6 +561,10 @@ function dockHtml(){
 function drawDock(){
   const d=document.getElementById('dock');
   d.innerHTML=dockHtml();
+  sizeDock();
+}
+function sizeDock(){
+  const d=document.getElementById('dock');
   d.style.height='auto';
   const h=Math.min(Math.max(d.scrollHeight+4,110),window.innerHeight*0.6);
   d.style.height='';
@@ -640,13 +652,24 @@ function speak(t){
   if(!S.opts.voice||!window.speechSynthesis) return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ /g,''));u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}
 }
+let curAudio=null;
+function playVoice(N){
+  if(!S.opts.voice) return;
+  if(curAudio){try{curAudio.pause()}catch(e){}}
+  try{speechSynthesis.cancel()}catch(e){}
+  const a=new Audio('audio/'+N.v+'.mp3'); curAudio=a;
+  let fell=false; const fb=()=>{ if(fell) return; fell=true; speak(N.t); };
+  a.addEventListener('error',fb);
+  a.play().catch(fb);
+}
 function runNight(k){
   clearTimeout(nightT);
   if(S.phase!=='night') return;
-  const N=nightSteps()[k];
-  commit(()=>{S.night={k,end:Date.now()+N.s*1000}},true);
-  speak(N.t);
-  if(N.s) nightT=setTimeout(()=>runNight(k+1),N.s*1000);
+  const st=nightSteps(); k=Math.max(0,Math.min(k,st.length-1));
+  const N=st[k], auto=S.opts.nightAuto&&N.s;
+  commit(()=>{S.night={k,end:auto?Date.now()+N.s*1000:0}},true);
+  playVoice(N);
+  if(auto) nightT=setTimeout(()=>runNight(k+1),N.s*1000);
 }
 
 /* 手元の 操作 */
@@ -662,10 +685,17 @@ function act(a){
   case 'undo': clearTimeout(nightT); if(undo.length){S=JSON.parse(undo.pop());save();send();draw()} break;
   case 'reset': clearTimeout(nightT); if(confirm('設定画面に もどりますか？（いまの ゲームは 終わります）')){const nm=S.names,n=S.n,o=S.opts;undo.length=0;S=fresh();S.names=nm;S.n=n;S.opts=o;save();send();draw()} break;
   case 'start': readSetup(); commit(()=>start()); break;
+  case 'bulk':{
+    const nm=(document.getElementById('bulk').value||'').split(/[\n\r,，、・\t]+|[ 　]+/).map(x=>x.trim()).filter(Boolean);
+    if(nm.length<5||nm.length>10){alert('5〜10人 にして ください（いま '+nm.length+'人）');break;}
+    S.n=nm.length; S.names=nm.concat(Array(10).fill('')).slice(0,10); save(); draw(); break;}
   case 'again': commit(()=>start()); break;
   case 'go': clearTimeout(nightT); commit(()=>{S.phase='team';S.night=null}); break;
   case 'toCode': commit(()=>{S.phase='code'}); break;
   case 'toNight': commit(()=>{S.phase='night';S.night=null}); runNight(0); break;
+  case 'nNext':{const k=S.night?S.night.k:0; if(k<nightSteps().length-1) runNight(k+1); break;}
+  case 'nPrev': runNight((S.night?S.night.k:0)-1); break;
+  case 'nAgain': playVoice(nightSteps()[S.night?S.night.k:0]); break;
   case 'codeView': commit(()=>{S.codeView=!S.codeView},true); break;
   case 'skipLeader': commit(()=>{nextLeader();S.team=[]}); break;
   case 'toVote': commit(()=>{S.votes=S.players.map(()=>false);S.timer=null;S.phase='vote'}); break;
@@ -680,12 +710,14 @@ function readSetup(){
   document.querySelectorAll('[data-nm]').forEach(el=>{S.names[+el.dataset.nm]=el.value});
   [['oA','analyst'],['oR','radio'],['oE','engineer'],['oB','boss']].forEach(([id,k])=>{const el=document.getElementById(id); if(el) S.opts[k]=el.checked;});
   const v=document.getElementById('oV'); if(v) S.opts.voice=v.checked;
+  const nt=document.getElementById('oN'); if(nt) S.opts.nightAuto=nt.checked;
   const m=document.querySelector('input[name=md]:checked'); if(m) S.opts.mode=m.value;
 }
 if(!IS_BOARD){
   const d=document.getElementById('dock');
   d.addEventListener('click',e=>{
     const t=e.target.closest('button'); if(!t||t.disabled) return;
+    t.blur();
     if(t.dataset.a) return act(t.dataset.a);
     if(t.dataset.role!=null) return showRole(+t.dataset.role);
     if(t.dataset.num!=null) return showNum(+t.dataset.num);
@@ -699,14 +731,21 @@ if(!IS_BOARD){
   d.addEventListener('change',e=>{
     if(e.target.id==='selN'){readSetup();S.n=+e.target.value;save();draw()}
     else if(e.target.name==='md'){readSetup();save();draw()}
-    else if(['oA','oR','oE','oB','oV'].includes(e.target.id)){readSetup();save()}
+    else if(['oA','oR','oE','oB','oV','oN'].includes(e.target.id)){readSetup();save()}
   });
   d.addEventListener('input',e=>{ if(e.target.dataset.nm!=null){S.names[+e.target.dataset.nm]=e.target.value;save()} });
   window.addEventListener('message',e=>{ if(e.data&&e.data.t==='hello'){ if(!boardWin||boardWin.closed) boardWin=e.source; send(); } });
-  window.addEventListener('resize',drawDock);
+  window.addEventListener('resize',sizeDock);
+  window.addEventListener('load',sizeDock); if(document.fonts) document.fonts.ready.then(sizeDock);
   document.addEventListener('keydown',e=>{
     if(sec.classList.contains('on')&&secKey){ e.preventDefault(); if(!e.repeat) secKey(e.key); return; }
   },true);
+  document.addEventListener('keydown',e=>{
+    if(S.phase!=='night'||sec.classList.contains('on')||S.rules>=0||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+    if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){e.preventDefault(); if(!e.repeat) act('nNext');}
+    else if(e.key==='ArrowLeft'){e.preventDefault(); act('nPrev');}
+    else if(e.key==='r'||e.key==='R'){e.preventDefault(); act('nAgain');}
+  });
   document.addEventListener('keydown',e=>{
     if(S.rules<0||sec.classList.contains('on')||e.target.tagName==='INPUT') return;
     if(e.key==='ArrowRight') act('rNext'); else if(e.key==='ArrowLeft') act('rPrev'); else if(e.key==='Escape') act('rClose');
