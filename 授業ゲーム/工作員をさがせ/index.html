@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ノクターン号の工作員</title>
+<!-- 授業で あそぶ 正体かくし ゲーム（オリジナル）。1台の 端末を 回して 遊ぶ。build しない 1枚の HTML。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b1f; --panel:rgba(18,26,58,.78); --line:rgba(140,170,255,.22);
+  --ink:#e8eeff; --muted:#93a0c8;
+  --crew:#3fe0c5; --crew2:rgba(63,224,197,.16);
+  --sab:#ff5470; --sab2:rgba(255,84,112,.16);
+  --gold:#ffd166; --gold2:rgba(255,209,102,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{color:var(--ink);background:var(--bg);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;overflow:hidden}
+.sky{position:fixed;inset:0;z-index:-1;
+  background:
+   radial-gradient(1px 1px at 12% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 33% 78%,#cfe 60%,transparent),
+   radial-gradient(1.5px 1.5px at 72% 15%,#fff 60%,transparent),radial-gradient(1px 1px at 88% 64%,#fff 60%,transparent),
+   radial-gradient(1px 1px at 55% 42%,#bcd 60%,transparent),radial-gradient(1.5px 1.5px at 20% 60%,#fff 60%,transparent),
+   radial-gradient(1px 1px at 64% 88%,#fff 60%,transparent),radial-gradient(1px 1px at 92% 30%,#dfe 60%,transparent),
+   radial-gradient(1px 1px at 5% 90%,#fff 60%,transparent),radial-gradient(1px 1px at 45% 8%,#fff 60%,transparent),
+   radial-gradient(ellipse 70% 50% at 80% 0%,rgba(90,60,200,.35),transparent 70%),
+   radial-gradient(ellipse 60% 50% at 0% 100%,rgba(20,140,170,.30),transparent 70%),
+   linear-gradient(180deg,#070b1f,#0b1233 60%,#0a0f28);}
+.sky::after{content:"";position:absolute;inset:0;background:
+   radial-gradient(1px 1px at 25% 35%,#fff 60%,transparent),radial-gradient(1px 1px at 78% 52%,#fff 60%,transparent),
+   radial-gradient(1px 1px at 48% 70%,#fff 60%,transparent),radial-gradient(1px 1px at 8% 12%,#fff 60%,transparent);
+   animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.en{font-family:Orbitron,sans-serif;letter-spacing:.08em}
+button{font:inherit;cursor:pointer;border:none}
+
+/* ===== 映す 画面（ボード） ===== */
+#board{position:absolute;inset:0;display:flex;flex-direction:column;padding:2.2vh 2.4vw;gap:1.6vh}
+body.ctl #board{bottom:var(--dockH,34vh)}
+.top{display:flex;align-items:center;gap:2vw}
+.logo{font-size:clamp(14px,1.6vw,26px);color:var(--muted);white-space:nowrap}
+.logo b{color:var(--ink)}
+.track{display:flex;gap:1vw;margin-left:auto}
+.ms{width:clamp(44px,5.6vw,92px);height:clamp(44px,5.6vw,92px);border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;
+  position:relative;background:rgba(255,255,255,.03);font-size:clamp(16px,2vw,34px)}
+.ms small{position:absolute;bottom:-1.9em;left:50%;transform:translateX(-50%);font-size:clamp(9px,.85vw,14px);color:var(--muted);white-space:nowrap}
+.ms.now{border-color:var(--gold);box-shadow:0 0 18px var(--gold2)}
+.ms.S{background:var(--crew);border-color:var(--crew);color:#062}
+.ms.F{background:var(--sab);border-color:var(--sab);color:#400}
+.ms .two{position:absolute;top:-.6em;right:-.6em;background:var(--sab);color:#fff;font-size:.42em;border-radius:99px;padding:.15em .5em}
+.rej{display:flex;align-items:center;gap:.5vw;margin-left:2vw;color:var(--muted);font-size:clamp(10px,1vw,16px)}
+.rej i{display:inline-block;width:clamp(10px,1.1vw,18px);height:clamp(10px,1.1vw,18px);border-radius:50%;border:2px solid var(--line)}
+.rej i.on{background:var(--gold);border-color:var(--gold)}
+.rej i:last-child{border-color:var(--sab)}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.4vh;margin-top:1.5vh}
+.h{font-size:clamp(22px,3.6vw,64px);font-weight:900;letter-spacing:.04em;line-height:1.25}
+.sub{font-size:clamp(14px,1.7vw,30px);color:var(--muted);line-height:1.5}
+.sub b{color:var(--ink)}
+.roster{margin-top:1.2vh;row-gap:2.4vh;display:flex;flex-wrap:wrap;gap:.9vw;justify-content:center;max-width:94vw}
+.pc{position:relative;min-width:clamp(80px,9vw,170px);padding:1.1vh 1.2vw;border-radius:14px;background:var(--panel);border:2px solid var(--line);
+  font-size:clamp(14px,1.7vw,30px);transition:all .3s}
+.pc.lead{border-color:var(--gold)}
+.pc .cr{position:absolute;top:-1.6em;white-space:nowrap;left:50%;transform:translateX(-50%);color:var(--gold);font-size:.62em;background:var(--bg);padding:0 .4em;border-radius:6px}
+.pc.in{background:var(--gold2);border-color:var(--gold);transform:translateY(-6px);box-shadow:0 8px 24px rgba(255,209,102,.25)}
+.pc.dim{opacity:.35}
+.pc.ok{border-color:var(--crew)}
+.pc .tag{display:block;font-size:.62em;color:var(--muted);margin-top:.2em}
+.pc.vup .tag{color:var(--crew)} .pc.vdn .tag{color:var(--sab)}
+.sub,.rcard p,.rcard .info,.rl p,.rl li,.h{word-break:keep-all;overflow-wrap:anywhere}
+.pc.rc{background:var(--crew2);border-color:var(--crew)} .pc.rs{background:var(--sab2);border-color:var(--sab)}
+.big{font-size:clamp(40px,8vw,150px);font-weight:900;line-height:1}
+.c-crew{color:var(--crew)} .c-sab{color:var(--sab)} .c-gold{color:var(--gold)}
+.pill{display:inline-block;padding:.3em 1.1em;border-radius:99px;background:var(--panel);border:2px solid var(--line);font-size:clamp(13px,1.5vw,26px)}
+.title{font-size:clamp(36px,7vw,130px);font-weight:900;letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff,#9fb4ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(120,150,255,.35))}
+.title small{display:block;font-size:.26em;letter-spacing:.3em;color:var(--crew);-webkit-text-fill-color:var(--crew)}
+.ship{width:clamp(120px,16vw,280px);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
+.cards{display:flex;gap:1.6vw;perspective:1200px}
+.mc{width:clamp(80px,10vw,190px);aspect-ratio:2/3;position:relative;transform-style:preserve-3d;animation:flip .7s ease forwards;animation-delay:var(--d);}
+@keyframes flip{to{transform:rotateY(180deg)}}
+.mc>div{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;font-size:clamp(18px,2.4vw,44px);font-weight:900}
+.mc .bk{background:repeating-linear-gradient(45deg,#1c2a63 0 10px,#16214f 10px 20px);border:3px solid #6f86ff}
+.mc .bk::after{content:"?";font-family:Orbitron;font-size:1.6em;color:#8ea0ff}
+.mc .fr{transform:rotateY(180deg)}
+.mc .fr.S{background:linear-gradient(160deg,#5ff5da,#17a98f);color:#032}
+.mc .fr.F{background:linear-gradient(160deg,#ff8096,#c41b3d);color:#fff}
+.late{opacity:0;animation:fade .6s ease forwards;animation-delay:var(--d)}
+@keyframes fade{to{opacity:1}}
+.timer{position:absolute;right:2.4vw;bottom:2vh;font-size:clamp(22px,3vw,54px);padding:.15em .6em;border-radius:14px;background:var(--panel);border:2px solid var(--line)}
+.timer.low{color:var(--sab);border-color:var(--sab)}
+.endgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(110px,12vw,220px),1fr));gap:1vw;width:min(92vw,1500px)}
+.log{font-size:clamp(11px,1vw,17px);color:var(--muted)}
+
+/* ルール */
+#rules{position:absolute;inset:0;background:rgba(5,8,24,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:4vh 6vw;z-index:5}
+body.ctl #rules{bottom:var(--dockH,34vh)}
+#rules.on{display:flex}
+.rl{max-width:1400px;width:100%}
+.rl h2{font-size:clamp(24px,3.6vw,64px);margin:0 0 3vh;color:var(--gold)}
+.rl p,.rl li{font-size:clamp(15px,2vw,36px);line-height:1.7;margin:.3em 0}
+.rl ol,.rl ul{padding-left:1.4em}
+.rl .pg{position:absolute;right:3vw;bottom:2vh;color:var(--muted);font-size:clamp(12px,1.2vw,20px)}
+.rl table{border-collapse:collapse;font-size:clamp(14px,1.7vw,30px);margin-top:1vh}
+.rl td,.rl th{border:1px solid var(--line);padding:.25em .9em;text-align:center}
+.rl th{color:var(--muted);font-weight:700}
+
+/* ===== 手元の 画面（操作） ===== */
+#dock{position:fixed;left:0;right:0;bottom:0;height:var(--dockH,34vh);background:rgba(8,12,32,.97);border-top:2px solid var(--line);
+  display:none;flex-direction:column;padding:10px 16px;gap:8px;overflow:auto;z-index:10}
+body.ctl #dock{display:flex}
+.dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dbar .sp{flex:1}
+.dt{font-size:16px;color:var(--gold)}
+.dn{font-size:14px;color:var(--muted);font-weight:500}
+.b{padding:9px 16px;border-radius:10px;background:#24336e;color:var(--ink);font-size:15px;border:2px solid transparent}
+.b:hover{background:#2e408a}
+.b.pri{background:var(--gold);color:#2a1d00}
+.b.pri:disabled{background:#4a4a5a;color:#999;cursor:default}
+.b.sm{padding:5px 10px;font-size:13px}
+.b.ghost{background:transparent;border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border-radius:12px;background:#18224d;color:var(--ink);font-size:17px;border:2px solid var(--line);min-width:90px}
+.chip.on{background:var(--gold);color:#2a1d00;border-color:var(--gold)}
+.chip.done{background:#123a35;border-color:var(--crew);color:var(--crew)}
+.chip:disabled{opacity:.4;cursor:default}
+.setup{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;font-size:15px}
+.setup input[type=text]{width:120px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#101838;color:var(--ink);font:inherit;font-size:15px}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+label.opt{display:inline-flex;gap:6px;align-items:center;margin-right:16px;font-weight:500}
+select{font:inherit;padding:5px 8px;border-radius:8px;background:#101838;color:var(--ink);border:1px solid var(--line)}
+
+/* 秘密の 画面 */
+#secret{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;padding:20px}
+#secret.on{display:flex}
+#secret .who{font-size:clamp(28px,5vw,60px)}
+#secret .warn{color:var(--muted);font-size:clamp(14px,1.8vw,20px);max-width:720px;line-height:1.6;font-weight:500}
+#secret .bigb{font-size:clamp(20px,3vw,34px);padding:18px 40px;border-radius:16px}
+.rcard{width:min(560px,90vw);border-radius:22px;padding:30px 26px;border:3px solid;background:#0d1433}
+.rcard.crew{border-color:var(--crew);box-shadow:0 0 40px rgba(63,224,197,.3)}
+.rcard.sab{border-color:var(--sab);box-shadow:0 0 40px rgba(255,84,112,.3)}
+.rcard .rn{font-size:clamp(34px,6vw,64px);font-weight:900}
+.rcard .rt{font-size:18px;color:var(--muted);margin-bottom:8px}
+.rcard p{font-size:clamp(16px,2.2vw,22px);line-height:1.6;margin:.6em 0;font-weight:500}
+.rcard .info{margin-top:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:clamp(18px,2.6vw,26px);font-weight:700}
+.vb{display:flex;gap:28px}
+.vb button{width:clamp(140px,22vw,240px);aspect-ratio:2/3;border-radius:20px;font-size:clamp(26px,4vw,46px);font-weight:900}
+.vS{background:linear-gradient(160deg,#5ff5da,#17a98f);color:#032}
+.vF{background:linear-gradient(160deg,#ff8096,#c41b3d);color:#fff}
+#secret .msg{color:var(--sab);min-height:1.5em;font-size:18px}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div id="board"></div>
+<div id="rules"></div>
+<div id="dock"></div>
+<div id="secret"></div>
+
+<script>
+(function(){
+'use strict';
+const KEY='nocturne-game-v1';
+const IS_BOARD=location.hash==='#board';
+if(!IS_BOARD) document.body.classList.add('ctl');
+
+/* ---------- ゲームの 設定 ---------- */
+const SIZES={5:[2,3,2,3,3],6:[2,3,3,3,4],7:[2,3,3,4,4],8:[3,4,4,5,5],9:[3,4,4,5,5],10:[3,4,4,5,5]};
+const SABN={5:2,6:2,7:3,8:3,9:3,10:4};
+const MNAME=['通信アンテナの修理','酸素循環装置の点検','航路データの復旧','メインエンジンの再起動','帰還ゲートの解放'];
+const ROLE={
+  crew:{name:'乗組員',team:'crew'},
+  analyst:{name:'解析官',team:'crew'},
+  radio:{name:'通信士',team:'crew'},
+  sab:{name:'工作員',team:'sab'}
+};
+const SHIP=`<svg class="ship" viewBox="0 0 200 120" aria-hidden="true">
+ <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#9fb4ff"/><stop offset="1" stop-color="#e8eeff"/></linearGradient></defs>
+ <path d="M20 60 Q60 25 130 32 L178 52 Q186 60 178 68 L130 88 Q60 95 20 60Z" fill="url(#g1)" opacity=".92"/>
+ <path d="M70 40 L95 10 L118 34Z M70 80 L95 110 L118 86Z" fill="#6f86ff"/>
+ <circle cx="140" cy="60" r="9" fill="#3fe0c5"/><circle cx="112" cy="60" r="5" fill="#0b1233"/><circle cx="92" cy="60" r="5" fill="#0b1233"/>
+ <path d="M20 52 L2 46 L8 60 L2 74 L20 68Z" fill="#ffd166"/>
+</svg>`;
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
+
+/* ---------- 状態 ---------- */
+function fresh(){
+  return {phase:'setup',n:6,names:['','','','','','','','','',''],opts:{analyst:true,radio:false},rules:-1,timer:null};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.phase) S=fresh();
+const undo=[];
+let boardWin=null;
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function send(){
+  if(boardWin&&!boardWin.closed){try{boardWin.postMessage({t:'state',s:S},'*')}catch(e){}}
+}
+function commit(fn,noUndo){
+  if(!noUndo){undo.push(JSON.stringify(S)); if(undo.length>80) undo.shift();}
+  fn(); save(); send(); draw();
+}
+
+/* ---------- ゲームの 進行 ---------- */
+function names(){return S.players.map(p=>p.name)}
+function start(keepNames){
+  const n=S.n;
+  const nm=[];
+  for(let i=0;i<n;i++) nm.push((S.names[i]||'').trim()||('プレイヤー'+(i+1)));
+  const idx=shuffle([...Array(n).keys()]);
+  const sabs=idx.slice(0,SABN[n]);
+  const crews=idx.slice(SABN[n]);
+  const role=Array(n).fill('crew');
+  sabs.forEach(i=>role[i]='sab');
+  let k=0;
+  if(S.opts.analyst) role[crews[k++]]='analyst';
+  if(S.opts.radio) role[crews[k++]]='radio';
+  S.players=nm.map((name,i)=>({name,role:role[i]}));
+  // 役職の 情報
+  S.info=S.players.map((p,i)=>{
+    if(p.role==='sab') return {mates:sabs.filter(j=>j!==i)};
+    if(p.role==='analyst'){
+      const s=sabs[Math.floor(Math.random()*sabs.length)];
+      const others=[...Array(n).keys()].filter(j=>j!==i&&j!==s);
+      const o=others[Math.floor(Math.random()*others.length)];
+      return {pair:shuffle([s,o])};
+    }
+    if(p.role==='radio'){
+      const c=crews.filter(j=>j!==i);
+      return {trust:c[Math.floor(Math.random()*c.length)]};
+    }
+    return {};
+  });
+  S.sizes=SIZES[n]; S.twoFail=n>=7;
+  S.seen=Array(n).fill(false);
+  S.round=0; S.leader=Math.floor(Math.random()*n); S.rejects=0;
+  S.results=[null,null,null,null,null]; S.fails=[null,null,null,null,null];
+  S.team=[]; S.votes=[]; S.cards=[]; S.done=[]; S.reveal=null; S.log=[];
+  S.winner=null; S.reason=''; S.rules=-1; S.timer=null;
+  S.phase='roles';
+}
+function need(){return S.sizes[S.round]}
+function failNeed(){return (S.twoFail&&S.round===3)?2:1}
+function nextLeader(){S.leader=(S.leader+1)%S.players.length}
+function approved(){return S.votes.filter(Boolean).length>S.players.length/2}
+function finishVote(){
+  S.log.push({round:S.round,leader:S.leader,team:S.team.slice(),votes:S.votes.slice(),ok:approved()});
+  S.phase='voteResult';
+}
+function afterVote(){
+  if(approved()){
+    S.phase='mission'; S.cards=S.team.map(()=>null); S.done=S.team.map(()=>false);
+  }else{
+    S.rejects++;
+    if(S.rejects>=5){S.phase='end';S.winner='sab';S.reason='5回 続けて 編成が 否決された';return}
+    nextLeader(); S.team=[]; S.phase='team';
+  }
+}
+function openMission(){
+  const f=S.cards.filter(c=>c==='F').length;
+  S.reveal={cards:shuffle(S.cards),fails:f,ok:f<failNeed()};
+  S.phase='reveal';
+}
+function afterMission(){
+  S.results[S.round]=S.reveal.ok?'S':'F'; S.fails[S.round]=S.reveal.fails;
+  const s=S.results.filter(r=>r==='S').length, f=S.results.filter(r=>r==='F').length;
+  if(s>=3){S.phase='end';S.winner='crew';S.reason='ミッションを 3回 成功させた';return}
+  if(f>=3){S.phase='end';S.winner='sab';S.reason='ミッションを 3回 失敗させた';return}
+  S.round++; S.rejects=0; nextLeader(); S.team=[]; S.reveal=null; S.phase='team';
+}
+
+/* ---------- 映す 画面 ---------- */
+function topBar(){
+  if(!S.players) return `<div class="top"><div class="logo"><span class="en">NOCTURNE</span>　<b>ノクターン号の工作員</b></div></div>`;
+  let t='';
+  for(let i=0;i<5;i++){
+    const r=S.results[i];
+    const now=(i===S.round&&!r&&S.phase!=='end'&&S.phase!=='roles');
+    t+=`<div class="ms ${r||''} ${now?'now':''}"><span class="en">${r==='S'?'✓':r==='F'?'✕':S.sizes[i]}</span>${(S.twoFail&&i===3)?'<span class="two">妨害2</span>':''}<small>${r?(r==='S'?'成功':'失敗'+(S.fails[i]>1?'('+S.fails[i]+')':'')):'第'+(i+1)+'　'+S.sizes[i]+'人'}</small></div>`;
+  }
+  let rj='';
+  for(let i=0;i<5;i++) rj+=`<i class="${i<S.rejects?'on':''}"></i>`;
+  return `<div class="top"><div class="logo"><span class="en">NOCTURNE</span>　<b>ノクターン号の工作員</b><br><span style="font-size:.75em">乗組員 ${S.players.length-SABN[S.players.length]}人 ／ 工作員 ${SABN[S.players.length]}人</span></div>
+   <div class="track">${t}</div><div class="rej">否決<br>${rj}</div></div>`;
+}
+function roster(mode){
+  return `<div class="roster">`+S.players.map((p,i)=>{
+    let cls='pc', tag='';
+    if(i===S.leader&&S.phase!=='end') cls+=' lead';
+    if(mode==='team'){ if(S.team.includes(i)) cls+=' in'; }
+    if(mode==='vote'){ if(S.team.includes(i)) cls+=' in'; }
+    if(mode==='result'){ const v=S.votes[i]; cls+=v?' vup':' vdn'; tag=v?'👍 賛成':'👎 反対'; if(S.team.includes(i)) cls+=' in'; }
+    if(mode==='mission'){ const k=S.team.indexOf(i); if(k<0) cls+=' dim'; else { cls+=' in'; tag=S.done[k]?'提出 ✓':'まだ'; } }
+    if(mode==='roles'){ if(S.seen[i]){cls+=' ok';tag='確認 ✓'} else tag='まだ'; }
+    if(mode==='end'){ const tm=ROLE[p.role].team; cls+=tm==='crew'?' rc':' rs'; tag=ROLE[p.role].name; }
+    const crown=(i===S.leader&&S.phase!=='end'&&S.phase!=='roles')?'<span class="cr">★ 隊長</span>':'';
+    return `<div class="${cls}">${crown}${esc(p.name)}${tag?`<span class="tag">${tag}</span>`:''}</div>`;
+  }).join('')+`</div>`;
+}
+function stage(){
+  const P=S.players;
+  switch(S.phase){
+  case 'setup':
+    return `${SHIP}<div class="title"><small class="en">THE SABOTEURS OF NOCTURNE</small>ノクターン号の工作員</div>
+     <div class="sub">宇宙船ノクターン号の 乗組員に、<b class="c-sab">工作員</b> が まぎれこんでいる。<br>話し合いと 投票で、ミッションを 成功させよう。</div>
+     <div class="pill">準備中…</div>`;
+  case 'roles':
+    return `<div class="h">役職の 確認</div>
+     <div class="sub">名前を 呼ばれたら <b>1人ずつ</b> 端末の 前へ。<br>ほかの人は 画面を 見ないで 待とう。</div>${roster('roles')}`;
+  case 'team':
+    return `<div class="pill">第${S.round+1}ミッション：${MNAME[S.round]}</div>
+     <div class="h">隊長 <span class="c-gold">${esc(P[S.leader].name)}</span> が <span class="c-gold">${need()}人</span> を 選ぶ</div>
+     <div class="sub">隊長は 自分を 入れても 入れなくても よい。みんなで 話し合おう。${S.twoFail&&S.round===3?'<br><b class="c-sab">このミッションは 妨害 2枚 で 失敗</b>':''}</div>${roster('team')}`;
+  case 'vote':
+    return `<div class="h">この 編成に 賛成？</div>
+     <div class="sub">「せーの」で 全員 いっせいに <b>👍 賛成</b> か <b>👎 反対</b>。<br>過半数（${Math.floor(P.length/2)+1}人 以上）が 賛成なら 出発。</div>${roster('vote')}`;
+  case 'voteResult':{
+    const ok=approved(), y=S.votes.filter(Boolean).length;
+    return `<div class="big ${ok?'c-crew':'c-sab'}">${ok?'承認':'否決'}</div>
+     <div class="sub">賛成 ${y} ／ 反対 ${P.length-y}${ok?'　→　この メンバーで 出発！':'　→　隊長を 交代'+(S.rejects>=4?'<br><b class="c-sab">次も 否決なら 工作員の 勝ち</b>':'')}</div>${roster('result')}`;}
+  case 'mission':
+    return `<div class="pill">第${S.round+1}ミッション：${MNAME[S.round]}</div>
+     <div class="h">ミッション 実行中</div>
+     <div class="sub">隊員は 1人ずつ 端末へ。<b class="c-crew">成功</b> か <b class="c-sab">妨害</b> を 選ぶ。<br>ほかの人は 見ないで 待とう。</div>${roster('mission')}`;
+  case 'reveal':{
+    const R=S.reveal, n=R.cards.length, d=0.8;
+    const cs=R.cards.map((c,i)=>`<div class="mc" style="--d:${0.6+i*d}s"><div class="bk"></div><div class="fr ${c}">${c==='S'?'成功':'妨害'}</div></div>`).join('');
+    const tEnd=0.6+n*d+0.4;
+    return `<div class="pill">第${S.round+1}ミッション：${MNAME[S.round]}　結果</div>
+     <div class="cards">${cs}</div>
+     <div class="late" style="--d:${tEnd}s"><div class="big ${R.ok?'c-crew':'c-sab'}">${R.ok?'ミッション成功':'ミッション失敗'}</div>
+     <div class="sub" style="margin-top:1.4vh">妨害 ${R.fails}枚${(R.ok&&R.fails>0)?'（このミッションは 妨害 2枚 で 失敗）':''}</div></div>`;}
+  case 'end':{
+    const w=S.winner==='crew';
+    return `<div class="big ${w?'c-crew':'c-sab'}">${w?'乗組員の 勝利':'工作員の 勝利'}</div>
+     <div class="sub">${esc(S.reason)}</div>${roster('end')}
+     <div class="log">${(S.log||[]).map(l=>`第${l.round+1}：${esc(P[l.leader].name)} 隊長「${l.team.map(i=>esc(P[i].name)).join('・')}」${l.ok?'承認':'否決'}`).join('　／　')}</div>`;}
+  }
+  return '';
+}
+function drawBoard(){
+  const b=document.getElementById('board');
+  b.innerHTML=topBar()+`<div class="stage">${stage()}</div>`+timerHtml();
+  drawRules();
+}
+function timerHtml(){ return S.timer?`<div class="timer en" id="tm"></div>`:''; }
+function tick(){
+  const el=document.getElementById('tm'); if(!el||!S.timer) return;
+  let r=Math.max(0,Math.ceil((S.timer.end-Date.now())/1000));
+  el.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
+  el.classList.toggle('low',r<=10);
+}
+setInterval(tick,250);
+
+/* ルール */
+function rulePages(){
+  return [
+`<h2>ノクターン号の工作員</h2>
+<p>宇宙船 ノクターン号は、地球へ 帰る 途中。</p>
+<p>ところが 乗組員の 中に、船を こわそうと する <b class="c-sab">工作員</b> が まぎれこんで いる。</p>
+<p><b class="c-crew">乗組員チーム</b> は、工作員を 見ぬいて ミッションを 成功させたい。<br><b class="c-sab">工作員チーム</b> は、正体を かくして ミッションを 失敗させたい。</p>`,
+`<h2>チームと 人数</h2>
+<p>役職は 端末で 1人ずつ こっそり 確かめる。<b class="c-sab">工作員は おたがいを 知っている</b>。乗組員は だれが 工作員か 知らない。</p>
+<table><tr><th>人数</th>${[5,6,7,8,9,10].map(n=>`<td>${n}</td>`).join('')}</tr>
+<tr><th class="c-crew">乗組員</th>${[5,6,7,8,9,10].map(n=>`<td>${n-SABN[n]}</td>`).join('')}</tr>
+<tr><th class="c-sab">工作員</th>${[5,6,7,8,9,10].map(n=>`<td>${SABN[n]}</td>`).join('')}</tr></table>`,
+`<h2>1回の 流れ</h2>
+<ol><li><b class="c-gold">隊長</b> が、ミッションに 行く 隊員を 決まった 人数だけ 選ぶ</li>
+<li>みんなで 話し合う（なぜ その人？ あやしい 人は？）</li>
+<li>「せーの」で 全員が <b>👍 賛成</b> か <b>👎 反対</b>。過半数が 賛成なら 出発</li>
+<li>反対が 多ければ 隊長が 次の人に 交代して やり直し</li></ol>
+<p class="c-sab">5回 続けて 否決されたら、工作員の 勝ち。</p>`,
+`<h2>ミッション</h2>
+<p>隊員は 1人ずつ 端末で <b class="c-crew">成功</b> か <b class="c-sab">妨害</b> を こっそり 選ぶ。</p>
+<ul><li>乗組員は <b class="c-crew">成功</b> しか 出せない</li>
+<li>工作員は どちらでも 出せる（わざと 成功も あり）</li>
+<li>カードは まぜて 公開。<b class="c-sab">妨害が 1枚でも あれば 失敗</b><br>（7人 以上の とき、第4ミッション だけは 妨害 2枚で 失敗）</li></ul>
+<p>だれが 妨害したかは わからない。結果と 投票から 推理しよう。</p>`,
+`<h2>勝ち負けと 特別な 役職</h2>
+<p><b class="c-crew">ミッション 3回 成功 → 乗組員の 勝ち</b><br><b class="c-sab">ミッション 3回 失敗 → 工作員の 勝ち</b></p>
+<ul><li><b class="c-crew">解析官</b>（乗組員）：はじめに 2人の 名前を 知る。「この 2人の うち 少なくとも 1人は 工作員」</li>
+<li><b class="c-crew">通信士</b>（乗組員）：はじめに 1人の 名前を 知る。「この 人は 確実に 乗組員」</li></ul>
+<p style="color:var(--muted)">※ 役職の 画面に 出た ことは、言っても かくしても よい（うそも あり）。</p>`
+  ];
+}
+function drawRules(){
+  const r=document.getElementById('rules');
+  if(S.rules<0){r.classList.remove('on');r.innerHTML='';return}
+  const P=rulePages(), i=Math.min(S.rules,P.length-1);
+  r.innerHTML=`<div class="rl">${P[i]}</div><div class="rl"><span class="pg">ルール ${i+1} / ${P.length}</span></div>`;
+  r.classList.add('on');
+}
+
+/* ---------- 手元の 画面 ---------- */
+function dockHtml(){
+  const P=S.players;
+  let top=`<div class="dbar"><span class="dt">手元の画面</span><span class="dn">（プロジェクターには「映す画面」を）</span><span class="sp"></span>
+    <button class="b sm ghost" data-a="openBoard">🖥 映す画面を開く</button>
+    <button class="b sm ghost" data-a="rules">📖 ルールを映す</button>
+    ${S.rules>=0?`<button class="b sm" data-a="rPrev">◀</button><button class="b sm" data-a="rNext">▶</button><button class="b sm" data-a="rClose">ルールを閉じる</button>`:''}
+    ${S.phase!=='setup'?`<button class="b sm ghost" data-a="undo" ${undo.length?'':'disabled'}>↶ ひとつ戻る</button><button class="b sm ghost" data-a="reset">最初から</button>`:''}
+  </div>`;
+  let body='';
+  switch(S.phase){
+  case 'setup':{
+    let opts='';for(let n=5;n<=10;n++) opts+=`<option ${n===S.n?'selected':''}>${n}</option>`;
+    let ns='';for(let i=0;i<S.n;i++) ns+=`<input type="text" data-nm="${i}" placeholder="プレイヤー${i+1}" value="${esc(S.names[i]||'')}">`;
+    body=`<div class="setup">
+      <span>人数</span><span><select id="selN">${opts}</select> 人　<span class="dn">（班を 1人と 数えても よい）</span></span>
+      <span>名前</span><div class="names">${ns}</div>
+      <span>役職</span><span><label class="opt"><input type="checkbox" id="oA" ${S.opts.analyst?'checked':''}>解析官（乗組員）</label><label class="opt"><input type="checkbox" id="oR" ${S.opts.radio?'checked':''}>通信士（乗組員）</label></span>
+      <span></span><span><button class="b pri" data-a="start">ゲームを はじめる（役職を 配る）</button>
+      <span class="dn">　※ 映す画面は 別の ウインドウで 開き、プロジェクター（拡張画面）へ。1画面だけ なら 秘密の 画面の 間は プロジェクターを 消す。</span></span></div>`;
+    break;}
+  case 'roles':{
+    const all=S.seen.every(Boolean);
+    body=`<div class="dbar"><span class="dn">名前を 押す → 本人だけが 画面を 見る</span></div>
+     <div class="chips">${P.map((p,i)=>`<button class="chip ${S.seen[i]?'done':''}" data-role="${i}">${esc(p.name)}${S.seen[i]?' ✓':''}</button>`).join('')}</div>
+     <div class="dbar"><button class="b pri" data-a="go" ${all?'':'disabled'}>全員 確認した → ゲーム開始</button></div>`;
+    break;}
+  case 'team':{
+    const k=need();
+    body=`<div class="dbar"><span class="dt">隊長 ${esc(P[S.leader].name)}</span><span class="dn">隊員を ${k}人 選ぶ（いま ${S.team.length}人）</span>
+       <span class="sp"></span><span class="dn">話し合い</span>${[60,120,180].map(s=>`<button class="b sm" data-tm="${s}">${s/60}分</button>`).join('')}<button class="b sm ghost" data-tm="0">止める</button>
+       <button class="b sm ghost" data-a="skipLeader">隊長を 次の人に</button></div>
+     <div class="chips">${P.map((p,i)=>`<button class="chip ${S.team.includes(i)?'on':''}" data-team="${i}">${esc(p.name)}</button>`).join('')}</div>
+     <div class="dbar"><button class="b pri" data-a="toVote" ${S.team.length===k?'':'disabled'}>この 編成で 投票へ</button></div>`;
+    break;}
+  case 'vote':{
+    const y=S.votes.filter(Boolean).length;
+    body=`<div class="dbar"><span class="dn">「せーの」で 手を 出して もらい、<b>👍 賛成の 人</b> を 押す（賛成 ${y} ／ 反対 ${P.length-y}）</span></div>
+     <div class="chips">${P.map((p,i)=>`<button class="chip ${S.votes[i]?'on':''}" data-vote="${i}">${S.votes[i]?'👍 ':''}${esc(p.name)}</button>`).join('')}</div>
+     <div class="dbar"><button class="b pri" data-a="voteDone">結果を 映す</button></div>`;
+    break;}
+  case 'voteResult':
+    body=`<div class="dbar"><button class="b pri" data-a="afterVote">${approved()?'ミッションへ':'隊長を 交代して 次へ'}</button></div>`;
+    break;
+  case 'mission':{
+    const all=S.done.every(Boolean);
+    body=`<div class="dbar"><span class="dn">隊員の 名前を 押す → 本人だけが 成功 か 妨害 を 選ぶ</span></div>
+     <div class="chips">${S.team.map((i,k)=>`<button class="chip ${S.done[k]?'done':''}" data-mis="${k}" ${S.done[k]?'disabled':''}>${esc(P[i].name)}${S.done[k]?' ✓':''}</button>`).join('')}</div>
+     <div class="dbar"><button class="b pri" data-a="open" ${all?'':'disabled'}>全員 提出 → 結果を 開く</button></div>`;
+    break;}
+  case 'reveal':
+    body=`<div class="dbar"><button class="b pri" data-a="afterMission">次へ</button><button class="b sm ghost" data-a="replay">もう一度 めくる</button></div>`;
+    break;
+  case 'end':
+    body=`<div class="dbar"><button class="b pri" data-a="again">同じ メンバーで もう一度</button><button class="b" data-a="reset">設定から やり直す</button></div>`;
+    break;
+  }
+  return top+body;
+}
+function drawDock(){
+  const d=document.getElementById('dock');
+  d.innerHTML=dockHtml();
+  const h=Math.min(Math.max(d.scrollHeight+4,140),window.innerHeight*0.6);
+  document.body.style.setProperty('--dockH',h+'px');
+}
+function draw(){ drawBoard(); if(!IS_BOARD) drawDock(); tick(); }
+
+/* 秘密の 画面 */
+const sec=document.getElementById('secret');
+function secret(html){sec.innerHTML=html;sec.classList.add('on')}
+function closeSecret(){sec.classList.remove('on');sec.innerHTML=''}
+function warnHtml(){
+  return `<div class="warn">本人 以外は 見ないで ください。${(boardWin&&!boardWin.closed)?'':'<br>プロジェクターに 同じ 画面が 映って いる ときは、先に 映像を 消して ください。'}</div>`;
+}
+function roleCard(i){
+  const p=S.players[i], r=ROLE[p.role], inf=S.info[i], N=j=>esc(S.players[j].name);
+  let t='';
+  if(p.role==='sab') t=`<p>ミッションを <b class="c-sab">妨害</b> して 失敗させよう。正体が ばれない ように。</p>
+     <div class="info">仲間の 工作員：<span class="c-sab">${inf.mates.map(N).join('・')}</span></div>`;
+  else{
+    t=`<p>ミッションを <b class="c-crew">成功</b> させよう。工作員を 見ぬいて、隊に 入れない ように。</p>`;
+    if(p.role==='analyst') t+=`<div class="info">この 2人の うち、少なくとも 1人は 工作員：<br><span class="c-sab">${inf.pair.map(N).join('・')}</span></div>`;
+    if(p.role==='radio') t+=`<div class="info">この 人は 確実に 乗組員：<br><span class="c-crew">${N(inf.trust)}</span></div>`;
+  }
+  const head=p.role==='crew'?'あなたは':(r.team==='crew'?'あなたは 乗組員チームの':'あなたは');
+  return `<div class="rcard ${r.team}"><div class="rt">${esc(p.name)} さん　${head}</div><div class="rn ${r.team==='crew'?'c-crew':'c-sab'}">${r.name}</div>${t}</div>`;
+}
+function showRole(i){
+  secret(`<div class="who">${esc(S.players[i].name)} さん</div>${warnHtml()}
+    <button class="b pri bigb" id="sOk">役職を 見る</button><button class="b ghost" id="sNo">もどる</button>`);
+  sec.querySelector('#sNo').onclick=closeSecret;
+  sec.querySelector('#sOk').onclick=()=>{
+    secret(`${roleCard(i)}<button class="b pri bigb" id="sHide">確認した（かくす）</button>`);
+    sec.querySelector('#sHide').onclick=()=>{closeSecret();commit(()=>{S.seen[i]=true})};
+  };
+}
+function showMission(k){
+  const i=S.team[k], p=S.players[i];
+  secret(`<div class="who">${esc(p.name)} さん</div>${warnHtml()}
+    <button class="b pri bigb" id="sOk">カードを 選ぶ</button><button class="b ghost" id="sNo">もどる</button>`);
+  sec.querySelector('#sNo').onclick=closeSecret;
+  sec.querySelector('#sOk').onclick=()=>{
+    secret(`<div class="who" style="font-size:clamp(20px,3vw,32px)">${esc(p.name)} さん：どちらを 出す？</div>
+      <div class="vb"><button class="vS" id="cS">成功</button><button class="vF" id="cF">妨害</button></div><div class="msg" id="cM"></div>`);
+    const put=c=>{closeSecret();commit(()=>{S.cards[k]=c;S.done[k]=true})};
+    sec.querySelector('#cS').onclick=()=>put('S');
+    sec.querySelector('#cF').onclick=()=>{
+      if(ROLE[p.role].team==='crew'){sec.querySelector('#cM').textContent='乗組員は「成功」しか 出せません';return}
+      put('F');
+    };
+  };
+}
+
+/* 手元の 操作 */
+function act(a){
+  switch(a){
+  case 'openBoard':
+    boardWin=window.open(location.pathname+location.search+'#board','nocturne-board','width=1280,height=720');
+    setTimeout(send,600); break;
+  case 'rules': commit(()=>{S.rules=0},true); break;
+  case 'rPrev': commit(()=>{S.rules=Math.max(0,S.rules-1)},true); break;
+  case 'rNext': commit(()=>{S.rules=Math.min(rulePages().length-1,S.rules+1)},true); break;
+  case 'rClose': commit(()=>{S.rules=-1},true); break;
+  case 'undo': if(undo.length){S=JSON.parse(undo.pop());save();send();draw()} break;
+  case 'reset': if(confirm('設定画面に もどりますか？（いまの ゲームは 終わります）')){const nm=S.names,n=S.n,o=S.opts;undo.length=0;S=fresh();S.names=nm;S.n=n;S.opts=o;save();send();draw()} break;
+  case 'start': readSetup(); commit(()=>start()); break;
+  case 'again': commit(()=>start()); break;
+  case 'go': commit(()=>{S.phase='team'}); break;
+  case 'skipLeader': commit(()=>{nextLeader();S.team=[]}); break;
+  case 'toVote': commit(()=>{S.votes=S.players.map(()=>false);S.timer=null;S.phase='vote'}); break;
+  case 'voteDone': commit(finishVote); break;
+  case 'afterVote': commit(afterVote); break;
+  case 'open': commit(openMission); break;
+  case 'replay': commit(()=>{S.reveal={...S.reveal,n:(S.reveal.n||0)+1}},true); break;
+  case 'afterMission': commit(afterMission); break;
+  }
+}
+function readSetup(){
+  document.querySelectorAll('[data-nm]').forEach(el=>{S.names[+el.dataset.nm]=el.value});
+  const a=document.getElementById('oA'),r=document.getElementById('oR');
+  if(a) S.opts.analyst=a.checked; if(r) S.opts.radio=r.checked;
+}
+if(!IS_BOARD){
+  const d=document.getElementById('dock');
+  d.addEventListener('click',e=>{
+    const t=e.target.closest('button'); if(!t||t.disabled) return;
+    if(t.dataset.a) return act(t.dataset.a);
+    if(t.dataset.role!=null) return showRole(+t.dataset.role);
+    if(t.dataset.mis!=null) return showMission(+t.dataset.mis);
+    if(t.dataset.team!=null){const i=+t.dataset.team;commit(()=>{
+      if(S.team.includes(i)) S.team=S.team.filter(x=>x!==i); else if(S.team.length<need()) S.team.push(i);
+    },true);return}
+    if(t.dataset.vote!=null){const i=+t.dataset.vote;commit(()=>{S.votes[i]=!S.votes[i]},true);return}
+    if(t.dataset.tm!=null){const s=+t.dataset.tm;commit(()=>{S.timer=s?{end:Date.now()+s*1000}:null},true);return}
+  });
+  d.addEventListener('change',e=>{
+    if(e.target.id==='selN'){readSetup();S.n=+e.target.value;save();draw()}
+    else if(e.target.id==='oA'||e.target.id==='oR'){readSetup();save()}
+  });
+  d.addEventListener('input',e=>{ if(e.target.dataset.nm!=null){S.names[+e.target.dataset.nm]=e.target.value;save()} });
+  window.addEventListener('message',e=>{ if(e.data&&e.data.t==='hello'){ if(!boardWin||boardWin.closed) boardWin=e.source; send(); } });
+  window.addEventListener('resize',drawDock);
+  document.addEventListener('keydown',e=>{
+    if(S.rules<0||sec.classList.contains('on')||e.target.tagName==='INPUT') return;
+    if(e.key==='ArrowRight') act('rNext'); else if(e.key==='ArrowLeft') act('rPrev'); else if(e.key==='Escape') act('rClose');
+  });
+}else{
+  document.title='（映す画面）ノクターン号の工作員';
+  let last='';
+  const setS=s=>{const j=JSON.stringify(s); if(j===last) return; last=j; S=s; drawBoard(); tick();};
+  window.addEventListener('message',e=>{ if(e.data&&e.data.t==='state') setS(e.data.s) });
+  window.addEventListener('storage',e=>{ if(e.key===KEY&&e.newValue){try{setS(JSON.parse(e.newValue))}catch(_){}} });
+  if(window.opener){try{window.opener.postMessage({t:'hello'},'*')}catch(e){}}
+  document.addEventListener('dblclick',()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); });
+}
+draw();
+})();
+</script>
+</body>
+</html>
