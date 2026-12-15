@@ -59,6 +59,7 @@ body.ctl #board{bottom:var(--dockH,34vh)}
 .h{font-size:clamp(22px,3.6vw,64px);font-weight:900;letter-spacing:.04em;line-height:1.25}
 .sub{font-size:clamp(14px,1.7vw,30px);color:var(--muted);line-height:1.5}
 .sub b{color:var(--ink)}
+.sub .c-crew,.rl .c-crew{color:var(--crew)} .sub .c-sab,.rl .c-sab{color:var(--sab)} .sub .c-gold,.rl .c-gold{color:var(--gold)}
 .roster{margin-top:1.2vh;row-gap:2.4vh;display:flex;flex-wrap:wrap;gap:.9vw;justify-content:center;max-width:94vw}
 .pc{position:relative;min-width:clamp(80px,9vw,170px);padding:1.1vh 1.2vw;border-radius:14px;background:var(--panel);border:2px solid var(--line);
   font-size:clamp(14px,1.7vw,30px);transition:all .3s}
@@ -148,8 +149,11 @@ select{font:inherit;padding:5px 8px;border-radius:8px;background:#101838;color:v
 .rcard .info{margin-top:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:clamp(18px,2.6vw,26px);font-weight:700}
 .vb{display:flex;gap:28px}
 .vb button{width:clamp(140px,22vw,240px);aspect-ratio:2/3;border-radius:20px;font-size:clamp(26px,4vw,46px);font-weight:900}
-.vS{background:linear-gradient(160deg,#5ff5da,#17a98f);color:#032}
-.vF{background:linear-gradient(160deg,#ff8096,#c41b3d);color:#fff}
+.vb button.vS{color:var(--crew);border-color:var(--crew)}
+.vb button.vF{color:var(--sab);border-color:var(--sab)}
+.vb button{aspect-ratio:3/2!important;line-height:1.3}
+#secret .pad{display:grid;grid-template-columns:repeat(5,clamp(56px,8vw,96px));gap:12px}
+#secret .pad button,.vb button{background:#1a2147;color:var(--ink);border:2px solid #2a3570;font-size:clamp(22px,3vw,36px);font-weight:900;border-radius:14px;aspect-ratio:1;outline:none;-webkit-tap-highlight-color:transparent}
 #secret .msg{color:var(--sab);min-height:1.5em;font-size:18px}
 </style>
 </head>
@@ -190,11 +194,13 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 
 /* ---------- 状態 ---------- */
 function fresh(){
-  return {phase:'setup',n:6,names:['','','','','','','','','',''],opts:{analyst:true,radio:false},rules:-1,timer:null};
+  return {phase:'setup',n:6,names:['','','','','','','','','',''],opts:{analyst:true,radio:false,mode:'mirror',voice:true},rules:-1,timer:null};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.phase) S=fresh();
+if(!S.opts.mode){S.opts.mode='mirror';S.opts.voice=true}
+const MIR=()=>S.opts.mode==='mirror';
 const undo=[];
 let boardWin=null;
 
@@ -219,8 +225,8 @@ function start(keepNames){
   const role=Array(n).fill('crew');
   sabs.forEach(i=>role[i]='sab');
   let k=0;
-  if(S.opts.analyst) role[crews[k++]]='analyst';
-  if(S.opts.radio) role[crews[k++]]='radio';
+  if(!MIR()&&S.opts.analyst) role[crews[k++]]='analyst';
+  if(!MIR()&&S.opts.radio) role[crews[k++]]='radio';
   S.players=nm.map((name,i)=>({name,role:role[i]}));
   // 役職の 情報
   S.info=S.players.map((p,i)=>{
@@ -238,7 +244,7 @@ function start(keepNames){
     return {};
   });
   S.sizes=SIZES[n]; S.twoFail=n>=7;
-  S.seen=Array(n).fill(false);
+  S.seen=Array(n).fill(false); S.secret=Array(n).fill(null); S.code=Array(n).fill(null); S.night=null; S.codeView=false;
   S.round=0; S.leader=Math.floor(Math.random()*n); S.rejects=0;
   S.results=[null,null,null,null,null]; S.fails=[null,null,null,null,null];
   S.team=[]; S.votes=[]; S.cards=[]; S.done=[]; S.reveal=null; S.log=[];
@@ -281,7 +287,7 @@ function topBar(){
   let t='';
   for(let i=0;i<5;i++){
     const r=S.results[i];
-    const now=(i===S.round&&!r&&S.phase!=='end'&&S.phase!=='roles');
+    const now=(i===S.round&&!r&&!['end','roles','code','night'].includes(S.phase));
     t+=`<div class="ms ${r||''} ${now?'now':''}"><span class="en">${r==='S'?'✓':r==='F'?'✕':S.sizes[i]}</span>${(S.twoFail&&i===3)?'<span class="two">妨害2</span>':''}<small>${r?(r==='S'?'成功':'失敗'+(S.fails[i]>1?'('+S.fails[i]+')':'')):'第'+(i+1)+'　'+S.sizes[i]+'人'}</small></div>`;
   }
   let rj='';
@@ -297,9 +303,9 @@ function roster(mode){
     if(mode==='vote'){ if(S.team.includes(i)) cls+=' in'; }
     if(mode==='result'){ const v=S.votes[i]; cls+=v?' vup':' vdn'; tag=v?'👍 賛成':'👎 反対'; if(S.team.includes(i)) cls+=' in'; }
     if(mode==='mission'){ const k=S.team.indexOf(i); if(k<0) cls+=' dim'; else { cls+=' in'; tag=S.done[k]?'提出 ✓':'まだ'; } }
-    if(mode==='roles'){ if(S.seen[i]){cls+=' ok';tag='確認 ✓'} else tag='まだ'; }
+    if(mode==='roles'){ if(S.seen[i]){cls+=' ok';tag=MIR()?'入力 ✓':'確認 ✓'} else tag='まだ'; }
     if(mode==='end'){ const tm=ROLE[p.role].team; cls+=tm==='crew'?' rc':' rs'; tag=ROLE[p.role].name; }
-    const crown=(i===S.leader&&S.phase!=='end'&&S.phase!=='roles')?'<span class="cr">★ 隊長</span>':'';
+    const crown=(i===S.leader&&!['end','roles','code','night'].includes(S.phase))?'<span class="cr">★ 隊長</span>':'';
     return `<div class="${cls}">${crown}${esc(p.name)}${tag?`<span class="tag">${tag}</span>`:''}</div>`;
   }).join('')+`</div>`;
 }
@@ -311,8 +317,16 @@ function stage(){
      <div class="sub">宇宙船ノクターン号の 乗組員に、<b class="c-sab">工作員</b> が まぎれこんでいる。<br>話し合いと 投票で、ミッションを 成功させよう。</div>
      <div class="pill">準備中…</div>`;
   case 'roles':
+    if(MIR()) return `<div class="h">秘密の数を 決める</div>
+     <div class="sub">名前を 呼ばれたら <b>1人ずつ</b> 端末へ。<b>0〜9 の 好きな 数</b> を キーボードで 1つ 押す。<br>画面には 出ない。その 数は <b class="c-gold">最後まで 覚えておく</b>。</div>${roster('roles')}`;
     return `<div class="h">役職の 確認</div>
      <div class="sub">名前を 呼ばれたら <b>1人ずつ</b> 端末の 前へ。<br>ほかの人は 画面を 見ないで 待とう。</div>${roster('roles')}`;
+  case 'code':
+    return codeHtml();
+  case 'night':{
+    const N=NIGHT[S.night?S.night.k:0];
+    return `<div class="pill">夜の 確認</div><div class="h" style="font-size:clamp(28px,4.6vw,84px)">${N.t}</div>
+     ${N.s?`<div class="big en c-gold" id="nc"></div>`:'<div class="sub">準備が できたら ゲーム開始</div>'}`;}
   case 'team':
     return `<div class="pill">第${S.round+1}ミッション：${MNAME[S.round]}</div>
      <div class="h">隊長 <span class="c-gold">${esc(P[S.leader].name)}</span> が <span class="c-gold">${need()}人</span> を 選ぶ</div>
@@ -344,6 +358,13 @@ function stage(){
   }
   return '';
 }
+function codeHtml(){
+  const P=S.players;
+  return `<div class="h">暗号表</div>
+   <div class="sub">自分の <b class="c-gold">秘密の数</b> ＋ 表の数 が　<b class="c-crew">偶数 → 乗組員</b>　／　<b class="c-sab">奇数 → 工作員</b><br><span style="font-size:.8em">例：秘密の数 3、表の数 5 → 3＋5＝8（偶数）→ 乗組員。計算は 心の 中で、声に 出さない。</span></div>
+   <div class="roster">${P.map((p,i)=>`<div class="pc">${esc(p.name)}<span class="en" style="display:block;font-size:2em;color:var(--gold)">${S.code[i]==null?'-':S.code[i]}</span></div>`).join('')}</div>`;
+}
+const NIGHT=[{t:'全員、目を 閉じて、顔を ふせてください',s:7},{t:'工作員は 目を 開けて、仲間の 工作員を 確認してください',s:10},{t:'工作員は 目を 閉じてください',s:4},{t:'全員、目を 開けてください',s:0}];
 function drawBoard(){
   const b=document.getElementById('board');
   b.innerHTML=topBar()+`<div class="stage">${stage()}</div>`+timerHtml();
@@ -351,6 +372,8 @@ function drawBoard(){
 }
 function timerHtml(){ return S.timer?`<div class="timer en" id="tm"></div>`:''; }
 function tick(){
+  const nc=document.getElementById('nc');
+  if(nc&&S.night) nc.textContent=Math.max(0,Math.ceil((S.night.end-Date.now())/1000));
   const el=document.getElementById('tm'); if(!el||!S.timer) return;
   let r=Math.max(0,Math.ceil((S.timer.end-Date.now())/1000));
   el.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
@@ -366,7 +389,9 @@ function rulePages(){
 <p>ところが 乗組員の 中に、船を こわそうと する <b class="c-sab">工作員</b> が まぎれこんで いる。</p>
 <p><b class="c-crew">乗組員チーム</b> は、工作員を 見ぬいて ミッションを 成功させたい。<br><b class="c-sab">工作員チーム</b> は、正体を かくして ミッションを 失敗させたい。</p>`,
 `<h2>チームと 人数</h2>
-<p>役職は 端末で 1人ずつ こっそり 確かめる。<b class="c-sab">工作員は おたがいを 知っている</b>。乗組員は だれが 工作員か 知らない。</p>
+${MIR()?`<p>はじめに 1人ずつ 端末で <b class="c-gold">秘密の数</b>（0〜9）を 入れる。映った <b>暗号表</b> で、自分の 役職が わかる。<br>
+<b class="c-gold">秘密の数 ＋ 表の数</b> が <b class="c-crew">偶数 → 乗組員</b>、<b class="c-sab">奇数 → 工作員</b>。<br>そのあと 全員が 目を 閉じ、<b class="c-sab">工作員だけ 目を 開けて 仲間を 確認</b> する。</p>`
+:`<p>役職は 端末で 1人ずつ こっそり 確かめる。<b class="c-sab">工作員は おたがいを 知っている</b>。乗組員は だれが 工作員か 知らない。</p>`}
 <table><tr><th>人数</th>${[5,6,7,8,9,10].map(n=>`<td>${n}</td>`).join('')}</tr>
 <tr><th class="c-crew">乗組員</th>${[5,6,7,8,9,10].map(n=>`<td>${n-SABN[n]}</td>`).join('')}</tr>
 <tr><th class="c-sab">工作員</th>${[5,6,7,8,9,10].map(n=>`<td>${SABN[n]}</td>`).join('')}</tr></table>`,
@@ -377,20 +402,21 @@ function rulePages(){
 <li>反対が 多ければ 隊長が 次の人に 交代して やり直し</li></ol>
 <p class="c-sab">5回 続けて 否決されたら、工作員の 勝ち。</p>`,
 `<h2>ミッション</h2>
-<p>隊員は 1人ずつ 端末で <b class="c-crew">成功</b> か <b class="c-sab">妨害</b> を こっそり 選ぶ。</p>
-<ul><li>乗組員は <b class="c-crew">成功</b> しか 出せない</li>
+<p>隊員は 1人ずつ 端末で <b class="c-crew">成功</b>（キー 1）か <b class="c-sab">妨害</b>（キー 2）を こっそり 選ぶ。画面には 出ない。</p>
+<ul><li>乗組員は <b class="c-crew">成功</b> しか 出せない（妨害を 押しても 成功に なる）</li>
 <li>工作員は どちらでも 出せる（わざと 成功も あり）</li>
 <li>カードは まぜて 公開。<b class="c-sab">妨害が 1枚でも あれば 失敗</b><br>（7人 以上の とき、第4ミッション だけは 妨害 2枚で 失敗）</li></ul>
 <p>だれが 妨害したかは わからない。結果と 投票から 推理しよう。</p>`,
-`<h2>勝ち負けと 特別な 役職</h2>
+`<h2>勝ち負け${MIR()?'':'と 特別な 役職'}</h2>
 <p><b class="c-crew">ミッション 3回 成功 → 乗組員の 勝ち</b><br><b class="c-sab">ミッション 3回 失敗 → 工作員の 勝ち</b></p>
-<ul><li><b class="c-crew">解析官</b>（乗組員）：はじめに 2人の 名前を 知る。「この 2人の うち 少なくとも 1人は 工作員」</li>
+${MIR()?'':`<ul><li><b class="c-crew">解析官</b>（乗組員）：はじめに 2人の 名前を 知る。「この 2人の うち 少なくとも 1人は 工作員」</li>
 <li><b class="c-crew">通信士</b>（乗組員）：はじめに 1人の 名前を 知る。「この 人は 確実に 乗組員」</li></ul>
-<p style="color:var(--muted)">※ 役職の 画面に 出た ことは、言っても かくしても よい（うそも あり）。</p>`
+<p style="color:var(--muted)">※ 役職の 画面に 出た ことは、言っても かくしても よい（うそも あり）。</p>`}`
   ];
 }
 function drawRules(){
   const r=document.getElementById('rules');
+  if(S.codeView&&S.rules<0){r.innerHTML=`<div class="stage" style="margin:0">${codeHtml()}</div>`;r.classList.add('on');return}
   if(S.rules<0){r.classList.remove('on');r.innerHTML='';return}
   const P=rulePages(), i=Math.min(S.rules,P.length-1);
   r.innerHTML=`<div class="rl">${P[i]}</div><div class="rl"><span class="pg">ルール ${i+1} / ${P.length}</span></div>`;
@@ -400,8 +426,9 @@ function drawRules(){
 /* ---------- 手元の 画面 ---------- */
 function dockHtml(){
   const P=S.players;
-  let top=`<div class="dbar"><span class="dt">手元の画面</span><span class="dn">（プロジェクターには「映す画面」を）</span><span class="sp"></span>
-    <button class="b sm ghost" data-a="openBoard">🖥 映す画面を開く</button>
+  let top=`<div class="dbar"><span class="dt">手元の画面</span><span class="dn">${MIR()?'（複製：この 画面が そのまま 映る。秘密は 画面に 出ない）':'（プロジェクターには「映す画面」を）'}</span><span class="sp"></span>
+    ${MIR()?'':'<button class="b sm ghost" data-a="openBoard">🖥 映す画面を開く</button>'}
+    ${(MIR()&&S.players&&!['setup','roles','code','night','end'].includes(S.phase))?`<button class="b sm ghost" data-a="codeView">🔢 暗号表${S.codeView?'を閉じる':'を映す'}</button>`:''}
     <button class="b sm ghost" data-a="rules">📖 ルールを映す</button>
     ${S.rules>=0?`<button class="b sm" data-a="rPrev">◀</button><button class="b sm" data-a="rNext">▶</button><button class="b sm" data-a="rClose">ルールを閉じる</button>`:''}
     ${S.phase!=='setup'?`<button class="b sm ghost" data-a="undo" ${undo.length?'':'disabled'}>↶ ひとつ戻る</button><button class="b sm ghost" data-a="reset">最初から</button>`:''}
@@ -414,15 +441,31 @@ function dockHtml(){
     body=`<div class="setup">
       <span>人数</span><span><select id="selN">${opts}</select> 人　<span class="dn">（班を 1人と 数えても よい）</span></span>
       <span>名前</span><div class="names">${ns}</div>
-      <span>役職</span><span><label class="opt"><input type="checkbox" id="oA" ${S.opts.analyst?'checked':''}>解析官（乗組員）</label><label class="opt"><input type="checkbox" id="oR" ${S.opts.radio?'checked':''}>通信士（乗組員）</label></span>
-      <span></span><span><button class="b pri" data-a="start">ゲームを はじめる（役職を 配る）</button>
-      <span class="dn">　※ 映す画面は 別の ウインドウで 開き、プロジェクター（拡張画面）へ。1画面だけ なら 秘密の 画面の 間は プロジェクターを 消す。</span></span></div>`;
+      <span>映し方</span><span><label class="opt"><input type="radio" name="md" value="mirror" ${MIR()?'checked':''}>複製（この 画面が そのまま 映る。先生も 参加できる）</label><label class="opt"><input type="radio" name="md" value="extend" ${MIR()?'':'checked'}>拡張（映す画面を 別に 開く）</label></span>
+      <span>役職</span><span>${MIR()?'<span class="dn">乗組員・工作員 だけ（解析官・通信士は 拡張の ときに 使える）</span>':`<label class="opt"><input type="checkbox" id="oA" ${S.opts.analyst?'checked':''}>解析官（乗組員）</label><label class="opt"><input type="checkbox" id="oR" ${S.opts.radio?'checked':''}>通信士（乗組員）</label>`}</span>
+      <span>音</span><span><label class="opt"><input type="checkbox" id="oV" ${S.opts.voice?'checked':''}>目を 閉じる 時間の 声を 読み上げる</label></span>
+      <span></span><span><button class="b pri" data-a="start">ゲームを はじめる</button>
+      <span class="dn">　${MIR()?'※ 秘密は 画面に 出ない ので、先生も 名前を 入れて 参加 できる。入力は マウスでは なく キーボードで（マウスの 矢印は 映る）。':'※ 映す画面は 別の ウインドウで 開き、プロジェクター（拡張画面）へ。役職は 手元の 画面に 出る ので、操作する 人は 参加 しない。'}</span></span></div>`;
     break;}
   case 'roles':{
     const all=S.seen.every(Boolean);
+    if(MIR()){ body=`<div class="dbar"><span class="dn">名前を 押す → 本人が キーボードで 秘密の数（0〜9）を 押す。押し直しも できる</span></div>
+     <div class="chips">${P.map((p,i)=>`<button class="chip ${S.seen[i]?'done':''}" data-num="${i}">${esc(p.name)}${S.seen[i]?' ✓':''}</button>`).join('')}</div>
+     <div class="dbar"><button class="b pri" data-a="toCode" ${all?'':'disabled'}>全員 入れた → 暗号表を 映す</button></div>`; break; }
     body=`<div class="dbar"><span class="dn">名前を 押す → 本人だけが 画面を 見る</span></div>
      <div class="chips">${P.map((p,i)=>`<button class="chip ${S.seen[i]?'done':''}" data-role="${i}">${esc(p.name)}${S.seen[i]?' ✓':''}</button>`).join('')}</div>
      <div class="dbar"><button class="b pri" data-a="go" ${all?'':'disabled'}>全員 確認した → ゲーム開始</button></div>`;
+    break;}
+  case 'code':
+    body=`<div class="dbar"><span class="dn">全員が 自分の 役職を わかったら 次へ（秘密の数を 忘れた 人は 名前を 押して 入れ直す）</span></div>
+     <div class="chips">${P.map((p,i)=>`<button class="chip" data-num="${i}">${esc(p.name)}</button>`).join('')}</div>
+     <div class="dbar"><button class="b pri" data-a="toNight">夜の 確認へ（目を 閉じる）</button></div>`;
+    break;
+  case 'night':{
+    const k=S.night?S.night.k:0;
+    body=`<div class="dbar"><span class="dn">声と 画面で 進む（工作員どうしが 顔を 確認する）</span><span class="sp"></span>
+      <button class="b sm ghost" data-a="toNight">もう一度</button>
+      <button class="b pri" data-a="go" ${k>=NIGHT.length-1?'':'disabled'}>ゲーム開始</button></div>`;
     break;}
   case 'team':{
     const k=need();
@@ -468,8 +511,30 @@ function draw(){ drawBoard(); if(!IS_BOARD) drawDock(); tick(); }
 const sec=document.getElementById('secret');
 function secret(html){sec.innerHTML=html;sec.classList.add('on')}
 function closeSecret(){sec.classList.remove('on');sec.innerHTML=''}
+let secKey=null;
 function warnHtml(){
+  if(MIR()) return `<div class="warn">この 画面は 映って います。押した キーは 画面に 出ません。<br>ほかの 人は 手元を 見ないで ください。</div>`;
   return `<div class="warn">本人 以外は 見ないで ください。${(boardWin&&!boardWin.closed)?'':'<br>プロジェクターに 同じ 画面が 映って いる ときは、先に 映像を 消して ください。'}</div>`;
+}
+function doneSecret(fn){
+  secKey=null;
+  secret(`<div class="who">入力 しました</div>`);
+  setTimeout(()=>{closeSecret();commit(fn)},1100);
+}
+function showNum(i){
+  const p=S.players[i];
+  secret(`<div class="who">${esc(p.name)} さん</div>
+    <div class="h" style="font-size:clamp(20px,3vw,40px)">0〜9 の 好きな 数を、キーボードで 1つ 押して ください</div>${warnHtml()}
+    <div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${d}</button>`).join('')}</div>
+    <button class="b ghost" id="sNo">もどる（Esc）</button>`);
+  const put=d=>doneSecret(()=>{
+    S.secret[i]=d; S.seen[i]=true;
+    const r=S.players[i].role==='sab'?1:0;
+    S.code[i]=2*Math.floor(Math.random()*5)+((d+r)%2);
+  });
+  sec.querySelector('#sNo').onclick=()=>{secKey=null;closeSecret()};
+  sec.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>put(+b.dataset.d));
+  secKey=k=>{ if(/^[0-9]$/.test(k)) put(+k); else if(k==='Escape'){secKey=null;closeSecret()} };
 }
 function roleCard(i){
   const p=S.players[i], r=ROLE[p.role], inf=S.info[i], N=j=>esc(S.players[j].name);
@@ -495,19 +560,30 @@ function showRole(i){
 }
 function showMission(k){
   const i=S.team[k], p=S.players[i];
-  secret(`<div class="who">${esc(p.name)} さん</div>${warnHtml()}
-    <button class="b pri bigb" id="sOk">カードを 選ぶ</button><button class="b ghost" id="sNo">もどる</button>`);
-  sec.querySelector('#sNo').onclick=closeSecret;
-  sec.querySelector('#sOk').onclick=()=>{
-    secret(`<div class="who" style="font-size:clamp(20px,3vw,32px)">${esc(p.name)} さん：どちらを 出す？</div>
-      <div class="vb"><button class="vS" id="cS">成功</button><button class="vF" id="cF">妨害</button></div><div class="msg" id="cM"></div>`);
-    const put=c=>{closeSecret();commit(()=>{S.cards[k]=c;S.done[k]=true})};
-    sec.querySelector('#cS').onclick=()=>put('S');
-    sec.querySelector('#cF').onclick=()=>{
-      if(ROLE[p.role].team==='crew'){sec.querySelector('#cM').textContent='乗組員は「成功」しか 出せません';return}
-      put('F');
-    };
-  };
+  // 乗組員が 妨害を 押しても 成功（画面の 出かたは 同じ）
+  const put=c=>doneSecret(()=>{S.cards[k]=(c==='F'&&ROLE[p.role].team==='sab')?'F':'S';S.done[k]=true});
+  secret(`<div class="who">${esc(p.name)} さん</div>
+    <div class="h" style="font-size:clamp(20px,3vw,40px)">キーボードで　<span class="c-crew">1 ＝ 成功</span>　／　<span class="c-sab">2 ＝ 妨害</span></div>${warnHtml()}
+    <div class="vb"><button class="vS" id="cS">1<br>成功</button><button class="vF" id="cF">2<br>妨害</button></div>
+    <div class="warn">乗組員は 妨害を 押しても 成功に なります</div>
+    <button class="b ghost" id="sNo">もどる（Esc）</button>`);
+  sec.querySelector('#sNo').onclick=()=>{secKey=null;closeSecret()};
+  sec.querySelector('#cS').onclick=()=>put('S');
+  sec.querySelector('#cF').onclick=()=>put('F');
+  secKey=key=>{ if(key==='1') put('S'); else if(key==='2') put('F'); else if(key==='Escape'){secKey=null;closeSecret()} };
+}
+let nightT=null;
+function speak(t){
+  if(!S.opts.voice||!window.speechSynthesis) return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ /g,''));u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}
+}
+function runNight(k){
+  clearTimeout(nightT);
+  if(S.phase!=='night') return;
+  const N=NIGHT[k];
+  commit(()=>{S.night={k,end:Date.now()+N.s*1000}},true);
+  speak(N.t);
+  if(N.s) nightT=setTimeout(()=>runNight(k+1),N.s*1000);
 }
 
 /* 手元の 操作 */
@@ -520,11 +596,14 @@ function act(a){
   case 'rPrev': commit(()=>{S.rules=Math.max(0,S.rules-1)},true); break;
   case 'rNext': commit(()=>{S.rules=Math.min(rulePages().length-1,S.rules+1)},true); break;
   case 'rClose': commit(()=>{S.rules=-1},true); break;
-  case 'undo': if(undo.length){S=JSON.parse(undo.pop());save();send();draw()} break;
-  case 'reset': if(confirm('設定画面に もどりますか？（いまの ゲームは 終わります）')){const nm=S.names,n=S.n,o=S.opts;undo.length=0;S=fresh();S.names=nm;S.n=n;S.opts=o;save();send();draw()} break;
+  case 'undo': clearTimeout(nightT); if(undo.length){S=JSON.parse(undo.pop());save();send();draw()} break;
+  case 'reset': clearTimeout(nightT); if(confirm('設定画面に もどりますか？（いまの ゲームは 終わります）')){const nm=S.names,n=S.n,o=S.opts;undo.length=0;S=fresh();S.names=nm;S.n=n;S.opts=o;save();send();draw()} break;
   case 'start': readSetup(); commit(()=>start()); break;
   case 'again': commit(()=>start()); break;
-  case 'go': commit(()=>{S.phase='team'}); break;
+  case 'go': clearTimeout(nightT); commit(()=>{S.phase='team';S.night=null}); break;
+  case 'toCode': commit(()=>{S.phase='code'}); break;
+  case 'toNight': commit(()=>{S.phase='night';S.night=null}); runNight(0); break;
+  case 'codeView': commit(()=>{S.codeView=!S.codeView},true); break;
   case 'skipLeader': commit(()=>{nextLeader();S.team=[]}); break;
   case 'toVote': commit(()=>{S.votes=S.players.map(()=>false);S.timer=null;S.phase='vote'}); break;
   case 'voteDone': commit(finishVote); break;
@@ -538,6 +617,8 @@ function readSetup(){
   document.querySelectorAll('[data-nm]').forEach(el=>{S.names[+el.dataset.nm]=el.value});
   const a=document.getElementById('oA'),r=document.getElementById('oR');
   if(a) S.opts.analyst=a.checked; if(r) S.opts.radio=r.checked;
+  const v=document.getElementById('oV'); if(v) S.opts.voice=v.checked;
+  const m=document.querySelector('input[name=md]:checked'); if(m) S.opts.mode=m.value;
 }
 if(!IS_BOARD){
   const d=document.getElementById('dock');
@@ -545,6 +626,7 @@ if(!IS_BOARD){
     const t=e.target.closest('button'); if(!t||t.disabled) return;
     if(t.dataset.a) return act(t.dataset.a);
     if(t.dataset.role!=null) return showRole(+t.dataset.role);
+    if(t.dataset.num!=null) return showNum(+t.dataset.num);
     if(t.dataset.mis!=null) return showMission(+t.dataset.mis);
     if(t.dataset.team!=null){const i=+t.dataset.team;commit(()=>{
       if(S.team.includes(i)) S.team=S.team.filter(x=>x!==i); else if(S.team.length<need()) S.team.push(i);
@@ -554,11 +636,15 @@ if(!IS_BOARD){
   });
   d.addEventListener('change',e=>{
     if(e.target.id==='selN'){readSetup();S.n=+e.target.value;save();draw()}
-    else if(e.target.id==='oA'||e.target.id==='oR'){readSetup();save()}
+    else if(e.target.name==='md'){readSetup();save();draw()}
+    else if(['oA','oR','oV'].includes(e.target.id)){readSetup();save()}
   });
   d.addEventListener('input',e=>{ if(e.target.dataset.nm!=null){S.names[+e.target.dataset.nm]=e.target.value;save()} });
   window.addEventListener('message',e=>{ if(e.data&&e.data.t==='hello'){ if(!boardWin||boardWin.closed) boardWin=e.source; send(); } });
   window.addEventListener('resize',drawDock);
+  document.addEventListener('keydown',e=>{
+    if(sec.classList.contains('on')&&secKey){ e.preventDefault(); if(!e.repeat) secKey(e.key); return; }
+  },true);
   document.addEventListener('keydown',e=>{
     if(S.rules<0||sec.classList.contains('on')||e.target.tagName==='INPUT') return;
     if(e.key==='ArrowRight') act('rNext'); else if(e.key==='ArrowLeft') act('rPrev'); else if(e.key==='Escape') act('rClose');
