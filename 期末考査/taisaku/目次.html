@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>期末考査対策 目次</title>
+<title>期末考査対策プリント 目次</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -95,14 +95,21 @@ h1 .mk{background:linear-gradient(transparent 62%,var(--r-bg) 62%);padding:0 4px
 <body>
 <main>
   <a class="toplink" href="../目次.html">← 期末考査へ</a><br>
-  <span class="kicker">数学Ⅰ　２学期期末考査対策プリント</span>
-  <h1><span class="mk">解説</span>スライド</h1>
-  <p class="lead">見たい 大問の カードを クリックしてね</p>
+  <span class="kicker">数学Ⅰ　２学期期末考査</span>
+  <h1><span class="mk">対策</span>プリント</h1>
+  <p class="lead">見たい カードを クリックしてね</p>
   <div class="list" id="list"></div>
 </main>
 <script>
 /* カードの一覧（menus.py が書きこむ） */
-const ITEMS = [];
+const ITEMS = [
+ {
+  "href": "../renshu/taisaku_kaitou.html?v=2026-11-24",
+  "no": "⑩ 解答",
+  "title": "期末考査対策 の 解答",
+  "desc": "練習プリント ⑩　解の公式・2次方程式・グラフ・2次不等式。問題ごとに「答えを見る」"
+ }
+];
 const tapes = ['pink','mint','yellow','lav','blue'];
 document.getElementById('list').innerHTML = ITEMS.length ? ITEMS.map((it,i)=>`
   <a class="card ${it.cls||''}" href="${it.href}" style="transform:rotate(${i%2?1.2:-1.2}deg)">
