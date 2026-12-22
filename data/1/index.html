@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>データをまとめる</title>
+<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ①。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ -->
+<style>
+:root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Hiragino Sans","BIZ UDPGothic","Yu Gothic",YuGothic,Meiryo,sans-serif;overflow-x:clip}
+header{background:var(--char);color:#fff;padding:18px 0}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:28px;line-height:1.2;margin:0}
+header p{margin:4px 0 0;font-size:14px;color:#dedbd6}
+h2{font-size:20px;line-height:1.35;margin:0 0 4px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--char)}
+:focus-visible{outline:3px solid #e3a3a9;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--char);margin-top:16px}
+nav button{border:0;border-radius:6px 6px 0 0;padding:8px 4px;font-weight:700;font-size:15px;line-height:1.3;background:none}
+nav button[aria-selected=true]{background:var(--char);color:#fff}
+.data{background:var(--light);padding:14px 0}
+.slots{display:grid;gap:14px}.slots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot{display:grid;gap:8px}
+.slot label{font-weight:700;font-size:15px}
+.slot .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,textarea{border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;min-height:44px}
+textarea{width:100%;resize:vertical;line-height:1.5;display:block}
+.slot select{flex:1 1 200px}.unit{width:72px}
+.note{font-size:14px;color:var(--sub);margin:0}.err{color:var(--acc);font-weight:700;font-size:14px;margin:0}
+main{padding-block:18px 56px}
+.track{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.track button{flex:1 1 104px;padding:4px 6px;font-size:14px;line-height:1.35;background:var(--light);border-color:transparent;color:var(--sub)}
+.track button.done{background:var(--pink);color:var(--ink)}.track button.now{background:#fff;border:2px solid var(--acc);color:var(--ink)}
+.track b{display:block;font-size:16px;color:var(--acc)}
+.step{border:3px solid var(--acc)}
+.step>h3{margin:0;background:var(--pink);color:var(--acc);font-size:18px;line-height:1.4;display:flex}
+.step>h3 span{background:var(--acc);color:#fff;padding:6px 12px;font-size:15px;flex:none;display:flex;align-items:center}.step>h3 em{font-style:normal;padding:6px 12px}
+.step .b{padding:10px 14px}.step p{margin:0 0 4px}
+.f{font-size:19px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-family:"Cambria Math","Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif}
+.f b{color:var(--acc);font-size:22px}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.35}.fr>span{display:block;padding:0 6px}.fr>span+span{border-top:1.5px solid}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid;padding:2px 3px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--light);border-radius:6px;padding:8px 10px}
+.try input{width:92px}.try output{font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+svg{display:block;width:100%;font-family:inherit}
+.cap{font-size:14px;color:var(--sub);margin:6px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border:1px solid var(--line);padding:3px 8px;text-align:right}th{background:#e2e0dc;text-align:center;font-weight:700}
+td:first-child{text-align:center;background:var(--light)}
+tr.sum td{font-weight:700;border-top:2px solid var(--char)}tr.hit td{background:var(--pink)}
+.tb{max-height:560px;overflow:auto}
+.sq{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.sq div{text-align:center;font-size:13px;line-height:1.3}.sq i{display:block;margin:0 auto;background:#dedbd6;border:1px solid var(--char)}
+.sq .m i{background:#f2cdd1;border:2px solid var(--acc)}.sq .m{color:var(--acc);font-weight:700;padding-left:14px;border-left:2px solid var(--line);font-size:14px}
+.sorted{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.sorted span{min-width:38px;padding:4px 6px;text-align:center;background:var(--light);border:2px solid transparent}
+.sorted .lo{background:#dedbd6}.sorted .hi{background:#f2cdd1}.sorted .q{border-color:var(--acc);color:var(--acc);font-weight:700}
+.in3{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.in3 label{font-size:14px;font-weight:700}.in3 input{display:block;width:104px}
+footer{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-block:14px 40px}
+[hidden]{display:none!important}
+@media(max-width:700px){.cols,.slots.two{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}nav button{font-size:14px}.step>h3{font-size:16px}.f{font-size:17px}.track button{flex-basis:30%}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>データをまとめる</h1><p>冬休み特別講習 データ分析 ①（プリントNo.1〜5）</p></div></header>
+<div class="data"><div class="w slots" id="slots"></div></div>
+<div class="w">
+<nav role="tablist" id="nav"></nav>
+<main>
+<section id="p-sd">
+  <h2>平均と標準偏差</h2><p class="note">散らばりを1つの数で表す。プリントと同じ順に、1つずつ進める。</p>
+  <div id="sd-step"></div>
+  <div class="cols"><div><svg id="sd-fig" role="img" aria-label="データの点と平均・偏差の図"></svg><p class="cap" id="sd-cap"></p><div id="sd-sq"></div></div>
+  <div class="tb"><table id="sd-tab"></table></div></div>
+</section>
+<section id="p-box" hidden>
+  <h2>四分位数と箱ひげ図</h2><p class="note">小さい順に並べて、個数で4等分する。</p>
+  <div id="box-step"></div>
+  <div class="sorted" id="box-sorted"></div>
+  <svg id="box-fig" role="img" aria-label="データの点と箱ひげ図"></svg><p class="cap">※ 区切りの値の決め方は、ソフトによって少しちがう。ここではプリントと同じ、教科書の決め方で計算している。</p>
+</section>
+<section id="p-cmp" hidden>
+  <h2>2つのデータを比べる</h2><p class="note">同じ目もりに並べると、中心と散らばりのちがいが見える。</p>
+  <svg id="cmp-fig" role="img" aria-label="2つのデータの点と箱ひげ図"></svg>
+  <p class="cap">赤い縦線は平均、うすい赤の帯は 平均 ± 標準偏差。</p>
+  <table id="cmp-tab"></table>
+</section>
+<section id="p-dev" hidden>
+  <h2>偏差値</h2><p class="note">平均より標準偏差何個分上か（下か）を、50を中心にした点数に直す。</p>
+  <div class="in3"><label>得点<input id="dv-x" inputmode="decimal" value="70"></label><label>平均<input id="dv-m" inputmode="decimal" value="55"></label><label>標準偏差<input id="dv-s" inputmode="decimal" value="10"></label></div>
+  <div class="ctl"><button id="dv-math">Kさんの数学</button><button id="dv-eng">Kさんの英語</button><button id="dv-use">上のデータの平均・標準偏差を使う</button></div>
+  <p class="err" id="dv-err" hidden>数を入れてください。標準偏差は0より大きい数です。</p>
+  <div id="dev-step"></div>
+  <svg id="dev-fig" role="img" aria-label="偏差値の目もり"></svg>
+</section>
+</main></div>
+<footer><div class="w">入力したデータは、この端末の中だけで計算し、どこにも送りません。標準偏差は、人数 n でわる方法（Excel の STDEV.P）で求めています。</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PRE=[
+ {k:'A',n:'A組の小テスト（例題1・2）',s:'A組',u:'点',d:[13,8,12,16,11,10,14,12,11,13]},
+ {k:'B',n:'B組の小テスト（例題1・2）',s:'B組',u:'点',d:[17,5,13,20,7,15,3,18,6,16]},
+ {k:'H',n:'読んだ本の冊数（問①-2B）',s:'正しいデータ',u:'冊',d:[3,4,5,6,7]},
+ {k:'M',n:'7を47と打ちまちがえた（問①-2B）',s:'打ちまちがい',u:'冊',d:[3,4,5,6,47]},
+ {k:'O',n:'自分のデータ',s:'自分のデータ',u:'',d:[]}];
+const MAX=100;
+let S={tab:'sd',slot:[{k:'A',t:'',u:''},{k:'B',t:'',u:''}]};
+try{const o=JSON.parse(localStorage.getItem('data-matome'));if(o&&o.slot?.length===2&&o.slot.every(q=>PRE.some(p=>p.k===q.k)))S.slot=o.slot.map(q=>({k:q.k,t:String(q.t||''),u:String(q.u||'')}))}catch(e){}
+const save=()=>{try{localStorage.setItem('data-matome',JSON.stringify({slot:S.slot}))}catch(e){}};
+const NUM=/^[+-]?(\d+\.?\d*|\.\d+)$/;
+const norm=s=>s.normalize('NFKC').replace(/[−‐–ー]/g,'-').trim();
+const toNum=s=>{s=norm(s);return NUM.test(s)?+s:NaN};
+function parse(t){const ng=[],d=[];for(const w of norm(t).split(/[\s,、;]+/)){if(!w)continue;NUM.test(w)?d.push(+w):ng.push(w)}return{d,ng}}
+function get(i){const q=S.slot[i],p=PRE.find(p=>p.k===q.k);if(p.k!=='O')return{...p,ng:[]};const r=parse(q.t);return{...p,s:p.s+(S.tab==='cmp'?i+1:''),u:q.u,d:r.d.slice(0,MAX),ng:r.ng,over:r.d.length>MAX}}
+// ---- 計算
+const R=(v,k=2)=>{const w=Math.abs(v);if(w<1e-9)return 0;if(w<.05)return +v.toPrecision(2);const r=Math.round((v+Math.sign(v)*1e-9)*10**k)/10**k;return Object.is(r,-0)?0:r};
+const T=(v,k=2)=>String(R(v,k)).replace('-','−');
+const eq=(v,k=2)=>Math.abs(R(v,k)-v)<1e-9?'＝':'≒';
+const sg=v=>(R(v)>0?'＋':'')+T(v);
+const med=a=>{const n=a.length,h=n>>1;return n%2?a[h]:(a[h-1]+a[h])/2};
+function calc(d){const n=d.length,sum=d.reduce((a,b)=>a+b,0),m=sum/n,dev=d.map(x=>x-m),sq=dev.map(x=>x*x),ss=sq.reduce((a,b)=>a+b,0),v=ss/n,a=[...d].sort((x,y)=>x-y),h=n>>1;
+ return{n,sum,m,dev,sq,ss,v,s:Math.sqrt(v),a,min:a[0],max:a[n-1],q2:med(a),q1:med(a.slice(0,h)),q3:med(a.slice(n-h))}}
+// ---- 式の部品
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`, rt=a=>`<span class="rt">√<span>${a}</span></span>`;
+const plus=a=>(a.length>12?[...a.slice(0,5),'…',...a.slice(-2)]:a).join(' ＋ ');
+const par=v=>v<0?`(${T(v)})`:T(v);
+// ---- 1つずつ進める
+const st={sd:0,box:0,dev:0}, steps={};
+function stepper(id,list,redraw){steps[id]={list,redraw};const k=Math.min(st[id],list.length-1),c=list[k],nx=list[k+1];
+ $(id+'-step').innerHTML=`<div class="track">${list.slice(1).map((q,i)=>`<button data-s="${i+1}" class="${i+1===k?'now':i+1<k?'done':''}" ${i+1>k?'disabled':''}>${q.t}${q.r&&i+1<=k?`<b>${q.r}</b>`:''}</button>`).join('')}</div>
+ <div class="step" aria-live="polite"><h3><span>${k?'手順'+k:'はじめ'}</span><em>${c.h}</em></h3><div class="b"><p>${c.p}</p>${c.f?`<div class="f">${c.f}</div>`:''}</div></div>
+ <div class="ctl">${nx?.ask!=null?`<form class="try"><label for="${id}-ans">${nx.t}を自分で計算したら</label><input id="${id}-ans" inputmode="decimal" autocomplete="off"><button>確かめる</button><output></output></form>`:''}
+ <button class="go" data-s="${k+1}" ${nx?'':'hidden'}>${nx?(nx.ask!=null?nx.t+'の答えを見る':'次へ：'+nx.t):''}</button><button data-s="${k-1}" ${k?'':'disabled'}>1つ戻る</button><button data-s="${k?0:list.length-1}">${k?'最初から':'全部見る'}</button></div>`;
+ const g=$(id+'-step').querySelector('form');if(g)g.onsubmit=e=>{e.preventDefault();const v=toNum(g.querySelector('input').value),o=g.querySelector('output');
+  if(isNaN(v)){o.textContent='数を入れてください。';return}
+  const ok=Math.abs(v-nx.ask)<1e-9||Math.abs(v-R(nx.ask,1))<1e-9||Math.abs(v-R(nx.ask,2))<1e-9||Math.abs(v-R(nx.ask,3))<1e-9;
+  o.style.color=ok?'var(--acc)':'var(--ink)';o.textContent=ok?'○ 正解':'もう一度計算してみよう。'};
+ $(id+'-step').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;st[id]=+b.dataset.s;stepper(id,list,redraw);redraw();($(id+'-step').querySelector('.go:not([hidden])')||$(id+'-step').querySelector('.ctl button:not(:disabled)'))?.focus({preventScroll:true})}}
+// ---- 目もり
+function scale(lo,hi,W,px=16){if(lo===hi){lo-=1;hi+=1}const raw=(hi-lo)/6,p=10**Math.floor(Math.log10(raw)),u=[1,2,5,10].map(q=>q*p).find(q=>q>=raw);
+ lo=Math.floor(lo/u)*u;hi=Math.ceil(hi/u)*u;const k=(W-2*px)/(hi-lo),x=v=>px+(v-lo)*k,t=[];for(let i=0;lo+i*u<=hi+u/1e6;i++)t.push(+(lo+i*u).toPrecision(10));return{x,k,t}}
+const line=(a,b,c,d,col='var(--char)',w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||13}" fill="${o.c||'var(--ink)'}" text-anchor="${o.a||'middle'}" font-weight="${o.b?700:400}">${esc(s)}</text>`;
+const axis=(sc,y,W,u)=>line(0,y,W,y)+sc.t.map(v=>line(sc.x(v),y,sc.x(v),y+5)+txt(sc.x(v),y+19,T(v,6))).join('')+(u?txt(W-2,y+36,'（'+u+'）',{a:'end',c:'var(--sub)'}):'');
+const svg=(id,W,H,s)=>{const e=$(id);e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';e.innerHTML=s};
+const wid=id=>Math.max(280,Math.round($(id).parentNode.clientWidth));
+const near=(x,W)=>x<60?'start':x>W-60?'end':'middle';
+// 点を積み上げる
+const tall=(d,sc,r)=>{const c={};for(const v of d){const k=Math.round(sc.x(v)/(2*r));c[k]=(c[k]||0)+1}return Math.max(...Object.values(c))};
+function pile(d,sc,base,r,room){const c={};let top=1;for(const v of d){const k=Math.round(sc.x(v)/(2*r));c[k]=(c[k]||0)+1;top=Math.max(top,c[k])}const g=Math.min(2*r+1,(room-2*r)/Math.max(1,top-1)),m={};
+ return[...d].sort((a,b)=>a-b).map(v=>{const k=Math.round(sc.x(v)/(2*r));m[k]=(m[k]||0)+1;return`<circle cx="${sc.x(v)}" cy="${base-r-2-(m[k]-1)*g}" r="${r}" fill="var(--dot)" fill-opacity=".8"/>`}).join('')}
+// ---- 平均と標準偏差
+function sd(){const D=get(0),c=calc(D.d),u=esc(D.u),m=T(c.m),n=c.n;
+ const e0=D.d[0],L=[
+ {h:'データを見る',p:`${n}個のデータがある。どのあたりに集まり、どれくらい散らばっているか。`},
+ {t:'平均',h:'平均を求める',r:m+u,ask:c.m,p:'全部たして、個数でわる。',f:`平均 ＝ ${fr(plus(D.d.map(par)),n)} ＝ ${fr(T(c.sum),n)} ${eq(c.m)} <b>${m}</b>${u}`},
+ {t:'偏差',h:'1つずつ、偏差を求める',p:'偏差は、平均からのずれ。合計はいつも0になるので、このままでは平均できない。',f:`偏差 ＝ 値 − 平均　例：${par(e0)} − ${par(R(c.m))} ${eq(c.dev[0])} <b>${T(c.dev[0])}</b>`},
+ {t:'偏差の2乗',h:'偏差を2乗する',p:'2乗すると、＋と−が打ち消し合わない。図では、ずれを一辺とする正方形の面積になる。',f:`例：${par(R(c.dev[0]))}<sup>2</sup> ${eq(c.sq[0])} <b>${T(c.sq[0])}</b>`},
+ {t:'分散',h:'2乗の平均を求める（分散）',r:T(c.v),ask:c.v,p:'正方形の面積の平均が分散。'+(D.u?`単位は「${u}」ではなく「${u}²」になる。`:''),f:`分散 ＝ ${fr('偏差の2乗の合計','個数')} ＝ ${fr(T(c.ss),n)} ${eq(c.v)} <b>${T(c.v)}</b>`},
+ {t:'標準偏差',h:'√をつける（標準偏差）',r:T(c.s,1)+u,ask:c.s,p:`平均から、だいたい${T(c.s,1)}${u}ずれている。図の帯は 平均 ± 標準偏差（${T(c.m-c.s,1)}〜${T(c.m+c.s,1)}${u}）で、${n}個のうち${D.d.filter(x=>Math.abs(x-c.m)<=c.s+1e-9).length}個が入っている。`,f:`標準偏差 ＝ ${rt('分散')} ＝ ${rt(T(c.v))} ${eq(c.s,1)} <b>${T(c.s,1)}</b>${u}`}];
+ const draw=()=>{const k=st.sd,W=wid('sd-fig'),row=n<=20,rh=n<=12?24:18,top=30,H0=row?n*rh:150,sc=scale(Math.min(c.min,c.m-c.s),Math.max(c.max,c.m+c.s),W,28),b=top+H0+6,mx=sc.x(c.m);let s='';
+  if(k>=5)s+=`<rect x="${sc.x(c.m-c.s)}" y="${top-6}" width="${2*c.s*sc.k}" height="${b-top+6}" fill="#f2cdd1"/>`;
+  if(k>=1)s+=line(mx,top-6,mx,b,'var(--acc)',2)+txt(mx,16,'平均 '+T(c.m),{c:'var(--acc)',b:1,a:near(mx,W)});
+  if(row)D.d.forEach((v,i)=>{const y=top+rh*(i+.5),x=sc.x(v),d=c.dev[i],q=Math.sign(R(d))||1;
+   if(k>=2){s+=line(mx,y,x,y,'var(--char)',2);s+=txt(x+q*9,y+4.5,sg(d),{a:q>0?'start':'end',z:12})}
+   s+=`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--dot)"/>`});
+  else s+=pile(D.d,sc,b,5,H0);
+  svg('sd-fig',W,b+42,s+axis(sc,b,W,D.u));
+  $('sd-cap').textContent=row?'上から、番号の順に並べてある。':'データが20個より多いので、点を積み上げて表している。';
+  let q='';if(k>=3&&n<=40){const mxd=Math.max(...c.dev.map(Math.abs),1e-9),z=(n>20?46:76)/mxd;q=`<p class="cap">ずれの正方形（数は面積）</p><div class="sq">${c.dev.map((d,i)=>`<div><i style="width:${Math.max(2,Math.abs(d)*z)}px;height:${Math.max(2,Math.abs(d)*z)}px"></i>${T(c.sq[i],1)}</div>`).join('')}${k>=4?`<div class="m"><i style="width:${Math.max(2,c.s*z)}px;height:${Math.max(2,c.s*z)}px"></i>面積の平均 ${T(c.v)}${k>=5?`<br>一辺 ${T(c.s,1)}`:''}</div>`:''}</div>`}
+  $('sd-sq').innerHTML=q;
+  $('sd-tab').innerHTML=`<thead><tr><th>番号</th><th>値</th>${k>=2?'<th>偏差</th>':''}${k>=3?'<th>偏差の2乗</th>':''}</tr></thead><tbody>${D.d.map((v,i)=>`<tr><td>${i+1}</td><td>${T(v,6)}</td>${k>=2?`<td>${T(c.dev[i])}</td>`:''}${k>=3?`<td>${T(c.sq[i])}</td>`:''}</tr>`).join('')}<tr class="sum"><td>合計</td><td>${k>=1?T(c.sum):''}</td>${k>=2?'<td>0</td>':''}${k>=3?`<td>${T(c.ss)}</td>`:''}</tr></tbody>`};
+ stepper('sd',L,draw);draw()}
+// ---- 箱ひげ図
+const boxs=(c,sc,y,h)=>{const x=sc.x,m=y+h/2;return line(x(c.min),m,x(c.q1),m)+line(x(c.q3),m,x(c.max),m)+line(x(c.min),y+h/4,x(c.min),y+h*.75)+line(x(c.max),y+h/4,x(c.max),y+h*.75)+`<rect x="${x(c.q1)}" y="${y}" width="${Math.max(1,x(c.q3)-x(c.q1))}" height="${h}" fill="#f2cdd1" stroke="var(--char)" stroke-width="1.5"/>`+line(x(c.q2),y,x(c.q2),y+h,'var(--acc)',3)};
+function box(){const D=get(0),c=calc(D.d),n=c.n,h=n>>1,u=esc(D.u),A=c.a,odd=n%2;
+ const two=(a,r)=>{const l=a.length,i=l>>1;return l%2?`${T(a[i],6)}（真ん中の値）`:`${fr(par(a[i-1])+' ＋ '+par(a[i]),2)} ＝ ${T(r,6)}`};
+ const L=[{h:'データを見る',p:'まだ順番はばらばら。箱ひげ図では、小さい順の「順番」を使う。'},
+ {t:'並べる',h:'小さい順に並べる',r:`${T(c.min,6)}〜${T(c.max,6)}`,p:`最小値は${T(c.min,6)}${u}、最大値は${T(c.max,6)}${u}。`},
+ {t:'中央値',h:'真ん中の値を求める（中央値）',r:T(c.q2,6)+u,ask:c.q2,p:odd?`${n}個なので、真ん中は${h+1}番目の値。`:`${n}個なので、真ん中は${h}番目と${h+1}番目の間。2つの平均をとる。`,f:`中央値 ＝ <b>${two(A,c.q2)}</b>`},
+ {t:'第1・第3四分位数',h:'前半と後半の、それぞれの真ん中を求める',r:`${T(c.q1,6)}と${T(c.q3,6)}`,p:odd?`真ん中の1個をのぞいて、前半${h}個（灰色）と後半${h}個（赤）に分ける。`:`前半${h}個（灰色）と後半${h}個（赤）に分ける。`,f:`第1四分位数 ＝ ${two(A.slice(0,h),c.q1)}　　第3四分位数 ＝ ${two(A.slice(n-h),c.q3)}`},
+ {t:'箱ひげ図',h:'5つの値で箱ひげ図をかく',r:'',p:`箱の中に、真ん中の約半分のデータが入る。箱の長さ（四分位範囲）が大きいほど、散らばりが大きい。`,f:`四分位範囲 ＝ ${par(R(c.q3,6))} − ${par(R(c.q1,6))} ＝ <b>${T(c.q3-c.q1,6)}</b>${u}`}];
+ const draw=()=>{const k=st.box,a=k?A:D.d,mk=new Set();if(k>=2){mk.add(h);if(!odd)mk.add(h-1)}if(k>=3){const j=h>>1;for(const o of[0,n-h]){mk.add(o+j);if(h%2===0)mk.add(o+j-1)}}
+  $('box-sorted').innerHTML=a.map((v,i)=>`<span class="${k>=3?(i<h?'lo':i>=n-h?'hi':''):''}${mk.has(i)?' q':''}">${T(v,6)}</span>`).join('');
+  const W=wid('box-fig'),sc=scale(c.min,c.max,W,28),b=Math.min(110,20+13*tall(D.d,sc,6));let lv=0,s=pile(D.d,sc,b,6,90)+axis(sc,b,W,D.u);
+  if(k>=4){const y=b+76,hh=44,rows={0:[],1:[]};s+=boxs(c,sc,y,hh);[['最小',c.min],['第1',c.q1],['中央値',c.q2],['第3',c.q3],['最大',c.max]].forEach(([l,v],i)=>{const up=i%2,t=l+' '+T(v,6),wd=[...t].reduce((q,ch)=>q+(ch.charCodeAt(0)<256?8:13),0),an=near(sc.x(v),W),x0=sc.x(v)-(an==='middle'?wd/2:an==='end'?wd:0);let j=0;while((rows[up][j]??-99)>x0-6)j++;rows[up][j]=x0+wd;lv=Math.max(lv,up?0:j);const yy=up?y-8-j*17:y+hh+17+j*17;s+=txt(sc.x(v),yy,l+' '+T(v,6),{a:near(sc.x(v),W),c:i===2?'var(--acc)':'var(--ink)',b:i===2})})}
+  svg('box-fig',W,k>=4?b+146+lv*17:b+40,s)};
+ stepper('box',L,draw);draw()}
+// ---- 2つを比べる
+function cmp(){const D=[get(0),get(1)],c=D.map(d=>calc(d.d)),W=wid('cmp-fig'),sc=scale(Math.min(...c.map(q=>Math.min(q.min,q.m-q.s))),Math.max(...c.map(q=>Math.max(q.max,q.m+q.s))),W,28),RH=176;let s='';
+ c.forEach((q,i)=>{const y=i*RH,b=y+108,mx=sc.x(q.m);s+=txt(0,y+18,D[i].s,{a:'start',z:16,b:1})+`<rect x="${sc.x(q.m-q.s)}" y="${y+28}" width="${2*q.s*sc.k}" height="${b-y-28}" fill="#f8e1e3"/>`+line(mx,y+28,mx,b,'var(--acc)',2)+pile(D[i].d,sc,b,5.5,76)+line(0,b,W,b,'var(--line)')+boxs(q,sc,b+12,30)});
+ const u=[...new Set(D.map(d=>d.u).filter(Boolean))].join('・');
+ svg('cmp-fig',W,2*RH+36,s+axis(sc,2*RH-4,W,u));
+ const rows=[['個数',q=>q.n,0],['平均',q=>T(q.m),0],['標準偏差',q=>T(q.s,1),1],['中央値',q=>T(q.q2,6),0],['四分位範囲',q=>T(q.q3-q.q1,6),1],['最小〜最大',q=>`${T(q.min,6)}〜${T(q.max,6)}`,0]];
+ $('cmp-tab').innerHTML=`<thead><tr><th></th>${D.map(d=>`<th>${esc(d.s)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr class="${r[2]?'hit':''}"><td>${r[0]}</td>${c.map(q=>`<td>${r[1](q)}</td>`).join('')}</tr>`).join('')}</tbody>`}
+// ---- 偏差値
+function dev(){const x=toNum($('dv-x').value),m=toNum($('dv-m').value),s=toNum($('dv-s').value),bad=[x,m,s].some(isNaN)||!(s>0);$('dv-err').hidden=!bad;$('dev-step').hidden=bad;$('dev-fig').style.display=bad?'none':'';if(bad)return;
+ const d=x-m,z=d/s,t=50+10*z,ud=d<0?'下':'上';
+ const L=[{h:'得点を見る',p:`得点は${T(x)}、平均は${T(m)}、標準偏差は${T(s)}。平均とくらべて、どのあたりか。`},
+ {t:'平均との差',h:'平均より何点上かを求める',r:T(d),ask:d,p:'平均との差（偏差）を求める。平均より下なら、−になる。',f:`${par(x)} − ${par(m)} ${eq(d)} <b>${T(d)}</b>`},
+ {t:'標準偏差何個分か',h:'標準偏差何個分かを求める',r:T(z),ask:z,p:R(z)===0?'平均とちょうど同じ。':`平均より、標準偏差${T(Math.abs(z))}個分${ud}にいる。`,f:`${fr(T(d),T(s))} ${eq(z)} <b>${T(z)}</b>`},
+ {t:'偏差値',h:'偏差値に直す',r:T(t,1),ask:t,p:'平均の人を50、標準偏差1個分を10とする。',f:`偏差値 ＝ 50 ＋ 10 × ${par(R(z))} ${eq(t,1)} <b>${T(t,1)}</b>`}];
+ const draw=()=>{const k=st.dev,W=wid('dev-fig'),lo=Math.min(-3,Math.floor(z)),hi=Math.max(3,Math.ceil(z)),pl=78,px=22,X=v=>pl+(v-lo)/(hi-lo)*(W-pl-px),y=78;let q=line(pl-14,y,W-px+14,y);const stp=Math.ceil((hi-lo)/(W<500?7:12));
+  for(let i=lo;i<=hi;i++){const on=i%stp===0;q+=line(X(i),y-(i?5:12),X(i),y+(i?5:12),i?'var(--char)':'var(--acc)',i?1.5:2);if(on){q+=txt(X(i),y+28,T(m+i*s,1),{c:i?'var(--ink)':'var(--acc)',b:!i});if(k>=3)q+=txt(X(i),y+62,50+10*i,{c:i?'var(--ink)':'var(--acc)',b:!i})}}
+  q+=txt(0,y+28,'得点',{a:'start',z:12,c:'var(--sub)'});if(k>=3)q+=txt(0,y+62,'偏差値',{a:'start',z:12,c:'var(--sub)'});
+  if(k>=1)q+=line(X(0),y-22,X(z),y-22,'var(--acc)',3)+txt((X(0)+X(z))/2,y-52,k>=2?(R(z)===0?'平均と同じ':`標準偏差${T(Math.abs(z))}個分`):'差 '+T(d),{c:'var(--acc)',b:1,a:near((X(0)+X(z))/2,W)});
+  q+=`<circle cx="${X(z)}" cy="${y-22}" r="8" fill="var(--char)"/>`+txt(X(z),y-34,T(x),{b:1});
+  svg('dev-fig',W,k>=3?152:118,q)};
+ stepper('dev',L,draw);draw()}
+// ---- データの欄
+function slots(){const n=S.tab==='cmp'?2:1;$('slots').className='w slots'+(n>1?' two':'');$('slots').hidden=false;
+ $('slots').innerHTML=S.slot.slice(0,n).map((q,i)=>`<div class="slot"><label for="sl${i}">${n>1?'データ'+(i+1):'使うデータ'}</label><div class="r"><select id="sl${i}">${PRE.map(p=>`<option value="${p.k}" ${p.k===q.k?'selected':''}>${p.n}</option>`).join('')}</select>${q.k==='O'?`<span class="note">単位</span><input class="unit" id="un${i}" value="${esc(q.u)}" maxlength="6" aria-label="単位" placeholder="点">`:''}</div>
+ ${q.k==='O'?`<textarea id="tx${i}" rows="3" inputmode="text" aria-label="自分のデータ" placeholder="例：25, 40, 32, 18, 55">${esc(q.t)}</textarea>`:''}<p id="ms${i}"></p></div>`).join('')}
+function msg(){let ok=true;S.slot.slice(0,S.tab==='cmp'?2:1).forEach((q,i)=>{const D=get(i),e=$('ms'+i);let m='',er=true;
+  if(D.ng.length)m=`「${D.ng.slice(0,3).join('」「')}」は数として読めないので、のぞきました。`;if(D.over)m+=`使えるのは${MAX}個までです。はじめの${MAX}個で計算しています。`;
+  if(D.d.length<3){ok=false;m+='数を3個以上入れてください。コンマ・空白・改行で区切ります。'}
+  if(!m){er=false;m=q.k==='O'?`${D.d.length}個のデータを読み取りました。`:D.d.map(v=>T(v,6)).join('，')}
+  e.className=er?'err':'note';e.textContent=m});return ok}
+$('slots').addEventListener('input',e=>{const i=+e.target.id.slice(2),k=e.target.id.slice(0,2);if(k==='sl')return;S.slot[i][k==='tx'?'t':'u']=e.target.value;save();st.sd=st.box=0;show()});
+$('slots').addEventListener('change',e=>{if(!e.target.id.startsWith('sl'))return;const i=+e.target.id.slice(2);S.slot[i].k=e.target.value;save();st.sd=st.box=0;slots();show();$('sl'+i).focus()});
+const TAB=[['sd','標準偏差'],['box','箱ひげ図'],['cmp','2つを比べる'],['dev','偏差値']],F={sd,box,cmp,dev};
+function show(){const ok=msg();for(const[k]of TAB)$('p-'+k).hidden=k!==S.tab||(!ok&&k!=='dev');if(ok||S.tab==='dev')F[S.tab]()}
+function tab(k){S.tab=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');slots();show()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const setDev=(x,m,s)=>{$('dv-x').value=x;$('dv-m').value=m;$('dv-s').value=s;st.dev=0;dev()};
+$('dv-math').onclick=()=>setDev(70,55,10);$('dv-eng').onclick=()=>setDev(80,70,20);
+$('dv-use').onclick=()=>{const D=get(0);if(D.d.length<3)return;const c=calc(D.d);setDev(D.d[0],R(c.m),R(c.s))};
+for(const i of['dv-x','dv-m','dv-s'])$(i).oninput=()=>{st.dev=0;dev()};
+const fromHash=()=>{const h=location.hash.slice(1);tab(F[h]?h:'sd')};addEventListener('hashchange',fromHash);fromHash();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;const o=S.tab;if(o==='cmp'){if(msg())cmp()}else steps[o]?.redraw()}});
+}
+</script>
+</body></html>
