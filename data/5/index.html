@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>推定と検定</title>
+<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ⑤⑥。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1・data/3 と 同じ（写し） -->
+<style>
+:root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Hiragino Sans","BIZ UDPGothic","Yu Gothic",YuGothic,Meiryo,sans-serif;overflow-x:clip}
+header{background:var(--char);color:#fff;padding:18px 0}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:28px;line-height:1.2;margin:0}
+header p{margin:4px 0 0;font-size:14px;color:#dedbd6}
+h2{font-size:20px;line-height:1.35;margin:0 0 4px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--char)}
+:focus-visible{outline:3px solid #e3a3a9;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--char);margin-top:16px}
+nav button{border:0;border-radius:6px 6px 0 0;padding:8px 4px;font-weight:700;font-size:15px;line-height:1.3;background:none}
+nav button[aria-selected=true]{background:var(--char);color:#fff}
+.data{background:var(--light);padding:14px 0}
+.slots{display:grid;gap:14px}.slots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot{display:grid;gap:8px}
+.slot label{font-weight:700;font-size:15px}
+.slot .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,textarea{border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;min-height:44px}
+textarea{width:100%;resize:vertical;line-height:1.5;display:block}
+.slot select{flex:1 1 200px}.unit{width:72px}
+.note{font-size:14px;color:var(--sub);margin:0}.err{color:var(--acc);font-weight:700;font-size:14px;margin:0}
+main{padding-block:18px 56px}
+.track{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.track button{flex:1 1 104px;padding:4px 6px;font-size:14px;line-height:1.35;background:var(--light);border-color:transparent;color:var(--sub)}
+.track button.done{background:var(--pink);color:var(--ink)}.track button.now{background:#fff;border:2px solid var(--acc);color:var(--ink)}
+.track b{display:block;font-size:16px;color:var(--acc)}
+.step{border:3px solid var(--acc)}
+.step>h3{margin:0;background:var(--pink);color:var(--acc);font-size:18px;line-height:1.4;display:flex}
+.step>h3 span{background:var(--acc);color:#fff;padding:6px 12px;font-size:15px;flex:none;display:flex;align-items:center}.step>h3 em{font-style:normal;padding:6px 12px}
+.step .b{padding:10px 14px}.step p{margin:0 0 4px}
+.f{font-size:19px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-family:"Cambria Math","Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif}
+.f b{color:var(--acc);font-size:22px}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.35}.fr>span{display:block;padding:0 6px}.fr>span+span{border-top:1.5px solid}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid;padding:2px 3px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--light);border-radius:6px;padding:8px 10px}
+.try input{width:92px}.try output{font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+svg{display:block;width:100%;font-family:inherit}
+.cap{font-size:14px;color:var(--sub);margin:6px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border:1px solid var(--line);padding:3px 8px;text-align:right}th{background:#e2e0dc;text-align:center;font-weight:700}
+td:first-child{text-align:center;background:var(--light)}
+tr.sum td{font-weight:700;border-top:2px solid var(--char)}tr.hit td{background:var(--pink)}
+.tb{max-height:560px;overflow:auto}
+.sq{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.sq div{text-align:center;font-size:13px;line-height:1.3}.sq i{display:block;margin:0 auto;background:#dedbd6;border:1px solid var(--char)}
+.sq .m i{background:#f2cdd1;border:2px solid var(--acc)}.sq .m{color:var(--acc);font-weight:700;padding-left:14px;border-left:2px solid var(--line);font-size:14px}
+.sorted{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.sorted span{min-width:38px;padding:4px 6px;text-align:center;background:var(--light);border:2px solid transparent}
+.sorted .lo{background:#dedbd6}.sorted .hi{background:#f2cdd1}.sorted .q{border-color:var(--acc);color:var(--acc);font-weight:700}
+.in3{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.in3 label{font-size:14px;font-weight:700}.in3 input{display:block;width:104px}
+footer{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-block:14px 40px}
+[hidden]{display:none!important}
+@media(max-width:700px){.cols,.slots.two{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}nav button{font-size:14px}.step>h3{font-size:16px}.f{font-size:17px}.track button{flex-basis:30%}}
+
+.big{font-size:32px;line-height:1.25;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.panel{background:var(--light);padding:14px;border-radius:6px}.panel p{margin:4px 0}.panel .f{white-space:normal}
+input[type=range]{width:100%;padding:0;accent-color:var(--acc);border:0;background:none}
+.on{border:2px solid var(--acc)!important;color:var(--acc);font-weight:700}
+.sl{display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px 62px;gap:6px;align-items:center;margin:6px 0}.sl button{padding:0;font-size:20px}.sl output{font-weight:700;font-size:18px;text-align:right}.sl>label{font-weight:700;min-width:1.6em}
+.sl.n{grid-template-columns:auto minmax(0,1fr) 96px}.sl.n input[type=number]{width:96px}
+.items{display:flex;flex-wrap:wrap;gap:5px;min-height:40px;align-items:center;margin:8px 0}.items span{width:32px;height:32px;display:grid;place-items:center;border:1.5px solid var(--char);border-radius:50%;font-size:14px;background:#fff}.items .h{background:var(--acc);border-color:var(--acc);color:#fff}.items .d{border-radius:6px;font-weight:700}.items b{margin-left:6px}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+select{max-width:100%;width:420px}
+@media(max-width:700px){.two2{grid-template-columns:minmax(0,1fr);gap:8px}.big{font-size:28px}#ts-tab{font-size:14px}}
+.sl.lw{grid-template-columns:5.1em 44px minmax(0,1fr) 44px 70px}
+nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.st{margin:18px 0 6px;font-weight:700}.st b{display:inline-block;background:var(--char);color:#fff;border-radius:4px;padding:1px 8px;margin-right:8px;font-size:14px}
+.res{border:2px solid var(--acc);border-radius:4px;margin:12px 0}.res>b{display:block;background:#fbeff0;color:var(--acc);padding:6px 12px}.res>div{padding:8px 12px}.res p{margin:4px 0}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>推定と検定</h1><p>冬休み特別講習 データ分析 ⑤・⑥</p></div></header>
+<div class="w">
+<nav role="tablist" id="nav"></nav>
+<main>
+<section id="p-ci">
+  <h2>95％信頼区間をたしかめる</h2><p class="note">市民から何人かをくじ引きで選んで、賛成かどうかを聞く。同じ調査をくり返すと、区間はどうなるだろうか。</p>
+  <div class="sl lw" id="ci-pr"><label for="ci-p">本当の割合</label><button data-s="cp,-1" aria-label="1％減らす">−</button><input type="range" id="ci-p" min="10" max="90"><button data-s="cp,1" aria-label="1％増やす">＋</button><output id="ci-po"></output></div>
+  <p class="cap">調べる人数</p><div class="ctl" id="ci-n"></div>
+  <p id="ci-w"></p>
+  <div class="ctl"><button class="go" data-c="1">1回調査</button><button data-c="10">10回</button><button data-c="100">100回</button><button data-c="1000">1000回</button><button id="ci-0">最初から</button></div>
+  <div class="two2"><div><svg id="ci-fig" role="img" aria-label="調査ごとの95％信頼区間"></svg><p class="cap" id="ci-c"></p></div>
+  <div class="panel" aria-live="polite"><p><b>最後の調査</b></p><p id="ci-l"></p><p><b>これまでの調査</b></p><p id="ci-m"></p><div class="big" id="ci-r"></div>
+  <div class="ctl"><button id="ci-h"></button></div><p class="note" id="ci-hn"></p></div></div>
+</section>
+<section id="p-pv" hidden>
+  <h2>実験してp値を求める</h2><p class="note">プリントのSTEP 1〜4と同じ順に進める。</p>
+  <div class="ctl" id="pv-pre"></div>
+  <div class="sl lw"><label for="pv-n" id="pv-nl"></label><button data-s="n,-1" aria-label="1減らす">−</button><input type="range" id="pv-n" min="5" max="100"><button data-s="n,1" aria-label="1増やす">＋</button><output id="pv-no"></output></div>
+  <div class="sl lw"><label for="pv-k" id="pv-kl"></label><button data-s="k,-1" aria-label="1減らす">−</button><input type="range" id="pv-k" min="0"><button data-s="k,1" aria-label="1増やす">＋</button><output id="pv-ko"></output></div>
+  <div class="ctl" id="pv-ty"></div>
+  <div class="two2"><div>
+  <p class="st"><b>STEP 1</b>言いたいことの反対を仮説にする</p><p id="pv-h"></p>
+  <p class="st"><b>STEP 2</b>仮説が正しいとして、実験をくり返す</p>
+  <div class="ctl"><button class="go" data-e="1">1回</button><button data-e="10">10回</button><button data-e="100">100回</button><button data-e="1000">1000回</button><button id="pv-0">最初から</button></div>
+  <p id="pv-l" aria-live="polite"></p></div>
+  <div><svg id="pv-fig" role="img" aria-label="実験の結果の棒グラフ。赤い棒がp値に入るところ"></svg><p class="cap" id="pv-c"></p><div class="ctl"><button id="pv-t"></button></div></div></div>
+  <p class="st"><b>STEP 3</b>p値を求める</p><div id="pv-v" aria-live="polite"></div>
+  <p class="st"><b>STEP 4</b>5％とくらべて判断する</p><div class="res" id="pv-j" aria-live="polite"></div>
+</section>
+<section id="p-diff" hidden>
+  <h2>差の大きさと人数で、p値はどう変わるか</h2><p class="note">くじで2組に分けて、平均をくらべる。差・ばらつき・人数を変えてみよう。</p>
+  <div class="ctl" id="df-pre"></div>
+  <div class="sl lw"><label for="df-d">平均の差</label><button data-s="d,-1" aria-label="差を減らす">−</button><input type="range" id="df-d" min="0" max="10" step="0.1"><button data-s="d,1" aria-label="差を増やす">＋</button><output id="df-do"></output></div>
+  <div class="sl lw"><label for="df-s">標準偏差</label><button data-s="s,-1" aria-label="標準偏差を減らす">−</button><input type="range" id="df-s" min="1" max="20" step="0.5"><button data-s="s,1" aria-label="標準偏差を増やす">＋</button><output id="df-so"></output></div>
+  <div class="sl lw"><label for="df-n">1組の人数</label><button data-s="m,-1" aria-label="人数を減らす">−</button><input type="range" id="df-n" min="0"><button data-s="m,1" aria-label="人数を増やす">＋</button><output id="df-no"></output></div>
+  <div class="res" id="df-j" aria-live="polite"></div>
+  <div class="two2"><div><p class="cap" id="df-c1"></p><svg id="df-hill" role="img" aria-label="2つの組の分布"></svg></div>
+  <div><p class="cap">差の95％信頼区間（0をまたがなければ有意）</p><svg id="df-ci" role="img" aria-label="差の95％信頼区間"></svg>
+  <p class="cap" id="df-c2"></p><svg id="df-pn" role="img" aria-label="人数とp値の関係"></svg></div></div>
+  <p class="note">p値は、t検定（対応なし・両側）で計算している。標準偏差は、どちらの組も同じとする。プリントの表にない標準偏差は、p値が合うように決めた。</p>
+</section>
+</main></div>
+<footer><div class="w">計算はすべて、この端末の中だけでしています。実験の結果は、押すたびに変わります。</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NUM=/^[+-]?(\d+\.?\d*|\.\d+)$/;
+const norm=s=>s.normalize('NFKC').replace(/[−‐–ー]/g,'-').trim();
+const toNum=s=>{s=norm(s);return NUM.test(s)?+s:NaN};
+const R=(v,k=2)=>{const w=Math.abs(v);if(w<1e-9)return 0;if(w<.05)return +v.toPrecision(2);const r=Math.round((v+Math.sign(v)*1e-9)*10**k)/10**k;return Object.is(r,-0)?0:r};
+const T=(v,k=2)=>String(R(v,k)).replace('-','−');
+const eq=(v,k=2)=>Math.abs(R(v,k)-v)<1e-9?'＝':'≒';
+const sg=v=>(R(v)>0?'＋':'')+T(v);
+const line=(a,b,c,d,col='var(--char)',w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||13}" fill="${o.c||'var(--ink)'}" text-anchor="${o.a||'middle'}" font-weight="${o.b?700:400}">${esc(s)}</text>`;
+const svg=(id,W,H,s)=>{const e=$(id);e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';e.innerHTML=s};
+const wid=id=>Math.max(280,Math.round($(id).parentNode.clientWidth));
+const near=(x,W)=>x<60?'start':x>W-60?'end':'middle';
+const pr=v=>v<5e-7?'ほぼ0':v>1-5e-7&&v<1?'ほぼ1':T(v,3), pc=v=>v<5e-5?'0.01％より小さい':'約'+T(v*100,1)+'％';
+function binom(n,p){const o=[];let l=n*Math.log(1-p);for(let k=0;k<=n;k++){o.push(Math.exp(l));l+=Math.log((n-k)/(k+1))+Math.log(p/(1-p))}return o}
+const dens=(x,m,s)=>Math.exp(-((x-m)**2)/2/s/s)/s/Math.sqrt(2*Math.PI);
+const cho=(id,l,now,f)=>{$(id).innerHTML=l.map(([k,t])=>`<button data-k="${k}" class="${k===now?'on':''}" aria-pressed="${k===now}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;f(k);$(id).querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})}}};
+// ---- 棒グラフ（値が 等間かく）
+function bars(id,xs,ps,o={}){const W=wid(id),L=46,H=o.h||250,tp=22,B=H-40,n=xs.length,bw=(W-L-8)/n,mx=o.max||Math.max(...ps,1e-9),raw=mx/4,p10=10**Math.floor(Math.log10(raw)),u=[1,2,5,10].map(q=>q*p10).find(q=>q>=raw*.999),top=Math.max(mx*1.04,u),X=i=>L+bw*(i+.5),Y=v=>B-v/top*(B-tp),xv=v=>X((v-xs[0])/(xs[1]-xs[0]));let s='';
+ if(o.band)s+=`<rect x="${Math.max(L,xv(o.band[0]))}" y="${tp}" width="${Math.min(W-8,xv(o.band[1]))-Math.max(L,xv(o.band[0]))}" height="${B-tp}" fill="#fbeff0"/>`;
+ for(let v=0;v<=top+1e-12;v+=u)s+=line(L,Y(v),W-8,Y(v),v?'#e4e1dc':'var(--char)',v?1:1.5)+txt(L-6,Y(v)+4.5,String(+v.toPrecision(3)),{a:'end',z:12});
+ ps.forEach((p,i)=>{const h=B-Y(p),hi=o.hi?.(xs[i]);if(h>.2)s+=`<rect x="${X(i)-bw*.41}" y="${Y(p)}" width="${bw*.82}" height="${h}" fill="${hi?'var(--acc)':'#bdb9b2'}"${bw>9?' stroke="var(--char)" stroke-width=".8"':''}/>`});
+ if(o.pts)o.pts.forEach((p,i)=>{s+=line(X(i)-bw*.45,Y(p),X(i)+bw*.45,Y(p),'var(--acc)',3)+`<circle cx="${X(i)}" cy="${Y(p)}" r="4" fill="var(--acc)"/>`});
+ if(o.curve){const q=[];for(let i=0;i<=160;i++){const t=-.5+i/160*n,v=xs[0]+t*(xs[1]-xs[0]);q.push(`${X(t).toFixed(1)},${Y(o.curve(v)).toFixed(1)}`)}s+=`<polyline points="${q.join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`}
+ if(o.mean!=null)s+=line(xv(o.mean),tp-4,xv(o.mean),B,'var(--acc)',2,'stroke-dasharray="6 4"')+txt(xv(o.mean),tp-9,(o.ml||'平均 ')+T(o.mean),{c:'var(--acc)',b:1,a:near(xv(o.mean),W)});
+ const w=Math.max(...xs.map(v=>String(v).length))*8+8,st0=Math.ceil(w/bw),st=[1,2,5,10,20,50].find(q=>q>=st0)||st0;xs.forEach((v,i)=>{if(typeof v==='number'?v%st===0||st===1||n<8:1)s+=txt(X(i),B+18,v,{z:13,c:o.hi?.(v)&&bw>16?'var(--acc)':'var(--ink)'})});
+ s+=txt(W-8,B+35,o.xl||'X',{a:'end',c:'var(--sub)'});svg(id,W,H,s)}
+
+let tabNow='ci';
+const clampv=(v,a,b)=>Math.max(a,Math.min(b,v)), pct=(v,k=1)=>T(v*100,k);
+// ---- 95％信頼区間：R ± 1.96√(R(1−R)/n)（プリントの 付録と 同じ）
+const CN=[100,400,1000,2500,10000],ZURE={100:10,400:5,1000:3,2500:2,10000:1};
+let ci={p:.4,n:1000,hide:false,L:[],N:0,M:0,c:null};
+const ciReset=()=>{ci.L=[];ci.N=ci.M=0;ci.c=null};
+function survey(){let x=0;for(let i=0;i<ci.n;i++)if(Math.random()<ci.p)x++;const r=x/ci.n,e=1.96*Math.sqrt(r*(1-r)/ci.n),o={x,r,a:r-e,b:r+e};o.ok=o.a<=ci.p&&ci.p<=o.b;ci.N++;if(o.ok)ci.M++;ci.c??=r;ci.L.push(o);if(ci.L.length>40)ci.L.shift()}
+function cif(){const{p,n,hide,L,N,M}=ci;$('ci-pr').hidden=hide;$('ci-p').value=Math.round(p*100);$('ci-po').textContent=T(p*100,0)+'％';
+ cho('ci-n',CN.map(v=>[v,v+'人']),String(n),k=>{ci.n=+k;ciReset();cif()});for(const b of $('ci-n').children){const on=+b.dataset.k===n;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
+ $('ci-w').textContent=`${n}人に聞くと、区間の幅は「聞いた割合 ± 約${ZURE[n]}％」（割合が50％前後のときの目安）。`;
+ const W=wid('ci-fig'),H=360,tp=26,B=H-34,c=Math.round((hide?(ci.c??.5):p)*10)/10,lo=Math.max(0,c-.25),hi=Math.min(1,c+.25),X=v=>12+(clampv(v,lo,hi)-lo)/(hi-lo)*(W-24),h=(B-tp)/40;let s='';
+ for(let v=Math.ceil(lo*20-1e-9);v<=Math.floor(hi*20+1e-9);v++){const x=X(v/20);s+=line(x,tp,x,B,'#e4e1dc');if(v%2===0)s+=txt(x,B+19,v*5+'％',{z:13,a:x<20?'start':x>W-20?'end':'middle'})}
+ s+=line(12,B,W-12,B);
+ L.forEach((q,i)=>{const y=tp+h*(i+.5),k=hide?'var(--char)':q.ok?'#77736c':'var(--acc)';s+=line(X(q.a),y,X(q.b),y,k,!hide&&!q.ok?4:2.5)+`<circle cx="${X(q.r)}" cy="${y}" r="3" fill="${k}"/>`});
+ if(!hide)s+=line(X(p),tp-6,X(p),B,'var(--acc)',2,'stroke-dasharray="6 4"')+txt(X(p),tp-11,'本当の割合 '+T(p*100,0)+'％',{c:'var(--acc)',b:1,a:near(X(p),W)});
+ svg('ci-fig',W,H,s);
+ $('ci-c').textContent=(N>40?'最後の40回分。':'')+(hide?'点は聞いた割合、横の線は95％信頼区間。':'点は聞いた割合、横の線は95％信頼区間。赤い線は、本当の割合をふくまなかった調査。');
+ const q=L.at(-1);$('ci-l').textContent=q?`${n}人のうち${q.x}人が賛成。R ${eq(q.r*100,1)} ${pct(q.r)}％、95％信頼区間は ${pct(q.a)}〜${pct(q.b)}％。${hide?'':q.ok?'本当の割合をふくんでいる。':'本当の割合をふくんでいない。'}`:'まだ調査していない。';
+ $('ci-m').textContent=N?(hide?`${N.toLocaleString()}回。`:`${N.toLocaleString()}回のうち、本当の割合をふくんだのは${M.toLocaleString()}回。`):'まだ0回。';$('ci-r').textContent=N&&!hide?pct(M/N)+'％':'';
+ $('ci-h').textContent=hide?'本当の割合を見る':'本当の割合をかくして調査する';
+ $('ci-hn').textContent=hide?'実際の調査では、本当の割合はわからない。区間から、本当の割合を予想してみよう。':'新しい割合をかくして、最初から調査する。';
+ for(const b of document.querySelectorAll('[data-c]'))b.disabled=N>=20000}
+for(const b of document.querySelectorAll('[data-c]'))b.onclick=()=>{for(let i=0;i<+b.dataset.c;i++)survey();cif()};
+$('ci-0').onclick=()=>{ciReset();cif()};$('ci-p').oninput=e=>{ci.p=+e.target.value/100;ciReset();cif()};
+$('ci-h').onclick=()=>{if(ci.hide)ci.hide=false;else{ci.hide=true;ci.p=(20+Math.floor(Math.random()*61))/100;ciReset()}cif()};
+// ---- p値
+const CO={n:'投げる回数',k:'表の回数',u:'回',h:'ふつうのコイン（表が出る確率 1/2）',one:'表が出やすい',two:'表と裏で、出やすさにちがいがある',x:'表',no:'ふつうのコインだ',run:n=>`コインを${n}回投げる`},
+ CA={n:'聞いた人数',k:'Bの人数',u:'人',h:'AとBは同じくらいおいしい（Bと答える確率 1/2）',one:'Bの方が人気',two:'人気に差がある',x:'Bの人',no:'人気は同じだ',run:n=>`${n}人に聞く`};
+const PP={a:['コイン20回で表15回（例題12）',CO,20,15],b:['表13回（例題12 ⑵）',CO,20,13],c:['お菓子 40人中26人（例題12 ⑶）',CA,40,26],d:['お菓子 20人中16人（問⑥-1A）',CA,20,16]};
+let pv={w:CO,n:20,k:15,t:'one',c:[],N:0,last:null,th:false,add:0};
+const pvReset=()=>{pv.c=[];pv.N=0;pv.last=null};
+function pvf(){const{n,k,w,t,N,c,th}=pv,P=binom(n,.5),inn=t==='one'?x=>x>=k:x=>Math.abs(x-n/2)>=Math.abs(k-n/2)-1e-9,xs=P.map((_,i)=>i),val=Math.min(1,xs.reduce((q,x)=>q+(inn(x)?P[x]:0),0)),hit=xs.reduce((q,x)=>q+(inn(x)?c[x]||0:0),0);
+ cho('pv-pre',Object.entries(PP).map(([i,q])=>[i,q[0]]),Object.keys(PP).find(i=>PP[i][1]===w&&PP[i][2]===n&&PP[i][3]===k),i=>{const q=PP[i],same=q[1]===pv.w&&q[2]===pv.n;Object.assign(pv,{w:q[1],n:q[2],k:q[3]});if(!same)pvReset();pvf()});
+ $('pv-nl').textContent=w.n;$('pv-kl').textContent=w.k;$('pv-n').value=n;$('pv-no').textContent=n+w.u;$('pv-k').max=n;$('pv-k').value=k;$('pv-ko').textContent=k+w.u;
+ cho('pv-ty',[['one',`片側（${w.one}か）`],['two',`両側（${w===CO?'出やすさにちがいがあるか':'人気に差があるか'}）`]],t,i=>{pv.t=i;pvf()});
+ $('pv-h').textContent='仮説：'+w.h;
+ $('pv-l').textContent=N?`${pv.add>1?'最後の1回は、':''}${w.x}が${pv.last}${w.u}。これまで${N.toLocaleString()}回くり返した。`:`「${w.run(n)}」を1回の実験とする。ボタンを押して、くり返そう。`;
+ for(const b of document.querySelectorAll('[data-e]'))b.disabled=N>=100000;
+ const s=Math.sqrt(n)/2;let lo=0,hi=n;if(n>24){const d=Math.max(Math.ceil(4.5*s),Math.min(Math.abs(k-n/2)+1,n/2));lo=Math.max(0,Math.floor(n/2-d));hi=Math.min(n,Math.ceil(n/2+d))}
+ const v=xs.map(x=>N?(c[x]||0)/N:0),mx=Math.max(...v,th||!N?Math.max(...P):0)*1.03;
+ bars('pv-fig',xs.slice(lo,hi+1),v.slice(lo,hi+1),{max:mx,hi:inn,pts:th?P.slice(lo,hi+1):null,xl:w.k,h:270});
+ const far=t==='one'?`${k}${w.u}以上`:k*2===n?'すべて':`${Math.max(k,n-k)}${w.u}以上と${Math.min(k,n-k)}${w.u}以下`;
+ $('pv-c').textContent=`赤い棒が、p値に入るところ（${far}）。`+(th?'赤い印は、計算した確率。':'');
+ $('pv-t').className=th?'on':'';$('pv-t').setAttribute('aria-pressed',th);$('pv-t').textContent=th?'計算した確率をかくす':'計算した確率も見る';
+ $('pv-v').innerHTML=(N?`<p>${N.toLocaleString()}回のうち、${far}だったのは${hit.toLocaleString()}回。実験で求めたp値は <b class="big">${T(hit/N,3)}</b></p>`:'<p>実験をくり返すと、ここにp値が出る。</p>')+(th?`<p>計算したp値は <b class="big">${val>1-1e-9?'1':pr(val)}</b></p>`:'');
+ const ready=th||N>=1000,use=th?val:N?hit/N:1,sg=use<.05,cl=t==='one'?w.one:w.two,up=t==='two'||k*2>n;
+ $('pv-j').innerHTML=!ready?`<b>判断</b><div><p>実験を1000回以上くり返してから判断しよう。${N?`あと${1000-N}回。`:''}</p></div>`:`<b>p値 ${sg?'＜':'≧'} 5％　${sg?'仮説を捨てる':'仮説を捨てられない'}</b><div><p>${sg?`仮説が正しいとしたら、めったに起こらない結果。「${cl}」と言ってよい（有意）。`:`仮説が正しくても、起こりうる結果。「${cl}」とは言い切れない。`}</p>${sg?'':`<p>ただし、「${w.no}」と決まったわけでもない。</p>`}${!th&&Math.abs(use-.05)<.02?'<p class="note">5％に近いので、実験のたびに判断が変わることがある。計算した確率も見てみよう。</p>':''}</div>`}
+for(const b of document.querySelectorAll('[data-e]'))b.onclick=()=>{pv.add=+b.dataset.e;for(let i=0;i<pv.add;i++){let x=0;for(let j=0;j<pv.n;j++)if(Math.random()<.5)x++;pv.c[x]=(pv.c[x]||0)+1;pv.N++;pv.last=x}pvf()};
+const setN=v=>{pv.n=clampv(v,5,100);pv.k=Math.min(pv.k,pv.n);pvReset();pvf()};
+$('pv-n').oninput=e=>setN(+e.target.value);$('pv-k').oninput=e=>{pv.k=+e.target.value;pvf()};$('pv-0').onclick=()=>{pvReset();pvf()};$('pv-t').onclick=()=>{pv.th=!pv.th;pvf()};
+// ---- t分布（不完全ベータ関数）
+const lg=x=>{const g=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];let y=x,t=x+5.5,s=1.000000000190015;t-=(x+.5)*Math.log(t);for(const c of g)s+=c/++y;return -t+Math.log(2.5066282746310005*s/x)};
+const bcf=(a,b,x)=>{const F=1e-300;let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<F?F:d);let h=d;for(let m=1;m<5000;m++){const z=2*m;let q=m*(b-m)*x/((a+z-1)*(a+z));d=1+q*d;d=1/(Math.abs(d)<F?F:d);c=1+q/c;h*=d*c;q=-(a+m)*(a+b+m)*x/((a+z)*(a+z+1));d=1+q*d;d=1/(Math.abs(d)<F?F:d);c=1+q/c;const e=d*c;h*=e;if(Math.abs(e-1)<1e-12)break}return h};
+const inc=(a,b,x)=>{if(x<=0)return 0;if(x>=1)return 1;const f=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?f*bcf(a,b,x)/a:1-f*bcf(b,a,1-x)/b};
+const tp2=(t,v)=>inc(v/2,.5,v/(v+t*t)), tcr=v=>{let a=1.9,b=13;for(let i=0;i<50;i++){const m=(a+b)/2;tp2(m,v)>.05?a=m:b=m}return a};
+// ---- 差と 人数
+const DN=[5,10,15,20,30,40,50,70,100,200,500,1000,2000,5000,10000,20000];
+const DP={a:['アプリA（例題13）',4,9,50,'点'],b:['アプリB',.5,10,10000,'点'],c:['アプリC',8,10,10,'点'],x:['サプリX（問⑥-2B）',.2,5,20000,'kg'],y:['サプリY',3,4.5,15,'kg']};
+let df={d:4,s:9,n:50,u:'点'};
+function dff(){const{d,s,n,u}=df,se=s*Math.sqrt(2/n),v=2*n-2,p=tp2(d/se,v),e=tcr(v)*se,sg=p<.05,z=d/s;
+ cho('df-pre',Object.entries(DP).map(([i,q])=>[i,q[0]]),Object.keys(DP).find(i=>DP[i][1]===d&&DP[i][2]===s&&DP[i][3]===n&&DP[i][4]===u),i=>{const q=DP[i];df={d:q[1],s:q[2],n:q[3],u:q[4]};dff()});
+ $('df-d').value=d;$('df-do').textContent=T(d,1)+u;$('df-s').value=s;$('df-so').textContent=T(s,1)+u;$('df-n').max=DN.length-1;$('df-n').value=DN.indexOf(n);$('df-no').textContent=n+'人';
+ $('df-j').innerHTML=`<b>${sg?'有意差がある（p値 ＜ 0.05）':'有意差は認められない（p値 ≧ 0.05）'}</b><div><div class="big">p値 ${p>1-1e-9?'＝ 1':p<5e-7?'は ほぼ0':'≒ '+pr(p)}</div><p>差は${T(d,1)}${u}（標準偏差の${T(z)}個分）。差の95％信頼区間は ${T(d-e)}〜${T(d+e)}${u}。</p><p>${d===0?'差が0なら、人数を増やしても有意にはならない。':sg?(z<.2?'「差が0ではなさそう」とは言える。でも差は小さい。人数が多いので、小さな差でも有意になる。':n<=30?'人数は少ないが、ばらつきにくらべて差が大きいので有意になる。':'「差が0ではなさそう」と言ってよい。役に立つ大きさの差かどうかは、別に考える。'):z>=.5?'差は大きいが、人数が少ないので、たまたまかもしれない。「差がない」と決まったわけではない。':'差があるとは言い切れない。人数を増やすと、どうなるだろうか。'}</p></div>`;
+ // 2つの 山
+ let W=wid('df-hill'),H=230,B=H-30,tp=30,lo=-3.2*s,hi=3.2*s+d,X=x=>8+(x-lo)/(hi-lo)*(W-16),Y=q=>B-q/dens(0,0,1)*(B-tp),pt=m=>Array.from({length:121},(_,i)=>{const x=lo+(hi-lo)*i/120;return`${X(x).toFixed(1)},${Y(dens((x-m)/s,0,1)).toFixed(1)}`}).join(' ');
+ let g=`<polygon points="${X(lo)},${B} ${pt(0)} ${X(hi)},${B}" fill="#77736c" fill-opacity=".22"/><polygon points="${X(lo)},${B} ${pt(d)} ${X(hi)},${B}" fill="#b8323f" fill-opacity=".18"/><polyline points="${pt(0)}" fill="none" stroke="var(--char)" stroke-width="2.5"/><polyline points="${pt(d)}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`+line(X(0),Y(dens(0,0,1)),X(0),B,'var(--char)',1.5,'stroke-dasharray="5 4"')+line(X(d),Y(dens(0,0,1)),X(d),B,'var(--acc)',1.5,'stroke-dasharray="5 4"')+line(6,B,W-6,B)+txt(X(0)-6,18,'使わない組',{a:'end',b:1})+txt(X(d)+6,18,'使った組',{a:'start',b:1,c:'var(--acc)'})+txt((X(0)+X(d))/2,B+20,`平均の差 ${T(d,1)}${u}`,{z:13});
+ svg('df-hill',W,H,g);$('df-c1').textContent='1人1人の散らばり（正規分布に近いとしたとき）。'+(z<.2?'2つの山は、ほとんど重なっている。':'');
+ // 区間
+ W=wid('df-ci');H=84;const a=Math.min(0,d-e),b=Math.max(0,d+e),pd=(b-a)*.12,XC=x=>14+(x-a+pd)/(b-a+2*pd)*(W-28),k=sg?'var(--acc)':'var(--char)';
+ const far0=Math.min(Math.abs(XC(d-e)-XC(0)),Math.abs(XC(d+e)-XC(0)))>34;
+ g=line(10,46,W-10,46,'#c9c5be')+line(XC(0),23,XC(0),62,'var(--char)',2,'stroke-dasharray="5 4"')+line(XC(d-e),32,XC(d+e),32,k,4)+line(XC(d-e),25,XC(d-e),39,k,2.5)+line(XC(d+e),25,XC(d+e),39,k,2.5)+`<circle cx="${XC(d)}" cy="32" r="6" fill="${k}"/>`+txt(XC(d-e),18,T(d-e),{z:13,c:k,b:1,a:near(XC(d-e),W)})+txt(XC(d+e),18,T(d+e),{z:13,c:k,b:1,a:near(XC(d+e),W)})+txt(XC(0),78,'0（差がない）',{z:13,a:near(XC(0),W)});
+ svg('df-ci',W,H,g);
+ // 人数と p値（横は 対数）
+ W=wid('df-pn');H=210;const L=46,Bp=H-40,t0=18,M=.3,l0=Math.log10(5),l1=Math.log10(20000),XN=q=>L+(Math.log10(q)-l0)/(l1-l0)*(W-L-16),YP=q=>Bp-Math.min(q,M)/M*(Bp-t0);g='';
+ for(const q of[0,.1,.2,.3])g+=line(L,YP(q),W-10,YP(q),q?'#e4e1dc':'var(--char)',q?1:1.5)+txt(L-6,YP(q)+4.5,q,{a:'end',z:12});
+ for(const q of[10,100,1000,10000])g+=line(XN(q),Bp,XN(q),Bp+5)+txt(XN(q),Bp+19,q.toLocaleString(),{z:12});
+ g+=line(L,YP(.05),W-10,YP(.05),'var(--acc)',1.5,'stroke-dasharray="6 4"')+txt(L-6,YP(.05)+4.5,'0.05',{a:'end',z:12,c:'var(--acc)',b:1});
+ const ln=[];for(let i=0;i<=140;i++){const q=10**(l0+(l1-l0)*i/140),pp=tp2(d/(s*Math.sqrt(2/q)),2*q-2);ln.push([XN(q),pp])}
+ const cr=ln.findIndex(q=>q[1]<=M);if(cr>=0)g+=`<polyline points="${ln.slice(cr).map(q=>q[0].toFixed(1)+','+YP(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--char)" stroke-width="2.5"/>`;
+ g+=p<=M?`<circle cx="${XN(n)}" cy="${YP(p)}" r="6.5" fill="${k}"/>`:txt(clampv(XN(n),L+60,W-70),t0+14,'今は 0.3 より上',{z:13,b:1});
+ g+=txt(W-10,Bp+36,'1組の人数',{a:'end',c:'var(--sub)'});svg('df-pn',W,H,g);
+ $('df-c2').textContent='差と標準偏差がこのままで、人数だけを変えたときのp値。丸が今の人数。'}
+$('df-d').oninput=e=>{df.d=R(+e.target.value,1);dff()};$('df-s').oninput=e=>{df.s=R(+e.target.value,1);dff()};$('df-n').oninput=e=>{df.n=DN[+e.target.value];dff()};
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const[k,w]=b.dataset.s.split(','),d=+w;
+ if(k==='cp'){ci.p=clampv(Math.round(ci.p*100)+d,10,90)/100;ciReset();cif()}else if(k==='n')setN(pv.n+d);else if(k==='k'){pv.k=clampv(pv.k+d,0,pv.n);pvf()}
+ else{if(k==='d')df.d=clampv(R(df.d+d*.1,1),0,10);else if(k==='s')df.s=clampv(R(df.s+d*.5,1),1,20);else df.n=DN[clampv(DN.indexOf(df.n)+d,0,DN.length-1)];dff()}});
+// ---- タブ
+const TAB=[['ci','信頼区間'],['pv','p値'],['diff','差と人数']],F={ci:cif,pv:pvf,diff:dff};
+function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;F[k]()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const fromHash=()=>{const h=location.hash.slice(1);tab(Object.hasOwn(F,h)?h:'ci')};addEventListener('hashchange',fromHash);fromHash();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;F[tabNow]()}});
+}
+</script>
+</body></html>
