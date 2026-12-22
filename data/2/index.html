@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>2つの量の関係</title>
+<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ②。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
+<style>
+:root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Hiragino Sans","BIZ UDPGothic","Yu Gothic",YuGothic,Meiryo,sans-serif;overflow-x:clip}
+header{background:var(--char);color:#fff;padding:18px 0}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:28px;line-height:1.2;margin:0}
+header p{margin:4px 0 0;font-size:14px;color:#dedbd6}
+h2{font-size:20px;line-height:1.35;margin:0 0 4px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--char)}
+:focus-visible{outline:3px solid #e3a3a9;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--char);margin-top:16px}
+nav button{border:0;border-radius:6px 6px 0 0;padding:8px 4px;font-weight:700;font-size:15px;line-height:1.3;background:none}
+nav button[aria-selected=true]{background:var(--char);color:#fff}
+.data{background:var(--light);padding:14px 0}
+.slots{display:grid;gap:14px}.slots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot{display:grid;gap:8px}
+.slot label{font-weight:700;font-size:15px}
+.slot .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,textarea{border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;min-height:44px}
+textarea{width:100%;resize:vertical;line-height:1.5;display:block}
+.slot select{flex:1 1 200px}.unit{width:72px}
+.note{font-size:14px;color:var(--sub);margin:0}.err{color:var(--acc);font-weight:700;font-size:14px;margin:0}
+main{padding-block:18px 56px}
+.track{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.track button{flex:1 1 104px;padding:4px 6px;font-size:14px;line-height:1.35;background:var(--light);border-color:transparent;color:var(--sub)}
+.track button.done{background:var(--pink);color:var(--ink)}.track button.now{background:#fff;border:2px solid var(--acc);color:var(--ink)}
+.track b{display:block;font-size:16px;color:var(--acc)}
+.step{border:3px solid var(--acc)}
+.step>h3{margin:0;background:var(--pink);color:var(--acc);font-size:18px;line-height:1.4;display:flex}
+.step>h3 span{background:var(--acc);color:#fff;padding:6px 12px;font-size:15px;flex:none;display:flex;align-items:center}.step>h3 em{font-style:normal;padding:6px 12px}
+.step .b{padding:10px 14px}.step p{margin:0 0 4px}
+.f{font-size:19px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-family:"Cambria Math","Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif}
+.f b{color:var(--acc);font-size:22px}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.35}.fr>span{display:block;padding:0 6px}.fr>span+span{border-top:1.5px solid}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid;padding:2px 3px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--light);border-radius:6px;padding:8px 10px}
+.try input{width:92px}.try output{font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+svg{display:block;width:100%;font-family:inherit}
+.cap{font-size:14px;color:var(--sub);margin:6px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border:1px solid var(--line);padding:3px 8px;text-align:right}th{background:#e2e0dc;text-align:center;font-weight:700}
+td:first-child{text-align:center;background:var(--light)}
+tr.sum td{font-weight:700;border-top:2px solid var(--char)}tr.hit td{background:var(--pink)}
+.tb{max-height:560px;overflow:auto}
+.sq{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.sq div{text-align:center;font-size:13px;line-height:1.3}.sq i{display:block;margin:0 auto;background:#dedbd6;border:1px solid var(--char)}
+.sq .m i{background:#f2cdd1;border:2px solid var(--acc)}.sq .m{color:var(--acc);font-weight:700;padding-left:14px;border-left:2px solid var(--line);font-size:14px}
+.sorted{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.sorted span{min-width:38px;padding:4px 6px;text-align:center;background:var(--light);border:2px solid transparent}
+.sorted .lo{background:#dedbd6}.sorted .hi{background:#f2cdd1}.sorted .q{border-color:var(--acc);color:var(--acc);font-weight:700}
+.in3{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.in3 label{font-size:14px;font-weight:700}.in3 input{display:block;width:104px}
+footer{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-block:14px 40px}
+[hidden]{display:none!important}
+@media(max-width:700px){.cols,.slots.two{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}nav button{font-size:14px}.step>h3{font-size:16px}.f{font-size:17px}.track button{flex-basis:30%}}
+
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.r2 label{font-size:14px}.r2 .in{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:6px}
+.big{font-size:40px;line-height:1.1;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.panel{background:var(--light);padding:14px;border-radius:6px}.panel p{margin:4px 0}
+#mv-fig{touch-action:pan-y;cursor:crosshair}.pt{cursor:grab;touch-action:none;fill:transparent}.pt:focus{outline:none;stroke:var(--acc);stroke-width:2}
+input[type=range]{width:100%;padding:0;accent-color:var(--acc);border:0}
+.ctl .on{border:2px solid var(--acc);color:var(--acc);font-weight:700}
+#p-r .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#r-tab{font-size:14px}#r-tab th{line-height:1.3}#r-tab th,#r-tab td{padding:3px 5px}#r-tab td:first-child,#r-tab th:first-child{white-space:nowrap}
+#pl-q{margin-top:18px}
+.fr{margin-block:5px}.fr>span+span{padding-top:3px}
+@media(max-width:700px){#p-r .cols{grid-template-columns:minmax(0,1fr)}#r-tab{font-size:13px}#r-tab th,#r-tab td{padding:3px 4px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>2つの量の関係</h1><p>冬休み特別講習 データ分析 ②（プリントNo.6〜11）</p></div></header>
+<div class="data" id="data"><div class="w slot" id="slot"></div></div>
+<div class="w">
+<nav role="tablist" id="nav"></nav>
+<main>
+<section id="p-plot">
+  <h2>散布図をかく</h2><p class="note">1人（1組）を1つの点で表す。横が1つめの量、縦が2つめの量。</p>
+  <div class="ctl"><button class="go" id="pl-next">次の点をとる</button><button id="pl-all">全部の点をとる</button><button id="pl-0">最初から</button></div>
+  <p id="pl-msg" aria-live="polite"></p>
+  <div class="cols"><svg id="pl-fig" role="img" aria-label="散布図"></svg><div class="tb"><table id="pl-tab"></table></div></div>
+  <div id="pl-q" hidden><h2>どんな相関があるか</h2><div class="ctl"><button data-a="1">正の相関</button><button data-a="-1">負の相関</button><button data-a="0">相関がない</button></div><p id="pl-a" aria-live="polite"></p></div>
+</section>
+<section id="p-r" hidden>
+  <h2>相関係数を求める</h2><p class="note">プリントのSTEP 1〜5と同じ順に、1つずつ進める。</p>
+  <p class="err" id="r-err" hidden></p>
+  <div id="r-body"><div id="r-step"></div>
+  <div class="cols"><div><svg id="r-fig" role="img" aria-label="平均の線と、偏差の積の図"></svg><p class="cap" id="r-cap"></p></div><div class="tb"><table id="r-tab"></table></div></div></div>
+</section>
+<section id="p-move" hidden>
+  <h2>点を動かす</h2><p class="note">点を指やマウスで動かすと、相関係数が変わる。何もない所を押すと、点が増える。</p>
+  <div class="ctl" id="mv-pre"></div>
+  <div class="cols"><svg id="mv-fig" role="group" aria-label="動かせる散布図"></svg>
+  <div class="panel"><p>相関係数 r</p><div class="big" id="mv-r"></div><svg id="mv-bar" role="img" aria-label="−1から1の目もり"></svg><p id="mv-msg"></p><div class="ctl"><button id="mv-undo">最後の点を消す</button><button id="mv-clear">全部消す</button></div></div></div>
+</section>
+<section id="p-quiz" hidden>
+  <h2>相関係数を当てる</h2><p class="note">散布図を見て、相関係数を予想する。点の並びと数の感覚をつかもう。</p>
+  <div class="cols"><svg id="qz-fig" role="img" aria-label="問題の散布図"></svg>
+  <div class="panel"><label for="qz-x">予想</label><div class="big" id="qz-v">0</div><input type="range" id="qz-x" min="-1" max="1" step="0.1" value="0"><p class="note" style="display:flex;justify-content:space-between"><span>−1</span><span>0</span><span>1</span></p>
+  <div class="ctl"><button class="go" id="qz-go">答えを見る</button></div><p id="qz-a" aria-live="polite"></p><p class="note" id="qz-s"></p></div></div>
+</section>
+</main></div>
+<footer><div class="w">入力したデータは、この端末の中だけで計算し、どこにも送りません。相関係数は直線的な関係の強さを表す数です。相関があっても、一方が原因とは限りません。</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PRE=[
+ {k:'S',n:'勉強時間と点数（例題4）',xn:'勉強時間',xu:'時間',yn:'点数',yu:'点',x:[1,2,2,3,4,4,5,6,7,8],y:[35,40,52,48,55,63,60,72,70,85]},
+ {k:'M',n:'5人の豆：例題5',xn:'日光の時間',xu:'時間',yn:'のびた長さ',yu:'mm',x:[1,2,3,4,5],y:[5,4,6,8,7]},
+ {k:'N',n:'5人の豆：No.10の例1',xn:'日光の時間',xu:'時間',yn:'のびた長さ',yu:'mm',x:[1,2,3,4,5],y:[3,6,4,5,7]},
+ {k:'T',n:'数学と理科の点数 20人（問②-1A）',xn:'数学',xu:'点',yn:'理科',yu:'点',x:[52,80,65,56,43,80,65,55,58,76,66,62,38,55,60,44,49,92,63,74],y:[65,72,71,60,50,76,53,71,50,79,85,38,45,47,68,23,42,82,66,68]},
+ {k:'O',n:'自分のデータ'}];
+const MAX=100,KEY='data-kankei';
+let S={tab:'plot',kp:'S',kr:'M',o:{xn:'x',xu:'',yn:'y',yu:'',x:'',y:''}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)for(const q of Object.keys(S.o))if(typeof o[q]==='string')S.o[q]=o[q]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S.o))}catch(e){}};
+const NUM=/^[+-]?(\d+\.?\d*|\.\d+)$/;
+const norm=s=>s.normalize('NFKC').replace(/[−‐–ー]/g,'-').trim();
+const toNum=s=>{s=norm(s);return NUM.test(s)?+s:NaN};
+const R=(v,k=2)=>{const w=Math.abs(v);if(w<1e-9)return 0;if(w<.05)return +v.toPrecision(2);const r=Math.round((v+Math.sign(v)*1e-9)*10**k)/10**k;return Object.is(r,-0)?0:r};
+const T=(v,k=2)=>String(R(v,k)).replace('-','−');
+const eq=(v,k=2)=>Math.abs(R(v,k)-v)<1e-9?'＝':'≒';
+const sg=v=>(R(v)>0?'＋':'')+T(v);
+// ---- 式の部品
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`, rt=a=>`<span class="rt">√<span>${a}</span></span>`;
+const plus=a=>(a.length>12?[...a.slice(0,5),'…',...a.slice(-2)]:a).join(' ＋ ');
+const par=v=>v<0?`(${T(v)})`:T(v);
+// ---- 1つずつ進める
+const st={r:0},steps={};
+function stepper(id,list,redraw){steps[id]={list,redraw};const k=Math.min(st[id],list.length-1),c=list[k],nx=list[k+1];
+ $(id+'-step').innerHTML=`<div class="track">${list.slice(1).map((q,i)=>`<button data-s="${i+1}" class="${i+1===k?'now':i+1<k?'done':''}" ${i+1>k?'disabled':''}>${q.t}${q.r&&i+1<=k?`<b>${q.r}</b>`:''}</button>`).join('')}</div>
+ <div class="step" aria-live="polite"><h3><span>${k?'手順'+k:'はじめ'}</span><em>${c.h}</em></h3><div class="b"><p>${c.p}</p>${c.f?`<div class="f">${c.f}</div>`:''}</div></div>
+ <div class="ctl">${nx?.ask!=null?`<form class="try"><label for="${id}-ans">${nx.t}を自分で計算したら</label><input id="${id}-ans" inputmode="decimal" autocomplete="off"><button>確かめる</button><output></output></form>`:''}
+ <button class="go" data-s="${k+1}" ${nx?'':'hidden'}>${nx?(nx.ask!=null?nx.t+'の答えを見る':'次へ：'+nx.t):''}</button><button data-s="${k-1}" ${k?'':'disabled'}>1つ戻る</button><button data-s="${k?0:list.length-1}">${k?'最初から':'全部見る'}</button></div>`;
+ const g=$(id+'-step').querySelector('form');if(g)g.onsubmit=e=>{e.preventDefault();const v=toNum(g.querySelector('input').value),o=g.querySelector('output');
+  if(isNaN(v)){o.textContent='数を入れてください。';return}
+  const ok=Math.abs(v-nx.ask)<1e-9||Math.abs(v-R(nx.ask,1))<1e-9||Math.abs(v-R(nx.ask,2))<1e-9||Math.abs(v-R(nx.ask,3))<1e-9;
+  o.style.color=ok?'var(--acc)':'var(--ink)';o.textContent=ok?'○ 正解':'もう一度計算してみよう。'};
+ $(id+'-step').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||b.disabled)return;st[id]=+b.dataset.s;stepper(id,list,redraw);redraw();($(id+'-step').querySelector('.go:not([hidden])')||$(id+'-step').querySelector('.ctl button:not(:disabled)'))?.focus({preventScroll:true})}}
+const line=(a,b,c,d,col='var(--char)',w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||13}" fill="${o.c||'var(--ink)'}" text-anchor="${o.a||'middle'}" font-weight="${o.b?700:400}">${esc(s)}</text>`;
+const svg=(id,W,H,s)=>{const e=$(id);e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';e.innerHTML=s};
+const wid=id=>Math.max(280,Math.round($(id).parentNode.clientWidth));
+
+function parse(t){const ng=[],d=[];for(const w of norm(t).split(/[\s,、;]+/)){if(!w)continue;NUM.test(w)?d.push(+w):ng.push(w)}return{d,ng}}
+const key=()=>S.tab==='r'?'kr':'kp';
+function get(){const k=S[key()],p=PRE.find(p=>p.k===k);if(k!=='O')return{...p,ng:[],nx:0,ny:0};const a=parse(S.o.x),b=parse(S.o.y);
+ return{...S.o,k,xn:S.o.xn.trim()||'x',yn:S.o.yn.trim()||'y',x:a.d.slice(0,MAX),y:b.d.slice(0,MAX),ng:[...a.ng,...b.ng],nx:a.d.length,ny:b.d.length}}
+const calc=(x,y)=>{const n=x.length,s=a=>a.reduce((p,q)=>p+q,0),sx=s(x),sy=s(y),mx=sx/n,my=sy/n,dx=x.map(v=>v-mx),dy=y.map(v=>v-my),pr=dx.map((v,i)=>v*dy[i]),sp=s(pr),xx=s(dx.map(v=>v*v)),yy=s(dy.map(v=>v*v)),z=1e-18*(1+sx*sx+sy*sy);
+ return{n,sx,sy,mx,my,dx,dy,pr,sp,xx,yy,cov:sp/n,vx:xx/n,vy:yy/n,r:xx>z&&yy>z?Math.max(-1,Math.min(1,sp/Math.sqrt(xx*yy))):NaN}};
+const kind=r=>r>=.2?1:r<=-.2?-1:0;
+const say=r=>{const a=Math.abs(r);return a<.2?'ほとんど相関がない':(a>=.7?'強い':a>=.4?'中くらいの':'弱い')+(r>0?'正':'負')+'の相関'};
+// ---- 散布図の わく
+function nice(a){let lo=Math.min(...a),hi=Math.max(...a);if(lo===hi){lo-=1;hi+=1}const g=(hi-lo)*.06,raw=(hi-lo+2*g)/6,p=10**Math.floor(Math.log10(raw)),u=[1,2,5,10].map(q=>q*p).find(q=>q>=raw*.999);const nn=lo>=0;
+ lo=Math.floor((lo-g)/u)*u;hi=Math.ceil((hi+g)/u)*u;if(nn&&lo<0)lo=0;const t=[];for(let i=0;lo+i*u<=hi+u/1e6;i++)t.push(+(lo+i*u).toPrecision(10));return{lo,hi,t}}
+function board(id,D,ax,ay){const W=Math.min(wid(id),620),ls=ay.t.map(v=>T(v,6)),L=16+8*Math.max(...ls.map(s=>s.length)),tp=26,H=Math.round(Math.min(W*.8,440)),B=H-(D.xn?44:28),X=v=>L+(v-ax.lo)/(ax.hi-ax.lo)*(W-L-12),Y=v=>B-(v-ay.lo)/(ay.hi-ay.lo)*(B-tp);
+ let s=ax.t.map(v=>line(X(v),tp,X(v),B,'#e4e1dc',1)+txt(X(v),B+18,T(v,6))).join('')+ay.t.map((v,i)=>line(L,Y(v),W-12,Y(v),'#e4e1dc',1)+txt(L-7,Y(v)+4.5,ls[i],{a:'end'})).join('')+line(L,tp,L,B)+line(L,B,W-12,B);
+ const un=(n,u)=>n+(u?'（'+u+'）':'');if(D.xn)s+=txt(W-12,B+38,un(D.xn,D.xu),{a:'end'})+txt(2,15,un(D.yn,D.yu),{a:'start'});
+ return{W,H,L,B,tp,X,Y,s,out(q){$(id).style.maxWidth='620px';svg(id,W,H,s+q)}}}
+const dot=(x,y,c='var(--dot)',r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".88"/>`;
+// ---- 散布図をかく
+let pk=0;
+function plot(){const D=get(),n=D.x.length;pk=Math.min(pk,n);const b=board('pl-fig',D,nice(D.x),nice(D.y));let q='';
+ for(let i=0;i<pk;i++){const x=b.X(D.x[i]),y=b.Y(D.y[i]);if(i===pk-1&&pk<n)q+=line(x,b.B,x,y,'var(--acc)',1.5,'stroke-dasharray="5 4"')+line(b.L,y,x,y,'var(--acc)',1.5,'stroke-dasharray="5 4"')+dot(x,y,'var(--acc)',7);else q+=dot(x,y)}
+ b.out(q);$('pl-next').disabled=$('pl-all').disabled=pk===n;$('pl-0').disabled=!pk;
+ $('pl-msg').textContent=pk===0?'表の番号1から、順に点をとる。':pk<n?`番号${pk}：横が${T(D.x[pk-1],6)}${D.xu}、縦が${T(D.y[pk-1],6)}${D.yu}のところに点をとる。`:`${n}個の点が全部そろった。並び方を見てみよう。`;
+ $('pl-tab').innerHTML=`<thead><tr><th>番号</th><th>${esc(D.xn)}</th><th>${esc(D.yn)}</th></tr></thead><tbody>${D.x.map((v,i)=>`<tr class="${i===pk-1&&pk<n?'hit':''}"><td>${i+1}</td><td>${T(v,6)}</td><td>${T(D.y[i],6)}</td></tr>`).join('')}</tbody>`;
+ $('pl-q').hidden=pk<n;if(pk<n){$('pl-a').textContent='';for(const e of $('pl-q').querySelectorAll('button'))e.className=''}}
+$('pl-next').onclick=()=>{pk++;plot()};$('pl-all').onclick=()=>{pk=1e9;plot()};$('pl-0').onclick=()=>{pk=0;plot();$('pl-next').focus()};
+$('pl-q').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=get(),r=calc(D.x,D.y).r;for(const q of $('pl-q').querySelectorAll('button'))q.className=q===b?'on':'';
+ if(isNaN(r)){$('pl-a').textContent='片方の値がすべて同じなので、相関は調べられない。';return}
+ const k=kind(r),ok=k===+b.dataset.a,w=k>0?'右上がり。一方が大きいほど、もう一方も大きい。':k<0?'右下がり。一方が大きいほど、もう一方は小さい。':'右上がりとも右下がりとも言えない。';
+ $('pl-a').textContent=ok?`○ 正解。点の並びは${w}`:'点の並びを、もう一度左から右へ見てみよう。上がっているか、下がっているか。'};
+// ---- 相関係数
+function rr(){const D=get(),c=calc(D.x,D.y),n=c.n,xn=esc(D.xn),yn=esc(D.yn);$('r-err').hidden=!isNaN(c.r);$('r-body').hidden=isNaN(c.r);
+ if(isNaN(c.r)){$('r-err').textContent='片方の値がすべて同じなので（標準偏差が0）、相関係数は求められません。';return}
+ let e=c.pr.findIndex(v=>R(v)!==0);if(e<0)e=0;const pos=c.pr.filter(v=>R(v)>0).length,neg=c.pr.filter(v=>R(v)<0).length;
+ const mean=(nm,a,s,m)=>`${nm}の平均 ＝ ${fr(plus(a.map(par)),n)} ${eq(m)} <b>${T(m)}</b>`, va=(nm,s,v)=>`${nm}の分散 ＝ ${fr(T(s),n)} ${eq(v)} ${T(v)}　→　標準偏差 ＝ ${rt(T(v))} ${eq(Math.sqrt(v))} <b>${T(Math.sqrt(v))}</b>`;
+ const L=[{h:'データを見る',p:`x は${xn}、y は${yn}。相関の強さを、1つの数で表したい。`},
+ {t:'平均',h:'x と y の平均を求める',r:`${T(c.mx)}と${T(c.my)}`,p:'図に、平均の線を縦と横に引く。4つの場所に分かれる。',f:mean('x',D.x,c.sx,c.mx)+'<br>'+mean('y',D.y,c.sy,c.my)},
+ {t:'偏差の積',h:'1組ずつ、偏差の積を求める',p:'図の長方形の面積が、偏差の積の大きさ。赤は＋（右上・左下）、灰色は−（左上・右下）。',f:`番号${e+1}：${par(R(c.dx[e]))} × ${par(R(c.dy[e]))} ${eq(c.pr[e])} <b>${T(c.pr[e])}</b>`},
+ {t:'共分散',h:'偏差の積の平均を求める（共分散）',r:T(c.cov),ask:c.cov,p:`＋の点が${pos}個、−の点が${neg}個。共分散が${R(c.cov)>0?'＋なので、右上がり（正の相関）。':R(c.cov)<0?'−なので、右下がり（負の相関）。':'0なので、右上がりとも右下がりとも言えない。'}`,f:`共分散 ＝ ${fr('偏差の積の合計','個数')} ＝ ${fr(T(c.sp),n)} ${eq(c.cov)} <b>${T(c.cov)}</b>`},
+ {t:'標準偏差',h:'x と y の標準偏差を求める',r:`${T(Math.sqrt(c.vx))}と${T(Math.sqrt(c.vy))}`,p:'①と同じ。偏差の2乗の平均（分散）に√をつける。',f:va('x',c.xx,c.vx)+'<br>'+va('y',c.yy,c.vy)},
+ {t:'相関係数',h:'共分散を、2つの標準偏差の積でわる',r:T(c.r),ask:c.r,p:`${say(c.r)}。相関係数はいつも−1から1の間になる。<br>${D.yu==='mm'?`y の単位を mm から cm に変えると、共分散は${T(c.cov/10,3)}に変わるが、相関係数は${T(c.r)}のまま。`:'単位を変えると共分散の大きさは変わるが、相関係数は変わらない。'}`,f:`r ＝ ${fr('共分散','xの標準偏差 × yの標準偏差')}<br>　＝ ${fr(T(c.cov),rt(T(c.vx))+' × '+rt(T(c.vy)))} ${eq(c.r)} <b>${T(c.r)}</b>`}];
+ const ax=nice(D.x),ay=nice(D.y);
+ const draw=()=>{const k=st.r,b=board('r-fig',D,ax,ay),mx=b.X(c.mx),my=b.Y(c.my);let q='';
+  if(k>=2)D.x.forEach((v,i)=>{const x=b.X(v),y=b.Y(D.y[i]),p=c.pr[i]>0;if(R(c.pr[i])!==0)q+=`<rect x="${Math.min(x,mx)}" y="${Math.min(y,my)}" width="${Math.abs(x-mx)}" height="${Math.abs(y-my)}" fill="${p?'#b8323f':'#3a3f47'}" fill-opacity="${n>12?.05:.13}" stroke="${p?'#b8323f':'#3a3f47'}" stroke-opacity="${n>12?.25:.6}"/>`});
+  if(k>=1)q+=line(mx,b.tp,mx,b.B,'var(--acc)',2,'stroke-dasharray="6 4"')+line(b.L,my,b.W-12,my,'var(--acc)',2,'stroke-dasharray="6 4"')+txt(mx,b.tp-6,'xの平均 '+T(c.mx),{c:'var(--acc)',b:1,a:mx>b.W-110?'end':mx<150?'start':'middle'})+txt(b.W-14,my-6,'yの平均 '+T(c.my),{c:'var(--acc)',b:1,a:'end'});
+  D.x.forEach((v,i)=>{const x=b.X(v),y=b.Y(D.y[i]);q+=dot(x,y,k>=2&&R(c.pr[i])>0?'var(--acc)':'var(--dot)');if(k>=2&&n<=12){const l=x<mx;q+=txt(x+(l?-10:10),y+(y<my?-6:16),(R(c.pr[i])>0?'＋':'')+T(c.pr[i]),{a:l&&x>b.L+44?'end':'start',z:12,c:R(c.pr[i])>0?'var(--acc)':'var(--ink)'})}});
+  b.out(q);$('r-cap').textContent=k>=2?(n<=12?'点のそばの数は、偏差の積。':'赤い点は偏差の積が＋、黒い点は0か−。'):'';
+  const h=[['番号',0],['x',0],['y',0],['xの偏差',2],['yの偏差',2],['偏差の積',2],['xの偏差の2乗',4],['yの偏差の2乗',4]].filter(q=>k>=q[1]),col=i=>[i+1,T(D.x[i],6),T(D.y[i],6),T(c.dx[i]),T(c.dy[i]),T(c.pr[i]),T(c.dx[i]**2),T(c.dy[i]**2)].slice(0,h.length),sum=['合計',k?T(c.sx):'',k?T(c.sy):'','0','0',k>=3?T(c.sp):'',T(c.xx),T(c.yy)].slice(0,h.length);
+  $('r-tab').innerHTML=`<thead><tr>${h.map(q=>`<th>${q[0]}</th>`).join('')}</tr></thead><tbody>${D.x.map((_,i)=>`<tr>${col(i).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}<tr class="sum">${sum.map(v=>`<td>${v}</td>`).join('')}</tr></tbody>`};
+ stepper('r',L,draw);draw()}
+// ---- 点を動かす
+const MV={up:['右上がり',[[1,2],[2,2.6],[3,4.4],[4,3.8],[5,5.6],[6,5.4],[7,7.4],[8,7],[9,8.6]],''],down:['右下がり',[[1,8.4],[2,8.6],[3,6.4],[4,7],[5,5],[6,4.8],[7,2.8],[8,3.4],[9,1.6]],''],
+ u:['U字の形',[[1,8.6],[2,5.9],[3,3.8],[4,2.6],[5,2.2],[6,2.6],[7,3.8],[8,5.9],[9,8.6]],'関係はあるのに、直線ではないので r は0に近い。数だけでなく、散布図も見よう。'],out:['1つだけ離れた点',[[1.5,2.6],[2,1.6],[2.4,3],[3,2],[1.8,2.1],[2.8,2.7],[2.2,2.4],[3.1,3.1],[9,9]],'右上の1つの点が、r を大きくしている。その点を下や左に動かしてみよう。']};
+let mv=[],mk='up';const setMv=k=>{mk=k;mv=MV[k][1].map(p=>[...p])};setMv('up');
+const AX={lo:0,hi:10,t:[0,2,4,6,8,10]};
+function move(){const b=board('mv-fig',{},AX,AX);MB=b;b.out(mv.map(([x,y],i)=>dot(b.X(x),b.Y(y),'var(--dot)',7)+`<circle class="pt" data-i="${i}" tabindex="0" role="button" aria-label="点${i+1}（矢印キーで動く）" cx="${b.X(x)}" cy="${b.Y(y)}" r="17"/>`).join(''));info()}
+let MB;
+function info(){const n=mv.length,r=n>1?calc(mv.map(p=>p[0]),mv.map(p=>p[1])).r:NaN,bad=n<3||isNaN(r);$('mv-r').textContent=bad?'—':T(r);$('mv-undo').disabled=$('mv-clear').disabled=!n;
+ $('mv-msg').textContent=n<3?'点を3個以上おくと、相関係数が出る。':isNaN(r)?'縦か横の値がすべて同じなので、相関係数は求められない。':say(r)+'。'+(mk?MV[mk][2]:'');
+ const W=Math.max(200,$('mv-bar').parentNode.clientWidth-28),X=v=>14+(v+1)/2*(W-28);svg('mv-bar',W,48,line(X(-1),18,X(1),18)+[-1,-.5,0,.5,1].map(v=>line(X(v),12,X(v),24)+txt(X(v),42,T(v))).join('')+(bad?'':`<circle cx="${X(r)}" cy="18" r="8" fill="var(--acc)"/>`));
+ $('mv-pre').innerHTML=Object.entries(MV).map(([k,v])=>`<button data-k="${k}" class="${k===mk?'on':''}">${v[0]}</button>`).join('')}
+$('mv-pre').onclick=e=>{const b=e.target.closest('button');if(b){setMv(b.dataset.k);move()}};
+$('mv-undo').onclick=()=>{mv.pop();mk='';move()};$('mv-clear').onclick=()=>{mv=[];mk='';move()};
+{const f=$('mv-fig');let di=-1;const lim=v=>Math.round(Math.max(0,Math.min(10,v))*10)/10;
+ const at=e=>{const q=f.getBoundingClientRect(),k=MB.W/q.width,x=(e.clientX-q.left)*k,y=(e.clientY-q.top)*k;return[lim((x-MB.L)/(MB.W-12-MB.L)*10),lim((MB.B-y)/(MB.B-MB.tp)*10)]};
+ const put=()=>{const h=f.querySelector(`.pt[data-i="${di}"]`),d=h.previousSibling;for(const c of[h,d]){c.setAttribute('cx',MB.X(mv[di][0]));c.setAttribute('cy',MB.Y(mv[di][1]))}info()};
+ f.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('pt'))return;di=+e.target.dataset.i;e.target.setPointerCapture(e.pointerId)});
+ f.addEventListener('pointermove',e=>{if(di<0)return;mv[di]=at(e);put()});
+ for(const t of['pointerup','pointercancel'])f.addEventListener(t,()=>{di=-1});
+ f.addEventListener('click',e=>{if(e.target.classList.contains('pt')||mv.length>=60)return;mv.push(at(e));mk='';move()});
+ f.addEventListener('keydown',e=>{const m={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!m||!e.target.classList.contains('pt'))return;e.preventDefault();di=+e.target.dataset.i;mv[di]=[lim(mv[di][0]+m[0]),lim(mv[di][1]+m[1])];put();di=-1})}
+// ---- 当てる
+let qz=null,sc={n:0,ok:0};
+const nrm=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+function make(r){const N=40,x=Array.from({length:N},nrm),z=Array.from({length:N},nrm),c=(a)=>{const m=a.reduce((p,q)=>p+q)/N;return a.map(v=>v-m)},dt=(a,b)=>a.reduce((p,v,i)=>p+v*b[i],0),u=a=>{const l=Math.sqrt(dt(a,a)/N);return a.map(v=>v/l)};
+ const X=u(c(x)),z0=c(z),k=dt(z0,X)/N,Z=u(z0.map((v,i)=>v-k*X[i]));return{r,x:X,y:X.map((v,i)=>r*v+Math.sqrt(1-r*r)*Z[i])}}
+function newq(){let r;do{r=Math.round(Math.random()*20-10)/10}while(qz&&(r===qz.r||Math.sign(r)===Math.sign(qz.r)&&Math.random()<.5));qz={...make(r),done:false};$('qz-x').value=0;$('qz-x').disabled=false}
+function quiz(){if(!qz)newq();const m=Math.max(...qz.x.map(Math.abs),...qz.y.map(Math.abs))*1.08,A={lo:-m,hi:m,t:[]};const b=board('qz-fig',{},A,{...A,t:[0]});const W=b.W,H=b.H;
+ let q=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`+line(b.L,b.tp,b.L,b.B)+line(b.L,b.B,W-12,b.B)+txt(W-12,b.B+20,'x',{a:'end',z:15})+txt(b.L,16,'y',{z:15});b.out(q+qz.x.map((v,i)=>dot(b.X(v),b.Y(qz.y[i]),'var(--dot)',5)).join(''));
+ $('qz-v').textContent=T(+$('qz-x').value);$('qz-go').textContent=qz.done?'次の問題':'答えを見る';if(!qz.done)$('qz-a').textContent='';$('qz-s').textContent=sc.n?`これまで${sc.n}問。0.2以内で当てたのは${sc.ok}問。`:''}
+$('qz-x').oninput=()=>{$('qz-v').textContent=T(+$('qz-x').value)};
+$('qz-go').onclick=()=>{if(qz.done){newq();quiz();return}qz.done=true;$('qz-x').disabled=true;const d=Math.abs(R(+$('qz-x').value-qz.r)),ok=d<=.2;sc.n++;if(ok)sc.ok++;$('qz-a').textContent=`答えは r ＝ ${T(qz.r)}（${say(qz.r)}）。`+(d===0?'ぴったり！':ok?`おしい。ずれは${T(d)}。`:`ずれは${T(d)}。${kind(qz.r)!==0&&Math.sign(+$('qz-x').value)!==Math.sign(qz.r)?'まず、右上がりか右下がりかを見よう。':'点がどれくらい直線に近いかを見よう。'}`);quiz()};
+// ---- データの欄
+function slot(){const k=S[key()],o=S.o;$('data').hidden=S.tab==='move'||S.tab==='quiz';if($('data').hidden)return;
+ $('slot').innerHTML=`<label for="sl">使うデータ</label><div class="r"><select id="sl">${PRE.map(p=>`<option value="${p.k}" ${p.k===k?'selected':''}>${p.n}</option>`).join('')}</select></div>
+ ${k==='O'?`<div class="r2">${['x','y'].map(a=>`<div class="slot"><label for="o-${a}n">${a==='x'?'横（x）':'縦（y）'}の名前と単位</label><div class="in"><input id="o-${a}n" value="${esc(o[a+'n'])}" maxlength="12"><input id="o-${a}u" value="${esc(o[a+'u'])}" maxlength="6" aria-label="${a}の単位" placeholder="単位"></div><textarea id="o-${a}" rows="4" aria-label="${a}のデータ" placeholder="${a==='x'?'例：160, 172, 165, 158':'例：24.5, 27, 26, 24'}">${esc(o[a])}</textarea></div>`).join('')}</div>`:''}<p id="ms"></p>`}
+function msg(){const D=get(),e=$('ms');let m='',ok=true;if(D.ng.length)m=`「${D.ng.slice(0,3).join('」「')}」は数として読めないので、のぞきました。`;
+ if(D.nx!==D.ny){ok=false;m+=`個数がちがいます（x が${D.nx}個、y が${D.ny}個）。同じ順に、同じ個数だけ入れてください。`}else if(D.x.length<3){ok=false;m+='x と y を、同じ順に3個以上ずつ入れてください。コンマ・空白・改行で区切ります。'}else if(D.nx>MAX)m+=`使えるのは${MAX}組までです。はじめの${MAX}組で計算しています。`;
+ e.className=m?'err':'note';e.textContent=m||(D.k==='O'?`${D.x.length}組のデータを読み取りました。`:`${D.x.length}組のデータ`);return ok}
+$('slot').addEventListener('input',e=>{if(!e.target.id.startsWith('o-'))return;S.o[e.target.id.slice(2)]=e.target.value;save();pk=1e9;st.r=0;show()});
+$('slot').addEventListener('change',e=>{if(e.target.id!=='sl')return;S[key()]=e.target.value;if(e.target.value==='O')S.kp=S.kr='O';pk=e.target.value==='O'?1e9:0;st.r=0;$('pl-a').textContent='';for(const b of $('pl-q').querySelectorAll('button'))b.className='';slot();show();$('sl').focus()});
+const TAB=[['plot','散布図'],['r','相関係数'],['move','点を動かす'],['quiz','rを当てる']],F={plot,r:rr,move,quiz};
+function show(){const dt=S.tab==='plot'||S.tab==='r',ok=!dt||msg();for(const[k]of TAB)$('p-'+k).hidden=k!==S.tab||!ok;if(ok)F[S.tab]()}
+function tab(k){S.tab=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');slot();show()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const fromHash=()=>{const h=location.hash.slice(1);tab(Object.hasOwn(F,h)?h:'plot')};addEventListener('hashchange',fromHash);fromHash();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;if(S.tab==='r')steps.r?.redraw();else if($('p-'+S.tab).hidden===false)F[S.tab]()}});
+}
+</script>
+</body></html>
