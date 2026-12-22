@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>確率分布を見る</title>
+<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ③④。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
+<style>
+:root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Hiragino Sans","BIZ UDPGothic","Yu Gothic",YuGothic,Meiryo,sans-serif;overflow-x:clip}
+header{background:var(--char);color:#fff;padding:18px 0}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:28px;line-height:1.2;margin:0}
+header p{margin:4px 0 0;font-size:14px;color:#dedbd6}
+h2{font-size:20px;line-height:1.35;margin:0 0 4px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--char)}
+:focus-visible{outline:3px solid #e3a3a9;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--char);margin-top:16px}
+nav button{border:0;border-radius:6px 6px 0 0;padding:8px 4px;font-weight:700;font-size:15px;line-height:1.3;background:none}
+nav button[aria-selected=true]{background:var(--char);color:#fff}
+.data{background:var(--light);padding:14px 0}
+.slots{display:grid;gap:14px}.slots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot{display:grid;gap:8px}
+.slot label{font-weight:700;font-size:15px}
+.slot .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,textarea{border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;min-height:44px}
+textarea{width:100%;resize:vertical;line-height:1.5;display:block}
+.slot select{flex:1 1 200px}.unit{width:72px}
+.note{font-size:14px;color:var(--sub);margin:0}.err{color:var(--acc);font-weight:700;font-size:14px;margin:0}
+main{padding-block:18px 56px}
+.track{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.track button{flex:1 1 104px;padding:4px 6px;font-size:14px;line-height:1.35;background:var(--light);border-color:transparent;color:var(--sub)}
+.track button.done{background:var(--pink);color:var(--ink)}.track button.now{background:#fff;border:2px solid var(--acc);color:var(--ink)}
+.track b{display:block;font-size:16px;color:var(--acc)}
+.step{border:3px solid var(--acc)}
+.step>h3{margin:0;background:var(--pink);color:var(--acc);font-size:18px;line-height:1.4;display:flex}
+.step>h3 span{background:var(--acc);color:#fff;padding:6px 12px;font-size:15px;flex:none;display:flex;align-items:center}.step>h3 em{font-style:normal;padding:6px 12px}
+.step .b{padding:10px 14px}.step p{margin:0 0 4px}
+.f{font-size:19px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-family:"Cambria Math","Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif}
+.f b{color:var(--acc);font-size:22px}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.35}.fr>span{display:block;padding:0 6px}.fr>span+span{border-top:1.5px solid}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid;padding:2px 3px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--light);border-radius:6px;padding:8px 10px}
+.try input{width:92px}.try output{font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+svg{display:block;width:100%;font-family:inherit}
+.cap{font-size:14px;color:var(--sub);margin:6px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border:1px solid var(--line);padding:3px 8px;text-align:right}th{background:#e2e0dc;text-align:center;font-weight:700}
+td:first-child{text-align:center;background:var(--light)}
+tr.sum td{font-weight:700;border-top:2px solid var(--char)}tr.hit td{background:var(--pink)}
+.tb{max-height:560px;overflow:auto}
+.sq{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.sq div{text-align:center;font-size:13px;line-height:1.3}.sq i{display:block;margin:0 auto;background:#dedbd6;border:1px solid var(--char)}
+.sq .m i{background:#f2cdd1;border:2px solid var(--acc)}.sq .m{color:var(--acc);font-weight:700;padding-left:14px;border-left:2px solid var(--line);font-size:14px}
+.sorted{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.sorted span{min-width:38px;padding:4px 6px;text-align:center;background:var(--light);border:2px solid transparent}
+.sorted .lo{background:#dedbd6}.sorted .hi{background:#f2cdd1}.sorted .q{border-color:var(--acc);color:var(--acc);font-weight:700}
+.in3{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.in3 label{font-size:14px;font-weight:700}.in3 input{display:block;width:104px}
+footer{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-block:14px 40px}
+[hidden]{display:none!important}
+@media(max-width:700px){.cols,.slots.two{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}nav button{font-size:14px}.step>h3{font-size:16px}.f{font-size:17px}.track button{flex-basis:30%}}
+
+.big{font-size:32px;line-height:1.25;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.panel{background:var(--light);padding:14px;border-radius:6px}.panel p{margin:4px 0}.panel .f{white-space:normal}
+input[type=range]{width:100%;padding:0;accent-color:var(--acc);border:0;background:none}
+.on{border:2px solid var(--acc)!important;color:var(--acc);font-weight:700}
+.sl{display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px 62px;gap:6px;align-items:center;margin:6px 0}.sl button{padding:0;font-size:20px}.sl output{font-weight:700;font-size:18px;text-align:right}.sl>label{font-weight:700;min-width:1.6em}
+.sl.n{grid-template-columns:auto minmax(0,1fr) 96px}.sl.n input[type=number]{width:96px}
+.items{display:flex;flex-wrap:wrap;gap:5px;min-height:40px;align-items:center;margin:8px 0}.items span{width:32px;height:32px;display:grid;place-items:center;border:1.5px solid var(--char);border-radius:50%;font-size:14px;background:#fff}.items .h{background:var(--acc);border-color:var(--acc);color:#fff}.items .d{border-radius:6px;font-weight:700}.items b{margin-left:6px}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+select{max-width:100%;width:420px}
+@media(max-width:700px){.two2{grid-template-columns:minmax(0,1fr);gap:8px}.big{font-size:28px}#ts-tab{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>確率分布を見る</h1><p>冬休み特別講習 データ分析 ③・④（プリントNo.12〜27）</p></div></header>
+<div class="w">
+<nav role="tablist" id="nav"></nav>
+<main>
+<section id="p-toss">
+  <h2>くり返して確かめる</h2><p class="note">画面の中で実験をくり返す。回数を増やすと、割合が確率に近づく。</p>
+  <div class="ctl"><label for="ts-k" class="note">実験</label><select id="ts-k"></select></div>
+  <p id="ts-d"></p>
+  <div class="ctl"><button class="go" data-n="1">1回</button><button data-n="10">10回</button><button data-n="100">100回</button><button data-n="1000">1000回</button><button id="ts-0">最初から</button></div>
+  <div class="items" id="ts-i"></div>
+  <p id="ts-m" aria-live="polite"></p>
+  <div class="two2"><div><svg id="ts-fig" role="img" aria-label="Xの値ごとの割合の棒グラフ"></svg><div class="ctl"><button id="ts-t" aria-pressed="false">計算した確率を重ねる</button></div></div>
+  <div><svg id="ts-avg" role="img" aria-label="くり返したときのXの平均"></svg><p class="cap">赤い点線が平均 E(X)。はじめは大きくゆれるが、くり返すと近づいていく。</p></div></div>
+  <table id="ts-tab"></table>
+</section>
+<section id="p-bin" hidden>
+  <h2>2項分布 B(n, p)</h2><p class="note">確率 p で起こることを n 回くり返したとき、起こった回数 X の分布。</p>
+  <div class="ctl" id="bn-pre"></div>
+  <div class="two2"><div>
+  <div class="sl"><label for="bn-n">n</label><button data-s="n,-1" aria-label="nを1減らす">−</button><input type="range" id="bn-n" min="1" max="100"><button data-s="n,1" aria-label="nを1増やす">＋</button><output id="bn-no"></output></div>
+  <div class="sl"><label for="bn-p">p</label><button data-s="p,-1" aria-label="pを0.05減らす">−</button><input type="range" id="bn-p" min="0.05" max="0.95" step="0.05"><button data-s="p,1" aria-label="pを0.05増やす">＋</button><output id="bn-po"></output></div>
+  <svg id="bn-fig" role="img" aria-label="2項分布の棒グラフ"></svg><p class="cap">赤い縦線は平均。うすい赤の帯は m − σ 〜 m ＋ σ。</p></div>
+  <div class="panel"><div class="f" id="bn-f"></div>
+  <p><b>確率を読む</b></p><div class="ctl" id="bn-ty"></div>
+  <div class="sl" id="bn-ra"><label for="bn-a">a</label><button data-s="a,-1" aria-label="aを1減らす">−</button><input type="range" id="bn-a" min="0"><button data-s="a,1" aria-label="aを1増やす">＋</button><output id="bn-ao"></output></div>
+  <div class="sl" id="bn-rb"><label for="bn-b">b</label><button data-s="b,-1" aria-label="bを1減らす">−</button><input type="range" id="bn-b" min="0"><button data-s="b,1" aria-label="bを1増やす">＋</button><output id="bn-bo"></output></div>
+  <div class="big" id="bn-r" aria-live="polite"></div><p id="bn-w"></p></div></div>
+</section>
+<section id="p-sum" hidden>
+  <h2>なぜ山の形になるのか</h2><p class="note">小さな偶然をたくさん足し合わせると、正規分布に近づく。サイコロの個数を増やして見てみよう。</p>
+  <div class="ctl" id="sm-ty"></div>
+  <div class="sl"><label for="sm-n">個数</label><button data-s="sn,-1" aria-label="1個減らす">−</button><input type="range" id="sm-n" min="1" max="30"><button data-s="sn,1" aria-label="1個増やす">＋</button><output id="sm-no"></output></div>
+  <div class="two2"><div><p class="cap">サイコロ1個の目</p><svg id="sm-one" role="img" aria-label="サイコロ1個の目の確率"></svg></div><div><p class="cap" id="sm-c"></p><svg id="sm-fig" role="img" aria-label="目の和の確率分布と正規分布の曲線"></svg></div></div>
+  <p id="sm-w"></p>
+</section>
+<section id="p-norm" hidden>
+  <h2>正規分布 N(μ, σ²)</h2><p class="note">平均 μ と標準偏差 σ だけで、山の形も割合も決まる。割合は、色のついた面積で見る。</p>
+  <div class="ctl" id="nm-pre"></div>
+  <div class="in3"><label>平均 μ<input id="nm-m" inputmode="decimal"></label><label>標準偏差 σ<input id="nm-s" inputmode="decimal"></label></div>
+  <p class="err" id="nm-e" hidden>数を入れてください。標準偏差は0より大きい数です。</p>
+  <div class="two2" id="nm-body"><div><svg id="nm-fig" role="img" aria-label="正規分布の曲線と、色をつけた範囲"></svg><p class="cap">たての点線は、平均から標準偏差1個分ずつの目もり。</p></div>
+  <div class="panel"><div class="f" id="nm-f"></div>
+  <p><b>範囲を決めて、割合を読む</b></p><div class="ctl" id="nm-ty"></div>
+  <div class="sl n" id="nm-ra"><label for="nm-a">a</label><input type="range" id="nm-a" aria-label="aを動かす"><input id="nm-an" type="number" step="any" aria-label="aの数"></div>
+  <div class="sl n" id="nm-rb"><label for="nm-b">b</label><input type="range" id="nm-b" aria-label="bを動かす"><input id="nm-bn" type="number" step="any" aria-label="bの数"></div>
+  <div class="big" id="nm-r" aria-live="polite"></div><p id="nm-w"></p><p class="note">プリントの68％・95％・2.5％は、およその数。ここではもう少しくわしく出している。</p></div></div>
+</section>
+</main></div>
+<footer><div class="w">計算はすべて、この端末の中だけでしています。実験の結果は、押すたびに変わります。</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NUM=/^[+-]?(\d+\.?\d*|\.\d+)$/;
+const norm=s=>s.normalize('NFKC').replace(/[−‐–ー]/g,'-').trim();
+const toNum=s=>{s=norm(s);return NUM.test(s)?+s:NaN};
+const R=(v,k=2)=>{const w=Math.abs(v);if(w<1e-9)return 0;if(w<.05)return +v.toPrecision(2);const r=Math.round((v+Math.sign(v)*1e-9)*10**k)/10**k;return Object.is(r,-0)?0:r};
+const T=(v,k=2)=>String(R(v,k)).replace('-','−');
+const eq=(v,k=2)=>Math.abs(R(v,k)-v)<1e-9?'＝':'≒';
+const sg=v=>(R(v)>0?'＋':'')+T(v);
+const line=(a,b,c,d,col='var(--char)',w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||13}" fill="${o.c||'var(--ink)'}" text-anchor="${o.a||'middle'}" font-weight="${o.b?700:400}">${esc(s)}</text>`;
+const svg=(id,W,H,s)=>{const e=$(id);e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';e.innerHTML=s};
+const wid=id=>Math.max(280,Math.round($(id).parentNode.clientWidth));
+const near=(x,W)=>x<60?'start':x>W-60?'end':'middle';
+let tabNow='toss';
+const pr=v=>v<5e-7?'ほぼ0':v>1-5e-7&&v<1?'ほぼ1':T(v,3), pc=v=>v<5e-5?'0.01％より小さい':'約'+T(v*100,1)+'％';
+const stat=(xs,ps)=>{const m=xs.reduce((s,x,i)=>s+x*ps[i],0),v=xs.reduce((s,x,i)=>s+(x-m)**2*ps[i],0);return{m,v,s:Math.sqrt(v)}};
+function binom(n,p){const o=[];let l=n*Math.log(1-p);for(let k=0;k<=n;k++){o.push(Math.exp(l));l+=Math.log((n-k)/(k+1))+Math.log(p/(1-p))}return o}
+const conv=(a,b)=>{const o=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>{o[i+j]+=x*y}));return o};
+const dens=(x,m,s)=>Math.exp(-((x-m)**2)/2/s/s)/s/Math.sqrt(2*Math.PI);
+const area=(a,b)=>{a=Math.max(-9,Math.min(9,a));b=Math.max(-9,Math.min(9,b));if(a>=b)return 0;const N=600,h=(b-a)/N;let t=dens(a,0,1)+dens(b,0,1);for(let i=1;i<N;i++)t+=dens(a+i*h,0,1)*(i%2?4:2);return t*h/3};
+const cho=(id,l,now,f)=>{$(id).innerHTML=l.map(([k,t])=>`<button data-k="${k}" class="${k===now?'on':''}" aria-pressed="${k===now}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;f(k);$(id).querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})}}};
+// ---- 棒グラフ（値が 等間かく）
+function bars(id,xs,ps,o={}){const W=wid(id),L=46,H=o.h||250,tp=22,B=H-40,n=xs.length,bw=(W-L-8)/n,mx=o.max||Math.max(...ps,1e-9),raw=mx/4,p10=10**Math.floor(Math.log10(raw)),u=[1,2,5,10].map(q=>q*p10).find(q=>q>=raw*.999),top=Math.max(mx*1.04,u),X=i=>L+bw*(i+.5),Y=v=>B-v/top*(B-tp),xv=v=>X((v-xs[0])/(xs[1]-xs[0]));let s='';
+ if(o.band)s+=`<rect x="${Math.max(L,xv(o.band[0]))}" y="${tp}" width="${Math.min(W-8,xv(o.band[1]))-Math.max(L,xv(o.band[0]))}" height="${B-tp}" fill="#fbeff0"/>`;
+ for(let v=0;v<=top+1e-12;v+=u)s+=line(L,Y(v),W-8,Y(v),v?'#e4e1dc':'var(--char)',v?1:1.5)+txt(L-6,Y(v)+4.5,String(+v.toPrecision(3)),{a:'end',z:12});
+ ps.forEach((p,i)=>{const h=B-Y(p),hi=o.hi?.(xs[i]);if(h>.2)s+=`<rect x="${X(i)-bw*.41}" y="${Y(p)}" width="${bw*.82}" height="${h}" fill="${hi?'var(--acc)':'#bdb9b2'}"${bw>9?' stroke="var(--char)" stroke-width=".8"':''}/>`});
+ if(o.pts)o.pts.forEach((p,i)=>{s+=line(X(i)-bw*.45,Y(p),X(i)+bw*.45,Y(p),'var(--acc)',3)+`<circle cx="${X(i)}" cy="${Y(p)}" r="4" fill="var(--acc)"/>`});
+ if(o.curve){const q=[];for(let i=0;i<=160;i++){const t=-.5+i/160*n,v=xs[0]+t*(xs[1]-xs[0]);q.push(`${X(t).toFixed(1)},${Y(o.curve(v)).toFixed(1)}`)}s+=`<polyline points="${q.join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`}
+ if(o.mean!=null)s+=line(xv(o.mean),tp-4,xv(o.mean),B,'var(--acc)',2,'stroke-dasharray="6 4"')+txt(xv(o.mean),tp-9,(o.ml||'平均 ')+T(o.mean),{c:'var(--acc)',b:1,a:near(xv(o.mean),W)});
+ const w=Math.max(...xs.map(v=>String(v).length))*8+8,st0=Math.ceil(w/bw),st=[1,2,5,10,20,50].find(q=>q>=st0)||st0;xs.forEach((v,i)=>{if(typeof v==='number'?v%st===0||st===1||n<8:1)s+=txt(X(i),B+18,v,{z:13,c:o.hi?.(v)&&bw>16?'var(--acc)':'var(--ink)'})});
+ s+=txt(W-8,B+35,o.xl||'X',{a:'end',c:'var(--sub)'});svg(id,W,H,s)}
+// ---- 実験
+const rnd=ps=>{let r=Math.random(),i=0;while(i<ps.length-1&&(r-=ps[i])>=0)i++;return i};
+const seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i), d6=Array(6).fill(1/6);
+const EX={
+ c10:{n:'コインを10枚投げる（例題6）',d:'表が出た枚数を X とする。',u:'枚',xs:seq(0,10),ps:binom(10,.5),run(){const a=Array.from({length:10},()=>Math.random()<.5);return{x:a.filter(Boolean).length,i:a.map(v=>v?'<span class="h">表</span>':'<span>裏</span>')}}},
+ d2:{n:'サイコロを2つ投げる（問③-1A）',d:'出た目の和を X とする。',u:'',xs:seq(2,12),ps:conv(d6,d6),run(){const a=[rnd(d6)+1,rnd(d6)+1];return{x:a[0]+a[1],i:a.map(v=>`<span class="d">${v}</span>`)}}},
+ c20:{n:'コインを20回投げる（No.20）',d:'表が出た回数を X とする。',u:'回',xs:seq(0,20),ps:binom(20,.5),run(){const a=Array.from({length:20},()=>Math.random()<.5);return{x:a.filter(Boolean).length,i:a.map(v=>v?'<span class="h">表</span>':'<span>裏</span>')}}},
+ d1:{n:'サイコロを1つ投げる（問③-1D）',d:'出た目を X とする。',u:'',xs:seq(1,6),ps:d6,run(){const v=rnd(d6)+1;return{x:v,i:[`<span class="d">${v}</span>`]}}},
+ la:{n:'くじAを引く（問③-1E）',d:'もらえる金額を X 円とする。500円が10％、100円が40％、0円が50％のくじ。',u:'円',xs:[0,100,500],ps:[.5,.4,.1]},
+ lb:{n:'くじBを引く（問③-1E）',d:'もらえる金額を X 円とする。1000円が9％、0円が91％のくじ。',u:'円',xs:[0,1000],ps:[.91,.09]}};
+for(const k of['la','lb'])EX[k].run=function(){return{x:this.xs[rnd(this.ps)],i:[]}};
+const LIM=100000;let ts;
+const reset=k=>{ts={k,c:{},N:0,sum:0,h:[],last:null,add:0,th:ts?.th||false}};reset('c10');
+$('ts-k').innerHTML=Object.entries(EX).map(([k,e])=>`<option value="${k}">${e.n}</option>`).join('');
+function toss(){const e=EX[ts.k],{m}=stat(e.xs,e.ps),N=ts.N,cn=e.xs.map(x=>ts.c[x]||0),pp=cn.map(c=>N?c/N:0),eqs=e.xs.length>3;$('ts-d').textContent=e.d;$('ts-k').value=ts.k;
+ $('ts-i').innerHTML=ts.last?`${ts.last.i.join('')}<b>X ＝ ${ts.last.x}${e.u}</b>`:'<span style="all:unset;color:var(--sub)">上のボタンを押して、実験を始めよう。</span>';
+ $('ts-m').textContent=N?`これまで${N.toLocaleString()}回。X の平均は ${T(ts.sum/N)}${e.u}。${ts.add>1?'（上に出ているのは最後の1回）':''}${N>=LIM?`これで上限の${LIM.toLocaleString()}回。`:''}`:'まだ0回。';
+ for(const b of $('p-toss').querySelectorAll('[data-n]'))b.disabled=N>=LIM;
+ bars('ts-fig',e.xs,pp,{max:Math.max(...pp,ts.th||!N?Math.max(...e.ps):0)*1.03,pts:ts.th?e.ps:null,xl:'X'+(e.u?'（'+e.u+'）':'')});
+ $('ts-t').className=ts.th?'on':'';$('ts-t').setAttribute('aria-pressed',ts.th);$('ts-t').textContent=ts.th?'計算した確率をかくす':'計算した確率を重ねる';
+ // 平均の うつりかわり（横は 1, 10, 100 … の 目もり）
+ const W=wid('ts-avg'),H=250,L=46,tp=22,B=H-40,sd=stat(e.xs,e.ps).s,lo=Math.max(m-2*sd,Math.min(e.xs[0],m-sd)),hi=m+2*sd,dm=Math.max(2,Math.ceil(Math.log10(Math.max(N,1)))),X=n=>L+Math.log10(n)/dm*(W-L-18),Y=v=>B-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(B-tp);let s=line(L,B,W-8,B)+line(L,tp,L,B);
+ for(let i=0;i<=dm;i++)s+=line(X(10**i),B,X(10**i),B+5)+txt(X(10**i),B+19,(10**i).toLocaleString(),{z:12,a:i===dm?'end':'middle'});
+ for(const v of[lo,m,hi])s+=txt(L-6,Y(v)+4.5,T(v,1),{a:'end',z:12,c:v===m?'var(--acc)':'var(--ink)',b:v===m});
+ s+=line(L,Y(m),W-8,Y(m),'var(--acc)',2,'stroke-dasharray="6 4"')+txt(L+4,14,'X の平均',{a:'start'})+txt(W-8,B+35,'くり返した回数',{a:'end',c:'var(--sub)'});
+ if(ts.h.length)s+=`<polyline points="${ts.h.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--char)" stroke-width="2"/><circle cx="${X(N)}" cy="${Y(ts.sum/N)}" r="5" fill="var(--char)"/>`;
+ svg('ts-avg',W,H,s);
+ $('ts-tab').innerHTML=`<thead><tr><th>X の値</th><th>回数</th><th>割合</th>${ts.th?'<th>計算した確率</th>':''}</tr></thead><tbody>${e.xs.map((x,i)=>`<tr class="${ts.last?.x===x?'hit':''}"><td>${x}</td><td>${cn[i].toLocaleString()}</td><td>${N?pp[i].toFixed(3):'—'}</td>${ts.th?`<td>${e.ps[i].toFixed(3)}</td>`:''}</tr>`).join('')}</tbody>`}
+$('ts-k').onchange=e=>{reset(e.target.value);toss()};$('ts-0').onclick=()=>{reset(ts.k);toss()};$('ts-t').onclick=()=>{ts.th=!ts.th;toss()};
+for(const b of $('p-toss').querySelectorAll('[data-n]'))b.onclick=()=>{const e=EX[ts.k],n=Math.min(+b.dataset.n,LIM-ts.N);ts.add=n;for(let i=0;i<n;i++){const r=e.run();ts.N++;ts.sum+=r.x;ts.c[r.x]=(ts.c[r.x]||0)+1;ts.last=r;if(ts.N<=200||ts.N%Math.ceil(ts.N/150)===0)ts.h.push([ts.N,ts.sum/ts.N])}toss()};
+// ---- 2項分布
+const BP={c10:['コイン10枚',10,.5],c20:['コイン20回',20,.5],c100:['コイン100回',100,.5],d60:['サイコロ60回で1の目',60,1/6],s50:['0.6で入るシュート50本',50,.6]};
+let bn={n:10,p:.5,t:'ge',a:8,b:10};
+const lab=p=>Math.abs(p-1/6)<1e-9?'1/6':T(p);
+function bin(){const{n,p,t}=bn;bn.a=Math.max(0,Math.min(n,bn.a));bn.b=Math.max(bn.a,Math.min(n,bn.b));const{a,b}=bn,P=binom(n,p),m=n*p,v=m*(1-p),s=Math.sqrt(v);
+ const pk=Object.keys(BP).find(k=>BP[k][1]===n&&Math.abs(BP[k][2]-p)<1e-9);
+ cho('bn-pre',Object.entries(BP).map(([k,q])=>[k,q[0]]),pk,k=>{const q=BP[k];bn={...bn,n:q[1],p:q[2],a:Math.ceil(q[1]*q[2]-Math.sqrt(q[1]*q[2]*(1-q[2]))),b:Math.floor(q[1]*q[2]+Math.sqrt(q[1]*q[2]*(1-q[2]))),t:'in'};bin()});
+ $('bn-n').value=n;$('bn-no').textContent=n;$('bn-p').value=p;$('bn-po').textContent=lab(p);
+ cho('bn-ty',[['eq','ちょうどa'],['ge','a以上'],['le','a以下'],['in','aからb'],['sd','m ± σ の間']],t,k=>{if(k==='sd'){bn.a=Math.max(0,Math.ceil(m-s-1e-9));bn.b=Math.min(n,Math.floor(m+s+1e-9));if(bn.a>bn.b)bn.a=bn.b;bn.t='in'}else{bn.t=k;if(k==='in'&&bn.b<=bn.a)bn.b=Math.min(n,bn.a+2)}bin()});
+ for(const q of['a','b']){$('bn-'+q).max=n;$('bn-'+q).value=bn[q];$('bn-'+q+'o').textContent=bn[q]}$('bn-rb').hidden=t!=='in';
+ const inn=t==='eq'?x=>x===a:t==='ge'?x=>x>=a:t==='le'?x=>x<=a:x=>x>=a&&x<=b,val=Math.min(1,P.reduce((q,y,x)=>q+(inn(x)?y:0),0));
+ let lo=0,hi=n;if(n>40){lo=Math.max(0,Math.floor(m-5*s));hi=Math.min(n,Math.ceil(m+5*s))}
+ bars('bn-fig',seq(lo,hi),P.slice(lo,hi+1),{hi:inn,mean:m,ml:'m ＝ ',band:[m-s,m+s],h:270});
+ $('bn-f').innerHTML=`X ∼ B(${n}, ${lab(p)})<br>平均 E(X) ＝ np ${eq(m)} <b>${T(m)}</b><br>標準偏差 σ(X) ${eq(s)} <b>${T(s)}</b><br>m − σ 〜 m ＋ σ：${T(m-s,1)} 〜 ${T(m+s,1)}`;
+ $('bn-r').textContent=(t==='eq'?`P(X＝${a})`:t==='ge'?`P(X≧${a})`:t==='le'?`P(X≦${a})`:`P(${a}≦X≦${b})`)+(val<5e-7||val>1-5e-7?' は ':' ≒ ')+(val>1-1e-12?'1':pr(val));
+ $('bn-w').textContent=(t==='eq'?`X がちょうど${a}になる確率`:t==='ge'?`X が${a}以上になる確率`:t==='le'?`X が${a}以下になる確率`:`X が${a}以上${b}以下になる確率`)+`。${val>1-1e-12?'必ず起こる':pc(val)}。赤い棒を${t==='eq'?'見る':'合わせる'}。`}
+$('bn-n').oninput=e=>{bn.n=+e.target.value;bin()};$('bn-p').oninput=e=>{bn.p=R(+e.target.value);bin()};
+$('bn-a').oninput=e=>{bn.a=+e.target.value;bin()};$('bn-b').oninput=e=>{bn.b=+e.target.value;bn.a=Math.min(bn.a,bn.b);bin()};
+// ---- 足し合わせ
+let sm={n:1,t:'f'};const DI={f:d6,s:[.5,.2,.1,.1,.05,.05]};
+function sum(){const d=DI[sm.t],n=sm.n;let p=d;for(let i=1;i<n;i++)p=conv(p,d);const xs=seq(n,6*n),{m,s}=stat(xs,p);cho('sm-ty',[['f','ふつうのサイコロ'],['s','1が出やすいサイコロ']],sm.t,k=>{sm.t=k;sum()});$('sm-n').value=n;$('sm-no').textContent=n+'個';
+ bars('sm-one',seq(1,6),d,{h:220,max:.5,xl:'目'});let lo=0,hi=xs.length-1;if(n>4){lo=Math.max(0,Math.floor(m-4.5*s)-n);hi=Math.min(hi,Math.ceil(m+4.5*s)-n)}
+ bars('sm-fig',xs.slice(lo,hi+1),p.slice(lo,hi+1),{h:220,curve:v=>dens(v,m,s),max:Math.max(...p,dens(m,m,s)),xl:'目の和'});
+ $('sm-c').textContent=n===1?'1個のとき（赤い線は、平均と標準偏差が同じ正規分布）':`${n}個の目の和（赤い線は、平均と標準偏差が同じ正規分布）`;
+ $('sm-w').textContent=n===1?'1個では、正規分布の形ではない。個数を増やしてみよう。':sm.t==='f'?(n<4?'真ん中が多くなってきた。大きい目と小さい目が打ち消しあうから。':'正規分布の曲線とほとんど重なる。'):n<10?'まだ左にかたよっている。個数をもっと増やしてみよう。':'1個の目はかたよっていても、たくさん足し合わせると、左右対称の山の形に近づく。'}
+$('sm-n').oninput=e=>{sm.n=+e.target.value;sum()};
+for(const id of['p-bin','p-sum'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const[k,d]=b.dataset.s.split(',');if(k==='sn'){sm.n=Math.max(1,Math.min(30,sm.n+ +d));sum();return}
+ if(k==='n')bn.n=Math.max(1,Math.min(100,bn.n+ +d));else if(k==='p'){const q=Math.round(bn.p*20);bn.p=R(Math.max(.05,Math.min(.95,(Math.abs(bn.p*20-q)>1e-6?(+d>0?Math.ceil(bn.p*20):Math.floor(bn.p*20)):q+ +d)/20)))}else if(k==='a')bn.a+=+d;else{bn.b+=+d;bn.a=Math.min(bn.a,Math.max(0,bn.b))}bin()});
+// ---- 正規分布
+const NP={h:['男子の身長（例題9）',170,6,'cm','人'],d:['偏差値（No.25）',50,10,'','人'],t:['テスト（問④-1B）',60,10,'点','人'],o:['お菓子の重さ（問④-1D）',100,2,'g','袋']};
+let nm={k:'h',m:170,s:6,t:'in',a:164,b:176};
+function norm2(keep){const{m,s,t}=nm,bad=!isFinite(m)||!isFinite(s)||!(s>0);$('nm-e').hidden=!bad;$('nm-body').hidden=bad;
+ cho('nm-pre',Object.entries(NP).map(([k,q])=>[k,q[0]]),nm.k,k=>{const q=NP[k];nm={k,m:q[1],s:q[2],t:'in',a:q[1]-q[2],b:q[1]+q[2]};norm2()});
+ if(keep!=='ms'){$('nm-m').value=m;$('nm-s').value=s}if(bad)return;
+ if(t==='in'&&nm.a>nm.b)[nm.a,nm.b]=[nm.b,nm.a];const{a,b}=nm,u=NP[nm.k]?.[3]||'',un=NP[nm.k]?.[4]||'人',za=(a-m)/s,zb=(b-m)/s,same=(x,y)=>Math.abs(x-y)<1e-6;
+ const one=t==='in'&&same(za,-1)&&same(zb,1),two=t==='in'&&same(za,-2)&&same(zb,2);
+ cho('nm-ty',[['s1','μ ± σ'],['s2','μ ± 2σ'],['in','aからb'],['ge','a以上'],['le','a以下']],one?'s1':two?'s2':t,k=>{if(k==='s1'||k==='s2'){const q=k==='s1'?1:2;nm.t='in';nm.a=+(m-q*s).toPrecision(12);nm.b=+(m+q*s).toPrecision(12)}else{if(k!=='in'&&nm.t==='in')nm.a=k==='ge'?nm.b:nm.a;nm.t=k;if(k==='in'&&nm.b<=nm.a)nm.b=+(nm.a+s).toPrecision(12)}norm2()});
+ const stp=+(s/20).toPrecision(6);for(const q of['a','b']){const r=$('nm-'+q);r.min=m-4*s;r.max=m+4*s;r.step=stp;r.value=nm[q];if(keep!==q)$('nm-'+q+'n').value=+nm[q].toPrecision(8)}$('nm-rb').hidden=t!=='in';
+ const v=t==='in'?area(za,zb):t==='ge'?area(za,9):area(-9,za);
+ const W=wid('nm-fig'),H=290,B=214,tp=20,X=z=>14+(z+4)/8*(W-28),Y=q=>B-q/dens(0,0,1)*(B-tp),cl=z=>Math.max(-4,Math.min(4,z)),path=(p,q)=>{const o=[];for(let i=0;i<=120;i++){const z=p+(q-p)*i/120;o.push(`${X(z).toFixed(1)},${Y(dens(z,0,1)).toFixed(1)}`)}return o.join(' ')};
+ const p=cl(t==='le'?-4:za),q=cl(t==='in'?zb:t==='ge'?4:za);let g='';if(q>p)g+=`<polygon points="${X(p)},${B} ${path(p,q)} ${X(q)},${B}" fill="#e39aa2"/>`;
+ for(let i=-3;i<=3;i++){g+=line(X(i),Y(dens(i,0,1)),X(i),B,i?'#8d8983':'var(--acc)',i?1:2,i?'stroke-dasharray="4 4"':'')+line(X(i),B,X(i),B+5)+txt(X(i),B+20,T(m+i*s,2),{z:W<420?12:13,b:!i,c:i?'var(--ink)':'var(--acc)'})+txt(X(i),B+38,i?`μ${i>0?'＋':'−'}${Math.abs(i)>1?Math.abs(i):''}σ`:'μ',{z:W<420?11:12,c:'var(--sub)'})}
+ g+=`<polyline points="${path(-4,4)}" fill="none" stroke="var(--char)" stroke-width="2.5"/>`+line(6,B,W-6,B)+(u?txt(W-6,B+58,'（'+u+'）',{a:'end',c:'var(--sub)'}):'');
+ for(const[z,l]of t==='in'?[[za,a],[zb,b]]:[[za,a]])if(Math.abs(z)<=4)g+=line(X(z),Y(dens(z,0,1))-8,X(z),B,'var(--acc)',2.5)+txt(X(z),Y(dens(z,0,1))-13,T(l,2),{c:'var(--acc)',b:1,a:near(X(z),W)});
+ svg('nm-fig',W,H,g);
+ const S=T(s,4),zt=z=>R(z)===0?'平均と同じ':`平均より標準偏差${T(Math.abs(z))}個分${z>0?'上':'下'}`;
+ $('nm-f').innerHTML=`X ∼ N(${T(m,4)}, ${S}<sup>2</sup>)　平均 ${T(m,4)}${u}、標準偏差 ${S}${u}`;
+ $('nm-r').textContent=(t==='in'?`P(${T(a,2)}≦X≦${T(b,2)})`:t==='ge'?`P(X≧${T(a,2)})`:`P(X≦${T(a,2)})`)+(v<5e-7||v>1-5e-7?' は ':' ≒ ')+pr(v);
+ const c=Math.round(v*1000);$('nm-w').textContent=`${t==='in'?`${T(a,2)}${u}以上${T(b,2)}${u}以下`:t==='ge'?`${T(a,2)}${u}以上`:`${T(a,2)}${u}以下`}は、全体の${pc(v)}。1000${un}なら${c?`約${c}${un}`:`1${un}もないくらい`}。`+(t==='in'?'':`${T(a,2)}${u}は、${zt(za)}。`)}
+for(const[id,k]of[['nm-m','m'],['nm-s','s']])$(id).oninput=e=>{const v=toNum(e.target.value);nm.k='';nm[k]=v;if(isFinite(nm.m)&&nm.s>0){nm.t='in';nm.a=+(nm.m-nm.s).toPrecision(12);nm.b=+(nm.m+nm.s).toPrecision(12)}norm2('ms')};
+for(const q of['a','b']){const set=(v,k)=>{if(!isFinite(v))return;nm[q]=v;if(nm.t==='in'&&nm.a>nm.b){if(k)return;nm[q==='a'?'b':'a']=v}norm2(k)};
+ $('nm-'+q).oninput=e=>set(+(+e.target.value).toPrecision(8));$('nm-'+q+'n').oninput=e=>set(toNum(e.target.value),q);$('nm-'+q+'n').onchange=()=>norm2()}
+// ---- タブ
+const TAB=[['toss','実験'],['bin','2項分布'],['sum','なぜ山の形'],['norm','正規分布']],F={toss,bin,sum,norm:norm2};
+function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;F[k]()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const fromHash=()=>{const h=location.hash.slice(1);tab(Object.hasOwn(F,h)?h:'toss')};addEventListener('hashchange',fromHash);fromHash();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;F[tabNow]()}});
+}
+</script>
+</body></html>
