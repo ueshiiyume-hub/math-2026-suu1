@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>期末考査対策 目次</title>
+<title>期末考査対策プリント 目次</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -95,14 +95,63 @@ h1 .mk{background:linear-gradient(transparent 62%,var(--r-bg) 62%);padding:0 4px
 <body>
 <main>
   <a class="toplink" href="../目次.html">← 期末考査へ</a><br>
-  <span class="kicker">数学Ⅰ　２学期期末考査対策プリント</span>
-  <h1><span class="mk">解説</span>スライド</h1>
-  <p class="lead">見たい 大問の カードを クリックしてね</p>
+  <span class="kicker">数学Ⅰ　２学期期末考査</span>
+  <h1><span class="mk">対策</span>プリント</h1>
+  <p class="lead">練習プリント ①〜⑪ の 問題（PDF）と 解答。見たい カードを クリックしてね</p>
   <div class="list" id="list"></div>
 </main>
 <script>
 /* カードの一覧（menus.py が書きこむ） */
-const ITEMS = [];
+const ITEMS = [
+ {
+  "href": "練習プリント①〜⑧_x軸との共有点.pdf?v=2026-12-21",
+  "no": "①〜⑧ 問題",
+  "title": "x軸との 共有点",
+  "desc": "問題の PDF（A5 横・8枚）。x座標・個数・グラフの 概形"
+ },
+ {
+  "href": "../renshu/x軸との共有点_ヒント.html",
+  "no": "①〜⑧ 解答",
+  "title": "x軸との 共有点 の 解答・ヒント",
+  "desc": "問題ごとに「答えを見る」、その 下に ヒント"
+ },
+ {
+  "href": "練習プリント⑨_2次不等式.pdf?v=2026-12-21",
+  "no": "⑨ 問題",
+  "title": "2次不等式",
+  "desc": "問題の PDF（A4・15問）。図を 参考に 解く"
+ },
+ {
+  "href": "../renshu/futoushiki_kaitou.html",
+  "no": "⑨ 解答",
+  "title": "2次不等式 の 解答",
+  "desc": "塗った グラフと 答え"
+ },
+ {
+  "href": "練習プリント⑩_期末考査対策.pdf?v=2026-12-21",
+  "no": "⑩ 問題",
+  "title": "期末考査対策",
+  "desc": "問題の PDF（A4・4枚）。解の公式・2次方程式・グラフ・2次不等式・小テスト"
+ },
+ {
+  "href": "../renshu/taisaku_kaitou.html",
+  "no": "⑩ 解答",
+  "title": "期末考査対策 の 解答",
+  "desc": "問題ごとに「答えを見る」"
+ },
+ {
+  "href": "練習プリント⑪_2次方程式.pdf?v=2026-12-21",
+  "no": "⑪ 問題",
+  "title": "2次方程式 34問",
+  "desc": "問題の PDF（A4・1枚）。因数分解・解の公式"
+ },
+ {
+  "href": "../renshu/houteishiki_kaitou.html",
+  "no": "⑪ 解答",
+  "title": "2次方程式 の 解答",
+  "desc": "途中式と 答え"
+ }
+];
 const tapes = ['pink','mint','yellow','lav','blue'];
 document.getElementById('list').innerHTML = ITEMS.length ? ITEMS.map((it,i)=>`
   <a class="card ${it.cls||''}" href="${it.href}" style="transform:rotate(${i%2?1.2:-1.2}deg)">
