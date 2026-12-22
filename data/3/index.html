@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>確率分布を見る</title>
-<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ③④。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
+<!-- ver 1.1 2026-12-22（2項分布：m ± σ の 赤い棒が n・p に ついて 動く） 冬休み特別講習 データ分析 ③④。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
 <style>
 :root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
 *{box-sizing:border-box;min-width:0}
@@ -101,7 +101,7 @@ select{max-width:100%;width:420px}
   <div class="two2"><div>
   <div class="sl"><label for="bn-n">n</label><button data-s="n,-1" aria-label="nを1減らす">−</button><input type="range" id="bn-n" min="1" max="100"><button data-s="n,1" aria-label="nを1増やす">＋</button><output id="bn-no"></output></div>
   <div class="sl"><label for="bn-p">p</label><button data-s="p,-1" aria-label="pを0.05減らす">−</button><input type="range" id="bn-p" min="0.05" max="0.95" step="0.05"><button data-s="p,1" aria-label="pを0.05増やす">＋</button><output id="bn-po"></output></div>
-  <svg id="bn-fig" role="img" aria-label="2項分布の棒グラフ"></svg><p class="cap">赤い縦線は平均。うすい赤の帯は m − σ 〜 m ＋ σ。</p></div>
+  <svg id="bn-fig" role="img" aria-label="2項分布の棒グラフ"></svg><p class="cap">赤い縦線は平均。うすい赤の帯は m − σ 〜 m ＋ σ。赤い棒は、下（右）の「確率を読む」で選んだ範囲。</p></div>
   <div class="panel"><div class="f" id="bn-f"></div>
   <p><b>確率を読む</b></p><div class="ctl" id="bn-ty"></div>
   <div class="sl" id="bn-ra"><label for="bn-a">a</label><button data-s="a,-1" aria-label="aを1減らす">−</button><input type="range" id="bn-a" min="0"><button data-s="a,1" aria-label="aを1増やす">＋</button><output id="bn-ao"></output></div>
@@ -194,13 +194,13 @@ $('ts-k').onchange=e=>{reset(e.target.value);toss()};$('ts-0').onclick=()=>{rese
 for(const b of $('p-toss').querySelectorAll('[data-n]'))b.onclick=()=>{const e=EX[ts.k],n=Math.min(+b.dataset.n,LIM-ts.N);ts.add=n;for(let i=0;i<n;i++){const r=e.run();ts.N++;ts.sum+=r.x;ts.c[r.x]=(ts.c[r.x]||0)+1;ts.last=r;if(ts.N<=200||ts.N%Math.ceil(ts.N/150)===0)ts.h.push([ts.N,ts.sum/ts.N])}toss()};
 // ---- 2項分布
 const BP={c10:['コイン10枚',10,.5],c20:['コイン20回',20,.5],c100:['コイン100回',100,.5],d60:['サイコロ60回で1の目',60,1/6],s50:['0.6で入るシュート50本',50,.6]};
-let bn={n:10,p:.5,t:'ge',a:8,b:10};
+let bn={n:10,p:.5,t:'sd',a:4,b:6}; // t:'sd'＝m ± σ の間。n・p を 変えると 範囲も 動く
 const lab=p=>Math.abs(p-1/6)<1e-9?'1/6':T(p);
-function bin(){const{n,p,t}=bn;bn.a=Math.max(0,Math.min(n,bn.a));bn.b=Math.max(bn.a,Math.min(n,bn.b));const{a,b}=bn,P=binom(n,p),m=n*p,v=m*(1-p),s=Math.sqrt(v);
+function bin(){const{n,p}=bn,sd=bn.t==='sd',t=sd?'in':bn.t;if(sd){const m=n*p,s=Math.sqrt(m*(1-p));bn.a=Math.ceil(m-s-1e-9);bn.b=Math.floor(m+s+1e-9);if(bn.a>bn.b)bn.a=bn.b=Math.round(m)}bn.a=Math.max(0,Math.min(n,bn.a));bn.b=Math.max(bn.a,Math.min(n,bn.b));const{a,b}=bn,P=binom(n,p),m=n*p,v=m*(1-p),s=Math.sqrt(v);
  const pk=Object.keys(BP).find(k=>BP[k][1]===n&&Math.abs(BP[k][2]-p)<1e-9);
- cho('bn-pre',Object.entries(BP).map(([k,q])=>[k,q[0]]),pk,k=>{const q=BP[k];bn={...bn,n:q[1],p:q[2],a:Math.ceil(q[1]*q[2]-Math.sqrt(q[1]*q[2]*(1-q[2]))),b:Math.floor(q[1]*q[2]+Math.sqrt(q[1]*q[2]*(1-q[2]))),t:'in'};bin()});
+ cho('bn-pre',Object.entries(BP).map(([k,q])=>[k,q[0]]),pk,k=>{const q=BP[k];bn={...bn,n:q[1],p:q[2],t:'sd'};bin()});
  $('bn-n').value=n;$('bn-no').textContent=n;$('bn-p').value=p;$('bn-po').textContent=lab(p);
- cho('bn-ty',[['eq','ちょうどa'],['ge','a以上'],['le','a以下'],['in','aからb'],['sd','m ± σ の間']],t,k=>{if(k==='sd'){bn.a=Math.max(0,Math.ceil(m-s-1e-9));bn.b=Math.min(n,Math.floor(m+s+1e-9));if(bn.a>bn.b)bn.a=bn.b;bn.t='in'}else{bn.t=k;if(k==='in'&&bn.b<=bn.a)bn.b=Math.min(n,bn.a+2)}bin()});
+ cho('bn-ty',[['eq','ちょうどa'],['ge','a以上'],['le','a以下'],['in','aからb'],['sd','m ± σ の間']],bn.t,k=>{{bn.t=k;if(k==='in'&&bn.b<=bn.a)bn.b=Math.min(n,bn.a+2)}bin()});
  for(const q of['a','b']){$('bn-'+q).max=n;$('bn-'+q).value=bn[q];$('bn-'+q+'o').textContent=bn[q]}$('bn-rb').hidden=t!=='in';
  const inn=t==='eq'?x=>x===a:t==='ge'?x=>x>=a:t==='le'?x=>x<=a:x=>x>=a&&x<=b,val=Math.min(1,P.reduce((q,y,x)=>q+(inn(x)?y:0),0));
  let lo=0,hi=n;if(n>40){lo=Math.max(0,Math.floor(m-5*s));hi=Math.min(n,Math.ceil(m+5*s))}
@@ -209,7 +209,8 @@ function bin(){const{n,p,t}=bn;bn.a=Math.max(0,Math.min(n,bn.a));bn.b=Math.max(b
  $('bn-r').textContent=(t==='eq'?`P(X＝${a})`:t==='ge'?`P(X≧${a})`:t==='le'?`P(X≦${a})`:`P(${a}≦X≦${b})`)+(val<5e-7||val>1-5e-7?' は ':' ≒ ')+(val>1-1e-12?'1':pr(val));
  $('bn-w').textContent=(t==='eq'?`X がちょうど${a}になる確率`:t==='ge'?`X が${a}以上になる確率`:t==='le'?`X が${a}以下になる確率`:`X が${a}以上${b}以下になる確率`)+`。${val>1-1e-12?'必ず起こる':pc(val)}。赤い棒を${t==='eq'?'見る':'合わせる'}。`}
 $('bn-n').oninput=e=>{bn.n=+e.target.value;bin()};$('bn-p').oninput=e=>{bn.p=R(+e.target.value);bin()};
-$('bn-a').oninput=e=>{bn.a=+e.target.value;bin()};$('bn-b').oninput=e=>{bn.b=+e.target.value;bn.a=Math.min(bn.a,bn.b);bin()};
+const hand=()=>{if(bn.t==='sd')bn.t='in'}; // 自分で 動かしたら 固定の 範囲に
+$('bn-a').oninput=e=>{hand();bn.a=+e.target.value;bin()};$('bn-b').oninput=e=>{hand();bn.b=+e.target.value;bn.a=Math.min(bn.a,bn.b);bin()};
 // ---- 足し合わせ
 let sm={n:1,t:'f'};const DI={f:d6,s:[.5,.2,.1,.1,.05,.05]};
 function sum(){const d=DI[sm.t],n=sm.n;let p=d;for(let i=1;i<n;i++)p=conv(p,d);const xs=seq(n,6*n),{m,s}=stat(xs,p);cho('sm-ty',[['f','ふつうのサイコロ'],['s','1が出やすいサイコロ']],sm.t,k=>{sm.t=k;sum()});$('sm-n').value=n;$('sm-no').textContent=n+'個';
@@ -219,7 +220,7 @@ function sum(){const d=DI[sm.t],n=sm.n;let p=d;for(let i=1;i<n;i++)p=conv(p,d);c
  $('sm-w').textContent=n===1?'1個では、正規分布の形ではない。個数を増やしてみよう。':sm.t==='f'?(n<4?'真ん中が多くなってきた。大きい目と小さい目が打ち消しあうから。':'正規分布の曲線とほとんど重なる。'):n<10?'まだ左にかたよっている。個数をもっと増やしてみよう。':'1個の目はかたよっていても、たくさん足し合わせると、左右対称の山の形に近づく。'}
 $('sm-n').oninput=e=>{sm.n=+e.target.value;sum()};
 for(const id of['p-bin','p-sum'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const[k,d]=b.dataset.s.split(',');if(k==='sn'){sm.n=Math.max(1,Math.min(30,sm.n+ +d));sum();return}
- if(k==='n')bn.n=Math.max(1,Math.min(100,bn.n+ +d));else if(k==='p'){const q=Math.round(bn.p*20);bn.p=R(Math.max(.05,Math.min(.95,(Math.abs(bn.p*20-q)>1e-6?(+d>0?Math.ceil(bn.p*20):Math.floor(bn.p*20)):q+ +d)/20)))}else if(k==='a')bn.a+=+d;else{bn.b+=+d;bn.a=Math.min(bn.a,Math.max(0,bn.b))}bin()});
+ if(k==='n')bn.n=Math.max(1,Math.min(100,bn.n+ +d));else if(k==='p'){const q=Math.round(bn.p*20);bn.p=R(Math.max(.05,Math.min(.95,(Math.abs(bn.p*20-q)>1e-6?(+d>0?Math.ceil(bn.p*20):Math.floor(bn.p*20)):q+ +d)/20)))}else if(k==='a'){hand();bn.a+=+d}else{hand();bn.b+=+d;bn.a=Math.min(bn.a,Math.max(0,bn.b))}bin()});
 // ---- 正規分布
 const NP={h:['男子の身長（例題9）',170,6,'cm','人'],d:['偏差値（No.25）',50,10,'','人'],t:['テスト（問④-1B）',60,10,'点','人'],o:['お菓子の重さ（問④-1D）',100,2,'g','袋']};
 let nm={k:'h',m:170,s:6,t:'in',a:164,b:176};
