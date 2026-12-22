@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>いろいろな検定</title>
-<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ⑥-3。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1・data/5 と 同じ（写し） -->
+<!-- ver 2.0 2026-12-22（「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ⑥-3。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1・data/5 と 同じ（写し） -->
 <style>
 :root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
 *{box-sizing:border-box;min-width:0}
@@ -88,8 +88,25 @@ nav button{padding-inline:2px}
 .g2 .note{min-height:1.6em}
 .xt{overflow-x:auto}.xt table{width:auto;min-width:min(100%,460px)}.xt td,.xt th{padding:3px}.xt input{width:100%;min-width:74px;padding:6px;text-align:right}.xt th input,.xt td:first-child input{text-align:center;font-weight:700}.xt td{vertical-align:middle}.xt .s{padding:3px 6px}.xt .s{white-space:nowrap}.xt th input{min-width:114px;font-size:13px;padding:4px}.xt td:first-child input{min-width:58px;font-size:14px;padding:4px}.xt td input{min-width:60px}
 .pk{border-left:4px solid var(--char);padding:2px 0 2px 14px;margin:18px 0}.pk p{margin:0 0 6px;font-weight:700}.pk .ctl{margin:4px 0}
-details{margin:14px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sub)}summary::before{content:"＋";margin-right:6px}details[open] summary::before{content:"−"}
+details:not(.free){margin:14px 0}details:not(.free)>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sub)}details:not(.free)>summary::before{content:"＋";margin-right:6px}details:not(.free)[open]>summary::before{content:"−"}
 @media(max-width:700px){nav button{font-size:13px}}
+/* やること（.guide）と 折りたたみ（.free）：data/1〜6 で 同じ */
+header{padding:10px 0}h1{font-size:20px!important}header p{margin:0;font-size:13px}main{padding-block:14px 24px}
+.guide{border:2px solid var(--char);border-radius:8px;padding:10px 14px;margin:8px 0 14px}.guide p{margin:0}
+.guide .gg{font-size:15px;line-height:1.6}.guide .gg b{color:var(--acc)}
+.guide ol{list-style:none;margin:8px 0 0;padding:0}.guide li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 8px;padding:3px 0;color:#77736c;line-height:1.5}
+.guide li>i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1.5px solid currentColor}
+.guide li.now,.guide li.st0{color:var(--ink)}.guide li.now{font-weight:700}.guide li.now>i{background:var(--acc);border-color:var(--acc);color:#fff}.guide li.done>i{background:var(--char);border-color:var(--char);color:#fff}
+.guide li button{grid-column:2;justify-self:start;margin:6px 0 4px;min-width:min(240px,100%)}
+.guide .gr{margin-top:8px;padding:7px 11px;background:var(--pink);border-radius:6px;line-height:1.6}.guide .g0{margin-top:8px;font-size:14px}
+.gh{display:none!important}
+details.free,details.oth{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:0 14px}
+details.free>summary,details.oth>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;font-size:15px;color:var(--char)}
+details.free>summary::before,details.oth>summary::before{content:"＋";margin-right:8px;color:var(--acc)}details.free[open]>summary::before,details.oth[open]>summary::before{content:"−"}
+details.free[open],details.oth[open]{padding-bottom:12px}summary::-webkit-details-marker{display:none}
+.oth nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:8px;border:0;margin:0}.oth nav button{border:1px solid var(--line);border-radius:6px!important}.oth nav small{display:block;font-weight:400;font-size:12px}
+.free .data{background:none;padding:0}.free .data .w{padding:0}
+details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sub);font-size:15px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -98,36 +115,45 @@ details{margin:14px 0}summary{cursor:pointer;min-height:44px;display:flex;align-
 <nav role="tablist" id="nav"></nav>
 <main>
 <section id="p-pick" hidden>
-  <h2>どの検定を使うか</h2><p class="note">質問に答えると、使う検定がわかる。</p>
+  <h2>どの検定を使うか</h2><div class="guide" id="g-pick"></div>
   <div id="pk"></div>
 </section>
 <section id="p-t" hidden>
-  <h2>t検定：2つの平均をくらべる</h2><p class="note">数は、空白・カンマ・改行で区切って入れる。表計算ソフトの1列を、そのまま貼り付けてもよい。</p>
+  <h2>t検定：2つの平均をくらべる</h2><div class="guide" id="g-t"></div>
   <div class="ctl"><label for="t-pre" class="note">データ</label><select id="t-pre"></select></div>
-  <div class="ctl" id="t-ty"></div><div class="g2" id="t-g"></div>
+  <div class="ctl" id="t-ty"></div>
+  <details class="free" id="t-dt"><summary>データを見る・直す</summary>
+<div class="g2" id="t-g"></div>
+</details>
   <div class="res" id="t-j" aria-live="polite"></div>
   <svg id="t-fig" role="img" aria-label="2つのグループのデータと平均"></svg><p class="cap" id="t-cap"></p><details id="t-d"><summary>くわしい数</summary><div></div></details>
 </section>
 <section id="p-a" hidden>
-  <h2>分散分析：3つ以上の平均をくらべる</h2><p class="note">グループごとに、ちがう人のデータを入れる。</p>
+  <h2>分散分析：3つ以上の平均をくらべる</h2><div class="guide" id="g-a"></div>
   <div class="ctl"><label for="a-pre" class="note">データ</label><select id="a-pre"></select></div>
-  <div class="g2" id="a-g"></div><div class="ctl"><button id="a-add">グループを増やす</button><button id="a-del">減らす</button></div>
+  <details class="free" id="a-dt"><summary>データを見る・直す</summary>
+<div class="g2" id="a-g"></div><div class="ctl"><button id="a-add">グループを増やす</button><button id="a-del">減らす</button></div>
+</details>
   <div class="res" id="a-j" aria-live="polite"></div>
   <svg id="a-fig" role="img" aria-label="グループごとのデータと平均"></svg><p class="cap">点が1人1人、赤い線が平均。</p><details id="a-d"><summary>くわしい数</summary><div></div></details>
 </section>
 <section id="p-x" hidden>
-  <h2>カイ2乗検定：2つの質問に関係があるか</h2><p class="note">クロス表に人数を入れる（割合ではなく、人数）。</p>
+  <h2>カイ2乗検定：2つの質問に関係があるか</h2><div class="guide" id="g-x"></div>
   <div class="ctl"><label for="x-pre" class="note">データ</label><select id="x-pre"></select></div>
-  <div class="xt" id="x-g"></div><div class="ctl"><button data-x="r,1">行を増やす</button><button data-x="r,-1">行を減らす</button><button data-x="c,1">列を増やす</button><button data-x="c,-1">列を減らす</button></div>
+  <details class="free" id="x-dt"><summary>データを見る・直す</summary>
+<div class="xt" id="x-g"></div><div class="ctl"><button data-x="r,1">行を増やす</button><button data-x="r,-1">行を減らす</button><button data-x="c,1">列を増やす</button><button data-x="c,-1">列を減らす</button></div>
+</details>
   <p class="err" id="x-e"></p>
   <div class="res" id="x-j" aria-live="polite"></div>
   <div id="x-b"><p class="cap">行ごとの割合</p><svg id="x-fig" role="img" aria-label="行ごとの割合の帯グラフ"></svg>
   <p class="cap">関係がないときの人数（どの行も、全体と同じ割合だとしたら）</p><div class="xt" id="x-t"></div></div><details id="x-d"><summary>くわしい数</summary><div></div></details>
 </section>
 <section id="p-c" hidden>
-  <h2>相関の検定：その相関は、たまたまではないか</h2><p class="note">同じ順番に、同じ人の2つの数を入れる。</p>
+  <h2>相関の検定：その相関は、たまたまではないか</h2><div class="guide" id="g-c"></div>
   <div class="ctl"><label for="c-pre" class="note">データ</label><select id="c-pre"></select></div>
-  <div class="g2" id="c-g"></div>
+  <details class="free" id="c-dt"><summary>データを見る・直す</summary>
+<div class="g2" id="c-g"></div>
+</details>
   <div class="res" id="c-j" aria-live="polite"></div>
   <svg id="c-fig" role="img" aria-label="散布図"></svg><details id="c-d"><summary>くわしい数</summary><div></div></details>
 </section>
@@ -175,7 +201,7 @@ const str=v=>typeof v==='string',okG=(q,a,b)=>Array.isArray(q?.g)&&q.g.length>=a
 try{const o=JSON.parse(localStorage.getItem('data-kentei'))||{};if(okG(o.t,2,2))S.t.own={pair:!!o.t.pair,g:o.t.g};if(okG(o.a,3,6))S.a.own={g:o.a.g};if(okG(o.c,2,2))S.c.own={g:o.c.g};const x=o.x;if(x&&[x.r,x.c].every(q=>Array.isArray(q)&&q.length>=2&&q.length<=6&&q.every(str))&&x.v?.length===x.r.length&&x.v.every(q=>q.length===x.c.length&&q.every(str)))S.x.own=x}catch(e){}
 for(const k in S)S[k].cur=PRE[k].a[1]();
 const save=()=>{try{localStorage.setItem('data-kentei',JSON.stringify(Object.fromEntries(Object.keys(S).map(k=>[k,S[k].own]))))}catch(e){}};
-for(const k in PRE){$(k+'-pre').innerHTML=Object.entries(PRE[k]).map(([i,q])=>`<option value="${i}">${q[0]}</option>`).join('');$(k+'-pre').onchange=e=>{const i=e.target.value;S[k].pre=i;S[k].cur=i==='own'?S[k].own:PRE[k][i][1]();F[k]()}}
+for(const k in PRE){$(k+'-pre').innerHTML=Object.entries(PRE[k]).map(([i,q])=>`<option value="${i}">${q[0]}</option>`).join('');$(k+'-pre').onchange=e=>{const i=e.target.value;S[k].pre=i;S[k].cur=i==='own'?S[k].own:PRE[k][i][1]();$(k+'-dt').open=i==='own';F[k]()}}
 const done=k=>{if(S[k].pre==='own')save()};
 const nm=(s,d)=>s.trim()||d, get=(k,i)=>{const r=parse(S[k].cur.g[i].t);return{d:r.d.slice(0,MAX),ng:r.ng,over:r.d.length>MAX,n:nm(S[k].cur.g[i].n,'グループ'+(i+1))}};
 // 入力欄（作り直すのは データを 選んだ ときだけ。書いている 途中は 結果だけ 直す）
@@ -249,8 +275,22 @@ function cdraw(){const A=get('c',0),B=get('c',1),a=A.d,b=B.d,n=a.length;msg('c',
 const clamp1=v=>Math.max(-1,Math.min(1,v));
 // ---- タブ
 const TAB=[['pick','選ぶ'],['t','t検定'],['a','分散分析'],['x','カイ2乗'],['c','相関']],F={pick,t:tt,a:aa,x:xx,c:cc};
-function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;F[k]()}
+function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;guide(k);F[k]()}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const GS=[{t:'データを選ぶ（「自分のデータ」もある）'},{t:'赤い枠の、仮説・p値・判断を見る'}];
+const GUIDE={pick:{g:'調べたいことを選んでいくと、使う検定がわかる。'},
+ t:{g:'2つの平均に、差があると言ってよいかを調べる。',s:[GS[0],{t:'「対応なし」か「対応あり」を選ぶ'},GS[1]]},a:{g:'3つ以上の平均に、差があると言ってよいかを調べる。',s:GS},
+ x:{g:'2つの質問の答えに、関係があると言ってよいかを調べる。',s:GS},c:{g:'2つの量に、相関があると言ってよいかを調べる。',s:GS}};
+// ---- やること：いま 押す ボタンは 1つだけ（data/1〜6 で 同じ しくみ。中身は 上の GUIDE）
+const gn={},val=v=>typeof v==='function'?v():v,frees=k=>[...$('p-'+k).querySelectorAll('details.free')];
+function guide(k,quiet){const g=GUIDE[k],e=$('g-'+k),L=g.s||[],n=Math.min(gn[k]||0,L.length),st=L.every(q=>!q.b);
+ e.innerHTML=`<p class="gg">${val(g.g)}</p>${L.length?`<ol>${L.map((q,i)=>`<li class="${st?'st0':i<n?'done':i===n?'now':''}"><i>${!st&&i<n?'✓':i+1}</i><span>${val(q.t)}</span>${!st&&i===n&&q.b?`<button class="go" data-g>${val(q.b)}</button>`:''}</li>`).join('')}</ol>`:''}<div aria-live="polite">${n&&!quiet&&L[n-1].r?`<p class="gr">${val(L[n-1].r)}</p>`:''}</div>${!st&&g.z&&n===L.filter(q=>q.b).length?'<button class="g0" data-g0>最初から</button>':''}`;
+ const all=frees(k).some(d=>d.open);for(const q of $('p-'+k).querySelectorAll('[data-from]'))q.classList.toggle('gh',!all&&n<+q.dataset.from)}
+for(const k in GUIDE)$('p-'+k).addEventListener('click',e=>{if(!e.target.closest('#g-'+k))return;const b=e.target.closest('button');if(!b)return;const n=gn[k]||0;
+ if('g0' in b.dataset){gn[k]=0;GUIDE[k].z();gn[k]=0;guide(k)}else{gn[k]=n+1;guide(k,true);GUIDE[k].s[n].f?.();gn[k]=n+1;guide(k)}F[k]();
+ $('g-'+k).querySelector('[data-g],[data-g0]')?.focus({preventScroll:true})});
+for(const t of['click','change','input'])document.querySelector('main').addEventListener(t,e=>{const P=e.composedPath(),h=q=>P.find(x=>x.matches?.(q)),s=h('section');if(s&&h('details.free')&&!h('summary'))guide(s.id.slice(2),true)});
+document.querySelector('main').addEventListener('toggle',e=>{const s=e.target.closest('section');if(s&&!s.hidden){guide(s.id.slice(2),!!e.target.open&&e.target.classList.contains('free'));F[s.id.slice(2)]()}},true);
 const fromHash=()=>{const h=location.hash.slice(1);tab(Object.hasOwn(F,h)?h:'pick')};addEventListener('hashchange',fromHash);fromHash();
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;F[tabNow]()}});
 }

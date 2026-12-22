@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>確率分布を見る</title>
-<!-- ver 1.2 2026-12-22（付録用の「確率の表」「平均の計算」を 追加） 冬休み特別講習 データ分析 ③④。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
+<!-- ver 2.0 2026-12-22（「やること」の 形に 作り直し）（付録用の「確率の表」「平均の計算」を 追加） 冬休み特別講習 データ分析 ③④。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
 <style>
 :root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
 *{box-sizing:border-box;min-width:0}
@@ -83,66 +83,98 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
 .kt .z{background:none;border:0}
 .xt{overflow-x:auto;max-width:760px}#ca-t td{padding:3px 6px}#ca-t input{width:100%;min-width:64px;padding:4px 6px;text-align:right;min-height:40px}#ca-t td:first-child{width:80px}
 @media(max-width:700px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{border-radius:6px}#ca-t{font-size:13px}#ca-t td,#ca-t th{padding:3px}#ca-t input{min-width:50px;padding:4px}#ca-t td:first-child{width:56px}}
+/* やること（.guide）と 折りたたみ（.free）：data/1〜6 で 同じ */
+header{padding:10px 0}h1{font-size:20px!important}header p{margin:0;font-size:13px}main{padding-block:14px 24px}
+.guide{border:2px solid var(--char);border-radius:8px;padding:10px 14px;margin:8px 0 14px}.guide p{margin:0}
+.guide .gg{font-size:15px;line-height:1.6}.guide .gg b{color:var(--acc)}
+.guide ol{list-style:none;margin:8px 0 0;padding:0}.guide li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 8px;padding:3px 0;color:#77736c;line-height:1.5}
+.guide li>i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1.5px solid currentColor}
+.guide li.now,.guide li.st0{color:var(--ink)}.guide li.now{font-weight:700}.guide li.now>i{background:var(--acc);border-color:var(--acc);color:#fff}.guide li.done>i{background:var(--char);border-color:var(--char);color:#fff}
+.guide li button{grid-column:2;justify-self:start;margin:6px 0 4px;min-width:min(240px,100%)}
+.guide .gr{margin-top:8px;padding:7px 11px;background:var(--pink);border-radius:6px;line-height:1.6}.guide .g0{margin-top:8px;font-size:14px}
+.gh{display:none!important}
+details.free,details.oth{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:0 14px}
+details.free>summary,details.oth>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;font-size:15px;color:var(--char)}
+details.free>summary::before,details.oth>summary::before{content:"＋";margin-right:8px;color:var(--acc)}details.free[open]>summary::before,details.oth[open]>summary::before{content:"−"}
+details.free[open],details.oth[open]{padding-bottom:12px}summary::-webkit-details-marker{display:none}
+.oth nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:8px;border:0;margin:0}.oth nav button{border:1px solid var(--line);border-radius:6px!important}.oth nav small{display:block;font-weight:400;font-size:12px}
+.free .data{background:none;padding:0}.free .data .w{padding:0}
+details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sub);font-size:15px;text-decoration:underline}
 </style>
 </head>
 <body>
 <header><div class="w"><h1>確率分布を見る</h1><p>冬休み特別講習 データ分析 ③・④・付録</p></div></header>
 <div class="w">
-<nav role="tablist" id="nav"></nav>
 <main>
 <section id="p-toss">
-  <h2>くり返して確かめる</h2><p class="note">画面の中で実験をくり返す。回数を増やすと、割合が確率に近づく。</p>
-  <div class="ctl"><label for="ts-k" class="note">実験</label><select id="ts-k"></select></div>
+  <h2>くり返して確かめる</h2><div class="guide" id="g-toss"></div>
   <p id="ts-d"></p>
-  <div class="ctl"><button class="go" data-n="1">1回</button><button data-n="10">10回</button><button data-n="100">100回</button><button data-n="1000">1000回</button><button id="ts-0">最初から</button></div>
   <div class="items" id="ts-i"></div>
   <p id="ts-m" aria-live="polite"></p>
-  <div class="two2"><div><svg id="ts-fig" role="img" aria-label="Xの値ごとの割合の棒グラフ"></svg><div class="ctl"><button id="ts-t" aria-pressed="false">計算した確率を重ねる</button></div></div>
-  <div><svg id="ts-avg" role="img" aria-label="くり返したときのXの平均"></svg><p class="cap">赤い点線が平均 E(X)。はじめは大きくゆれるが、くり返すと近づいていく。</p></div></div>
-  <table id="ts-tab"></table>
+  <div data-from="1"><div><svg id="ts-fig" role="img" aria-label="Xの値ごとの割合の棒グラフ"></svg></div>
+  </div>
+  <details class="free sub" data-from="1"><summary>くり返したときの、X の平均を見る（No.14）</summary>
+<div><svg id="ts-avg" role="img" aria-label="くり返したときのXの平均"></svg><p class="cap">赤い点線が平均 E(X)。はじめは大きくゆれるが、くり返すと近づいていく。</p></div>
+</details>
+  <details class="free sub" data-from="1"><summary>回数と割合の表を見る</summary>
+<table id="ts-tab"></table>
+</details>
+  <details class="free"><summary>ほかの実験・ほかの回数で試す</summary>
+<div class="ctl"><label for="ts-k" class="note">実験</label><select id="ts-k"></select></div>
+<div class="ctl"><button data-n="1">1回</button><button data-n="10">10回</button><button data-n="100">100回</button><button data-n="1000">1000回</button><button id="ts-0">最初から</button><button id="ts-t" aria-pressed="false">計算した確率を重ねる</button></div>
+</details>
 </section>
 <section id="p-bin" hidden>
-  <h2>2項分布 B(n, p)</h2><p class="note">確率 p で起こることを n 回くり返したとき、起こった回数 X の分布。</p>
-  <div class="ctl" id="bn-pre"></div>
+  <h2>2項分布 B(n, p)</h2><div class="guide" id="g-bin"></div>
   <div class="two2"><div>
-  <div class="sl"><label for="bn-n">n</label><button data-s="n,-1" aria-label="nを1減らす">−</button><input type="range" id="bn-n" min="1" max="100"><button data-s="n,1" aria-label="nを1増やす">＋</button><output id="bn-no"></output></div>
-  <div class="sl"><label for="bn-p">p</label><button data-s="p,-1" aria-label="pを0.05減らす">−</button><input type="range" id="bn-p" min="0.05" max="0.95" step="0.05"><button data-s="p,1" aria-label="pを0.05増やす">＋</button><output id="bn-po"></output></div>
-  <svg id="bn-fig" role="img" aria-label="2項分布の棒グラフ"></svg><p class="cap">赤い縦線は平均。うすい赤の帯は m − σ 〜 m ＋ σ。赤い棒は、下（右）の「確率を読む」で選んだ範囲。</p></div>
+  <svg id="bn-fig" role="img" aria-label="2項分布の棒グラフ"></svg><p class="cap">赤い縦線は平均。うすい赤の帯は m − σ 〜 m ＋ σ。</p></div>
   <div class="panel"><div class="f" id="bn-f"></div>
-  <p><b>確率を読む</b></p><div class="ctl" id="bn-ty"></div>
-  <div class="sl" id="bn-ra"><label for="bn-a">a</label><button data-s="a,-1" aria-label="aを1減らす">−</button><input type="range" id="bn-a" min="0"><button data-s="a,1" aria-label="aを1増やす">＋</button><output id="bn-ao"></output></div>
-  <div class="sl" id="bn-rb"><label for="bn-b">b</label><button data-s="b,-1" aria-label="bを1減らす">−</button><input type="range" id="bn-b" min="0"><button data-s="b,1" aria-label="bを1増やす">＋</button><output id="bn-bo"></output></div>
   <div class="big" id="bn-r" aria-live="polite"></div><p id="bn-w"></p></div></div>
+  <details class="free"><summary>自分で数を変えて試す</summary>
+<div class="ctl" id="bn-pre"></div>
+<div class="sl"><label for="bn-n">n</label><button data-s="n,-1" aria-label="nを1減らす">−</button><input type="range" id="bn-n" min="1" max="100"><button data-s="n,1" aria-label="nを1増やす">＋</button><output id="bn-no"></output></div>
+<div class="sl"><label for="bn-p">p</label><button data-s="p,-1" aria-label="pを0.05減らす">−</button><input type="range" id="bn-p" min="0.05" max="0.95" step="0.05"><button data-s="p,1" aria-label="pを0.05増やす">＋</button><output id="bn-po"></output></div>
+<p><b>赤い棒の範囲を変える</b></p><div class="ctl" id="bn-ty"></div>
+<div class="sl" id="bn-ra"><label for="bn-a">a</label><button data-s="a,-1" aria-label="aを1減らす">−</button><input type="range" id="bn-a" min="0"><button data-s="a,1" aria-label="aを1増やす">＋</button><output id="bn-ao"></output></div>
+<div class="sl" id="bn-rb"><label for="bn-b">b</label><button data-s="b,-1" aria-label="bを1減らす">−</button><input type="range" id="bn-b" min="0"><button data-s="b,1" aria-label="bを1増やす">＋</button><output id="bn-bo"></output></div>
+</details>
 </section>
 <section id="p-sum" hidden>
-  <h2>なぜ山の形になるのか</h2><p class="note">小さな偶然をたくさん足し合わせると、正規分布に近づく。サイコロの個数を増やして見てみよう。</p>
-  <div class="ctl" id="sm-ty"></div>
-  <div class="sl"><label for="sm-n">個数</label><button data-s="sn,-1" aria-label="1個減らす">−</button><input type="range" id="sm-n" min="1" max="30"><button data-s="sn,1" aria-label="1個増やす">＋</button><output id="sm-no"></output></div>
-  <div class="two2"><div><p class="cap">サイコロ1個の目</p><svg id="sm-one" role="img" aria-label="サイコロ1個の目の確率"></svg></div><div><p class="cap" id="sm-c"></p><svg id="sm-fig" role="img" aria-label="目の和の確率分布と正規分布の曲線"></svg></div></div>
+  <h2>なぜ山の形になるのか</h2><div class="guide" id="g-sum"></div>
+  <div><div><p class="cap" id="sm-c"></p><svg id="sm-fig" role="img" aria-label="目の和の確率分布と正規分布の曲線"></svg></div></div>
   <p id="sm-w"></p>
+  <details class="free"><summary>個数やサイコロを変えて試す</summary>
+<div class="ctl" id="sm-ty"></div>
+<div class="sl"><label for="sm-n">個数</label><button data-s="sn,-1" aria-label="1個減らす">−</button><input type="range" id="sm-n" min="1" max="30"><button data-s="sn,1" aria-label="1個増やす">＋</button><output id="sm-no"></output></div>
+<div><p class="cap">サイコロ1個の目</p><svg id="sm-one" role="img" aria-label="サイコロ1個の目の確率"></svg></div>
+</details>
 </section>
 <section id="p-norm" hidden>
-  <h2>正規分布 N(μ, σ²)</h2><p class="note">平均 μ と標準偏差 σ だけで、山の形も割合も決まる。割合は、色のついた面積で見る。</p>
-  <div class="ctl" id="nm-pre"></div>
-  <div class="in3"><label>平均 μ<input id="nm-m" inputmode="decimal"></label><label>標準偏差 σ<input id="nm-s" inputmode="decimal"></label></div>
-  <p class="err" id="nm-e" hidden>数を入れてください。標準偏差は0より大きい数です。</p>
+  <h2>正規分布 N(μ, σ²)</h2><div class="guide" id="g-norm"></div>
   <div class="two2" id="nm-body"><div><svg id="nm-fig" role="img" aria-label="正規分布の曲線と、色をつけた範囲"></svg><p class="cap">たての点線は、平均から標準偏差1個分ずつの目もり。</p></div>
   <div class="panel"><div class="f" id="nm-f"></div>
-  <p><b>範囲を決めて、割合を読む</b></p><div class="ctl" id="nm-ty"></div>
-  <div class="sl n" id="nm-ra"><label for="nm-a">a</label><input type="range" id="nm-a" aria-label="aを動かす"><input id="nm-an" type="number" step="any" aria-label="aの数"></div>
-  <div class="sl n" id="nm-rb"><label for="nm-b">b</label><input type="range" id="nm-b" aria-label="bを動かす"><input id="nm-bn" type="number" step="any" aria-label="bの数"></div>
   <div class="big" id="nm-r" aria-live="polite"></div><p id="nm-w"></p><p class="note">プリントの68％・95％・2.5％は、およその数。ここではもう少しくわしく出している。</p></div></div>
+  <details class="free"><summary>平均・標準偏差・範囲を変えて試す</summary>
+<div class="ctl" id="nm-pre"></div>
+<div class="in3"><label>平均 μ<input id="nm-m" inputmode="decimal"></label><label>標準偏差 σ<input id="nm-s" inputmode="decimal"></label></div>
+<p class="err" id="nm-e" hidden>数を入れてください。標準偏差は0より大きい数です。</p>
+<p><b>範囲を決めて、割合を読む</b></p><div class="ctl" id="nm-ty"></div>
+<div class="sl n" id="nm-ra"><label for="nm-a">a</label><input type="range" id="nm-a" aria-label="aを動かす"><input id="nm-an" type="number" step="any" aria-label="aの数"></div>
+<div class="sl n" id="nm-rb"><label for="nm-b">b</label><input type="range" id="nm-b" aria-label="bを動かす"><input id="nm-bn" type="number" step="any" aria-label="bの数"></div>
+</details>
 </section>
 <section id="p-table" hidden>
-  <h2>2項分布の確率の表</h2><p class="note">くり返す回数 n と、1回で起こる確率 p を入れると、回数ごとの確率（％）が出る。必要なところをプリントに書き写して、p値を求めよう。</p>
-  <div class="ctl" id="tb-pre"></div>
+  <h2>2項分布の確率の表</h2><div class="guide" id="g-table"></div>
   <div class="in3"><label>回数 n<input class="wd" id="tb-n" inputmode="numeric"></label><label>確率 p（1/6 も使える）<input class="wd" id="tb-p"></label><label>実際の回数<input class="wd" id="tb-k" inputmode="numeric"></label></div>
   <p class="err" id="tb-e" hidden></p>
   <div id="tb-b"><p class="cap" id="tb-c"></p><div id="tb-t"></div>
   <div class="try"><label for="tb-a" id="tb-l"></label><input id="tb-a" inputmode="decimal"><span>％</span><button id="tb-ok">確かめる</button><output id="tb-o" aria-live="polite"></output></div></div>
+  <details class="free"><summary>プリントの例を入れてみる</summary>
+<div class="ctl" id="tb-pre"></div>
+</details>
 </section>
 <section id="p-calc" hidden>
-  <h2>平均・分散・標準偏差を計算する</h2><p class="note">X の値と、その確率（または出方の数）を入れると、表の計算と E(X)・V(X)・σ(X) が出る。</p>
+  <h2>平均・分散・標準偏差を計算する</h2><div class="guide" id="g-calc"></div>
   <div class="ctl"><label for="ca-pre" class="note">データ</label><select id="ca-pre"></select></div>
   <div class="ctl" id="ca-ty"></div>
   <div class="xt"><table id="ca-t"></table></div>
@@ -150,6 +182,9 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
   <p class="err" id="ca-e" aria-live="polite"></p>
   <div class="panel" id="ca-r"></div>
 </section>
+<details class="oth" id="oth"><summary>ほかの画面へ</summary>
+<nav role="tablist" id="nav"></nav>
+</details>
 </main></div>
 <footer><div class="w">計算はすべて、この端末の中だけでしています。実験の結果は、押すたびに変わります。</div></footer>
 <script>
@@ -197,11 +232,11 @@ const EX={
  lb:{n:'くじBを引く（問③-1E）',d:'もらえる金額を X 円とする。1000円が9％、0円が91％のくじ。',u:'円',xs:[0,1000],ps:[.91,.09]}};
 for(const k of['la','lb'])EX[k].run=function(){return{x:this.xs[rnd(this.ps)],i:[]}};
 const LIM=100000;let ts;
-const reset=k=>{ts={k,c:{},N:0,sum:0,h:[],last:null,add:0,th:ts?.th||false}};reset('c10');
+const reset=k=>{ts={k,c:{},N:0,sum:0,h:[],last:null,add:0,th:false}};reset('c10');
 $('ts-k').innerHTML=Object.entries(EX).map(([k,e])=>`<option value="${k}">${e.n}</option>`).join('');
 function toss(){const e=EX[ts.k],{m}=stat(e.xs,e.ps),N=ts.N,cn=e.xs.map(x=>ts.c[x]||0),pp=cn.map(c=>N?c/N:0),eqs=e.xs.length>3;$('ts-d').textContent=e.d;$('ts-k').value=ts.k;
- $('ts-i').innerHTML=ts.last?`${ts.last.i.join('')}<b>X ＝ ${ts.last.x}${e.u}</b>`:'<span style="all:unset;color:var(--sub)">上のボタンを押して、実験を始めよう。</span>';
- $('ts-m').textContent=N?`これまで${N.toLocaleString()}回。X の平均は ${T(ts.sum/N)}${e.u}。${ts.add>1?'（上に出ているのは最後の1回）':''}${N>=LIM?`これで上限の${LIM.toLocaleString()}回。`:''}`:'まだ0回。';
+ $('ts-i').innerHTML=ts.last?`${ts.last.i.join('')}<b>X ＝ ${ts.last.x}${e.u}</b>`:'<span style="all:unset;color:var(--sub)"></span>';
+ $('ts-m').textContent=N?`これまで${N.toLocaleString()}回。X の平均は ${T(ts.sum/N)}${e.u}。${ts.add>1?'（上に出ているのは最後の1回）':''}${N>=LIM?`これで上限の${LIM.toLocaleString()}回。`:''}`:'';
  for(const b of $('p-toss').querySelectorAll('[data-n]'))b.disabled=N>=LIM;
  bars('ts-fig',e.xs,pp,{max:Math.max(...pp,ts.th||!N?Math.max(...e.ps):0)*1.03,pts:ts.th?e.ps:null,xl:'X'+(e.u?'（'+e.u+'）':'')});
  $('ts-t').className=ts.th?'on':'';$('ts-t').setAttribute('aria-pressed',ts.th);$('ts-t').textContent=ts.th?'計算した確率をかくす':'計算した確率を重ねる';
@@ -213,8 +248,9 @@ function toss(){const e=EX[ts.k],{m}=stat(e.xs,e.ps),N=ts.N,cn=e.xs.map(x=>ts.c[
  if(ts.h.length)s+=`<polyline points="${ts.h.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="var(--char)" stroke-width="2"/><circle cx="${X(N)}" cy="${Y(ts.sum/N)}" r="5" fill="var(--char)"/>`;
  svg('ts-avg',W,H,s);
  $('ts-tab').innerHTML=`<thead><tr><th>X の値</th><th>回数</th><th>割合</th>${ts.th?'<th>計算した確率</th>':''}</tr></thead><tbody>${e.xs.map((x,i)=>`<tr class="${ts.last?.x===x?'hit':''}"><td>${x}</td><td>${cn[i].toLocaleString()}</td><td>${N?pp[i].toFixed(3):'—'}</td>${ts.th?`<td>${e.ps[i].toFixed(3)}</td>`:''}</tr>`).join('')}</tbody>`}
-$('ts-k').onchange=e=>{reset(e.target.value);toss()};$('ts-0').onclick=()=>{reset(ts.k);toss()};$('ts-t').onclick=()=>{ts.th=!ts.th;toss()};
-for(const b of $('p-toss').querySelectorAll('[data-n]'))b.onclick=()=>{const e=EX[ts.k],n=Math.min(+b.dataset.n,LIM-ts.N);ts.add=n;for(let i=0;i<n;i++){const r=e.run();ts.N++;ts.sum+=r.x;ts.c[r.x]=(ts.c[r.x]||0)+1;ts.last=r;if(ts.N<=200||ts.N%Math.ceil(ts.N/150)===0)ts.h.push([ts.N,ts.sum/ts.N])}toss()};
+$('ts-k').onchange=e=>{reset(e.target.value);gn.toss=0;toss()};$('ts-0').onclick=()=>{reset(ts.k);gn.toss=0;toss()};$('ts-t').onclick=()=>{ts.th=!ts.th;toss()};
+const run=c=>{const e=EX[ts.k],n=Math.min(c,LIM-ts.N);ts.add=n;for(let i=0;i<n;i++){const r=e.run();ts.N++;ts.sum+=r.x;ts.c[r.x]=(ts.c[r.x]||0)+1;ts.last=r;if(ts.N<=200||ts.N%Math.ceil(ts.N/150)===0)ts.h.push([ts.N,ts.sum/ts.N])}toss()};
+for(const b of $('p-toss').querySelectorAll('[data-n]'))b.onclick=()=>{run(+b.dataset.n);gn.toss=Math.max(gn.toss||0,ts.N>=1000?2:1)};
 // ---- 2項分布
 const BP={c10:['コイン10枚',10,.5],c20:['コイン20回',20,.5],c100:['コイン100回',100,.5],d60:['サイコロ60回で1の目',60,1/6],s50:['0.6で入るシュート50本',50,.6]};
 let bn={n:10,p:.5,t:'sd',a:4,b:6}; // t:'sd'＝m ± σ の間。n・p を 変えると 範囲も 動く
@@ -306,9 +342,37 @@ function cres(){const c=ca.cur,n=c.m==='n',L=c.r.map(q=>q.every(v=>!v.trim())?nu
  const fr=(x,y)=>`<span class="fr"><span>${x}</span><span>${y}</span></span>`,g=(x)=>n?`＝ ${fr(T(x,k),T(S,k))} `:'';
  $('ca-r').innerHTML=`<div class="f">m ＝ E(X) ${g(a)}${eq(m)} <b>${T(m)}</b></div><div class="f">V(X) ${g(b)}${eq(V)} <b>${T(V)}</b></div><div class="f">σ(X) ＝ √V(X) ${eq(Math.sqrt(V))} <b>${T(Math.sqrt(V))}</b></div>${!n&&Math.abs(S-1)>1e-9?`<p class="note">確率の合計は ${T(S,4)}。四捨五入した確率なので、合計で割って計算した。</p>`:''}`}
 // ---- タブ
-const TAB=[['toss','実験'],['bin','2項分布'],['sum','なぜ山の形'],['norm','正規分布'],['table','確率の表'],['calc','平均の計算']],F={toss,bin,sum,norm:norm2,table:tbl,calc};
-function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;F[k]()}
+const TAB=[['toss','実験<small>No.12</small>'],['bin','2項分布<small>No.19</small>'],['sum','なぜ山の形<small>No.22</small>'],['norm','正規分布<small>No.23</small>'],['table','確率の表<small>No.57</small>'],['calc','平均の計算<small>No.52</small>']],F={toss,bin,sum,norm:norm2,table:tbl,calc};
+function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;guide(k);F[k]()}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const ACT={c10:'コインを10枚投げる',d2:'サイコロを2つ投げる',c20:'コインを20回投げる',d1:'サイコロを1つ投げる',la:'くじAを引く',lb:'くじBを引く'};
+const setB=k=>{const q=BP[k];bn={...bn,n:q[1],p:q[2],t:'sd'}}, setZ=(k,t)=>{const q=NP.h;nm={k:'h',m:q[1],s:q[2],t,a:t==='ge'?182:q[1]-k*q[2],b:q[1]+k*q[2]}};
+const GUIDE={
+ toss:{g:()=>`「${ACT[ts.k]}」を何回もくり返すと、X はどの値が多くなるかを見る。`,z(){reset(ts.k)},s:[
+  {t:()=>ACT[ts.k]+'（1回）',b:'1回やる',f(){run(1)},r:()=>`X ＝ ${ts.last?.x}${EX[ts.k].u} だった。1回だけでは、どの値が出やすいかわからない。`},
+  {t:'同じことを1000回くり返す',b:'1000回くり返す',f(){run(1000)},r:()=>{const e=EX[ts.k],m=Math.max(...e.xs.map(x=>ts.c[x]||0));return`いちばん多かったのは、X ＝ ${e.xs.filter(x=>ts.c[x]===m).join('と')}${e.u}。棒の高さは、その値が出た割合。`}},
+  {t:'計算で求めた確率とくらべる',b:'計算した確率を重ねる',f(){ts.th=true},r:()=>`赤い印が、計算した確率。くり返した割合と、だいたい同じになる。${ts.k==='c10'?'プリント No.12 の表の確率が、この赤い印。':''}`}]},
+ bin:{g:'2項分布 B(n, p) の n や p を変えると、山の形がどう変わるかを見る。はじめは、コイン10枚の分布。',z(){setB('c10')},s:[
+  {t:'投げる回数を、10回から100回に増やす',b:'100回にする',f(){setB('c100')},r:'平均は 100×0.5＝50。左右対称の、なめらかな山の形になった。'},
+  {t:'サイコロを60回投げて、1の目が出る回数にかえる',b:'サイコロにする',f(){setB('d60')},r:'p が 1/6 なので、平均は 60×1/6＝10。p が変わると、山の中心も変わる。'}]},
+ sum:{g:'サイコロの目をたくさん足し合わせると、和の分布がどんな形になるかを見る。',z(){sm={n:1,t:'f'}},s:[
+  {t:'サイコロを2個にして、目の和を見る',b:'2個にする',f(){sm={n:2,t:'f'}}},{t:'5個にする',b:'5個にする',f(){sm={n:5,t:'f'}}},{t:'20個にする',b:'20個にする',f(){sm={n:20,t:'f'}}}]},
+ norm:{g:'身長 X が N(170, 6²) にしたがうとき、どの範囲に何％の人がいるかを見る。色のついた面積が、割合を表す。',z(){setZ(1,'in')},s:[
+  {t:'μ ± σ（164〜176cm）の割合を、下の図で見る',b:'次は μ ± 2σ を見る',f(){setZ(2,'in')},r:'μ ± σ には約68％、μ ± 2σ には約95％の人が入る。'},
+  {t:'182cm以上の人の割合を見る',b:'182cm以上に色をつける',f(){setZ(2,'ge')},r:'182cmは μ ＋ 2σ。それ以上の人は、約2.5％しかいない。'}]},
+ table:{g:'検定で使う、回数ごとの確率の表を出す。',s:[{t:'回数 n、1回で起こる確率 p、実際の回数を入れる'},{t:'赤いところの確率を、プリントに書き写す'},{t:'全部たして、いちばん下の欄で確かめる'}]},
+ calc:{g:'平均・分散・標準偏差の、表の計算を確かめる。',s:[{t:'データを選ぶ（「自分で入れる」もある）'},{t:'表の数を、プリントの自分の答えとくらべる'}]}};
+// ---- やること：いま 押す ボタンは 1つだけ（data/1〜6 で 同じ しくみ。中身は 上の GUIDE）
+const gn={},val=v=>typeof v==='function'?v():v,frees=k=>[...$('p-'+k).querySelectorAll('details.free')];
+function guide(k,quiet){const g=GUIDE[k],e=$('g-'+k),L=g.s||[],n=Math.min(gn[k]||0,L.length),st=L.every(q=>!q.b);
+ e.innerHTML=`<p class="gg">${val(g.g)}</p>${L.length?`<ol>${L.map((q,i)=>`<li class="${st?'st0':i<n?'done':i===n?'now':''}"><i>${!st&&i<n?'✓':i+1}</i><span>${val(q.t)}</span>${!st&&i===n&&q.b?`<button class="go" data-g>${val(q.b)}</button>`:''}</li>`).join('')}</ol>`:''}<div aria-live="polite">${n&&!quiet&&L[n-1].r?`<p class="gr">${val(L[n-1].r)}</p>`:''}</div>${!st&&g.z&&n===L.filter(q=>q.b).length?'<button class="g0" data-g0>最初から</button>':''}`;
+ const all=frees(k).some(d=>d.open);for(const q of $('p-'+k).querySelectorAll('[data-from]'))q.classList.toggle('gh',!all&&n<+q.dataset.from)}
+for(const k in GUIDE)$('p-'+k).addEventListener('click',e=>{if(!e.target.closest('#g-'+k))return;const b=e.target.closest('button');if(!b)return;const n=gn[k]||0;
+ if('g0' in b.dataset){gn[k]=0;GUIDE[k].z();gn[k]=0;guide(k)}else{gn[k]=n+1;guide(k,true);GUIDE[k].s[n].f?.();gn[k]=n+1;guide(k)}F[k]();
+ $('g-'+k).querySelector('[data-g],[data-g0]')?.focus({preventScroll:true})});
+for(const t of['click','change','input'])document.querySelector('main').addEventListener(t,e=>{const P=e.composedPath(),h=q=>P.find(x=>x.matches?.(q)),s=h('section');if(s&&h('details.free')&&!h('summary'))guide(s.id.slice(2),true)});
+document.querySelector('main').addEventListener('toggle',e=>{const s=e.target.closest('section');if(s&&!s.hidden){guide(s.id.slice(2),!!e.target.open&&e.target.classList.contains('free'));F[s.id.slice(2)]()}},true);
+$('nav').addEventListener('click',e=>{if(e.target.closest('button')){$('oth').open=false;scrollTo(0,0)}});
 const fromHash=()=>{const h=location.hash.slice(1);tab(Object.hasOwn(F,h)?h:'toss')};addEventListener('hashchange',fromHash);fromHash();
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;F[tabNow]()}});
 }

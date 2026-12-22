@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>推定と検定</title>
-<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ⑤⑥。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1・data/3 と 同じ（写し） -->
+<!-- ver 2.0 2026-12-22（「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ⑤⑥。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1・data/3 と 同じ（写し） -->
 <style>
 :root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
 *{box-sizing:border-box;min-width:0}
@@ -81,50 +81,78 @@ select{max-width:100%;width:420px}
 nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .st{margin:18px 0 6px;font-weight:700}.st b{display:inline-block;background:var(--char);color:#fff;border-radius:4px;padding:1px 8px;margin-right:8px;font-size:14px}
 .res{border:2px solid var(--acc);border-radius:4px;margin:12px 0}.res>b{display:block;background:#fbeff0;color:var(--acc);padding:6px 12px}.res>div{padding:8px 12px}.res p{margin:4px 0}
+/* やること（.guide）と 折りたたみ（.free）：data/1〜6 で 同じ */
+header{padding:10px 0}h1{font-size:20px!important}header p{margin:0;font-size:13px}main{padding-block:14px 24px}
+.guide{border:2px solid var(--char);border-radius:8px;padding:10px 14px;margin:8px 0 14px}.guide p{margin:0}
+.guide .gg{font-size:15px;line-height:1.6}.guide .gg b{color:var(--acc)}
+.guide ol{list-style:none;margin:8px 0 0;padding:0}.guide li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 8px;padding:3px 0;color:#77736c;line-height:1.5}
+.guide li>i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1.5px solid currentColor}
+.guide li.now,.guide li.st0{color:var(--ink)}.guide li.now{font-weight:700}.guide li.now>i{background:var(--acc);border-color:var(--acc);color:#fff}.guide li.done>i{background:var(--char);border-color:var(--char);color:#fff}
+.guide li button{grid-column:2;justify-self:start;margin:6px 0 4px;min-width:min(240px,100%)}
+.guide .gr{margin-top:8px;padding:7px 11px;background:var(--pink);border-radius:6px;line-height:1.6}.guide .g0{margin-top:8px;font-size:14px}
+.gh{display:none!important}
+details.free,details.oth{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:0 14px}
+details.free>summary,details.oth>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;font-size:15px;color:var(--char)}
+details.free>summary::before,details.oth>summary::before{content:"＋";margin-right:8px;color:var(--acc)}details.free[open]>summary::before,details.oth[open]>summary::before{content:"−"}
+details.free[open],details.oth[open]{padding-bottom:12px}summary::-webkit-details-marker{display:none}
+.oth nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:8px;border:0;margin:0}.oth nav button{border:1px solid var(--line);border-radius:6px!important}.oth nav small{display:block;font-weight:400;font-size:12px}
+.free .data{background:none;padding:0}.free .data .w{padding:0}
+details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sub);font-size:15px;text-decoration:underline}
 </style>
 </head>
 <body>
 <header><div class="w"><h1>推定と検定</h1><p>冬休み特別講習 データ分析 ⑤・⑥</p></div></header>
 <div class="w">
-<nav role="tablist" id="nav"></nav>
 <main>
 <section id="p-ci">
-  <h2>95％信頼区間をたしかめる</h2><p class="note">市民から何人かをくじ引きで選んで、賛成かどうかを聞く。同じ調査をくり返すと、区間はどうなるだろうか。</p>
-  <div class="sl lw" id="ci-pr"><label for="ci-p">本当の割合</label><button data-s="cp,-1" aria-label="1％減らす">−</button><input type="range" id="ci-p" min="10" max="90"><button data-s="cp,1" aria-label="1％増やす">＋</button><output id="ci-po"></output></div>
-  <p class="cap">調べる人数</p><div class="ctl" id="ci-n"></div>
-  <p id="ci-w"></p>
-  <div class="ctl"><button class="go" data-c="1">1回調査</button><button data-c="10">10回</button><button data-c="100">100回</button><button data-c="1000">1000回</button><button id="ci-0">最初から</button></div>
+  <h2>95％信頼区間をたしかめる</h2><div class="guide" id="g-ci"></div>
+  <p id="ci-w" data-from="1"></p>
   <div class="two2"><div><svg id="ci-fig" role="img" aria-label="調査ごとの95％信頼区間"></svg><p class="cap" id="ci-c"></p></div>
-  <div class="panel" aria-live="polite"><p><b>最後の調査</b></p><p id="ci-l"></p><p><b>これまでの調査</b></p><p id="ci-m"></p><div class="big" id="ci-r"></div>
-  <div class="ctl"><button id="ci-h"></button></div><p class="note" id="ci-hn"></p></div></div>
+  <div class="panel" data-from="1"><p><b>最後の調査</b></p><p id="ci-l"></p><p><b>これまでの調査</b></p><p id="ci-m"></p><div class="big" id="ci-r"></div>
+  </div></div>
+  <details class="free"><summary>割合・人数・回数を変えて試す</summary>
+<div class="sl lw" id="ci-pr"><label for="ci-p">本当の割合</label><button data-s="cp,-1" aria-label="1％減らす">−</button><input type="range" id="ci-p" min="10" max="90"><button data-s="cp,1" aria-label="1％増やす">＋</button><output id="ci-po"></output></div>
+<p class="cap">調べる人数</p><div class="ctl" id="ci-n"></div>
+<div class="ctl"><button data-c="1">1回調査</button><button data-c="10">10回</button><button data-c="100">100回</button><button data-c="1000">1000回</button><button id="ci-0">最初から</button></div>
+  <div class="ctl"><button id="ci-h"></button></div><p class="note" id="ci-hn"></p>
+</details>
 </section>
 <section id="p-pv" hidden>
-  <h2>実験してp値を求める</h2><p class="note">プリントのSTEP 1〜4と同じ順に進める。</p>
-  <div class="ctl" id="pv-pre"></div>
-  <div class="sl lw"><label for="pv-n" id="pv-nl"></label><button data-s="n,-1" aria-label="1減らす">−</button><input type="range" id="pv-n" min="5" max="100"><button data-s="n,1" aria-label="1増やす">＋</button><output id="pv-no"></output></div>
-  <div class="sl lw"><label for="pv-k" id="pv-kl"></label><button data-s="k,-1" aria-label="1減らす">−</button><input type="range" id="pv-k" min="0"><button data-s="k,1" aria-label="1増やす">＋</button><output id="pv-ko"></output></div>
-  <div class="ctl" id="pv-ty"></div>
+  <h2>実験してp値を求める</h2><div class="guide" id="g-pv"></div>
   <div class="two2"><div>
   <p class="st"><b>STEP 1</b>言いたいことの反対を仮説にする</p><p id="pv-h"></p>
   <p class="st"><b>STEP 2</b>仮説が正しいとして、実験をくり返す</p>
-  <div class="ctl"><button class="go" data-e="1">1回</button><button data-e="10">10回</button><button data-e="100">100回</button><button data-e="1000">1000回</button><button id="pv-0">最初から</button></div>
   <p id="pv-l" aria-live="polite"></p></div>
-  <div><svg id="pv-fig" role="img" aria-label="実験の結果の棒グラフ。赤い棒がp値に入るところ"></svg><p class="cap" id="pv-c"></p><div class="ctl"><button id="pv-t"></button></div></div></div>
-  <p class="st"><b>STEP 3</b>p値を求める</p><div id="pv-v" aria-live="polite"></div>
-  <p class="st"><b>STEP 4</b>5％とくらべて判断する</p><div class="res" id="pv-j" aria-live="polite"></div>
+  <div data-from="1"><svg id="pv-fig" role="img" aria-label="実験の結果の棒グラフ。赤い棒がp値に入るところ"></svg><p class="cap" id="pv-c"></p></div></div>
+  <div data-from="2"><p class="st"><b>STEP 3</b>p値を求める</p><div id="pv-v" aria-live="polite"></div></div>
+  <div data-from="3"><p class="st"><b>STEP 4</b>5％とくらべて判断する</p><div class="res" id="pv-j" aria-live="polite"></div></div>
+  <details class="free"><summary>回数やほかの問題で試す</summary>
+<div class="ctl" id="pv-pre"></div>
+<div class="sl lw"><label for="pv-n" id="pv-nl"></label><button data-s="n,-1" aria-label="1減らす">−</button><input type="range" id="pv-n" min="5" max="100"><button data-s="n,1" aria-label="1増やす">＋</button><output id="pv-no"></output></div>
+<div class="sl lw"><label for="pv-k" id="pv-kl"></label><button data-s="k,-1" aria-label="1減らす">−</button><input type="range" id="pv-k" min="0"><button data-s="k,1" aria-label="1増やす">＋</button><output id="pv-ko"></output></div>
+<div class="ctl" id="pv-ty"></div>
+<div class="ctl"><button data-e="1">1回</button><button data-e="10">10回</button><button data-e="100">100回</button><button data-e="1000">1000回</button><button id="pv-0">最初から</button></div>
+  <div class="ctl"><button id="pv-t"></button></div>
+</details>
 </section>
 <section id="p-diff" hidden>
-  <h2>差の大きさと人数で、p値はどう変わるか</h2><p class="note">くじで2組に分けて、平均をくらべる。差・ばらつき・人数を変えてみよう。</p>
-  <div class="ctl" id="df-pre"></div>
-  <div class="sl lw"><label for="df-d">平均の差</label><button data-s="d,-1" aria-label="差を減らす">−</button><input type="range" id="df-d" min="0" max="10" step="0.1"><button data-s="d,1" aria-label="差を増やす">＋</button><output id="df-do"></output></div>
-  <div class="sl lw"><label for="df-s">標準偏差</label><button data-s="s,-1" aria-label="標準偏差を減らす">−</button><input type="range" id="df-s" min="1" max="20" step="0.5"><button data-s="s,1" aria-label="標準偏差を増やす">＋</button><output id="df-so"></output></div>
-  <div class="sl lw"><label for="df-n">1組の人数</label><button data-s="m,-1" aria-label="人数を減らす">−</button><input type="range" id="df-n" min="0"><button data-s="m,1" aria-label="人数を増やす">＋</button><output id="df-no"></output></div>
+  <h2>差の大きさと人数で、p値はどう変わるか</h2><div class="guide" id="g-diff"></div>
   <div class="res" id="df-j" aria-live="polite"></div>
   <div class="two2"><div><p class="cap" id="df-c1"></p><svg id="df-hill" role="img" aria-label="2つの組の分布"></svg></div>
   <div><p class="cap">差の95％信頼区間（0をまたがなければ有意）</p><svg id="df-ci" role="img" aria-label="差の95％信頼区間"></svg>
-  <p class="cap" id="df-c2"></p><svg id="df-pn" role="img" aria-label="人数とp値の関係"></svg></div></div>
+  </div></div>
   <p class="note">p値は、t検定（対応なし・両側）で計算している。標準偏差は、どちらの組も同じとする。プリントの表にない標準偏差は、p値が合うように決めた。</p>
+  <details class="free"><summary>差・標準偏差・人数を変えて試す</summary>
+<div class="ctl" id="df-pre"></div>
+<div class="sl lw"><label for="df-d">平均の差</label><button data-s="d,-1" aria-label="差を減らす">−</button><input type="range" id="df-d" min="0" max="10" step="0.1"><button data-s="d,1" aria-label="差を増やす">＋</button><output id="df-do"></output></div>
+<div class="sl lw"><label for="df-s">標準偏差</label><button data-s="s,-1" aria-label="標準偏差を減らす">−</button><input type="range" id="df-s" min="1" max="20" step="0.5"><button data-s="s,1" aria-label="標準偏差を増やす">＋</button><output id="df-so"></output></div>
+<div class="sl lw"><label for="df-n">1組の人数</label><button data-s="m,-1" aria-label="人数を減らす">−</button><input type="range" id="df-n" min="0"><button data-s="m,1" aria-label="人数を増やす">＋</button><output id="df-no"></output></div>
+<div><p class="cap" id="df-c2"></p><svg id="df-pn" role="img" aria-label="人数とp値の関係"></svg></div>
+</details>
 </section>
+<details class="oth" id="oth"><summary>ほかの画面へ</summary>
+<nav role="tablist" id="nav"></nav>
+</details>
 </main></div>
 <footer><div class="w">計算はすべて、この端末の中だけでしています。実験の結果は、押すたびに変わります。</div></footer>
 <script>
@@ -162,7 +190,7 @@ const clampv=(v,a,b)=>Math.max(a,Math.min(b,v)), pct=(v,k=1)=>T(v*100,k);
 // ---- 95％信頼区間：R ± 1.96√(R(1−R)/n)（プリントの 付録と 同じ）
 const CN=[100,400,1000,2500,10000],ZURE={100:10,400:5,1000:3,2500:2,10000:1};
 let ci={p:.4,n:1000,hide:false,L:[],N:0,M:0,c:null};
-const ciReset=()=>{ci.L=[];ci.N=ci.M=0;ci.c=null};
+const ciReset=()=>{gn.ci=0;ci.L=[];ci.N=ci.M=0;ci.c=null};
 function survey(){let x=0;for(let i=0;i<ci.n;i++)if(Math.random()<ci.p)x++;const r=x/ci.n,e=1.96*Math.sqrt(r*(1-r)/ci.n),o={x,r,a:r-e,b:r+e};o.ok=o.a<=ci.p&&ci.p<=o.b;ci.N++;if(o.ok)ci.M++;ci.c??=r;ci.L.push(o);if(ci.L.length>40)ci.L.shift()}
 function cif(){const{p,n,hide,L,N,M}=ci;$('ci-pr').hidden=hide;$('ci-p').value=Math.round(p*100);$('ci-po').textContent=T(p*100,0)+'％';
  cho('ci-n',CN.map(v=>[v,v+'人']),String(n),k=>{ci.n=+k;ciReset();cif()});for(const b of $('ci-n').children){const on=+b.dataset.k===n;b.className=on?'on':'';b.setAttribute('aria-pressed',on)}
@@ -174,12 +202,12 @@ function cif(){const{p,n,hide,L,N,M}=ci;$('ci-pr').hidden=hide;$('ci-p').value=M
  if(!hide)s+=line(X(p),tp-6,X(p),B,'var(--acc)',2,'stroke-dasharray="6 4"')+txt(X(p),tp-11,'本当の割合 '+T(p*100,0)+'％',{c:'var(--acc)',b:1,a:near(X(p),W)});
  svg('ci-fig',W,H,s);
  $('ci-c').textContent=(N>40?'最後の40回分。':'')+(hide?'点は聞いた割合、横の線は95％信頼区間。':'点は聞いた割合、横の線は95％信頼区間。赤い線は、本当の割合をふくまなかった調査。');
- const q=L.at(-1);$('ci-l').textContent=q?`${n}人のうち${q.x}人が賛成。R ${eq(q.r*100,1)} ${pct(q.r)}％、95％信頼区間は ${pct(q.a)}〜${pct(q.b)}％。${hide?'':q.ok?'本当の割合をふくんでいる。':'本当の割合をふくんでいない。'}`:'まだ調査していない。';
+ const q=L.at(-1);$('ci-l').textContent=q?`${n}人のうち${q.x}人が賛成。R ${eq(q.r*100,1)} ${pct(q.r)}％、95％信頼区間は ${pct(q.a)}〜${pct(q.b)}％。${hide?'':q.ok?'本当の割合をふくんでいる。':'本当の割合をふくんでいない。'}`:'—';
  $('ci-m').textContent=N?(hide?`${N.toLocaleString()}回。`:`${N.toLocaleString()}回のうち、本当の割合をふくんだのは${M.toLocaleString()}回。`):'まだ0回。';$('ci-r').textContent=N&&!hide?pct(M/N)+'％':'';
  $('ci-h').textContent=hide?'本当の割合を見る':'本当の割合をかくして調査する';
  $('ci-hn').textContent=hide?'実際の調査では、本当の割合はわからない。区間から、本当の割合を予想してみよう。':'新しい割合をかくして、最初から調査する。';
  for(const b of document.querySelectorAll('[data-c]'))b.disabled=N>=20000}
-for(const b of document.querySelectorAll('[data-c]'))b.onclick=()=>{for(let i=0;i<+b.dataset.c;i++)survey();cif()};
+for(const b of document.querySelectorAll('[data-c]'))b.onclick=()=>{for(let i=0;i<+b.dataset.c;i++)survey();gn.ci=ci.n===100?3:ci.N>=100?2:1;cif()};
 $('ci-0').onclick=()=>{ciReset();cif()};$('ci-p').oninput=e=>{ci.p=+e.target.value/100;ciReset();cif()};
 $('ci-h').onclick=()=>{if(ci.hide)ci.hide=false;else{ci.hide=true;ci.p=(20+Math.floor(Math.random()*61))/100;ciReset()}cif()};
 // ---- p値
@@ -187,13 +215,13 @@ const CO={n:'投げる回数',k:'表の回数',u:'回',h:'ふつうのコイン�
  CA={n:'聞いた人数',k:'Bの人数',u:'人',h:'AとBは同じくらいおいしい（Bと答える確率 1/2）',one:'Bの方が人気',two:'人気に差がある',x:'Bの人',no:'人気は同じだ',run:n=>`${n}人に聞く`};
 const PP={a:['コイン20回で表15回（例題12）',CO,20,15],b:['表13回（例題12 ⑵）',CO,20,13],c:['お菓子 40人中26人（例題12 ⑶）',CA,40,26],d:['お菓子 20人中16人（問⑥-1A）',CA,20,16]};
 let pv={w:CO,n:20,k:15,t:'one',c:[],N:0,last:null,th:false,add:0};
-const pvReset=()=>{pv.c=[];pv.N=0;pv.last=null};
+const pvReset=()=>{gn.pv=0;pv.c=[];pv.N=0;pv.last=null};
 function pvf(){const{n,k,w,t,N,c,th}=pv,P=binom(n,.5),inn=t==='one'?x=>x>=k:x=>Math.abs(x-n/2)>=Math.abs(k-n/2)-1e-9,xs=P.map((_,i)=>i),val=Math.min(1,xs.reduce((q,x)=>q+(inn(x)?P[x]:0),0)),hit=xs.reduce((q,x)=>q+(inn(x)?c[x]||0:0),0);
  cho('pv-pre',Object.entries(PP).map(([i,q])=>[i,q[0]]),Object.keys(PP).find(i=>PP[i][1]===w&&PP[i][2]===n&&PP[i][3]===k),i=>{const q=PP[i],same=q[1]===pv.w&&q[2]===pv.n;Object.assign(pv,{w:q[1],n:q[2],k:q[3]});if(!same)pvReset();pvf()});
  $('pv-nl').textContent=w.n;$('pv-kl').textContent=w.k;$('pv-n').value=n;$('pv-no').textContent=n+w.u;$('pv-k').max=n;$('pv-k').value=k;$('pv-ko').textContent=k+w.u;
  cho('pv-ty',[['one',`片側（${w.one}か）`],['two',`両側（${w===CO?'出やすさにちがいがあるか':'人気に差があるか'}）`]],t,i=>{pv.t=i;pvf()});
  $('pv-h').textContent='仮説：'+w.h;
- $('pv-l').textContent=N?`${pv.add>1?'最後の1回は、':''}${w.x}が${pv.last}${w.u}。これまで${N.toLocaleString()}回くり返した。`:`「${w.run(n)}」を1回の実験とする。ボタンを押して、くり返そう。`;
+ $('pv-l').textContent=N?`${pv.add>1?'最後の1回は、':''}${w.x}が${pv.last}${w.u}。これまで${N.toLocaleString()}回くり返した。`:`「${w.run(n)}」を1回の実験とする。`;
  for(const b of document.querySelectorAll('[data-e]'))b.disabled=N>=100000;
  const s=Math.sqrt(n)/2;let lo=0,hi=n;if(n>24){const d=Math.max(Math.ceil(4.5*s),Math.min(Math.abs(k-n/2)+1,n/2));lo=Math.max(0,Math.floor(n/2-d));hi=Math.min(n,Math.ceil(n/2+d))}
  const v=xs.map(x=>N?(c[x]||0)/N:0),mx=Math.max(...v,th||!N?Math.max(...P):0)*1.03;
@@ -204,7 +232,8 @@ function pvf(){const{n,k,w,t,N,c,th}=pv,P=binom(n,.5),inn=t==='one'?x=>x>=k:x=>M
  $('pv-v').innerHTML=(N?`<p>${N.toLocaleString()}回のうち、${far}だったのは${hit.toLocaleString()}回。実験で求めたp値は <b class="big">${T(hit/N,3)}</b></p>`:'<p>実験をくり返すと、ここにp値が出る。</p>')+(th?`<p>計算したp値は <b class="big">${val>1-1e-9?'1':pr(val)}</b></p>`:'');
  const ready=th||N>=1000,use=th?val:N?hit/N:1,sg=use<.05,cl=t==='one'?w.one:w.two,up=t==='two'||k*2>n;
  $('pv-j').innerHTML=!ready?`<b>判断</b><div><p>実験を1000回以上くり返してから判断しよう。${N?`あと${1000-N}回。`:''}</p></div>`:`<b>p値 ${sg?'＜':'≧'} 5％　${sg?'仮説を捨てる':'仮説を捨てられない'}</b><div><p>${sg?`仮説が正しいとしたら、めったに起こらない結果。「${cl}」と言ってよい（有意）。`:`仮説が正しくても、起こりうる結果。「${cl}」とは言い切れない。`}</p>${sg?'':`<p>ただし、「${w.no}」と決まったわけでもない。</p>`}${!th&&Math.abs(use-.05)<.02?'<p class="note">5％に近いので、実験のたびに判断が変わることがある。計算した確率も見てみよう。</p>':''}</div>`}
-for(const b of document.querySelectorAll('[data-e]'))b.onclick=()=>{pv.add=+b.dataset.e;for(let i=0;i<pv.add;i++){let x=0;for(let j=0;j<pv.n;j++)if(Math.random()<.5)x++;pv.c[x]=(pv.c[x]||0)+1;pv.N++;pv.last=x}pvf()};
+const trial=c=>{pv.add=c;for(let i=0;i<pv.add;i++){let x=0;for(let j=0;j<pv.n;j++)if(Math.random()<.5)x++;pv.c[x]=(pv.c[x]||0)+1;pv.N++;pv.last=x}pvf()};
+for(const b of document.querySelectorAll('[data-e]'))b.onclick=()=>{trial(+b.dataset.e);gn.pv=Math.max(gn.pv||0,pv.N>=1000?2:1)};
 const setN=v=>{pv.n=clampv(v,5,100);pv.k=Math.min(pv.k,pv.n);pvReset();pvf()};
 $('pv-n').oninput=e=>setN(+e.target.value);$('pv-k').oninput=e=>{pv.k=+e.target.value;pvf()};$('pv-0').onclick=()=>{pvReset();pvf()};$('pv-t').onclick=()=>{pv.th=!pv.th;pvf()};
 // ---- t分布（不完全ベータ関数）
@@ -244,9 +273,35 @@ document.querySelector('main').addEventListener('click',e=>{const b=e.target.clo
  if(k==='cp'){ci.p=clampv(Math.round(ci.p*100)+d,10,90)/100;ciReset();cif()}else if(k==='n')setN(pv.n+d);else if(k==='k'){pv.k=clampv(pv.k+d,0,pv.n);pvf()}
  else{if(k==='d')df.d=clampv(R(df.d+d*.1,1),0,10);else if(k==='s')df.s=clampv(R(df.s+d*.5,1),1,20);else df.n=DN[clampv(DN.indexOf(df.n)+d,0,DN.length-1)];dff()}});
 // ---- タブ
-const TAB=[['ci','信頼区間'],['pv','p値'],['diff','差と人数']],F={ci:cif,pv:pvf,diff:dff};
-function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;F[k]()}
+const TAB=[['ci','信頼区間<small>No.31</small>'],['pv','p値<small>No.35</small>'],['diff','差と人数<small>No.39</small>']],F={ci:cif,pv:pvf,diff:dff};
+function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;guide(k);F[k]()}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const goD=k=>{const q=DP[k];df={d:q[1],s:q[2],n:q[3],u:q[4]}}, times=c=>{for(let i=0;i<c;i++)survey()};
+const hitN=()=>{const{n,k,t,c}=pv;let s=0;for(let x=0;x<=n;x++)if(t==='one'?x>=k:Math.abs(x-n/2)>=Math.abs(k-n/2)-1e-9)s+=c[x]||0;return s};
+const farT=()=>pv.t==='one'?`${pv.k}${pv.w.u}以上`:`${Math.max(pv.k,pv.n-pv.k)}${pv.w.u}以上か${Math.min(pv.k,pv.n-pv.k)}${pv.w.u}以下`;
+const GUIDE={
+ ci:{g:()=>ci.hide?'本当の割合をかくしている。区間から、本当の割合を予想する。':`市民全体の本当の賛成の割合を${T(ci.p*100,0)}％とする。くじ引きで選んだ人だけに聞いて、区間が${T(ci.p*100,0)}％をふくむかを見る。`,z(){ci.n=1000;ciReset()},s:[
+  {t:()=>`${gn.ci>=3?1000:ci.n}人に聞く調査を、1回する`,b:'1回調査する',f(){times(1)},r:()=>{const q=ci.L.at(-1);return ci.hide||!q?'図の横の線が、95％信頼区間。':`図の横の線が、95％信頼区間。本当の割合を${q.ok?'ふくんでいる':'ふくまなかった'}。`}},
+  {t:'同じ調査を100回くり返す',b:'100回くり返す',f(){times(100)},r:()=>ci.hide?'区間は、調査のたびに少しずつ動く。':`${ci.N}回のうち${ci.M}回（${pct(ci.M/ci.N)}％）で、本当の割合をふくんだ。だいたい95％になる。`},
+  {t:'聞く人数を100人に減らして、また100回',b:'100人でやってみる',f(){ci.n=100;ciReset();times(100)},r:'横の線が長くなった。人数が少ないと、区間は広くなる。'}]},
+ pv:{g:()=>`${pv.w===CO?`コインを${pv.n}回投げると、表が${pv.k}回出た。「${pv.t==='one'?pv.w.one:pv.w.two}」と言ってよいか`:`${pv.n}人のうち${pv.k}人が「Bの方がおいしい」と答えた。「${pv.t==='one'?pv.w.one:pv.w.two}」と言ってよいか`}を、プリントのSTEP 1〜4の順に調べる。`,z(){pvReset();pv.th=false},s:[
+  {t:()=>`仮説が正しいとして、${pv.w.run(pv.n)}（1回）`,b:'1回やる',f(){trial(1)},r:()=>`${pv.w.x}は${pv.last}${pv.w.u}だった。`},
+  {t:'同じ実験を1000回くり返す',b:'1000回くり返す',f(){trial(1000)},r:()=>`${pv.N}回のうち、${farT()}になったのは${hitN()}回。この割合がp値。`},
+  {t:'p値を5％とくらべて、判断する',b:'判断を見る',r:()=>{const v=hitN()/pv.N,s=v<.05,c=pv.t==='one'?pv.w.one:pv.w.two;return`p値は約${T(v,3)}で、5％より${s?'小さい':'大きい'}。「${c}」と${s?'言ってよい':'は言い切れない'}。`}}]},
+ diff:{g:'アプリAは、差4点・1組50人で、有意差があった。差や人数がちがうと、結果はどうなるかを見る。',z(){goD('a')},s:[
+  {t:'アプリBを見る（差0.5点、1組10000人）',b:'アプリBにする',f(){goD('b')},r:'差は0.5点しかないのに、有意差がある。人数がとても多いから。'},
+  {t:'アプリCを見る（差8点、1組10人）',b:'アプリCにする',f(){goD('c')},r:'差は8点もあるのに、有意差は認められない。人数が少ないから。p値だけでなく、差の大きさと人数も見よう。'}]}};
+// ---- やること：いま 押す ボタンは 1つだけ（data/1〜6 で 同じ しくみ。中身は 上の GUIDE）
+const gn={},val=v=>typeof v==='function'?v():v,frees=k=>[...$('p-'+k).querySelectorAll('details.free')];
+function guide(k,quiet){const g=GUIDE[k],e=$('g-'+k),L=g.s||[],n=Math.min(gn[k]||0,L.length),st=L.every(q=>!q.b);
+ e.innerHTML=`<p class="gg">${val(g.g)}</p>${L.length?`<ol>${L.map((q,i)=>`<li class="${st?'st0':i<n?'done':i===n?'now':''}"><i>${!st&&i<n?'✓':i+1}</i><span>${val(q.t)}</span>${!st&&i===n&&q.b?`<button class="go" data-g>${val(q.b)}</button>`:''}</li>`).join('')}</ol>`:''}<div aria-live="polite">${n&&!quiet&&L[n-1].r?`<p class="gr">${val(L[n-1].r)}</p>`:''}</div>${!st&&g.z&&n===L.filter(q=>q.b).length?'<button class="g0" data-g0>最初から</button>':''}`;
+ const all=frees(k).some(d=>d.open);for(const q of $('p-'+k).querySelectorAll('[data-from]'))q.classList.toggle('gh',!all&&n<+q.dataset.from)}
+for(const k in GUIDE)$('p-'+k).addEventListener('click',e=>{if(!e.target.closest('#g-'+k))return;const b=e.target.closest('button');if(!b)return;const n=gn[k]||0;
+ if('g0' in b.dataset){gn[k]=0;GUIDE[k].z();gn[k]=0;guide(k)}else{gn[k]=n+1;guide(k,true);GUIDE[k].s[n].f?.();gn[k]=n+1;guide(k)}F[k]();
+ $('g-'+k).querySelector('[data-g],[data-g0]')?.focus({preventScroll:true})});
+for(const t of['click','change','input'])document.querySelector('main').addEventListener(t,e=>{const P=e.composedPath(),h=q=>P.find(x=>x.matches?.(q)),s=h('section');if(s&&h('details.free')&&!h('summary'))guide(s.id.slice(2),true)});
+document.querySelector('main').addEventListener('toggle',e=>{const s=e.target.closest('section');if(s&&!s.hidden){guide(s.id.slice(2),!!e.target.open&&e.target.classList.contains('free'));F[s.id.slice(2)]()}},true);
+$('nav').addEventListener('click',e=>{if(e.target.closest('button')){$('oth').open=false;scrollTo(0,0)}});
 const fromHash=()=>{const h=location.hash.slice(1);tab(Object.hasOwn(F,h)?h:'ci')};addEventListener('hashchange',fromHash);fromHash();
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;F[tabNow]()}});
 }
