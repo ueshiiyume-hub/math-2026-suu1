@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>いろいろな検定</title>
+<!-- ver 1.0 2026-12-22 冬休み特別講習 データ分析 ⑥-3。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1・data/5 と 同じ（写し） -->
+<style>
+:root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Hiragino Sans","BIZ UDPGothic","Yu Gothic",YuGothic,Meiryo,sans-serif;overflow-x:clip}
+header{background:var(--char);color:#fff;padding:18px 0}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:28px;line-height:1.2;margin:0}
+header p{margin:4px 0 0;font-size:14px;color:#dedbd6}
+h2{font-size:20px;line-height:1.35;margin:0 0 4px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--char)}
+:focus-visible{outline:3px solid #e3a3a9;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--char);margin-top:16px}
+nav button{border:0;border-radius:6px 6px 0 0;padding:8px 4px;font-weight:700;font-size:15px;line-height:1.3;background:none}
+nav button[aria-selected=true]{background:var(--char);color:#fff}
+.data{background:var(--light);padding:14px 0}
+.slots{display:grid;gap:14px}.slots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.slot{display:grid;gap:8px}
+.slot label{font-weight:700;font-size:15px}
+.slot .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,textarea{border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;min-height:44px}
+textarea{width:100%;resize:vertical;line-height:1.5;display:block}
+.slot select{flex:1 1 200px}.unit{width:72px}
+.note{font-size:14px;color:var(--sub);margin:0}.err{color:var(--acc);font-weight:700;font-size:14px;margin:0}
+main{padding-block:18px 56px}
+.track{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.track button{flex:1 1 104px;padding:4px 6px;font-size:14px;line-height:1.35;background:var(--light);border-color:transparent;color:var(--sub)}
+.track button.done{background:var(--pink);color:var(--ink)}.track button.now{background:#fff;border:2px solid var(--acc);color:var(--ink)}
+.track b{display:block;font-size:16px;color:var(--acc)}
+.step{border:3px solid var(--acc)}
+.step>h3{margin:0;background:var(--pink);color:var(--acc);font-size:18px;line-height:1.4;display:flex}
+.step>h3 span{background:var(--acc);color:#fff;padding:6px 12px;font-size:15px;flex:none;display:flex;align-items:center}.step>h3 em{font-style:normal;padding:6px 12px}
+.step .b{padding:10px 14px}.step p{margin:0 0 4px}
+.f{font-size:19px;overflow-x:auto;white-space:nowrap;padding:6px 0;font-family:"Cambria Math","Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif}
+.f b{color:var(--acc);font-size:22px}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.35}.fr>span{display:block;padding:0 6px}.fr>span+span{border-top:1.5px solid}
+.rt{white-space:nowrap}.rt>span{border-top:1.5px solid;padding:2px 3px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--light);border-radius:6px;padding:8px 10px}
+.try input{width:92px}.try output{font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+svg{display:block;width:100%;font-family:inherit}
+.cap{font-size:14px;color:var(--sub);margin:6px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{border:1px solid var(--line);padding:3px 8px;text-align:right}th{background:#e2e0dc;text-align:center;font-weight:700}
+td:first-child{text-align:center;background:var(--light)}
+tr.sum td{font-weight:700;border-top:2px solid var(--char)}tr.hit td{background:var(--pink)}
+.tb{max-height:560px;overflow:auto}
+.sq{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:6px 0}
+.sq div{text-align:center;font-size:13px;line-height:1.3}.sq i{display:block;margin:0 auto;background:#dedbd6;border:1px solid var(--char)}
+.sq .m i{background:#f2cdd1;border:2px solid var(--acc)}.sq .m{color:var(--acc);font-weight:700;padding-left:14px;border-left:2px solid var(--line);font-size:14px}
+.sorted{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.sorted span{min-width:38px;padding:4px 6px;text-align:center;background:var(--light);border:2px solid transparent}
+.sorted .lo{background:#dedbd6}.sorted .hi{background:#f2cdd1}.sorted .q{border-color:var(--acc);color:var(--acc);font-weight:700}
+.in3{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.in3 label{font-size:14px;font-weight:700}.in3 input{display:block;width:104px}
+footer{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-block:14px 40px}
+[hidden]{display:none!important}
+@media(max-width:700px){.cols,.slots.two{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}nav button{font-size:14px}.step>h3{font-size:16px}.f{font-size:17px}.track button{flex-basis:30%}}
+
+.big{font-size:32px;line-height:1.25;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.panel{background:var(--light);padding:14px;border-radius:6px}.panel p{margin:4px 0}.panel .f{white-space:normal}
+input[type=range]{width:100%;padding:0;accent-color:var(--acc);border:0;background:none}
+.on{border:2px solid var(--acc)!important;color:var(--acc);font-weight:700}
+.sl{display:grid;grid-template-columns:auto 44px minmax(0,1fr) 44px 62px;gap:6px;align-items:center;margin:6px 0}.sl button{padding:0;font-size:20px}.sl output{font-weight:700;font-size:18px;text-align:right}.sl>label{font-weight:700;min-width:1.6em}
+.sl.n{grid-template-columns:auto minmax(0,1fr) 96px}.sl.n input[type=number]{width:96px}
+.items{display:flex;flex-wrap:wrap;gap:5px;min-height:40px;align-items:center;margin:8px 0}.items span{width:32px;height:32px;display:grid;place-items:center;border:1.5px solid var(--char);border-radius:50%;font-size:14px;background:#fff}.items .h{background:var(--acc);border-color:var(--acc);color:#fff}.items .d{border-radius:6px;font-weight:700}.items b{margin-left:6px}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+select{max-width:100%;width:420px}
+@media(max-width:700px){.two2{grid-template-columns:minmax(0,1fr);gap:8px}.big{font-size:28px}#ts-tab{font-size:14px}}
+.sl.lw{grid-template-columns:5.1em 44px minmax(0,1fr) 44px 70px}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.st{margin:18px 0 6px;font-weight:700}.st b{display:inline-block;background:var(--char);color:#fff;border-radius:4px;padding:1px 8px;margin-right:8px;font-size:14px}
+.res{border:2px solid var(--acc);border-radius:4px;margin:12px 0}.res>b{display:block;background:#fbeff0;color:var(--acc);padding:6px 12px}.res>div{padding:8px 12px}.res p{margin:4px 0}
+
+nav button{padding-inline:2px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:12px 0}
+.g2 input,.g2 textarea{width:100%}.g2 label{font-size:14px;font-weight:700;display:block}.g2 textarea{margin-top:6px}
+.g2 .note{min-height:1.6em}
+.xt{overflow-x:auto}.xt table{width:auto;min-width:min(100%,460px)}.xt td,.xt th{padding:3px}.xt input{width:100%;min-width:74px;padding:6px;text-align:right}.xt th input,.xt td:first-child input{text-align:center;font-weight:700}.xt td{vertical-align:middle}.xt .s{padding:3px 6px}.xt .s{white-space:nowrap}.xt th input{min-width:114px;font-size:13px;padding:4px}.xt td:first-child input{min-width:58px;font-size:14px;padding:4px}.xt td input{min-width:60px}
+.pk{border-left:4px solid var(--char);padding:2px 0 2px 14px;margin:18px 0}.pk p{margin:0 0 6px;font-weight:700}.pk .ctl{margin:4px 0}
+details{margin:14px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sub)}summary::before{content:"＋";margin-right:6px}details[open] summary::before{content:"−"}
+@media(max-width:700px){nav button{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>いろいろな検定</h1><p>冬休み特別講習 データ分析 ⑥-3</p></div></header>
+<div class="w">
+<nav role="tablist" id="nav"></nav>
+<main>
+<section id="p-pick" hidden>
+  <h2>どの検定を使うか</h2><p class="note">質問に答えると、使う検定がわかる。</p>
+  <div id="pk"></div>
+</section>
+<section id="p-t" hidden>
+  <h2>t検定：2つの平均をくらべる</h2><p class="note">数は、空白・カンマ・改行で区切って入れる。表計算ソフトの1列を、そのまま貼り付けてもよい。</p>
+  <div class="ctl"><label for="t-pre" class="note">データ</label><select id="t-pre"></select></div>
+  <div class="ctl" id="t-ty"></div><div class="g2" id="t-g"></div>
+  <div class="res" id="t-j" aria-live="polite"></div>
+  <svg id="t-fig" role="img" aria-label="2つのグループのデータと平均"></svg><p class="cap" id="t-cap"></p><details id="t-d"><summary>くわしい数</summary><div></div></details>
+</section>
+<section id="p-a" hidden>
+  <h2>分散分析：3つ以上の平均をくらべる</h2><p class="note">グループごとに、ちがう人のデータを入れる。</p>
+  <div class="ctl"><label for="a-pre" class="note">データ</label><select id="a-pre"></select></div>
+  <div class="g2" id="a-g"></div><div class="ctl"><button id="a-add">グループを増やす</button><button id="a-del">減らす</button></div>
+  <div class="res" id="a-j" aria-live="polite"></div>
+  <svg id="a-fig" role="img" aria-label="グループごとのデータと平均"></svg><p class="cap">点が1人1人、赤い線が平均。</p><details id="a-d"><summary>くわしい数</summary><div></div></details>
+</section>
+<section id="p-x" hidden>
+  <h2>カイ2乗検定：2つの質問に関係があるか</h2><p class="note">クロス表に人数を入れる（割合ではなく、人数）。</p>
+  <div class="ctl"><label for="x-pre" class="note">データ</label><select id="x-pre"></select></div>
+  <div class="xt" id="x-g"></div><div class="ctl"><button data-x="r,1">行を増やす</button><button data-x="r,-1">行を減らす</button><button data-x="c,1">列を増やす</button><button data-x="c,-1">列を減らす</button></div>
+  <p class="err" id="x-e"></p>
+  <div class="res" id="x-j" aria-live="polite"></div>
+  <div id="x-b"><p class="cap">行ごとの割合</p><svg id="x-fig" role="img" aria-label="行ごとの割合の帯グラフ"></svg>
+  <p class="cap">関係がないときの人数（どの行も、全体と同じ割合だとしたら）</p><div class="xt" id="x-t"></div></div><details id="x-d"><summary>くわしい数</summary><div></div></details>
+</section>
+<section id="p-c" hidden>
+  <h2>相関の検定：その相関は、たまたまではないか</h2><p class="note">同じ順番に、同じ人の2つの数を入れる。</p>
+  <div class="ctl"><label for="c-pre" class="note">データ</label><select id="c-pre"></select></div>
+  <div class="g2" id="c-g"></div>
+  <div class="res" id="c-j" aria-live="polite"></div>
+  <svg id="c-fig" role="img" aria-label="散布図"></svg><details id="c-d"><summary>くわしい数</summary><div></div></details>
+</section>
+</main></div>
+<footer><div class="w">入力したデータは、この端末の中だけで計算し、どこにも送りません。「自分のデータ」は、この端末のブラウザに残ります。どの検定にも、使うための条件があります。くわしくは大学で学びます。</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NUM=/^[+-]?(\d+\.?\d*|\.\d+)$/;
+const norm=s=>s.normalize('NFKC').replace(/[−‐–ー]/g,'-').trim();
+const toNum=s=>{s=norm(s);return NUM.test(s)?+s:NaN};
+const R=(v,k=2)=>{const w=Math.abs(v);if(w<1e-9)return 0;if(w<.05)return +v.toPrecision(2);const r=Math.round((v+Math.sign(v)*1e-9)*10**k)/10**k;return Object.is(r,-0)?0:r};
+const T=(v,k=2)=>String(R(v,k)).replace('-','−');
+const eq=(v,k=2)=>Math.abs(R(v,k)-v)<1e-9?'＝':'≒';
+const sg=v=>(R(v)>0?'＋':'')+T(v);
+const line=(a,b,c,d,col='var(--char)',w=1.5,ex='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${ex}/>`;
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.z||13}" fill="${o.c||'var(--ink)'}" text-anchor="${o.a||'middle'}" font-weight="${o.b?700:400}">${esc(s)}</text>`;
+const svg=(id,W,H,s)=>{const e=$(id);e.setAttribute('viewBox',`0 0 ${W} ${H}`);e.style.height=H+'px';e.innerHTML=s};
+const wid=id=>Math.max(280,Math.round($(id).parentNode.clientWidth));
+const near=(x,W)=>x<60?'start':x>W-60?'end':'middle';
+const pr=v=>v<5e-7?'ほぼ0':v>1-5e-7&&v<1?'ほぼ1':T(v,3), pc=v=>v<5e-5?'0.01％より小さい':'約'+T(v*100,1)+'％';
+const cho=(id,l,now,f)=>{$(id).innerHTML=l.map(([k,t])=>`<button data-k="${k}" class="${k===now?'on':''}" aria-pressed="${k===now}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){const k=b.dataset.k;f(k);$(id).querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})}}};
+const dens=(x,m,s)=>Math.exp(-((x-m)**2)/2/s/s)/s/Math.sqrt(2*Math.PI);
+const lg=x=>{const g=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.001208650973866179,-.000005395239384953];let y=x,t=x+5.5,s=1.000000000190015;t-=(x+.5)*Math.log(t);for(const c of g)s+=c/++y;return -t+Math.log(2.5066282746310005*s/x)};
+const bcf=(a,b,x)=>{const F=1e-300;let c=1,d=1-(a+b)*x/(a+1);d=1/(Math.abs(d)<F?F:d);let h=d;for(let m=1;m<5000;m++){const z=2*m;let q=m*(b-m)*x/((a+z-1)*(a+z));d=1+q*d;d=1/(Math.abs(d)<F?F:d);c=1+q/c;h*=d*c;q=-(a+m)*(a+b+m)*x/((a+z)*(a+z+1));d=1+q*d;d=1/(Math.abs(d)<F?F:d);c=1+q/c;const e=d*c;h*=e;if(Math.abs(e-1)<1e-12)break}return h};
+const inc=(a,b,x)=>{if(x<=0)return 0;if(x>=1)return 1;const f=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?f*bcf(a,b,x)/a:1-f*bcf(b,a,1-x)/b};
+const tp2=(t,v)=>inc(v/2,.5,v/(v+t*t)), tcr=v=>{let a=1.9,b=13;for(let i=0;i<50;i++){const m=(a+b)/2;tp2(m,v)>.05?a=m:b=m}return a};
+function parse(t){const ng=[],d=[];for(const w of norm(t).split(/[\s,、;]+/)){if(!w)continue;NUM.test(w)?d.push(+w):ng.push(w)}return{d,ng}}
+let tabNow='pick';
+const MAX=500, sum=a=>a.reduce((s,x)=>s+x,0), mean=a=>sum(a)/a.length, dev2=a=>{const m=mean(a);return sum(a.map(x=>(x-m)**2))}, sd1=a=>Math.sqrt(dev2(a)/(a.length-1));
+// F分布・カイ2乗分布の 右側の 確率
+const fp=(f,a,b)=>inc(b/2,a/2,b/(b+a*f));
+const cp=(x,k)=>{const a=k/2,z=x/2;if(z<=0)return 1;const h=Math.exp(-z+a*Math.log(z)-lg(a));if(z<a+1){let s=1/a,t=s;for(let n=1;n<2000;n++){t*=z/(a+n);s+=t;if(t<s*1e-15)break}return Math.max(0,1-s*h)}let b=z+1-a,c=1e300,d=1/b,q=d;for(let i=1;i<2000;i++){const an=-i*(i-a);b+=2;d=an*d+b;d=1/(Math.abs(d)<1e-300?1e-300:d);c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;const e=d*c;q*=e;if(Math.abs(e-1)<1e-14)break}return q*h};
+// ---- データ（プリントの 例題と 同じ）
+const G=(...a)=>a.map(([n,t])=>({n,t:Array.isArray(t)?t.join(' '):t}));
+const TA=[72,65,81,58,77,69,84,62,75,71,66,79],TB=[63,70,55,68,59,74,61,52,66,72,57,64],PA=[12,15,9,18,11,14,16,8,13,17],PB=[14,16,12,18,15,13,19,11,14,20];
+const SM10=[[6.1,4.2,4.4,1.3,3.2,4.7,2.4,3.1,3.7,4.2],[60,73,54,84,62,74,58,89,55,49]],SM100=[[3.9,4.0,3.3,1.8,7.0,2.3,2.8,3.5,5.6,5.8,4.2,3.9,0.9,4.0,1.3,5.1,0.3,4.9,3.4,4.2,5.3,4.7,0.3,5.6,5.0,2.0,5.6,3.3,2.4,4.3,2.8,2.4,2.2,4.3,5.0,4.1,5.5,1.2,2.2,4.9,2.5,3.0,5.3,5.4,3.4,3.0,2.7,3.6,4.0,4.1,1.6,4.7,1.0,3.4,1.3,4.0,4.9,2.8,5.0,2.8,5.9,3.9,5.8,2.2,3.6,3.5,2.8,3.5,4.2,4.9,3.8,3.1,2.2,3.0,2.5,3.6,6.3,4.1,4.6,2.0,2.6,2.7,4.8,2.0,5.4,3.2,2.4,2.5,3.9,1.2,2.6,4.7,2.3,3.4,4.6,3.0,4.1,4.9,3.2,4.9],[70,54,70,51,30,58,63,60,50,60,67,52,64,54,51,60,79,55,55,73,46,59,87,60,59,88,56,61,71,51,57,66,92,65,63,76,46,79,69,60,47,61,57,58,40,69,76,74,68,66,98,55,87,59,59,71,67,63,68,56,46,71,79,85,67,50,50,48,76,53,87,59,50,66,66,39,61,51,79,52,56,75,62,59,70,69,77,65,62,86,51,51,75,72,50,74,58,64,59,57]];
+const PRE={
+ t:{a:['静かな部屋と音楽（例題15）',()=>({pair:false,g:G(['静かな部屋',TA],['音楽あり',TB])})],b:['漢字練習の前と後（例題15 ⑶）',()=>({pair:true,g:G(['練習前',PA],['練習後',PB])})],own:['自分のデータ',()=>({pair:false,g:G(['グループ1',''],['グループ2',''])})]},
+ a:{a:['英単語の覚え方（例題17）',()=>({g:G(['読むだけ',[11,14,9,13,16,10,12,8,15,12]],['書いて覚える',[13,15,12,17,10,14,16,11,13,15]],['問題を解く',[16,19,14,17,13,20,15,18,12,17]])})],own:['自分のデータ',()=>({g:G(['グループ1',''],['グループ2',''],['グループ3',''])})]},
+ x:{a:['部活と朝食（例題16）',()=>({r:['運動部','文化部'],c:['毎日食べる','食べない日がある'],v:[['68','22'],['41','29']]})],b:['血液型ときちょうめん（問⑥-3B）',()=>({r:['A型','B型','O型','AB型'],c:['はい','いいえ'],v:[['41','33'],['24','19'],['30','31'],['11','11']]})],own:['自分のデータ',()=>({r:['行1','行2'],c:['列1','列2'],v:[['',''],['','']]})]},
+ c:{a:['スマホと点数 10人（例題18）',()=>({g:G(['スマホの時間（時間）',SM10[0]],['点数（点）',SM10[1]])})],b:['スマホと点数 100人（例題18）',()=>({g:G(['スマホの時間（時間）',SM100[0]],['点数（点）',SM100[1]])})],own:['自分のデータ',()=>({g:G(['1つ目の量',''],['2つ目の量',''])})]}};
+const S={};for(const k in PRE)S[k]={pre:'a',own:PRE[k].own[1](),cur:null};
+const str=v=>typeof v==='string',okG=(q,a,b)=>Array.isArray(q?.g)&&q.g.length>=a&&q.g.length<=b&&q.g.every(e=>str(e?.n)&&str(e?.t));
+try{const o=JSON.parse(localStorage.getItem('data-kentei'))||{};if(okG(o.t,2,2))S.t.own={pair:!!o.t.pair,g:o.t.g};if(okG(o.a,3,6))S.a.own={g:o.a.g};if(okG(o.c,2,2))S.c.own={g:o.c.g};const x=o.x;if(x&&[x.r,x.c].every(q=>Array.isArray(q)&&q.length>=2&&q.length<=6&&q.every(str))&&x.v?.length===x.r.length&&x.v.every(q=>q.length===x.c.length&&q.every(str)))S.x.own=x}catch(e){}
+for(const k in S)S[k].cur=PRE[k].a[1]();
+const save=()=>{try{localStorage.setItem('data-kentei',JSON.stringify(Object.fromEntries(Object.keys(S).map(k=>[k,S[k].own]))))}catch(e){}};
+for(const k in PRE){$(k+'-pre').innerHTML=Object.entries(PRE[k]).map(([i,q])=>`<option value="${i}">${q[0]}</option>`).join('');$(k+'-pre').onchange=e=>{const i=e.target.value;S[k].pre=i;S[k].cur=i==='own'?S[k].own:PRE[k][i][1]();F[k]()}}
+const done=k=>{if(S[k].pre==='own')save()};
+const nm=(s,d)=>s.trim()||d, get=(k,i)=>{const r=parse(S[k].cur.g[i].t);return{d:r.d.slice(0,MAX),ng:r.ng,over:r.d.length>MAX,n:nm(S[k].cur.g[i].n,'グループ'+(i+1))}};
+// 入力欄（作り直すのは データを 選んだ ときだけ。書いている 途中は 結果だけ 直す）
+function boxes(k,draw){$(k+'-g').innerHTML=S[k].cur.g.map((q,i)=>`<div><label>名前<input data-i="${i}" data-f="n" maxlength="20" value="${esc(q.n)}"></label><textarea data-i="${i}" data-f="t" rows="2" aria-label="${i+1}つ目のデータ" placeholder="例：72 65 81 58">${esc(q.t)}</textarea><p class="note" id="${k}-m${i}"></p></div>`).join('');
+ $(k+'-g').oninput=e=>{const{i,f}=e.target.dataset;S[k].cur.g[i][f]=e.target.value;done(k);draw()}}
+const msg=(k,L)=>L.forEach((q,i)=>{const e=$(k+'-m'+i);e.className=q.ng.length||q.over?'err':'note';e.textContent=q.ng.length?`数として読めない：${q.ng.slice(0,3).join('、')}`:q.over?`${MAX}個までで計算`:q.d.length?`${q.d.length}個${k==='c'?'':'　平均 '+T(mean(q.d))}`:'まだデータがない'});
+const pv=p=>p<5e-7?'は ほぼ0':p>1-1e-9?'＝ 1':'≒ '+pr(p);
+function judge(id,o){$(id).innerHTML=o.wait?`<b>結果</b><div><p>${o.wait}</p></div>`:`<b>p値 ${o.p<.05?'＜ 0.05　仮説を捨てる':'≧ 0.05　仮説を捨てられない'}</b><div><p>仮説：${esc(o.h)}</p><div class="big">p値 ${pv(o.p)}</div><p>${esc(o.p<.05?o.y:o.n)}</p>${o.m?`<p class="note">${esc(o.m)}</p>`:''}</div>`}
+const det=(k,s)=>{$(k+'-d').hidden=!s;$(k+'-d').querySelector('div').innerHTML=s||''};
+const ticks=(a,b,n=6)=>{const r=(b-a)/n||1,p=10**Math.floor(Math.log10(r)),u=[1,2,5,10].map(q=>q*p).find(q=>q>=r*.999),o=[];for(let i=Math.ceil(a/u-1e-9);i<=Math.floor(b/u+1e-9);i++)o.push(+(i*u).toPrecision(12));return o};
+// 点を ならべた 図（1段 ＝ 1グループ、赤い 線が 平均）
+function strips(id,L){const W=wid(id),all=L.flatMap(q=>q.d),mn=Math.min(...all),mx=Math.max(...all),pd=(mx-mn)*.06||1,lo=mn-pd,hi=mx+pd,X=v=>12+(v-lo)/(hi-lo)*(W-24),rh=92,H=rh*L.length+34;let s='';
+ for(const v of ticks(lo,hi,W<500?5:8))s+=line(X(v),8,X(v),H-30,'#e4e1dc')+txt(X(v),H-10,T(v,3),{z:13,a:near(X(v),W)});
+ L.forEach((q,i)=>{const b=rh*(i+1),m=mean(q.d),c={},r=5,cnt={};q.d.forEach(v=>{const g=Math.round(X(v)/(r*1.9));cnt[g]=(cnt[g]||0)+1});const st=Math.min(r*2,38/Math.max(...Object.values(cnt)));
+  s+=line(12,b,W-12,b,'var(--char)',1.2)+txt(12,b-rh+20,q.n,{a:'start',b:1});q.d.forEach(v=>{const g=Math.round(X(v)/(r*1.9)),j=c[g]=(c[g]||0)+1;s+=`<circle cx="${X(v)}" cy="${b-r-2-(j-1)*st}" r="${r}" fill="#8d8983" fill-opacity=".85"/>`});
+  s+=line(X(m),b-52,X(m),b,'var(--acc)',3)+txt(X(m),b-57,'平均 '+T(m),{c:'var(--acc)',b:1,a:near(X(m),W)})});svg(id,W,H,s)}
+// ---- どの検定？
+const pk={q:null,n:null,s:null};
+const OPT={q:[['m','平均をくらべる'],['x','カテゴリーどうしの関係（人数を数えた表）'],['c','2つの量の関係']],n:[['2','2つ'],['3','3つ以上']],s:[['d','ちがう人どうし'],['p','同じ人の、前と後など']]};
+const ASK={q:'① 何を調べたい？',n:'② グループはいくつ？',s:'③ くらべるのは？'},EX={t0:'例：1組と2組の平均点',t1:'例：練習前と練習後の点数',a:'例：3つの覚え方の、覚えた単語の数',x:'例：部活と、朝食を毎日食べるか',c:'例：スマホの時間と、テストの点数'};
+function pick(){const show=['q'];if(pk.q==='m'){show.push('n');if(pk.n==='2')show.push('s')}
+ const r=pk.q==='x'?['x','カイ2乗検定','x']:pk.q==='c'?['c','相関の検定','c']:pk.q==='m'&&pk.n==='3'?['a','分散分析','a']:pk.q==='m'&&pk.n==='2'&&pk.s?['t','t検定（対応'+(pk.s==='p'?'あり':'なし')+'）',pk.s==='p'?'t1':'t0']:null;
+ $('pk').innerHTML=show.map(k=>`<div class="pk"><p>${ASK[k]}</p><div class="ctl">${OPT[k].map(([v,t])=>`<button data-q="${k}" data-v="${v}" class="${pk[k]===v?'on':''}" aria-pressed="${pk[k]===v}">${t}</button>`).join('')}</div></div>`).join('')+(r?`<div class="res" aria-live="polite"><b>${r[1]}</b><div><p>${EX[r[2]]}</p>${r[0]==='a'?'<p class="note">同じ人が3回以上くり返すデータには、別の分散分析（対応あり）を使う。</p>':''}<div class="ctl"><button class="go" data-go="${r[0]}">この検定を使う</button></div></div></div>`:'')+'<p class="note">平均を出して意味があるのが数値データ（身長・点数）、グループの名前や種類がカテゴリーデータ（性別・通学の方法）。</p>'}
+$('pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{q,v,go}=b.dataset;if(go){if(go==='t'){const want=pk.s==='p';if(S.t.pre!=='own'){S.t.pre=want?'b':'a';S.t.cur=PRE.t[S.t.pre][1]()}S.t.cur.pair=want;done('t')}location.hash=go;scrollTo(0,0);return}pk[q]=v;if(q==='q')pk.n=pk.s=null;if(q==='n')pk.s=null;pick();$('pk').querySelector(`[data-q="${q}"][data-v="${v}"]`)?.focus({preventScroll:true})};
+// ---- t検定
+function tt(){$('t-pre').value=S.t.pre;boxes('t',tdraw);tdraw()}
+function tdraw(){const q=S.t.cur,A=get('t',0),B=get('t',1),a=A.d,b=B.d;msg('t',[A,B]);
+ cho('t-ty',[['0','対応なし（ちがう人どうし）'],['1','対応あり（同じ人の前と後）']],q.pair?'1':'0',k=>{S.t.cur.pair=k==='1';done('t');tdraw()});
+ const bad=A.ng.length||B.ng.length,few=a.length<2||b.length<2;$('t-fig').style.display=few?'none':'';$('t-cap').hidden=few;let w=bad?'読めない数を直そう。':few?'どちらにも、2個以上の数を入れよう。':q.pair&&a.length!==b.length?`対応ありは、同じ人の数を同じ順番に入れる。今は${a.length}個と${b.length}個で、数がちがう。`:'';
+ if(few){judge('t-j',{wait:w});det('t');return}
+ const ma=mean(a),mb=mean(b),n1=a.length,n2=b.length,up=ma>mb?A.n:B.n,h=`${A.n}と${B.n}の平均に差はない`;let t,v,p,more='';
+ if(!w&&q.pair){const d=b.map((x,i)=>x-a[i]),s=sd1(d);v=n1-1;if(s<1e-12)w='差がどの人もまったく同じなので、計算できない。';else{t=mean(d)/(s/Math.sqrt(n1));p=tp2(t,v);more=`<p>差の平均 ${T(mean(d))}、差の標準偏差 ${T(s)}</p>`}}
+ else if(!w){const sp=(dev2(a)+dev2(b))/(n1+n2-2);v=n1+n2-2;if(sp<1e-12)w='どちらのグループも数が全部同じなので、計算できない。';else{t=(ma-mb)/Math.sqrt(sp*(1/n1+1/n2));p=tp2(t,v);const x=sd1(a)**2/n1,y=sd1(b)**2/n2,vw=(x+y)**2/(x*x/(n1-1)+y*y/(n2-1)),pw=tp2((ma-mb)/Math.sqrt(x+y),vw);more=`<p>標準偏差（n − 1 でわる）　${esc(A.n)} ${T(sd1(a))}、${esc(B.n)} ${T(sd1(b))}</p><p>ばらつきが同じと言えないときのp値（Welchのt検定）${pv(pw)}</p>`}}
+ judge('t-j',w?{wait:w}:{p,h,y:`「${up}の方が、平均が高い」と言ってよい（有意）。`,n:'「平均に差がある」とは言い切れない。「差がない」と決まったわけでもない。',m:q.pair?'':n1===n2?'同じ人の前と後のデータなら「対応あり」を選ぶ。選び方をまちがえると、結論が変わることがある。':''});
+ det('t',w?'':`<p>t ${eq(Math.abs(t),3)} ${T(Math.abs(t),3)}、自由度 ${v}（両側検定）</p>${more}`);
+ if(q.pair&&n1===n2){const W=wid('t-fig'),H=280,all=[...a,...b],mn=Math.min(...all),mx=Math.max(...all),pd=(mx-mn)*.08||1,lo=mn-pd,hi=mx+pd,Y=y=>H-34-(y-lo)/(hi-lo)*(H-54),x1=W*.28,x2=W*.72;let s='';for(const y of ticks(lo,hi,5))s+=line(44,Y(y),W-8,Y(y),'#e4e1dc')+txt(38,Y(y)+4.5,T(y,3),{a:'end',z:13});
+  a.forEach((y,i)=>{const c=b[i]>y?'#77736c':'var(--acc)';s+=line(x1,Y(y),x2,Y(b[i]),c,2)+`<circle cx="${x1}" cy="${Y(y)}" r="5" fill="${c}"/><circle cx="${x2}" cy="${Y(b[i])}" r="5" fill="${c}"/>`});svg('t-fig',W,H,s+txt(x1,H-10,A.n,{b:1})+txt(x2,H-10,B.n,{b:1}));$('t-cap').textContent='1本の線が1人。赤は、上がらなかった人。'}
+ else{strips('t-fig',[A,B]);$('t-cap').textContent='点が1人1人、赤い線が平均。'}}
+// ---- 分散分析
+function aa(){$('a-pre').value=S.a.pre;boxes('a',adraw);adraw();const n=S.a.cur.g.length;$('a-add').disabled=n>=6;$('a-del').disabled=n<=3}
+$('a-add').onclick=()=>{const g=S.a.cur.g;g.push({n:'グループ'+(g.length+1),t:''});done('a');aa()};$('a-del').onclick=()=>{S.a.cur.g.pop();done('a');aa()};
+function adraw(){const L=S.a.cur.g.map((_,i)=>get('a',i));msg('a',L);const few=L.some(q=>q.d.length<2),all=L.flatMap(q=>q.d);$('a-fig').style.display=few?'none':'';
+ if(few){judge('a-j',{wait:'どのグループにも、2個以上の数を入れよう。'});det('a');return}strips('a-fig',L);
+ const k=L.length,N=all.length,sw=sum(L.map(q=>dev2(q.d))),sb=dev2(all)-sw,f=sb/(k-1)/(sw/(N-k));let w=L.some(q=>q.ng.length)?'読めない数を直そう。':sw<1e-12?'どのグループも中の数が全部同じなので、計算できない。':'';
+ judge('a-j',w?{wait:w}:{p:fp(Math.max(0,f),k-1,N-k),h:'どのグループの平均も同じ',y:'「平均に、どこかに差がある」と言ってよい（有意）。どのグループの間の差かは、これだけではわからない。',n:'「平均に差がある」とは言い切れない。「差がない」と決まったわけでもない。',m:'どのグループの間に差があるかは、「多重比較」という方法で調べる。'});
+ det('a',w?'':`<p>F ${eq(f,3)} ${T(f,3)}、自由度 ${k-1} と ${N-k}</p><p>F は「グループの間のちがい」が「グループの中のばらつき」の何倍か。1より大きいほど、p値は小さい。</p>`)}
+// ---- カイ2乗検定
+function xx(){const q=S.x.cur;$('x-pre').value=S.x.pre;$('x-g').innerHTML=`<table><tr><th></th>${q.c.map((c,j)=>`<th><input data-c="${j}" maxlength="16" aria-label="列${j+1}の名前" value="${esc(c)}"></th>`).join('')}<th class="s">合計</th></tr>${q.r.map((r,i)=>`<tr><td><input data-r="${i}" maxlength="16" aria-label="行${i+1}の名前" value="${esc(r)}"></td>${q.v[i].map((v,j)=>`<td><input data-v="${i},${j}" inputmode="numeric" aria-label="${i+1}行${j+1}列の人数" value="${esc(v)}"></td>`).join('')}<td class="s" id="x-s${i}"></td></tr>`).join('')}</table>`;
+ for(const b of document.querySelectorAll('[data-x]')){const[k,d]=b.dataset.x.split(','),n=q[k].length;b.disabled=+d>0?n>=6:n<=2}xdraw()}
+$('x-g').oninput=e=>{const d=e.target.dataset,q=S.x.cur;if(d.c)q.c[d.c]=e.target.value;else if(d.r)q.r[d.r]=e.target.value;else{const[i,j]=d.v.split(',');q.v[i][j]=e.target.value}done('x');xdraw()};
+for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>{const[k,d]=b.dataset.x.split(','),q=S.x.cur;if(k==='r'){if(+d>0){q.r.push('行'+(q.r.length+1));q.v.push(q.c.map(()=>''))}else{q.r.pop();q.v.pop()}}else if(+d>0){q.c.push('列'+(q.c.length+1));q.v.forEach(r=>r.push(''))}else{q.c.pop();q.v.forEach(r=>r.pop())}done('x');xx()};
+const SH=['#b8323f','#c9c5be','#77736c','#e39aa2','#3a3f47','#e2e0dc'],INK=['#fff','#2b2f36','#fff','#2b2f36','#fff','#2b2f36'];
+function xdraw(){const q=S.x.cur,v=q.v.map(r=>r.map(s=>toNum(s))),blank=q.v.flat().some(s=>!s.trim()),bad=v.flat().some((x,i)=>q.v.flat()[i].trim()&&!(x>=0&&Number.isInteger(x))),R1=v.map(sum),C1=q.c.map((_,j)=>sum(v.map(r=>r[j]))),N=sum(R1);
+ v.forEach((_,i)=>$('x-s'+i).textContent=isFinite(R1[i])?T(R1[i]):'');$('x-e').textContent=bad?'人数は、0以上の整数で入れよう。':'';
+ const w=bad?'人数を直そう。':blank?'すべてのマスに人数を入れよう。':R1.some(x=>!x)||C1.some(x=>!x)?'合計が0の行や列があると、計算できない。':'';$('x-b').hidden=!!w;if(w){judge('x-j',{wait:w});det('x');return}
+ const E=v.map((r,i)=>r.map((_,j)=>R1[i]*C1[j]/N)),x2=sum(v.flatMap((r,i)=>r.map((o,j)=>(o-E[i][j])**2/E[i][j]))),k=(q.r.length-1)*(q.c.length-1),small=E.flat().filter(e=>e<5).length;
+ judge('x-j',{p:cp(x2,k),h:'2つの質問に関係はない',y:'「関係がある」と言ってよい（有意）。ただし、どちらが原因かまではわからない。',n:'「関係がある」とは言い切れない。「関係がない」と証明されたわけでもない。',m:small?`関係がないときの人数が5より小さいマスが${small}つある。人数が少ないと、このp値は正確でない。`:''});
+ const W=wid('x-fig'),rh=54,H=rh*q.r.length+4,cn=q.c.map((c,j)=>nm(c,'列'+(j+1)));let s='';v.forEach((r,i)=>{const y=rh*i;s+=txt(0,y+15,nm(q.r[i],'行'+(i+1)),{a:'start',b:1});let x=0;r.forEach((o,j)=>{const f=o/R1[i],bw=f*W;s+=`<rect x="${x}" y="${y+21}" width="${bw}" height="26" fill="${SH[j]}" stroke="#fff"/>`;if(bw>38)s+=txt(x+bw/2,y+39,T(f*100,0)+'％',{c:INK[j],b:1});x+=bw})});svg('x-fig',W,H,s);
+ $('x-b').querySelector('p').innerHTML='行ごとの割合　'+cn.map((c,j)=>`<span style="white-space:nowrap"><i style="display:inline-block;width:12px;height:12px;background:${SH[j]};margin:0 4px 0 6px"></i>${esc(c)}</span>`).join('');
+ $('x-t').innerHTML=`<table><tr><th></th>${cn.map(c=>`<th class="s">${esc(c)}</th>`).join('')}</tr>${E.map((r,i)=>`<tr><td class="s">${esc(nm(q.r[i],'行'+(i+1)))}</td>${r.map(e=>`<td class="s">${T(e,1)}</td>`).join('')}</tr>`).join('')}</table>`;
+ det('x',`<p>カイ2乗の値 ${eq(x2,3)} ${T(x2,3)}、自由度 ${k}</p><p>実際の人数と、関係がないときの人数のずれが大きいほど、カイ2乗の値は大きく、p値は小さい。</p>`)}
+// ---- 相関の検定
+function cc(){$('c-pre').value=S.c.pre;boxes('c',cdraw);cdraw()}
+function cdraw(){const A=get('c',0),B=get('c',1),a=A.d,b=B.d,n=a.length;msg('c',[A,B]);let w=A.ng.length||B.ng.length?'読めない数を直そう。':n<3||b.length<3?'どちらにも、3個以上の数を入れよう。':n!==b.length?`同じ人の数を、同じ順番に入れる。今は${n}個と${b.length}個で、数がちがう。`:dev2(a)<1e-12||dev2(b)<1e-12?'数が全部同じだと、相関係数は計算できない。':'';$('c-fig').style.display=w?'none':'';if(w){judge('c-j',{wait:w});det('c');return}
+ const ma=mean(a),mb=mean(b),r=clamp1(sum(a.map((x,i)=>(x-ma)*(b[i]-mb)))/Math.sqrt(dev2(a)*dev2(b))),t=Math.abs(r)*Math.sqrt((n-2)/Math.max(1e-300,1-r*r)),p=1-r*r<1e-12?0:tp2(t,n-2),z=Math.abs(r),st=z>=.7?'強い':z>=.4?'中くらいの':z>=.2?'弱い':'';
+ judge('c-j',{p,h:'母集団では相関がない（相関係数が0）',y:`相関係数は ${T(r)}。「相関がある」と言ってよい（有意）。`,n:`相関係数は ${T(r)}。でも「相関がある」とは言い切れない。人数が少ないと、たまたまこう見えることがある。`,m:p<.05?`p値が小さくても、関係が強いとは限らない。強さは相関係数で見る（これは${st?st+(r>0?'正':'負')+'の相関':'ほとんど相関なし'}）。相関があっても、原因とは限らない。`:''});
+ det('c',`<p>人数 ${n}、t ${eq(t,3)} ${T(t,3)}、自由度 ${n-2}</p>`);
+ const W=wid('c-fig'),H=Math.min(380,W*.75+40),L=52,Bt=H-44,e=(q,k)=>{const m=Math.min(...q),M=Math.max(...q),d=(M-m)*.07||1;return[m-d,M+d]},[x0,x1]=e(a),[y0,y1]=e(b),X=v=>L+(v-x0)/(x1-x0)*(W-L-10),Y=v=>Bt-(v-y0)/(y1-y0)*(Bt-26);let s='';
+ for(const v of ticks(x0,x1,W<500?5:8))s+=line(X(v),26,X(v),Bt,'#e4e1dc')+txt(X(v),Bt+18,T(v,3),{z:13});for(const v of ticks(y0,y1,5))s+=line(L,Y(v),W-10,Y(v),'#e4e1dc')+txt(L-6,Y(v)+4.5,T(v,3),{a:'end',z:13});
+ s+=line(L,Bt,W-10,Bt)+line(L,26,L,Bt)+txt(2,14,B.n,{a:'start'})+txt(W-10,H-6,A.n,{a:'end'});a.forEach((x,i)=>s+=`<circle cx="${X(x)}" cy="${Y(b[i])}" r="5" fill="var(--acc)" fill-opacity=".7"/>`);svg('c-fig',W,H,s)}
+const clamp1=v=>Math.max(-1,Math.min(1,v));
+// ---- タブ
+const TAB=[['pick','選ぶ'],['t','t検定'],['a','分散分析'],['x','カイ2乗'],['c','相関']],F={pick,t:tt,a:aa,x:xx,c:cc};
+function tab(k){tabNow=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');for(const[t]of TAB)$('p-'+t).hidden=t!==k;F[k]()}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
+const fromHash=()=>{const h=location.hash.slice(1);tab(Object.hasOwn(F,h)?h:'pick')};addEventListener('hashchange',fromHash);fromHash();
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;F[tabNow]()}});
+}
+</script>
+</body></html>
