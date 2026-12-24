@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>2つの量の関係</title>
-<!-- ver 2.1 2026-12-24（例の名前を プリントに 合わせる。2.0：「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ②。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
+<!-- ver 2.2 2026-12-24（豆を 1班・2班 に。2.1：例の名前を プリントに 合わせる。2.0：「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ②。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
 <style>
 :root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
 *{box-sizing:border-box;min-width:0}
@@ -143,8 +143,8 @@ details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;disp
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const PRE=[
  {k:'S',n:'勉強時間と点数（例題4）',xn:'勉強時間',xu:'時間',yn:'点数',yu:'点',x:[1,2,2,3,4,4,5,6,7,8],y:[35,40,52,48,55,63,60,72,70,85]},
- {k:'M',n:'5人の豆：例題5',xn:'日光の時間',xu:'時間',yn:'のびた長さ',yu:'mm',x:[1,2,3,4,5],y:[5,4,6,8,7]},
- {k:'N',n:'別の5人の豆：例題5 ⑵',xn:'日光の時間',xu:'時間',yn:'のびた長さ',yu:'mm',x:[1,2,3,4,5],y:[3,6,4,5,7]},
+ {k:'M',n:'1班の豆：例題5',xn:'日光の時間',xu:'時間',yn:'のびた長さ',yu:'mm',x:[1,2,3,4,5],y:[5,4,6,8,7]},
+ {k:'N',n:'2班の豆：例題5 ⑵',xn:'日光の時間',xu:'時間',yn:'のびた長さ',yu:'mm',x:[1,2,3,4,5],y:[3,6,4,5,7]},
  {k:'T',n:'数学と理科の点数 20人（問②-1A）',xn:'数学',xu:'点',yn:'理科',yu:'点',x:[52,80,65,56,43,80,65,55,58,76,66,62,38,55,60,44,49,92,63,74],y:[65,72,71,60,50,76,53,71,50,79,85,38,45,47,68,23,42,82,66,68]},
  {k:'O',n:'自分のデータ'}];
 const MAX=100,KEY='data-kankei';
@@ -164,7 +164,7 @@ const plus=a=>(a.length>12?[...a.slice(0,5),'…',...a.slice(-2)]:a).join(' ＋ 
 const par=v=>v<0?`(${T(v)})`:T(v);
 // ---- 1つずつ進める
 const st={r:0},steps={};
-const NEXT={r:()=>S.kr==='M'?['次は、No.10の豆でやってみる',()=>{S.kr='N';slot();show();guide('r')}]:null};
+const NEXT={r:()=>S.kr==='M'?['次は、2班の豆（No.10）でやってみる',()=>{S.kr='N';slot();show();guide('r')}]:null};
 function stepper(id,list,redraw){steps[id]={list,redraw};const k=Math.min(st[id],list.length-1),c=list[k],nx=list[k+1];
  $(id+'-step').innerHTML=`<div class="track">${list.slice(1,k+1).map((q,i)=>`<button data-s="${i+1}" class="${i+1===k?'now':i+1<k?'done':''}" ${i+1>k?'disabled':''}>${q.t}${q.r&&i+1<=k?`<b>${q.r}</b>`:''}</button>`).join('')}</div>
  <div class="step" aria-live="polite"><h3><span>${k?'手順'+k:'はじめ'}</span><em>${c.h}</em></h3><div class="b"><p>${c.p}</p>${c.f?`<div class="f">${c.f}</div>`:''}</div></div>
