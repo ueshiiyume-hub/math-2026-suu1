@@ -41,8 +41,8 @@ const avgLab = (n, plan, line) => async (el, t, go, again) => {
 const trim = (box, n) => [...box.querySelectorAll('.cn')].slice(n).forEach(c => c.getAnimations().forEach(a => a.cancel()));
 
 /* ---- 散らばり：平均は 5 の まま、棒の 並びが 広がる／せまく なる */
-const SP = {n:[{4:.25,5:.5,6:.25}, .71], w:[Object.fromEntries(Array.from({length:11}, (_,k) => [k, 1/11])), 3.16]};
-const DS = {x0:0, p:Array.from({length:11}, (_,k) => SP.n[0][k] || 0), lab:'', nosrc:true, ym:.72};
+const SP = {m:[Object.fromEntries(D10.p.map((p,k) => [k, p])), 1.58], n:[{4:.25,5:.5,6:.25}, .71], w:[Object.fromEntries(Array.from({length:11}, (_,k) => [k, 1/11])), 3.16]};
+const DS = {x0:0, p:Array.from({length:11}, (_,k) => SP.m[0][k] || 0), lab:'', nosrc:true, ym:.6};
 /* plan：番ごとの [形, 矢印を 出すか] */
 const spread = plan => (el, t, go) => { const my = RUN, [f, ar] = plan[Math.min(t, plan.length-1)], was = plan[Math.max(0, t-1)][0], P = x => DS.p.map((_,k) => SP[x][0][k] || 0), a = P(was), b = P(f), A = go && !still() && f !== was;
   const paint = s => el.querySelectorAll('svg.ch').forEach(v => { const B = +v.dataset.b, sd = SP[was][1]+(SP[f][1]-SP[was][1])*s; v.querySelectorAll('g[data-k]').forEach(g => { const k = +g.dataset.k, h = (a[k]+(b[k]-a[k])*s)/DS.ym*(B-10), r = g.querySelector('.br'); r.setAttribute('y', B-h); r.setAttribute('height', h); g.querySelector('.vl').textContent = ''; });
@@ -51,7 +51,7 @@ const spread = plan => (el, t, go) => { const my = RUN, [f, ar] = plan[Math.min(
   const T0 = performance.now(), fr = now => { if(my !== RUN) return; const s = Math.min(1, Math.max(0, (now-T0)/1100)), e = s<.5 ? 2*s*s : 1-2*(1-s)*(1-s); paint(e); if(s < 1) requestAnimationFrame(fr); }; paint(0); requestAnimationFrame(fr); };
 
 /* ---- 標準偏差 ⇄ 分散：2乗する・√ を とる。o＝{sd, v 値, sq 「2乗する」, rt 「√ を とる」 の 番（ない ときは 出さない）}、値は [数, 番]、box＝答えの 枠の ある 側 */
-const REL = o => { const c = (k, n, y, q) => `<div class="rc ${k}"><small>${n}</small><span class="mt">${y}(<i>X</i>) ＝ </span>${o.box===k ? AN(q[0], q[1], 1) : `<b class="mt" data-s="${q[1]}">${q[0]}</b>`}</div>`, r = (k, t, s) => s ? `<div class="rr ${k}" data-s="${s}"><span>${t}</span><svg viewBox="0 0 300 30"><path d="${k==='sq' ? 'M4 15H294M276 4L294 15L276 26' : 'M296 15H6M24 4L6 15L24 26'}"/></svg></div>` : '';
+const REL = o => { const c = (k, n, y, q) => `<div class="rc ${k}"><small>${n}</small><span class="mt">${y}(<i>X</i>) ${o.eq || '＝'} </span>${o.box===k ? AN(q[0], q[1], 1) : `<b class="mt" data-s="${q[1]}">${q[0]}</b>`}</div>`, r = (k, t, s) => s ? `<div class="rr ${k}" data-s="${s}"><span>${t}</span><svg viewBox="0 0 300 30"><path d="${k==='sq' ? 'M4 15H294M276 4L294 15L276 26' : 'M296 15H6M24 4L6 15L24 26'}"/></svg></div>` : '';
   return `<div class="rel">${c('sd','標準偏差','σ',o.sd)}${c('v','分散','<i>V</i>',o.v)}${r('sq','2乗する',o.sq)}${r('rt','<span class="mt">√</span> をとる',o.rt)}</div>`; };
 
 /* ---- サイコロ 2つ */

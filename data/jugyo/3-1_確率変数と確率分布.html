@@ -386,6 +386,12 @@ body.portrait .door .pre{font-size:30px} body.portrait .door .pre>span{font-size
 body.portrait .pr .ct{top:110px} body.portrait .pr .ct p br{display:none} body.portrait .pr .ct p{font-size:28px} body.portrait .prl{left:40px;right:40px;top:380px;bottom:auto} body.portrait .prl button{min-height:104px;flex-wrap:wrap;gap:0 16px;padding:12px 24px;font-size:28px} body.portrait .prl em{margin-left:auto} body.portrait .prl span{flex:1 0 100%;order:3}
 body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait .pls{left:24px;right:24px;top:510px;bottom:auto;gap:14px} body.portrait .pls button{min-height:104px;font-size:26px;padding:8px 20px} body.portrait .ptb{left:20px;top:362px} body.portrait .ptb td,body.portrait .ptb th{font-size:17px;padding:0 8px;height:40px}
 .cond.two{white-space:normal;font-size:17px;line-height:1.3;justify-content:flex-end;text-align:right;text-wrap:balance} body.portrait .cond.two{left:24px!important;white-space:nowrap;font-size:20px;text-align:left}
+.dts .dn{fill:var(--paper);font-weight:700}
+.ptb.wide{top:250px} .ptb.wide td,.ptb.wide th{width:88px;height:84px;padding:0;font-size:36px;font-weight:700} .ptb.wide th{font-size:28px} .ptb.wide th:first-child{width:130px} .ptb.wide tr:first-child th{height:56px}
+.ptb.wide~.aq{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center} .ptb.wide~.aq .ask{position:relative;inset:auto;width:auto;display:flex;align-items:center;gap:18px;padding:12px 36px 12px 14px;border-radius:50px} .ptb.wide~.aq .ask>i{position:static;margin:0;flex:none} .ptb.wide~.aq .ask p{font-size:36px}
+body.portrait .ptb.wide{top:360px} body.portrait .ptb.wide td,body.portrait .ptb.wide th{width:59px;height:84px;padding:0;font-size:28px} body.portrait .ptb.wide th{font-size:22px} body.portrait .ptb.wide th:first-child{width:78px} body.portrait .ptb.wide~.aq{top:700px;left:16px;right:16px} body.portrait .ptb.wide~.aq .ask p{font-size:29px}
+.lab.av[data-n="10"] .mv{display:block;margin:0} body.portrait .lab.av[data-n="10"] .cap{right:220px;line-height:1.25}
+body.portrait .lab.two.av[data-n="10"] .again{left:510px;top:262px} body.portrait .rr span span{display:inline;margin:0}
 
 </style>
 </head>
@@ -394,7 +400,7 @@ body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait 
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.6　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.4_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.6_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 2.0　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.0_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.0_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -555,10 +561,10 @@ const RG = (m, sd, lo, hi, a, b, bx) => RW(TK(`${ms('−')} ＝ ${m} − ${sd} �
 /* 部の はじまり（動かさない）と、部ごとの まとめ */
 const SECP = (no, t, sub) => ({tag:no, name:t, cover:true, head:true, body:`<div class="cv sc"><div class="ct"><div class="no">${no}</div><h1>${t}</h1><p>${sub}</p></div></div>`, steps:[{memo:'ここからプリントの '+no+'。'}]});
 const SEC = (no, t, sub, pages, first) => { const s = {no, t}; return [...(first || []), ...(sub ? [SECP(no, t, sub)] : []), ...names_(pages)].map(p => (p.sec = s, p)); };
-/* 名前：番号が つくのは プリントに ある もの だけ。実験1 → 実験、例1 → スライドの例、問は プリントの 番号（例題6 ⑴①・問③-1A ⑴） */
+/* 名前：番号が つくのは プリントに ある もの だけ。実験1 → 実験、問は プリントの 番号（例題6 ⑴①・問③-1A ⑴） */
 const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q && (p.pre || '').match(/^プリント No\.\d+　(例題\d+|問[①-⑳]-\d[A-Z]) ([⑴-⒇]?) ?([①-⑳]?)(.*)$/);
   if(m){ p.pre = m[4].trim(); p.tag = `${m[1]} ${m[2]}${m[3]}`; const k = m[3] ? m[1]+m[2] : m[1]; p.nv = m[1][0] === '問' || k === last ? m[3] || m[2] : p.tag; last = k; }
-  else if(/^例\d$/.test(p.tag)){ p.tag = 'スライドの例'; p.nv = '例'; } else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
+  else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
 const PTB = R => `<table class="ptb">${R.map((r,i) => `<tr>${r.map((c,j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
 /* 問題演習：PRAC([{no:'No.16', q:'③-1A', t:'題', st:'問題文', tb:表など, lab:[問題文の あとに 見せる 実験], pages:[小問]}, …])
    見出し（問の 一覧）→ 問ごとに「問題文と 小問の 一覧」→ 実験 → 小問。小問の li＝一覧に 出す 文（なければ big。前の 問の 答えが 入って いる ときは かならず 書く） */
@@ -742,8 +748,8 @@ const avgLab = (n, plan, line) => async (el, t, go, again) => {
 const trim = (box, n) => [...box.querySelectorAll('.cn')].slice(n).forEach(c => c.getAnimations().forEach(a => a.cancel()));
 
 /* ---- 散らばり：平均は 5 の まま、棒の 並びが 広がる／せまく なる */
-const SP = {n:[{4:.25,5:.5,6:.25}, .71], w:[Object.fromEntries(Array.from({length:11}, (_,k) => [k, 1/11])), 3.16]};
-const DS = {x0:0, p:Array.from({length:11}, (_,k) => SP.n[0][k] || 0), lab:'', nosrc:true, ym:.72};
+const SP = {m:[Object.fromEntries(D10.p.map((p,k) => [k, p])), 1.58], n:[{4:.25,5:.5,6:.25}, .71], w:[Object.fromEntries(Array.from({length:11}, (_,k) => [k, 1/11])), 3.16]};
+const DS = {x0:0, p:Array.from({length:11}, (_,k) => SP.m[0][k] || 0), lab:'', nosrc:true, ym:.6};
 /* plan：番ごとの [形, 矢印を 出すか] */
 const spread = plan => (el, t, go) => { const my = RUN, [f, ar] = plan[Math.min(t, plan.length-1)], was = plan[Math.max(0, t-1)][0], P = x => DS.p.map((_,k) => SP[x][0][k] || 0), a = P(was), b = P(f), A = go && !still() && f !== was;
   const paint = s => el.querySelectorAll('svg.ch').forEach(v => { const B = +v.dataset.b, sd = SP[was][1]+(SP[f][1]-SP[was][1])*s; v.querySelectorAll('g[data-k]').forEach(g => { const k = +g.dataset.k, h = (a[k]+(b[k]-a[k])*s)/DS.ym*(B-10), r = g.querySelector('.br'); r.setAttribute('y', B-h); r.setAttribute('height', h); g.querySelector('.vl').textContent = ''; });
@@ -752,7 +758,7 @@ const spread = plan => (el, t, go) => { const my = RUN, [f, ar] = plan[Math.min(
   const T0 = performance.now(), fr = now => { if(my !== RUN) return; const s = Math.min(1, Math.max(0, (now-T0)/1100)), e = s<.5 ? 2*s*s : 1-2*(1-s)*(1-s); paint(e); if(s < 1) requestAnimationFrame(fr); }; paint(0); requestAnimationFrame(fr); };
 
 /* ---- 標準偏差 ⇄ 分散：2乗する・√ を とる。o＝{sd, v 値, sq 「2乗する」, rt 「√ を とる」 の 番（ない ときは 出さない）}、値は [数, 番]、box＝答えの 枠の ある 側 */
-const REL = o => { const c = (k, n, y, q) => `<div class="rc ${k}"><small>${n}</small><span class="mt">${y}(<i>X</i>) ＝ </span>${o.box===k ? AN(q[0], q[1], 1) : `<b class="mt" data-s="${q[1]}">${q[0]}</b>`}</div>`, r = (k, t, s) => s ? `<div class="rr ${k}" data-s="${s}"><span>${t}</span><svg viewBox="0 0 300 30"><path d="${k==='sq' ? 'M4 15H294M276 4L294 15L276 26' : 'M296 15H6M24 4L6 15L24 26'}"/></svg></div>` : '';
+const REL = o => { const c = (k, n, y, q) => `<div class="rc ${k}"><small>${n}</small><span class="mt">${y}(<i>X</i>) ${o.eq || '＝'} </span>${o.box===k ? AN(q[0], q[1], 1) : `<b class="mt" data-s="${q[1]}">${q[0]}</b>`}</div>`, r = (k, t, s) => s ? `<div class="rr ${k}" data-s="${s}"><span>${t}</span><svg viewBox="0 0 300 30"><path d="${k==='sq' ? 'M4 15H294M276 4L294 15L276 26' : 'M296 15H6M24 4L6 15L24 26'}"/></svg></div>` : '';
   return `<div class="rel">${c('sd','標準偏差','σ',o.sd)}${c('v','分散','<i>V</i>',o.v)}${r('sq','2乗する',o.sq)}${r('rt','<span class="mt">√</span> をとる',o.rt)}</div>`; };
 
 /* ---- サイコロ 2つ */
@@ -799,7 +805,7 @@ const TFL = L => `<div class="tfl">${L.map(([t,a,w],i) => `<div data-s="${i*2+1}
 const DS_ = n => n ? ` data-s="${n}"` : '', TXT = (x, y, t, f, c='', a='middle') => `<text class="${c}" style="text-anchor:${a}" x="${x}" y="${y}" font-size="${f}">${t}</text>`;
 /* 上に 落ちて くる 点：data-drop＝その番 */
 const dropRun = (el, t, go) => { if(go && !still()) el.querySelectorAll(`[data-drop="${t}"]`).forEach(g => [...g.children].forEach((c,i) => c.animate([{transform:'translateY(-240px)',opacity:0},{opacity:1,offset:.5},{transform:'none',opacity:1}], {duration:520, delay:i*(g.children.length > 20 ? 30 : 90), easing:'cubic-bezier(.4,0,.7,1)', fill:'backwards'}))); };
-/* 点・箱ひげ図。o＝{lo, hi, st 目もり, lab, h 箱の 高さの 半分, top, rows:[{n 名前, f:[最小,Q1,中央,Q3,最大], b:[線,箱,ひげ の 番], dots:[…], ds 点の 番, off うすく する 番}], ex(図の 場所) → 足す 図} */
+/* 点・箱ひげ図。o＝{lo, hi, st 目もり, lab, h 箱の 高さの 半分, top, rows:[{n 名前, f:[最小,Q1,中央,Q3,最大], b:[線,箱,ひげ の 番], dots:[…], ds 点の 番, r 点の 半径（数 か {l,v}）, num 点の 中に 値, off うすく する 番}], ex(図の 場所) → 足す 図} */
 const BX = o => [['l',1240,532,27],['v',700,770,26]].map(([c,W,H,f]) => {
   const L = o.rows.some(r => r.n) ? (c==='l' ? 130 : 92) : 40, R = W-46, B = H-84, T = o.top ?? 14, X = x => L+(R-L)*(x-o.lo)/(o.hi-o.lo), bd = (B-T)/o.rows.length, Y = i => T+bd*(i+(o.at ?? .5)), h = o.h || Math.min(34, bd*.3);
   let s = ''; for(let x=o.lo;x<=o.hi;x+=o.st) s += `<line class="gd" x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${B}"/>${c==='v' && (o.hi-o.lo)/o.st > 12 && (x-o.lo)%(o.st*5) ? '' : TXT(X(x), B+f*1.35, x, f)}`;
@@ -807,8 +813,8 @@ const BX = o => [['l',1240,532,27],['v',700,770,26]].map(([c,W,H,f]) => {
   o.rows.forEach((r,i) => { const y = Y(i), b = r.b || [0,0,0]; s += `<g class="bxg"${r.off ? ` data-off="${r.off}"` : ''}>${r.n ? TXT(L-22, y+f*.35, r.n, f, 'nm', 'end') : ''}`;
     if(r.f){ const [a,q1,m,q3,z] = r.f.map(X), v = (x,k,w='') => `<line class="bl ${w}" x1="${x}" x2="${x}" y1="${y-h*k}" y2="${y+h*k}"/>`;
       s += `<g${DS_(b[1])}><rect class="bx" x="${q1}" y="${y-h}" width="${q3-q1}" height="${h*2}"/></g><g${DS_(b[2])}><path class="bl" d="M${a} ${y}H${q1}M${q3} ${y}H${z}"/></g><g${DS_(b[0])}>${v(a,.62)}${v(q1,1)}${v(m,1,'md')}${v(q3,1)}${v(z,.62)}</g>`; }
-    if(r.dots){ const q = r.r || 11, d = q*2+2, P = [], by = r.f ? y-h-q-12 : B-(o.rows.length-1-i)*bd-q-4;
-      s += `<g class="dts"${DS_(r.ds)}${r.ds ? ` data-drop="${r.ds}"` : ''}>${r.dots.map(v => { const x = X(v); let l = 0; while(P.some(p => p[1]===l && Math.abs(p[0]-x) < d)) l++; P.push([x,l]); return `<circle cx="${x}" cy="${by-l*d}" r="${q}"/>`; }).join('')}</g>`; }
+    if(r.dots){ const q = (r.r && r.r[c]) || r.r || 11, d = q*2+2, P = [], by = r.f ? y-h-q-12 : B-(o.rows.length-1-i)*bd-q-4;
+      s += `<g class="dts"${DS_(r.ds)}${r.ds ? ` data-drop="${r.ds}"` : ''}>${r.dots.map(v => { const x = X(v); let l = 0; while(P.some(p => p[1]===l && Math.abs(p[0]-x) < d)) l++; P.push([x,l]); const C = `<circle cx="${x}" cy="${by-l*d}" r="${q}"/>`; return r.num ? `<g>${C}${TXT(x, by-l*d+q*.4, v, q*1.15, 'dn')}</g>` : C; }).join('')}</g>`; }
     s += '</g>'; });
   return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${s}${o.ex ? o.ex({X, Y, h, B, T, f, W, c, bd}) : ''}</svg>`; }).join('');
 /* 足す 図：たての 線と ことば／区間に 色／両はし矢印。w＝見える 番（'2-' のように） */
@@ -837,7 +843,7 @@ const HIST = o => [['l',1240,532,24],['v',700,770,24]].map(([c,W,H,f]) => `<svg 
     ${TXT(L+24, T+30, o.n[k], f*1.25, 'nm', 'start')}</g>`; }).join('')}</svg>`).join('');
 
 /* ③-1 確率変数と確率分布（プリント No.12〜18、ver 1.0 2026-12-25）。部（SEC）＝プリントの No.。
-   説明・例の 数は プリントの 問と ちがう 数で（同じ ことを 2回 聞かない）。答えは 非公開の 解答ページと 同じ */
+   場面は プリントと 同じ：コイン 3枚（X と 確率分布の 説明）→ 例題6 の コイン 10枚で 最後まで。問は 答え合わせだけ。答えは 非公開の 解答ページと 同じ */
 const PRE = 'コインを10枚投げる', NO = 'プリント No.13　例題6 ⑴';
 const Pq = ex => `<span class="mt"><i>P</i>(${ex.replace('X','<i>X</i>')})</span>`;
 const Ex = '<span class="mt"><i>E</i>(<i>X</i>)</span>', Sx = '<span class="mt">σ(<i>X</i>)</span>', Vx = '<span class="mt"><i>V</i>(<i>X</i>)</span>', Xi = '<i class="mt">X</i>';
@@ -845,8 +851,24 @@ const COINQ = 'コインを10枚投げて、表が出た枚数を <i class="mt">
 const Q = (no, n, o) => ({tag:'問'+n, nv:o.nv || '問'+n, q:true, pre:no, ...o});
 
 const S12 = [
-  {tag:'実験1', nodoor:true, name:'コインを10枚投げる', t:'コインを投げて、表の枚数を数える', body:lab1Html, lab:true, run:lab1, steps:[
-      {memo:'まずコイン1枚。表と裏、どちらが出るか聞く。本物のコインを投げて見せてもよい。'},
+  {tag:'説明1', name:'結果を数にする（確率変数）', t:'投げた結果を、<b>数</b>にする', big:'投げた結果を、<br><b>数</b>にする', pre:'コインを3枚投げて、表の枚数を数える', lab:false,
+    body:MAP({x:4, caps:[[1,1,'結果は、全部で <b>8通り</b>'],[4,4,`${Xi} ＝ 表の枚数`],[5,9,`${Xi} は <b>確率変数</b><small>投げるまでわからないが、確率で決まる数</small>`]]}), run:mapRun(3), steps:[
+      {memo:'プリントの最初の図。コインを3枚投げて、表が何枚出たかを数える。'},
+      {memo:'表表裏、表裏表…。2×2×2 で8通り。'},
+      {ask:'表の枚数で分けると、いくつの組になる？', memo:'0枚・1枚・2枚・3枚の4組。予想させてから動かす。'},
+      {memo:'同じ枚数のものが集まる。1枚と2枚は3通りずつ。'},
+      {memo:'この「表の枚数」に X という名前をつける。結果（表裏）が、数にかわった。'},
+      {memo:'確率変数の「変」は、投げるたびに変わるという意味。'}]},
+  {tag:'説明2', name:'X の値と確率（確率分布）', t:`${Xi} の値に、<b>確率</b>をつける`, big:`${Xi} の値に、<br><b>確率</b>をつける`, pre:'コインを3枚投げる　X ＝ 表の枚数',
+    body:MAP({x:1, p:3, b:5, caps:[[3,3,'8通りのうち、何通りか'],[4,4,'全部たすと <b>1</b>'],[5,9,`<b>確率分布</b><small>${Xi} の値と、その確率の対応</small>`]]}), run:mapRun(0), steps:[
+      {memo:'さっきの続き。今度は、それぞれの組の出やすさを数で書く。'},
+      {memo:'8通りは、どれも同じ確率で起こる。'},
+      {ask:`${Xi} ＝ 1 になる確率は、何分のいくつ？`, memo:'8通りのうち3通り。'},
+      {memo:'0枚と3枚は1通りずつ、1枚と2枚は3通りずつ。'},
+      {memo:'8分の8。どれかは必ず起こるので、合計はいつも1になる。'},
+      {memo:'この対応全体を、X の確率分布という。「分布」は、確率がどう散らばっているか。'}]},
+  {tag:'実験1', nodoor:true, name:'例題6 のコインを投げる', t:'例題6 のコイン10枚を、投げてみる', body:lab1Html, lab:true, run:lab1, steps:[
+      {memo:'ここから例題6。今度はコインを10枚投げる。まず1枚で、表と裏のどちらが出るか聞く。本物のコインを投げて見せてもよい。'},
       {memo:'結果は毎回、本当に乱数で決めている。「もう一度投げる」で何回でも投げられる。'},
       {ask:'表は、何枚くらい出そう？', memo:'予想を聞いてから投げる。今回の実験は、10枚をいっぺんに投げるのを「1回」と数える。'},
       {memo:'投げた → 表を左に集めた → 数えた。この「表の枚数」が、これから調べるもの。'},
@@ -861,27 +883,9 @@ const S12 = [
       {lit:[0,1,9,10], call:[9,'出にくい'], memo:'0枚や10枚は、1000回やっても1回くらい。0回のこともある。'},
       {lit:[5], memo:'回数を割合に直す。これは「この実験での」値なので、やり直すと少し変わる。'},
       {lit:[5], call:[5,'確率 ＝ 出やすさ'], memo:'ここからは実験ではなく計算。数学Aの反復試行の確率で、実験しなくても求められる。実験の値（点線）とほとんど重なる。回数をふやすほど、この値に近づく。ほかの棒も同じように計算した値で、このあとのグラフも、すべて計算した値。'}]},
-  {tag:'説明1', name:'結果を数にする（確率変数）', t:'投げた結果を、<b>数</b>にする', big:'投げた結果を、<br><b>数</b>にする', pre:'コインを3枚投げて、表の枚数を数える', lab:false,
-    body:MAP({x:4, caps:[[1,1,'結果は、全部で <b>8通り</b>'],[4,4,`${Xi} ＝ 表の枚数`],[5,9,`${Xi} は <b>確率変数</b><small>投げるまでわからないが、確率で決まる数</small>`]]}), run:mapRun(3), steps:[
-      {memo:'10枚だと結果が1024通りあって書ききれないので、3枚で考える。'},
-      {memo:'表表裏、表裏表…。2×2×2 で8通り。'},
-      {ask:'表の枚数で分けると、いくつの組になる？', memo:'0枚・1枚・2枚・3枚の4組。予想させてから動かす。'},
-      {memo:'同じ枚数のものが集まる。1枚と2枚は3通りずつ。'},
-      {memo:'この「表の枚数」に X という名前をつける。結果（表裏）が、数にかわった。'},
-      {memo:'確率変数の「変」は、投げるたびに変わるという意味。10枚の実験で積み上げた枚数も、これ。'}]},
-  {tag:'確かめ', name:'確率変数といえる？', t:'<b>確率変数</b>といえる？', big:'<b>確率変数</b>といえる？', pre:'投げるまで（やってみるまで）わからない数か', body:TFL([['サイコロを1回投げて、出る目','○','1から6のどれか。投げるまでわからない'],['サイコロの面の数','×','いつも6。はじめから決まっている'],['くじを1回引いて、もらえる金額','○','引くまでわからない']]), steps:[
-      {memo:'3つ聞く。手を挙げさせてもよい。'},{memo:'少し待ってから答えを出す。'},{memo:'どの目も6分の1の確率。'},{memo:'これは変わらない数。'},{memo:'「数」でも、決まっていれば確率変数ではない。'},{memo:'このくじは No.18 で出てくる。'},{memo:'金額が X になる。枚数や目だけでなく、お金や時間でもよい。'}]},
-  {tag:'説明2', name:'X の値と確率（確率分布）', t:`${Xi} の値に、<b>確率</b>をつける`, big:`${Xi} の値に、<br><b>確率</b>をつける`, pre:'コインを3枚投げる　X ＝ 表の枚数',
-    body:MAP({x:1, p:3, b:5, caps:[[3,3,'8通りのうち、何通りか'],[4,4,'全部たすと <b>1</b>'],[5,9,`<b>確率分布</b><small>${Xi} の値と、その確率の対応</small>`]]}), run:mapRun(0), steps:[
-      {memo:'さっきの続き。今度は、それぞれの組の出やすさを数で書く。'},
-      {memo:'8通りは、どれも同じ確率で起こる。'},
-      {ask:`${Xi} ＝ 1 になる確率は、何分のいくつ？`, memo:'8通りのうち3通り。'},
-      {memo:'0枚と3枚は1通りずつ、1枚と2枚は3通りずつ。'},
-      {memo:'8分の8。どれかは必ず起こるので、合計はいつも1になる。'},
-      {memo:'この対応全体を、X の確率分布という。「分布」は、確率がどう散らばっているか。'}]},
   {tag:'説明3', name:'確率分布を表とグラフで', t:'確率分布を、<b>グラフ</b>にする', big:'確率分布を、<br><b>グラフ</b>にする', pre:COINQ, d:{...D10, pad:.9},
     rows:'', tbl:true, steps:[
-      {memo:'プリントの例題6。10枚になっても考え方は同じ。'},
+      {memo:'プリントの例題6の表。3枚のときと考え方は同じ。'},
       {nb:true, memo:'プリントの表。0.117 などは、数学Aの組合せで計算した値（求め方は付録）。'},
       {memo:'表の確率を、棒の高さにしたもの。10枚の実験で見た形と同じ。'},
       {ask:'棒の高さを<br>全部たすと、<br>いくつ？', memo:'さっきの8分の8を思い出させる。'},
@@ -897,7 +901,7 @@ const S13 = [
   {tag:'確かめ', name:'記号をことばにもどす', t:'記号を、ことばにもどす', pre:'何の確率？', cd:'コインを10枚投げる　'+Xi+' ＝ 表の枚数', big:Pq('X ＝ 7'), body:TR(7, {back:1}), steps:[
       {memo:'記号からことばにもどす練習。声に出して答えさせてから進む。'},
       {memo:'さっきと上下が逆。かっこの中の数だけが変わる。'}]},
-  {tag:'例1', name:'ちょうど4枚', t:'表が<b>ちょうど4枚</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, pic:rows([4]),
+  {tag:'説明2', name:'ちょうど4枚', t:'表が<b>ちょうど4枚</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, pic:rows([4]),
     rows:FR({ex:'X ＝ 4', s:4, bars:[4], a:5, ans:'0.205'}), steps:[
       {memo:'10枚のうち4枚が表。'},
       {call:[5,'棒の高さ ＝ 確率'], memo:'No.12の実験のグラフ。横が表の枚数 X、棒の高さが確率。'},
@@ -907,7 +911,7 @@ const S13 = [
       {lit:[4], memo:'棒の上の数がそのまま答え。'},
       {lit:[4], ask:'100回やると、<br>4枚になるのは<br>何回くらい？', memo:'0.205 という数の意味を考えさせる。「10枚投げる」のが1回。'},
       {lit:[4], ask:{q:'100回やると、<br>4枚になるのは<br>何回くらい？', a:'約20回'}, memo:'100 × 0.205 ＝ 20.5。ぴったり20回になるとはかぎらない。'}]},
-  {tag:'例2', name:'7枚以上', t:'表が<b>7枚以上</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, dask:'7枚以上って、何枚から何枚まで？', pic:rows([7,8,9,10]), picS:2, doorN:2,
+  {tag:'説明3', name:'7枚以上', t:'表が<b>7枚以上</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, dask:'7枚以上って、何枚から何枚まで？', pic:rows([7,8,9,10]), picS:2, doorN:2,
     rows:FR({ex:'X ≧ 7', s:4, bars:[7,8,9,10], v:7, a:8, ans:'0.172'})
       + `<div class="fr" data-dim="7">${FM('X ＞ 7', 5)}<span class="nt" data-s="6">は、7が入らない</span></div>`, steps:[
       {memo:'今度は「ちょうど」ではない。'},
@@ -919,7 +923,7 @@ const S13 = [
       {lit:[8,9,10], off:[7], memo:'＝ がない ＞ は「7より大きい」。7の棒がはずれる。'},
       {lit:[7,8,9,10], memo:'もとの ≧ にもどる。7枚と8枚が同時に起こることはないので、そのままたしてよい（数学A）。'},
       {lit:[7,8,9,10], memo:'4本をたした値。'}]},
-  {tag:'例3', name:'2枚以下', t:'表が<b>2枚以下</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, pic:rows([0,1,2]), picS:1, doorN:1,
+  {tag:'説明4', name:'2枚以下', t:'表が<b>2枚以下</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, pic:rows([0,1,2]), picS:1, doorN:1,
     rows:FR({ex:'X ≦ 2', s:4, bars:[0,1,2], v:5, a:6, ans:'0.055'}), steps:[
       {memo:'「以下」。「7枚以上」の例と同じように考えさせて、すぐ図を出す。'},
       {memo:'0枚を忘れやすい。'},
@@ -928,7 +932,7 @@ const S13 = [
       {lit:[0,1,2], memo:'2も入るので ≦。'},
       {lit:[0,1,2], memo:'3本をたす。'},
       {lit:[0,1,2], memo:'たした答え。前の例の 7枚以上より小さい。'}]},
-  {tag:'例4', name:'4枚以上6枚以下', t:'表が<b>4枚以上6枚以下</b>になる確率は？', big:'表が<b>4枚以上6枚以下</b><br>になる確率は？', pre:PRE, cd:COINQ, pic:rows([4,5,6]), picS:1, doorN:1,
+  {tag:'説明5', name:'4枚以上6枚以下', t:'表が<b>4枚以上6枚以下</b>になる確率は？', big:'表が<b>4枚以上6枚以下</b><br>になる確率は？', pre:PRE, cd:COINQ, pic:rows([4,5,6]), picS:1, doorN:1,
     rows:FR({ex:'4 ≦ X ≦ 6', s:3, bars:[4,5,6], v:5, a:6, ans:'0.656'}), steps:[
       {memo:'両側から区切る。'},
       {memo:'4も6も入る。'},
@@ -947,73 +951,51 @@ const S13 = [
         ...(one ? [] : [{lit:b, memo:'3本をたす。'}]),
         {lit:b, memo:'プリントの答えを確かめる。'}]}; }),
 ];
-const D3p = {...D3, plank:true, ym:.5}, DIp = {...DI, plank:true, ym:.42}, D10p = {...D10, plank:true, mini:false, ym:.29};
+const D10p = {...D10, plank:true, mini:false, ym:.29};
 const S14 = [
-  {tag:'実験3', name:'くり返すと、平均は？', lab:true, t:'くり返すと、<b>平均</b>はいくつになる？', big:'何度もくり返すと、<br>表の枚数の<b>平均</b>は？', pre:'コインを3枚投げて、表の枚数を数える', body:avgHtml(3), run:avgLab(3, [0,1,10,1000], 4), redo:3, steps:[
+  {tag:'実験3', name:'くり返すと、平均は？', lab:true, t:'くり返すと、<b>平均</b>はいくつになる？', big:'何度もくり返すと、<br>表の枚数の<b>平均</b>は？', pre:'コインを10枚投げて、表の枚数を数える', body:avgHtml(10), run:avgLab(10, [0,1,10,1000], 4), redo:3, steps:[
       {memo:'平均は①-2でやった。「合計 ÷ 回数」。'},
       {memo:'1回目だけなら、平均はその枚数そのもの。'},
       {ask:'1000回やると、<br>平均はどうなる？', late:true, memo:'10回まで。まだ上がったり下がったりしている。'},
       {memo:'横の目もりは 1回・10回・100回・1000回と、10倍ずつ進む。だんだん動かなくなる。「もう一度」で投げ直しても、同じところに近づく。'},
-      {memo:'1.5枚に近づく。'},
-      {ask:'1回投げて、1.5枚<br>出ることはある？', memo:'枚数は 0・1・2・3 だけ。'},
-      {ask:{q:'1回投げて、1.5枚<br>出ることはある？', a:'ない'}, memo:'平均は「くり返したときの平均」であって、「1回で出る数」ではない。大切なところ。'}]},
-  {tag:'説明1', name:'平均を記号で書く', t:'平均を、<b>記号</b>で書く', pre:'くり返したときに近づく、表の枚数の平均', cd:'コインを3枚投げる　'+Xi+' ＝ 表の枚数', body:TX({w:'表の枚数の', W:'平均', y:'E', x:'X', s:[3,4], no:'<b>E</b>xpectation（期待値）の頭文字', nx:`${Xi} は、表の枚数`}), run:swap, steps:[
+      {memo:'5枚に近づく。'},
+      {ask:'1回投げると、<br>必ず5枚出る？', memo:'最初の実験を思い出させる。'},
+      {ask:{q:'1回投げると、<br>必ず5枚出る？', a:'出ない'}, memo:'平均は「くり返したときの平均」であって、「1回で必ずその枚数になる」という意味ではない。プリントのポイント。'}]},
+  {tag:'説明1', name:'平均を記号で書く', t:'平均を、<b>記号</b>で書く', pre:'くり返したときに近づく、表の枚数の平均', cd:'コインを10枚投げる　'+Xi+' ＝ 表の枚数', body:TX({w:'表の枚数の', W:'平均', y:'E', x:'X', s:[3,4], no:'<b>E</b>xpectation（期待値）の頭文字', nx:`${Xi} は、表の枚数`}), run:swap, steps:[
       {memo:'P のときと同じように、記号になおす。'},
       {memo:'「表の枚数の平均」。'},
       {memo:'P のときと同じで、「平均」を前に出す。'},
       {memo:'表の枚数は X。'},
       {memo:'平均は E。期待値ともいう。E×X というかけ算ではない。'}]},
-  {tag:'説明2', name:'E(X) と m は同じ値', t:`${Ex} を、短く <span class="mt"><i>m</i></span> と書く`, pre:'コインを3枚投げて、表の枚数を X とする', body:TWO({cap:'表の枚数の平均', v:'1.5', a:'<i>E</i>(<i>X</i>)', an:'「X の平均」とわかる', b:'<i>m</i>', bn:'mean（平均）の頭文字', end:`<span class="mt"><i>E</i>(<i>X</i>) ＝ <i>m</i> ＝ 1.5</span>　<br class="pb">同じ値の、2つの書き方`}), steps:[
+  {tag:'説明2', name:'E(X) と m は同じ値', t:`${Ex} を、短く <span class="mt"><i>m</i></span> と書く`, pre:'コインを10枚投げて、表の枚数を X とする', body:TWO({cap:'表の枚数の平均', v:'5', a:'<i>E</i>(<i>X</i>)', an:'「X の平均」とわかる', b:'<i>m</i>', bn:'mean（平均）の頭文字', end:`<span class="mt"><i>E</i>(<i>X</i>) ＝ <i>m</i> ＝ 5</span>　<br class="pb">同じ値の、2つの書き方`}), steps:[
       {memo:'新しい量ではなく、同じ値の別の書き方。'},
-      {memo:'3枚の実験で近づいていった値。'},
+      {memo:'さっきの実験で近づいていった値。'},
       {memo:'さっきの書き方。何の平均かがわかる。'},
       {memo:'式の中で何度も使うので、短く m とも書く。mean（平均）の頭文字。'},
-      {memo:'どちらも 1.5 を指す。正規分布（④）では μ（ミュー）と書く。どれも平均のこと。'}]},
-  {tag:'説明3', name:'平均は、つり合う点', t:'平均は、グラフの<b>どこ</b>？', pre:'コインを3枚投げる　X ＝ 表の枚数', d:D3p, rows:RW(TK('1.5 で、つり合う　→　<b>ここが平均</b>',4,'t')), steps:[
+      {memo:'どちらも 5 を指す。正規分布（④）では μ（ミュー）と書く。どれも平均のこと。'}]},
+  {tag:'説明3', name:'平均は、つり合う点', t:'平均は、グラフの<b>どこ</b>？', pre:'コインを10枚投げる　X ＝ 表の枚数', d:D10p, rows:RW(TK('5 で、つり合う　→　<b>ここが平均</b>',4,'t')), steps:[
       {memo:'グラフから平均を読み取る方法。'},
       {memo:'棒を、板にのせたおもりだと思う。確率が大きいほど重い。'},
-      {bal:{f:1}, ask:{q:'1 で支えると、<br>どちらに傾く？', side:'up'}, memo:'手で支えるまねをさせてもよい。'},
-      {bal:{f:1, tilt:4.5}, memo:'右の方が重いので、右に傾く。'},
-      {bal:{f:1.5}, memo:'さっきの実験で近づいた 1.5 と同じ。つり合う点が平均。左右対称なら、まん中になる。'}]},
-  {tag:'例1', name:'サイコロの目の平均', t:`サイコロの目の平均 ${Ex} は？`, big:`サイコロの目の平均<br>${Ex} は？`, pre:'サイコロを1つ投げて、出た目を X とする', d:DIp,
-    rows:RW(TK(`${Ex} ＝ `, 3), AN('3.5', 4, 4)), steps:[
-      {memo:'1から6まで、どの目も6分の1。'},
-      {memo:'高さが全部同じグラフ。'},
-      {ask:{q:'どこで支えると、<br>つり合う？', side:'up'}, memo:'3という答えが多い。3だと右の方が重い。'},
-      {bal:{f:3.5}, memo:'3と4のまん中。左右に3本ずつ。'},
-      {bal:{f:3.5}, memo:'3.5という目はないが、何度も投げたときの平均は3.5に近づく。'}]},
+      {bal:{f:4}, ask:{q:'4 で支えると、<br>どちらに傾く？', side:'up'}, memo:'手で支えるまねをさせてもよい。'},
+      {bal:{f:4, tilt:4.5}, memo:'右の方が重いので、右に傾く。'},
+      {bal:{f:5}, memo:'さっきの実験で近づいた 5 と同じ。つり合う点が平均。左右対称なら、まん中になる。'}]},
   Q('プリント No.14　例題6 ⑵ ①', '①', {name:`${Ex} をグラフから`, t:`平均 ${Ex} を読み取ろう`, big:`平均 ${Ex}（<i class="mt">m</i>）を<br>グラフから読み取ろう`, cd:COINQ, d:D10p, rows:RW(TK(`${Ex} ＝ `,1), AN('5',3,1), BR, TK('<u></u><i>m</i> ＝ ',1), AN('5',3,1)), steps:[
       {memo:'プリントの問題。コイン10枚のグラフ。'},{memo:'どこで支えるとつり合うか。プリントに書く時間をとる。'},{bal:{f:5}, memo:'左右対称なので、まん中の5。'},{bal:{f:5}, memo:'E(X) と m は同じもの。答えも同じ5。'}]}),
   Q('プリント No.14　例題6 ⑵ ②', '②', {name:'くり返したときの平均', cd:COINQ, t:'くり返すと、平均はいくつに近づく？', big:`くり返すと、${Xi} の平均は<br>いくつに近づく？`, body:avgHtml(10).replace('lab two av','lab two av qz')+`<div class="rows">${RW(TK('近づく数',1,'t'), AN('5',3,1))}</div>`, run:avgLab(10, [0,1000], 2), steps:[
       {memo:'コインを10枚投げることを、1000回くり返す。'},{memo:'プリントの右のグラフにあたる。線は毎回ちがうが、近づくところは同じ。'},{memo:'5に近づく。'},{memo:'①の E(X) と同じ数になる。E(X) は「くり返したときの平均」。'}]}),
 ];
-const D8s = {...D8}, D10s = {...D10, ym:.36, mini:false};
+const D10s = {...D10, ym:.36, mini:false};
 const S15 = [
-  {tag:'説明1', name:'平均が同じでも、散らばりがちがう', t:'平均が同じなら、分布も<b>同じ</b>？', big:'平均が同じなら、<br>分布も<b>同じ</b>？', pre:'2つの確率分布をくらべる', d:DS, rows:'', run:spread([['n'],['n'],['w'],['w',1],['n',1]]), steps:[
-      {memo:'①-2で、平均が同じでも散らばりがちがうグループを見た。同じことが確率分布でも起こる。'},
-      {memo:'4・5・6だけに集まっている分布。平均は5。'},
-      {ask:'平均は 5 のまま。<br>何が変わった？', memo:'横に広がった。0から10まで、どれも同じ確率。'},
-      {memo:'平均からのずれの目安が標準偏差。広がると大きくなる。'},
-      {memo:'せまくなると、標準偏差も小さくなる。平均だけではわからないちがいを、数で表せる。'}]},
-  {tag:'説明2', name:'標準偏差を記号で書く', t:'標準偏差を、<b>記号</b>で書く', pre:'平均から、だいたいどれくらいずれるか', cd:'コインを投げる　'+Xi+' ＝ 表の枚数', body:TX({w:'表の枚数の', W:'標準偏差', y:'σ', x:'X', s:[3,4], no:'「シグマ」', nx:`${Xi} は、表の枚数`}), run:swap, steps:[
+  {tag:'説明1', name:'平均が同じでも、散らばりがちがう', t:'平均が同じなら、分布も<b>同じ</b>？', big:'平均が同じなら、<br>分布も<b>同じ</b>？', pre:'平均が 5 の、3つの確率分布', d:DS, rows:'', run:spread([['m'],['m'],['m',1],['n',1],['w',1]]), steps:[
+      {memo:'まず、例題6のコイン10枚の分布。①-1・①-2で、平均が同じでも散らばりがちがうクラスを見た。同じことが確率分布でも起こる。'},
+      {memo:'平均は5。'},
+      {memo:'平均からのずれの目安が標準偏差。コイン10枚では約1.58。'},
+      {ask:'平均は 5 のまま。<br>何が変わった？', memo:'4・5・6だけに集まった。標準偏差は小さくなる。'},
+      {memo:'0から10まで、どれも同じ確率。広がると、標準偏差は大きくなる。平均だけではわからないちがいを、数で表せる。'}]},
+  {tag:'説明2', name:'標準偏差を記号で書く', t:'標準偏差を、<b>記号</b>で書く', pre:'平均から、だいたいどれくらいずれるか', cd:'コインを10枚投げる　'+Xi+' ＝ 表の枚数', body:TX({w:'表の枚数の', W:'標準偏差', y:'σ', x:'X', s:[3,4], no:'「シグマ」', nx:`${Xi} は、表の枚数`}), run:swap, steps:[
       {memo:'E のときと同じ形。'},{memo:'「表の枚数の標準偏差」。'},{memo:'「標準偏差」を前に出す。'},{memo:'表の枚数は X。'},{memo:'σ は standard の s にあたるギリシャ文字。短く σ だけで書くことも多い。'}]},
-  {tag:'説明3', name:'分散 V(X) と標準偏差 σ(X)', t:`分散 ${Vx} は、${Sx} の<b>2乗</b>`, big:`分散 ${Vx} は、<br>${Sx} の<b>2乗</b>`, pre:'①-2 と同じ関係', cd:'', body:REL({sd:[3,3], v:[9,4], sq:2, rt:5}), steps:[
-      {memo:'V は Variance（分散）の頭文字。①-2で、標準偏差は分散のルートだった。'},{memo:'どちらも散らばりを表す。'},{memo:'標準偏差を2乗したものが分散。'},{ask:'標準偏差が 3 のとき、分散は？', memo:'3の2乗。'},{memo:'9。'},{memo:'もどるときはルート。ルート9で3。'}]},
-  {tag:'確かめ', name:'分散から標準偏差へ', t:`${Vx} ＝ 25 のとき、${Sx} は？`, big:`${Vx} ＝ 25 のとき、<br>${Sx} は？`, pre:'今度は、分散から標準偏差へ', cd:'', body:REL({sd:[5,3], v:[25,1], rt:2, box:'sd'}), steps:[
-      {memo:'さっきと逆。'},{memo:'分散が25。標準偏差はいくつか答えさせる。'},{memo:'分散から標準偏差へは、ルートをとる。'},{memo:'ルート25で5。'}]},
-  {tag:'例1', name:'m − σ から m ＋ σ まで', t:'<span class="mt"><i>m</i> − σ</span> から <span class="mt"><i>m</i> ＋ σ</span> まで', big:'<span class="mt"><i>m</i> − σ</span> から <span class="mt"><i>m</i> ＋ σ</span> までは、<br>いくつからいくつまで？', pre:'コインを8枚投げる　平均 4、標準偏差 約1.41', d:D8s, rows:RG(4,'1.41','2.59','5.41',3,4,4), steps:[
-      {memo:'コイン8枚。σ はここでは与えられた値を使う（求め方は付録）。'},
-      {mk:{m:4, ml:'m ＝ 4'}, memo:'まず平均の線。'},
-      {mk:{m:4, ml:'m ＝ 4', sd:1.41, ll:'m − σ', hl:'m ＋ σ'}, memo:'平均から左右に、標準偏差1つ分ずつ。'},
-      {mk:{m:4, ml:'m ＝ 4', sd:1.41, ll:'m − σ', hl:'m ＋ σ'}, memo:'ひき算とたし算をさせる。'},
-      {mk:{m:4, ml:'m ＝ 4', sd:1.41, ll:'2.59', hl:'5.41'}, memo:'2.59 から 5.41 まで。「平均の近く」といえる範囲。'}]},
-  {tag:'例2', name:'その間に、どれくらい入る？', t:'2.59 から 5.41 に、<b>どれくらい</b>入る？', big:'2.59 から 5.41 の間に、<br>全体の<b>どれくらい</b>が入る？', pre:'コインを8枚投げる', cd:COINQ.replace('10枚','8枚'), d:D8s, rows:FR({d:D8s, ex:'3 ≦ X ≦ 5', s:3, bars:[3,4,5], v:4, a:5, ans:'0.711'}), steps:[
-      {memo:'前のページの続き。'},
-      {mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, ask:'間に入る整数は、<br>どれ？', memo:'枚数は整数だけなので、棒で考える。'},
-      {lit:[3,4,5], mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, memo:'3・4・5の3本。'},
-      {lit:[3,4,5], mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, memo:'No.13 でやった、はさむ書き方。'},
-      {lit:[3,4,5], mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, memo:'3本をたす。'},
-      {lit:[3,4,5], mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, memo:'約7割。左右対称の山の形なら、枚数が変わっても、だいたい3分の2（約0.67）になる。ぴったりではなく目安。'}]},
+  {tag:'説明3', name:'分散 V(X) と標準偏差 σ(X)', t:`分散 ${Vx} は、${Sx} の<b>2乗</b>`, big:`分散 ${Vx} は、<br>${Sx} の<b>2乗</b>`, pre:'①-2 と同じ関係', cd:'例題6（コイン10枚）の値', body:REL({sd:['1.58',3], v:['2.5',4], sq:2, rt:5, eq:'≒'}), steps:[
+      {memo:'V は Variance（分散）の頭文字。①-2で、標準偏差は分散のルートだった。'},{memo:'どちらも散らばりを表す。'},{memo:'標準偏差を2乗したものが分散。'},{memo:'例題6の標準偏差は約1.58。'},{memo:'1.58 × 1.58 ≒ 2.5。'},{memo:'もどるときはルート。'}]},
   Q('プリント No.15　例題6 ⑶ ①', '①', {name:'m − σ と m ＋ σ', t:'<span class="mt"><i>m</i> − σ</span> と <span class="mt"><i>m</i> ＋ σ</span> を求めよう', big:'<span class="mt"><i>m</i> − σ</span> と <span class="mt"><i>m</i> ＋ σ</span> を<br>求めよう', pre:'プリント No.15　例題6 ⑶ ①', cd:COINQ+'　<i class="mt">m</i> ＝ 5、σ ≒ 1.58', d:D10s, rows:RG(5,'1.58','3.42','6.58',1,3), steps:[
       {memo:'今度はコイン10枚。'},{mk:{m:5, ml:'m ＝ 5'}, memo:'書く時間をとる。'},{mk:{m:5, ml:'m ＝ 5', sd:1.58, ll:'m − σ', hl:'m ＋ σ'}, memo:'図で場所を確かめる。'},{mk:{m:5, ml:'m ＝ 5', sd:1.58, ll:'3.42', hl:'6.58'}, memo:'3.42 と 6.58。'}]}),
   Q('プリント No.15　例題6 ⑶ ②', '②', {name:'間にある整数', cd:COINQ, t:'3.42 と 6.58 の間にある<b>整数</b>は？', big:'3.42 と 6.58 の間にある<br><b>整数</b>は？', d:D10s, rows:RW(TK('間にある整数',1,'t'), AN('4、5、6',2,1,'答え','w')), steps:[
