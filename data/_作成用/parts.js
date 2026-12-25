@@ -159,8 +159,8 @@ const RG = (m, sd, lo, hi, a, b, bx) => RW(TK(`${ms('−')} ＝ ${m} − ${sd} �
 const SECP = (no, t, sub) => ({tag:no, name:t, cover:true, head:true, body:`<div class="cv sc"><div class="ct"><div class="no">${no}</div><h1>${t}</h1><p>${sub}</p></div></div>`, steps:[{memo:'ここからプリントの '+no+'。'}]});
 const SEC = (no, t, sub, pages, first) => { const s = {no, t}; return [...(first || []), ...(sub ? [SECP(no, t, sub)] : []), ...names_(pages)].map(p => (p.sec = s, p)); };
 /* 名前：番号が つくのは プリントに ある もの だけ。実験1 → 実験、問は プリントの 番号（例題6 ⑴①・問③-1A ⑴） */
-const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q && (p.pre || '').match(/^プリント No\.\d+　(例題\d+|問[①-⑳]-\d[A-Z]) ([⑴-⒇]?) ?([①-⑳]?)(.*)$/);
-  if(m){ p.pre = m[4].trim(); p.tag = `${m[1]} ${m[2]}${m[3]}`; const k = m[3] ? m[1]+m[2] : m[1]; p.nv = m[1][0] === '問' || k === last ? m[3] || m[2] : p.tag; last = k; }
+const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q && (p.pre || '').match(/^プリント No\.\d+　(例題\d+|問[①-⑳]-\d[A-Z]) ?([⑴-⒇]?) ?([①-⑳]?)(.*)$/);
+  if(m){ p.pre = m[4].trim(); p.tag = `${m[1]} ${m[2]}${m[3]}`; const k = m[3] ? m[1]+m[2] : m[1]; p.nv = p.nv && / /.test(p.nv) ? p.nv : m[1][0] === '問' || k === last ? m[3] || m[2] || '問' : p.tag; last = k; }
   else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
 const PTB = R => `<table class="ptb">${R.map((r,i) => `<tr>${r.map((c,j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
 /* 問題演習：PRAC([{no:'No.16', q:'③-1A', t:'題', st:'問題文', tb:表など, lab:[問題文の あとに 見せる 実験], pages:[小問]}, …])

@@ -7,6 +7,8 @@ P, D, L, R = '#d2cec8', '#3a3f47', '#fff', '#b8323f'
 
 def box(rows, c, u=1.0):   # 箱ひげ図（rows＝[(y, 5つの x)]）
     return ''.join(f'<path d="M{a} {y}H{q}M{s} {y}H{z}M{a} {y-6}v12M{z} {y-6}v12" stroke="{c}" stroke-width="2.5"/><rect x="{q}" y="{y-11}" width="{s-q}" height="22" fill="{L}" stroke="{c}" stroke-width="2.5"/><path d="M{m} {y-11}v22" stroke="{R}" stroke-width="4"/>' for y, (a, q, m, s, z) in rows)
+def devs():                # 平均からの ずれ
+    return ''.join(f'<path d="M120 {y}h{d}" stroke="{D}" stroke-width="2.5"/><circle cx="{120+d}" cy="{y}" r="7" fill="{D}"/>' for y, d in [(24, -62), (43, 34), (62, -24), (81, 66)]) + f'<path d="M120 10V100" stroke="{R}" stroke-width="4"/><path d="M32 102H208" stroke="{D}" stroke-width="2"/>'
 def coins():               # コインの 山
     return ''.join(f'<circle cx="{120+(i-3)*20}" cy="{96-k*17}" r="7.5" fill="{R if i == 3 else P}" stroke="#fff" stroke-width="1.2"/>' for i, n in enumerate([1, 2, 4, 5, 4, 2, 1]) for k in range(n)) + f'<path d="M40 106H200" stroke="{P}" stroke-width="2"/>'
 def bars(hs, hot):
@@ -26,6 +28,7 @@ BOXES = [(26, (52, 82, 112, 146, 190)), (60, (88, 110, 120, 130, 160)), (94, (62
 # 番号: (プリント, ひとこと, 絵)
 SLIDES = {
     '①-1': ('No.1・2', '平均だけではわからない「散らばり」を、箱ひげ図で見る', box(BOXES, P)),
+    '①-2': ('No.3・4', '散らばりを、1つの数で表す。偏差 → 分散 → 標準偏差', devs()),
     '③-1': ('No.12〜18', 'コインやサイコロを投げて「出やすさ」を見る。P(X＝k)・E(X)・σ(X) の意味', coins()),
 }
 # フォルダ, 題, プリント, ひとこと, 絵, [(#, 画面の 名前)]
