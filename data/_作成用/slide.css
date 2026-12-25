@@ -275,3 +275,4 @@ body.portrait .rc{left:120px!important;right:120px;width:480px;top:250px} body.p
 body.portrait .rows{top:182px} body.portrait .eq2{margin:22px 0 0} .cond .mt{font-size:1.1em}
 body.portrait .door .pre{font-size:30px} body.portrait .door .pre>span{font-size:27px;line-height:1.5;text-wrap:balance}
 .cv .art .bl:not(.md){stroke:var(--paper)}
+.mt6 .v{width:390px;white-space:nowrap} .mt6 .vv6{color:var(--ink);font-weight:400} .mt6 .vv6 .mt{font-size:34px} body.portrait .mt6 .v{width:290px;font-size:30px} body.portrait .mt6 .vv6 .mt{font-size:27px} body.portrait .mt6 td{font-size:24px}
