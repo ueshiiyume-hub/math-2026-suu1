@@ -1,0 +1,80 @@
+/* ===== データ分析の スライド：図を 1つ 大きく。下の 説明欄は 作らない（ことばは 図の 中の 吹き出し） ===== */
+:root{--bg:#e6e4e0;--paper:#fff;--ink:#2b2f36;--muted:#6f6b66;--main:#3a3f47;--deep:#3a3f47;--pale:#efeeec;--line:#d3cfc9;
+  --acc:#b8323f;--accp:#f8e6e8;--bar:#d2cec8;--a:#b8323f;--b:#3a3f47;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.08)}
+:root[data-theme="dark"]{--bg:#121417;--paper:#1f2226;--ink:#eceae6;--muted:#aaa59e;--main:#8d949e;--deep:#c3c8d0;--pale:#2c3036;--line:#444a52;
+  --acc:#f08692;--accp:#43282d;--bar:#565b63;--a:#f08692;--b:#c3c8d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--paper:#1f2226;--ink:#eceae6;--muted:#aaa59e;--main:#8d949e;--deep:#c3c8d0;--pale:#2c3036;--line:#444a52;
+  --acc:#f08692;--accp:#43282d;--bar:#565b63;--a:#f08692;--b:#c3c8d0}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
+body.portrait #stage{width:720px;height:1280px}
+#ui{display:none}
+/* ページの 切りかえは 一瞬（同じ 図が 同じ 場所に ある ので、つながって 見える） */
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.active{visibility:visible}
+/* 見出し：細い 1行。右は ボタンの 場所 */
+.hd{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:14px;padding-left:24px;border-bottom:1.5px solid var(--line)}
+.hd b{background:var(--deep);color:var(--paper);font-size:18px;padding:1px 10px}
+.hd h2{font-size:22px;margin:0;font-weight:700}
+.hd span{font-size:16px;color:var(--muted)}
+/* 上：式と ことば */
+.top{position:absolute;left:24px;right:24px;top:56px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.top.in{animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.q{font-size:36px;font-weight:700;line-height:1.4}
+.w{font-size:30px;line-height:1.35}
+.f{font-size:62px;line-height:1.2;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;white-space:nowrap}
+.f i,.w i,.ask i{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
+.f .n{font-size:44px}
+.p{color:var(--acc)} .c{background:var(--pale);border-radius:8px;padding:0 .18em}
+.res{color:var(--acc);font-weight:700}
+.f small{font-size:.62em;font-family:"Noto Sans JP",sans-serif}
+.coins{display:flex;gap:10px;justify-content:center}
+.coins s{width:44px;height:44px;border-radius:50%;text-decoration:none;font-size:20px;line-height:40px;border:2px solid var(--main);color:var(--muted);background:var(--paper)}
+.coins s.h{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+/* プリントに 書く ページ */
+.ask{display:flex;flex-direction:column;gap:12px;align-items:center}
+.ask .t{font-size:24px;font-weight:700} .ask .t b{background:var(--acc);color:var(--paper);padding:2px 12px;margin-right:12px}
+.ask .r{display:flex;gap:26px;font-size:32px;white-space:nowrap}
+.ask .r>div{padding:2px 12px;border-radius:8px} .ask .r>div.now{background:var(--accp)}
+.fill{display:inline-block;min-width:3.4em;height:1.45em;line-height:1.4em;border:1.5px solid var(--line);background:var(--pale);text-align:center;color:var(--acc);font-weight:700;margin-left:.2em;vertical-align:middle}
+/* 図 */
+svg.ch{position:absolute;display:block}
+svg.ch.l{left:20px;top:200px;width:1240px;height:512px} svg.ch.v{display:none}
+.ch text{font-family:inherit;fill:var(--ink);text-anchor:middle}
+.ch .ax{stroke:var(--ink);stroke-width:2.5}
+.ch .col{fill:var(--accp);opacity:0;transition:opacity .3s}
+.ch .br{fill:var(--bar);stroke:var(--main);stroke-width:1.2;transition:fill .3s}
+.ch .vl{fill:var(--muted);transition:fill .3s}
+.ch .xn{font-weight:500}
+.ch .lit .col{opacity:1} .ch .lit .br{fill:var(--acc);stroke:var(--acc)} .ch .lit .vl,.ch .lit .xn{fill:var(--acc);font-weight:700}
+.ch .off .col{opacity:1;fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:8 7}
+.ch .call{animation:pop .3s} .ch .call path{fill:var(--main)} .ch .call text{fill:var(--paper);font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+body.final *{animation-duration:.01s!important;transition-duration:.01s!important;transition-delay:0s!important}
+/* 操作の ボタン：見出しの 行の 右はし（図に かからない） */
+#jump{top:5px;bottom:auto;right:62px}
+#inkbar{top:5px;right:12px}
+body:not(.portrait):not(.inking) #inkbar{padding:0;border:0;box-shadow:none}
+.pb{display:none} body.portrait .pb{display:inline}
+body.inking #jump{visibility:hidden}
+#jump #memobtn.on{background:var(--acc);color:#fff}
+#jump .keys{font-size:13px;color:var(--muted);line-height:1.8;padding:10px 14px;border-top:1px solid var(--line)}
+#memo{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;width:min(900px,94vw);background:var(--main);color:var(--paper);
+  font-size:20px;line-height:1.65;padding:12px 22px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#memo.open:not(:empty){display:block}
+/* 縦長（スマホ） */
+body.portrait .hd{height:64px} body.portrait .hd h2{font-size:28px} body.portrait .hd b{font-size:22px}
+body.portrait .top{top:80px;height:330px;gap:16px}
+body.portrait .q{font-size:42px} body.portrait .w{font-size:36px}
+body.portrait .f{font-size:76px} body.portrait .f .n{font-size:40px;display:block}
+body.portrait .f .n .eq0{display:none}
+body.portrait .coins{gap:8px} body.portrait .coins s{width:56px;height:56px;line-height:52px;font-size:26px}
+body.portrait .ask .r{flex-direction:column;gap:8px;font-size:42px;align-items:flex-start} body.portrait .ask .t{font-size:28px}
+body.portrait svg.ch.l{display:none} body.portrait svg.ch.v{display:block;left:10px;top:420px;width:700px;height:790px}
+body.portrait #jump{top:auto;bottom:10px;right:10px}
+body.portrait #inkbar{top:auto;bottom:10px;left:10px;right:auto}
+body.portrait #inkback{bottom:66px} body.portrait #memo{bottom:60px;font-size:16px}
+body.inking #memo{display:none!important}

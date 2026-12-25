@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>③-1 確率変数と確率分布</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- 明るい／暗い：選んだ ものは この サイト 全体で 覚える（ボタンは engine.js が 目次の 横に 置く） -->
+<script>
+(function(){
+  var d=document.documentElement;
+  try{ var t=localStorage.getItem('theme'); if(t) d.dataset.theme=t; }catch(e){}
+  window.isDark=function(){ return d.dataset.theme ? d.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+  window.toggleTheme=function(){ d.dataset.theme = isDark() ? 'light' : 'dark'; try{ localStorage.setItem('theme', d.dataset.theme); }catch(e){} if(window.paintTheme) paintTheme(); };
+})();
+</script>
+<style>
+/* 操作の 部品（目次・全画面・手書き・終わりの パネル）。数学Ⅲ の slide.css から 写した もの（2026-12-25） */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--main);transition:width .3s;z-index:20}
+#bar.hide,#ui.hide,#jump.hide{opacity:0;pointer-events:none}
+#jump{position:fixed;right:14px;bottom:14px;z-index:24;display:flex;align-items:center;gap:8px}
+#jump > button,#jump .pgno{height:38px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;
+  padding:0 14px;display:flex;align-items:center;box-shadow:var(--shadow);cursor:pointer}
+#jump .pgno{cursor:default;color:var(--muted)}
+#jump #themebtn{width:38px;padding:0;justify-content:center;font-size:17px}
+#jump .tocp{position:fixed;top:0;right:0;bottom:0;width:min(360px,86vw);background:var(--paper);border-left:1px solid var(--line);
+  box-shadow:var(--shadow);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;z-index:2}
+#jump.open .tocp{transform:none}
+#jump .tocbg{position:fixed;inset:0;background:rgba(0,0,0,.18);display:none;z-index:1}
+#jump.open .tocbg{display:block}
+#jump .toch{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--main);font-size:17px}
+#jump .tocx{border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+#jump .home{display:block;padding:10px 18px;font-size:14px;color:var(--deep);text-decoration:none;border-bottom:1px solid var(--line)}
+#jump .tocl{overflow:auto;padding:8px 0}
+#jump .ti{display:block;width:100%;text-align:left;border:none;background:none;color:var(--ink);font:400 16px "Noto Sans JP",sans-serif;padding:9px 18px;border-left:4px solid transparent;cursor:pointer}
+#jump .ti.on{border-left-color:var(--main);background:var(--pale);font-weight:700}
+#ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
+body.inking #ink{pointer-events:auto;cursor:crosshair}
+body.pen-dev, body.pen-dev *{touch-action:none}
+#inkbar{position:fixed;z-index:25;right:12px;top:10px;display:flex;align-items:center;gap:6px;padding:5px;
+  background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);transition:opacity .3s}
+#inkbar.hide{opacity:0;pointer-events:none}
+#inkbar button{font:500 15px "Noto Sans JP",sans-serif;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+#inkbar .ink-tg{font-size:17px}
+body.inking #inkbar .ink-tg{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+#inkbar .ink-tools{display:none;gap:6px;align-items:center}
+body.inking #inkbar .ink-tools{display:flex}
+#inkbar .ink-c{width:34px;padding:0;background:var(--c);border-color:transparent}
+#inkbar .ink-c.sel{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--c)}
+#inkbar .ink-er.sel{background:var(--pale)}
+#inkbar .ink-w{width:34px;padding:0;display:flex;align-items:center;justify-content:center}
+#inkbar .ink-w i{display:block;border-radius:50%;background:var(--ink)}
+#inkbar .ink-w.sel{border-color:var(--deep);background:var(--pale)}
+#inkbar .ink-sep{width:1px;height:24px;background:var(--line);margin:0 2px}
+body.portrait #inkbar .ink-tools{flex-wrap:wrap;max-width:calc(100vw - 70px)}
+body.portrait #inkbar{top:6px;right:6px}
+#endp{position:absolute;inset:0;z-index:5;background:var(--paper);display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#endp.open{opacity:1;visibility:visible}
+#endp .ein{width:min(980px,90%);display:flex;flex-direction:column;align-items:center;gap:20px}
+#endp .ek{font-size:20px;letter-spacing:.2em;color:var(--deep);font-weight:500}
+#endp .eh{font-size:44px;font-weight:700;letter-spacing:.2em;margin-top:-8px;padding-bottom:10px;border-bottom:3px solid var(--main)}
+#endp a{color:inherit;text-decoration:none}
+#endp .enext{display:flex;align-items:center;gap:18px;width:100%;padding:18px 26px;background:var(--pale);border:1.5px solid var(--main);
+  border-left:8px solid var(--deep);font-size:28px;transition:background .2s}
+#endp .enext:hover{background:color-mix(in srgb,var(--main) 30%,var(--paper))}
+#endp .enext .el{font-size:18px;color:var(--muted);letter-spacing:.06em}
+#endp .enext .en{background:var(--deep);color:var(--paper);font-weight:700;padding:0 12px}
+#endp .enext .et{font-weight:700}
+#endp .enext .ea{margin-left:auto;color:var(--deep);font-size:34px;font-weight:700}
+#endp .elast{font-size:24px;color:var(--muted)}
+#endp .ebtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#endp .ebtns > *{font:500 19px "Noto Sans JP",sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 18px;cursor:pointer}
+#endp .ebtns > *:hover{background:var(--pale)}
+#endp .elist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;width:100%;border-top:1px solid var(--line);padding-top:14px}
+#endp .elist a{font-size:16px;padding:5px 10px;border-left:4px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#endp .elist a b{color:var(--deep);margin-right:.5em}
+#endp .elist a:hover{background:var(--pale)}
+#endp .elist a.me{border-left-color:var(--main);background:var(--pale);font-weight:700}
+#endp .eback{border:none;background:none;color:var(--muted);font:400 16px "Noto Sans JP",sans-serif;cursor:pointer}
+body.portrait #endp .elist{grid-template-columns:1fr 1fr}
+body.portrait #endp .enext{flex-wrap:wrap;font-size:26px}
+body.portrait #endp .eh{font-size:40px}
+#jump #fsbtn{width:38px;padding:0;justify-content:center}
+#jump #fsbtn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#fshint{position:fixed;left:50%;top:14px;transform:translate(-50%,-10px);z-index:30;background:var(--deep);color:var(--paper);
+  font:500 15px "Noto Sans JP",sans-serif;padding:8px 18px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#fshint.show{opacity:.95;transform:translate(-50%,0)}
+#jump .ti .tadd{margin-left:.5em;font-size:12px;font-weight:700;color:#fff;background:var(--a);padding:1px 6px;vertical-align:1px}
+#inkback{display:none;position:fixed;z-index:27;left:18px;bottom:18px;align-items:center;gap:10px;height:58px;padding:0 24px 0 18px;
+  border:2px solid var(--paper);background:var(--deep);color:var(--paper);font:700 19px "Noto Sans JP",sans-serif;cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);touch-action:manipulation}
+#inkback .ib-i{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:rgba(255,255,255,.22);font-size:14px}
+#inkback:active{transform:scale(.96)}
+body.inking #inkback{display:inline-flex}
+body.portrait #inkback{left:12px;bottom:14px;height:54px;font-size:18px}
+/* ===== データ分析の スライド：図を 1つ 大きく。下の 説明欄は 作らない（ことばは 図の 中の 吹き出し） ===== */
+:root{--bg:#e6e4e0;--paper:#fff;--ink:#2b2f36;--muted:#6f6b66;--main:#3a3f47;--deep:#3a3f47;--pale:#efeeec;--line:#d3cfc9;
+  --acc:#b8323f;--accp:#f8e6e8;--bar:#d2cec8;--a:#b8323f;--b:#3a3f47;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.08)}
+:root[data-theme="dark"]{--bg:#121417;--paper:#1f2226;--ink:#eceae6;--muted:#aaa59e;--main:#8d949e;--deep:#c3c8d0;--pale:#2c3036;--line:#444a52;
+  --acc:#f08692;--accp:#43282d;--bar:#565b63;--a:#f08692;--b:#c3c8d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--paper:#1f2226;--ink:#eceae6;--muted:#aaa59e;--main:#8d949e;--deep:#c3c8d0;--pale:#2c3036;--line:#444a52;
+  --acc:#f08692;--accp:#43282d;--bar:#565b63;--a:#f08692;--b:#c3c8d0}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
+body.portrait #stage{width:720px;height:1280px}
+#ui{display:none}
+/* ページの 切りかえは 一瞬（同じ 図が 同じ 場所に ある ので、つながって 見える） */
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.active{visibility:visible}
+/* 見出し：細い 1行。右は ボタンの 場所 */
+.hd{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:14px;padding-left:24px;border-bottom:1.5px solid var(--line)}
+.hd b{background:var(--deep);color:var(--paper);font-size:18px;padding:1px 10px}
+.hd h2{font-size:22px;margin:0;font-weight:700}
+.hd span{font-size:16px;color:var(--muted)}
+/* 上：式と ことば */
+.top{position:absolute;left:24px;right:24px;top:56px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.top.in{animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.q{font-size:36px;font-weight:700;line-height:1.4}
+.w{font-size:30px;line-height:1.35}
+.f{font-size:62px;line-height:1.2;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;white-space:nowrap}
+.f i,.w i,.ask i{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
+.f .n{font-size:44px}
+.p{color:var(--acc)} .c{background:var(--pale);border-radius:8px;padding:0 .18em}
+.res{color:var(--acc);font-weight:700}
+.f small{font-size:.62em;font-family:"Noto Sans JP",sans-serif}
+.coins{display:flex;gap:10px;justify-content:center}
+.coins s{width:44px;height:44px;border-radius:50%;text-decoration:none;font-size:20px;line-height:40px;border:2px solid var(--main);color:var(--muted);background:var(--paper)}
+.coins s.h{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
+/* プリントに 書く ページ */
+.ask{display:flex;flex-direction:column;gap:12px;align-items:center}
+.ask .t{font-size:24px;font-weight:700} .ask .t b{background:var(--acc);color:var(--paper);padding:2px 12px;margin-right:12px}
+.ask .r{display:flex;gap:26px;font-size:32px;white-space:nowrap}
+.ask .r>div{padding:2px 12px;border-radius:8px} .ask .r>div.now{background:var(--accp)}
+.fill{display:inline-block;min-width:3.4em;height:1.45em;line-height:1.4em;border:1.5px solid var(--line);background:var(--pale);text-align:center;color:var(--acc);font-weight:700;margin-left:.2em;vertical-align:middle}
+/* 図 */
+svg.ch{position:absolute;display:block}
+svg.ch.l{left:20px;top:200px;width:1240px;height:512px} svg.ch.v{display:none}
+.ch text{font-family:inherit;fill:var(--ink);text-anchor:middle}
+.ch .ax{stroke:var(--ink);stroke-width:2.5}
+.ch .col{fill:var(--accp);opacity:0;transition:opacity .3s}
+.ch .br{fill:var(--bar);stroke:var(--main);stroke-width:1.2;transition:fill .3s}
+.ch .vl{fill:var(--muted);transition:fill .3s}
+.ch .xn{font-weight:500}
+.ch .lit .col{opacity:1} .ch .lit .br{fill:var(--acc);stroke:var(--acc)} .ch .lit .vl,.ch .lit .xn{fill:var(--acc);font-weight:700}
+.ch .off .col{opacity:1;fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:8 7}
+.ch .call{animation:pop .3s} .ch .call path{fill:var(--main)} .ch .call text{fill:var(--paper);font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+body.final *{animation-duration:.01s!important;transition-duration:.01s!important;transition-delay:0s!important}
+/* 操作の ボタン：見出しの 行の 右はし（図に かからない） */
+#jump{top:5px;bottom:auto;right:62px}
+#inkbar{top:5px;right:12px}
+body:not(.portrait):not(.inking) #inkbar{padding:0;border:0;box-shadow:none}
+.pb{display:none} body.portrait .pb{display:inline}
+body.inking #jump{visibility:hidden}
+#jump #memobtn.on{background:var(--acc);color:#fff}
+#jump .keys{font-size:13px;color:var(--muted);line-height:1.8;padding:10px 14px;border-top:1px solid var(--line)}
+#memo{display:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;width:min(900px,94vw);background:var(--main);color:var(--paper);
+  font-size:20px;line-height:1.65;padding:12px 22px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#memo.open:not(:empty){display:block}
+/* 縦長（スマホ） */
+body.portrait .hd{height:64px} body.portrait .hd h2{font-size:28px} body.portrait .hd b{font-size:22px}
+body.portrait .top{top:80px;height:330px;gap:16px}
+body.portrait .q{font-size:42px} body.portrait .w{font-size:36px}
+body.portrait .f{font-size:76px} body.portrait .f .n{font-size:40px;display:block}
+body.portrait .f .n .eq0{display:none}
+body.portrait .coins{gap:8px} body.portrait .coins s{width:56px;height:56px;line-height:52px;font-size:26px}
+body.portrait .ask .r{flex-direction:column;gap:8px;font-size:42px;align-items:flex-start} body.portrait .ask .t{font-size:28px}
+body.portrait svg.ch.l{display:none} body.portrait svg.ch.v{display:block;left:10px;top:420px;width:700px;height:790px}
+body.portrait #jump{top:auto;bottom:10px;right:10px}
+body.portrait #inkbar{top:auto;bottom:10px;left:10px;right:auto}
+body.portrait #inkback{bottom:66px} body.portrait #memo{bottom:60px;font-size:16px}
+body.inking #memo{display:none!important}
+
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="bar"></div>
+<div id="jump"></div><div id="ui"></div>
+<script>
+const VER = "ver 0.1（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.1_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+/* ====== データ分析の 部品 ======
+   ページ＝{name, steps:[{top, lit, off, call, memo}, …]}（→ で 1番ずつ）
+   top＝上の 式・ことば（前の 番と 同じなら 動かない）／lit＝色を つける 棒（左から 順に つく）／off＝点線で かこむ 棒（入らない）
+   call＝[棒, ことば]：棒の 上の 吹き出し（1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る） */
+const N10 = [1,10,45,120,210,252,210,120,45,10,1], P10 = N10.map(n => (n/1024).toFixed(3));
+const YM = 0.29;
+const chart = (cls, W, H, fv, fx) => {
+  const b = H - fx*2.75, w = W/11, h = k => N10[k]/1024/YM*(b-10);
+  return `<svg class="ch ${cls}" viewBox="0 0 ${W} ${H}" data-w="${W}" data-b="${b}" data-f="${fv}" role="img" aria-label="コイン10枚の表の枚数の確率分布">
+    ${N10.map((_,k) => `<g data-k="${k}"><rect class="col" x="${k*w+3}" y="4" width="${w-6}" height="${b+fx*1.5}" rx="8"/>
+      <rect class="br" x="${k*w+w*.16}" y="${b-h(k)}" width="${w*.68}" height="${h(k)}"/>
+      <text class="vl" x="${(k+.5)*w}" y="${b-h(k)-9}" font-size="${fv}">${P10[k]}</text>
+      <text class="xn" x="${(k+.5)*w}" y="${b+fx*1.15}" font-size="${fx}">${k}</text></g>`).join('')}
+    <line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
+    <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text><g class="cg"></g></svg>`;
+};
+const pageHtml = p => `<header class="hd"><b>${DECK.no}</b><h2>${p.name}</h2><span>${p.no||''}</span></header><div class="top"></div>`
+  + chart('l', 1240, 512, 25, 30) + chart('v', 700, 790, 22, 36);
+function call(svg, c){
+  const g = svg.querySelector('.cg'), key = c ? c.join() : ''; if(g.dataset.c === key) return; g.dataset.c = key;
+  if(!c){ g.innerHTML = ''; return; }
+  const [k, t] = c, W = +svg.dataset.w, f = +svg.dataset.f*1.12, x = (k+.5)*W/11;
+  const y = +svg.querySelector(`[data-k="${k}"] .vl`).getAttribute('y') - f*1.05, w = [...t].reduce((s,q) => s + (q.charCodeAt(0) < 256 ? .6 : 1), 0)*f + f*1.4, h = f*1.9;
+  const cw = W/11, r = 8;
+  /* 低い となりの 棒に かからない ように：左の 棒は 右はしを、右の 棒は 左はしを 列に そろえる */
+  const l = Math.max(2, Math.min(W-w-2, k <= 3 ? (k+1)*cw-3-w : k >= 7 ? k*cw+3 : x-w/2)), u = y-h-12;
+  if(u < 2){   // 高い 棒で 上に 入らない：値の 右よこに 出す
+    const x0 = (k+1)*cw+14, cy = Math.max(h/2+2, y+f*.7), v = cy-h/2;
+    g.innerHTML = `<g class="call"><path d="M${x0+r} ${v}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${-(w-2*r)}q${-r} 0 ${-r} ${-r}V${cy+10}L${x0-14} ${cy}L${x0} ${cy-10}V${v+r}q0 ${-r} ${r} ${-r}z"/><text x="${x0+w/2}" y="${v+h*.68}" font-size="${f}">${t}</text></g>`;
+    return;
+  }
+  g.innerHTML = `<g class="call"><path d="M${l+r} ${u}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}H${x+11}L${x} ${y}L${x-11} ${y-12}H${l+r}q${-r} 0 ${-r} ${-r}v${-(h-2*r)}q0 ${-r} ${r} ${-r}z"/><text x="${l+w/2}" y="${u+h*.68}" font-size="${f}">${t}</text></g>`;
+}
+function drawStep(el, p, t){
+  const s = p.steps[t], top = el.querySelector('.top');
+  if(top._h !== s.top){ top._h = s.top; top.innerHTML = s.top; top.classList.remove('in'); void top.offsetWidth; top.classList.add('in'); }
+  el.dataset.t = t;
+  el.querySelectorAll('svg.ch').forEach(v => {
+    v.querySelectorAll('g[data-k]').forEach(g => {
+      const k = +g.dataset.k, i = (s.lit||[]).indexOf(k), was = g.classList.contains('lit');
+      g.querySelectorAll('rect,text').forEach(q => q.style.transitionDelay = i > 0 && !was ? i*.35+'s' : '0s');
+      g.classList.toggle('lit', i >= 0); g.classList.toggle('off', (s.off||[]).includes(k));
+    });
+    call(v, s.call);
+  });
+}
+function clearStep(el){ delete el.dataset.t; el.querySelectorAll('.lit,.off').forEach(g => g.classList.remove('lit','off')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); el.querySelector('.top')._h = null; }
+/* 式：PX('X ≧ 8')＝P は えんじ・かっこの 中は 灰色の 面。X は 斜体 */
+const it = t => t.replace(/X/g, '<i>X</i>');
+const PX = t => `<i class="p">P</i>(<span class="c">${it(t)}</span>)`;
+
+/* ③-1 確率変数と確率分布。いまは No.13（確率の記号 P）だけの 試作 */
+const COINS = `<div class="coins">${[...'表裏裏表裏裏裏表裏裏'].map(c => `<s class="${c==='表'?'h':''}">${c}</s>`).join('')}</div>`;
+const Q1 = `<div class="q">コインを10枚投げて、<br class="pb">表がちょうど3枚になる確率は？</div>${COINS}`;
+const W1 = `<div class="w"><span class="c"><i>X</i> が 3</span> になる <span class="p">確率</span></div>`;
+const FM = (w, ex, r) => `<div class="w">${it(w)}</div><div class="f">${PX(ex)}${r ? `<span class="n"> ＝ ${r}</span>` : ''}</div>`;
+const ASK = n => `<div class="ask"><div class="t"><b>プリント No.13</b>グラフから読み取って書こう</div><div class="r">${
+  [['①','X ＝ 3','0.117'],['②','X ≧ 8','0.055'],['③','X ＝ 5','0.246']].map(([m,e,a],i) =>
+  `<div class="${i===n-1?'now':''}">${m} <i>P</i>(${it(e)})＝約<span class="fill">${i<n?a:''}</span></div>`).join('')}</div></div>`;
+const NO = 'プリント No.13';
+const DECK = {no:'③-1', title:'③-1 確率変数と確率分布', pages:[
+  {name:'確率の記号 P', no:NO, steps:[
+    {top:Q1, call:[5,'棒の高さ ＝ 確率'], memo:'No.12の表を棒グラフにしたもの。横が表の枚数 X、高さがその枚数になる確率。どの棒を見ればよいか、先に予想させる。'},
+    {top:Q1, lit:[3], call:[3,'3枚になる確率'], memo:'X＝3 の棒だけを見る。ほかの棒は関係ない。'},
+    {top:W1, lit:[3], memo:'「表が3枚」を「X が 3」と言いかえる。X は表の枚数のこと。'},
+    {top:W1 + `<div class="f">${PX('X ＝ 3')}</div>`, lit:[3], memo:'P は Probability（確率）の頭文字。かっこの中は「どうなる確率か」。P×X ではない。「ピー、エックス イコール 3」と読む。'},
+    {top:W1 + `<div class="f">${PX('X ＝ 3')}<span class="n"> ＝ <span class="res">0.117</span></span></div>`, lit:[3], call:[3,'高さを読む'], memo:'10枚投げることを100回やると、3枚になるのは12回くらい、ということ。'},
+  ]},
+  {name:'「以上」は棒を合わせる', no:NO, steps:[
+    {top:FM('X が 8 <b>以上</b> になる確率','X ≧ 8'), memo:'かっこの中が変わった。どの棒を見ればよいか、指で数えさせる。'},
+    {top:FM('X が 8 <b>以上</b> になる確率','X ≧ 8'), lit:[8,9,10], call:[8,'「以上」は8も入る'], memo:'8枚か、9枚か、10枚。どれでもよいので3本を合わせる。'},
+    {top:FM('X が 8 <b>以上</b> になる確率','X ≧ 8','0.044＋0.010＋0.001 ＝ <span class="res">0.055</span>'), lit:[8,9,10], call:[8,'3本の高さをたす'], memo:'8枚と9枚が同時に起こることはないので、そのままたしてよい（数学A）。'},
+    {top:FM('X が 8 <b>より大きい</b> 確率','X ＞ 8','0.010＋0.001 ＝ <span class="res">0.011</span>'), lit:[9,10], off:[8], call:[8,'8は入らない'], memo:'≧ と ＞ のちがい。＝ がついていれば、その数も入る。'},
+  ]},
+  {name:'「以下」と「間」', no:NO, steps:[
+    {top:FM('X が 2 <b>以下</b> になる確率','X ≦ 2'), memo:'今度は左側。どの棒か答えさせてから進む。'},
+    {top:FM('X が 2 <b>以下</b> になる確率','X ≦ 2','0.001＋0.010＋0.044 ＝ <span class="res">0.055</span>'), lit:[0,1,2], call:[2,'0・1・2 の3本'], memo:'0枚を忘れやすい。P(X≧8) と同じ値になるのは、グラフが左右対称だから。'},
+    {top:FM('X が 4 <b>以上</b> 6 <b>以下</b> になる確率','4 ≦ X ≦ 6'), memo:'不等号が2つ。4から6までの間、と見る。'},
+    {top:FM('X が 4 <b>以上</b> 6 <b>以下</b> になる確率','4 ≦ X ≦ 6','0.205＋0.246＋0.205 ＝ <span class="res">0.656</span>'), lit:[4,5,6], call:[5,'まん中の3本で約3分の2'], memo:'この 4〜6 は、No.15 の標準偏差でもう一度出てくる。'},
+  ]},
+  {name:'プリントに書こう', no:NO, steps:[
+    {top:ASK(0), memo:'書く時間をとる。できた人は、隣の人と棒を指して確かめる。'},
+    {top:ASK(1), lit:[3], call:[3,'3の棒'], memo:'① 3の棒の、上の数。'},
+    {top:ASK(2), lit:[8,9,10], call:[8,'3本をたす'], memo:'② 0.044＋0.010＋0.001＝0.055。'},
+    {top:ASK(3), lit:[5], call:[5,'いちばん高い棒'], memo:'③ いちばん出やすい5枚でも、4回に1回くらい。'},
+  ]},
+]};
+
+/* ====== 組み立て・操作（データ分析。数学Ⅲ の engine.js を 元に した 別もの、2026-12-25） ======
+   数学Ⅲ と ちがう ところ：ページは steps（番ごとの 絵・ことば・メモ）で 書く。下の 説明欄は ない。N で 先生用メモ。
+   DECK = {title, pages:[{name, html}]}。
+   data-s（その番で 出る）・data-e（その番で 消える）・data-o（その番で 色が つく）・cap の p[data-m]（その番の 説明）から 段数を 数える。 */
+const stage = document.getElementById('stage');
+const names = DECK.pages.map(p=>p.name);
+document.title = DECK.title;
+stage.innerHTML = DECK.pages.map(p=>`<section class="slide${p.add?' addp':''}">${pageHtml(p)}</section>`).join('');
+/* 追加解説（授業の 板書から あとで 足した ページ）：{name, html, add:'10/26'} → 見出しの 横に 印 */
+stage.querySelectorAll('.slide').forEach((el,i)=>{
+  const a = DECK.pages[i].add; if(!a) return;
+  const h = el.querySelector('.hd h2');
+  if(h) h.insertAdjacentHTML('afterend', `<span class="addb">追加解説${a===true?'':`<small>${a}</small>`}</span>`);
+});
+
+const els = [...stage.querySelectorAll('.slide')];
+const maxStep = DECK.pages.map(p=>p.steps.length-1);
+
+const bar = document.getElementById('bar'), ui = document.getElementById('ui'), jump = document.getElementById('jump');
+jump.innerHTML = `<button id="fsbtn" title="全画面（F）"></button><button id="themebtn" title="明るく／暗く（T）"></button><button id="memobtn" title="先生用メモ（N）">メモ</button><button class="tocbtn" title="目次">≡ 目次</button><span class="pgno"></span>
+  <div class="tocbg"></div><div class="tocp"><div class="toch"><b>${DECK.title}</b><button class="tocx" title="閉じる">✕</button></div>
+  <div class="tocl">${names.map((n,i)=>`<button class="ti" data-i="${i}">${n}${DECK.pages[i].add?'<span class="tadd">追加</span>':''}</button>`).join('')}</div><div class="keys">←→ 進む・戻る　N メモ　F 全画面　W 書きこむ<br>T 明るさ　P 自動再生　H ボタンを隠す</div></div>`;
+window.paintTheme = () => { const b=document.getElementById('themebtn'); b.textContent = isDark() ? '☀' : '☾'; };
+paintTheme();
+
+/* ====== 全画面 ======
+   ボタン（右下）か F キーで 切りかえ。ブラウザの きまりで、ページを 移ったり 読み込み直したり すると 全画面は いったん 解除される。
+   そこで 全画面の まま 移った ことを 覚えておき（sessionStorage）、次の ページで 最初に 画面に ふれた ときに 自動で 全画面に 戻す。 */
+const FSD = document.documentElement;
+const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const fsCan = !!(FSD.requestFullscreen || FSD.webkitRequestFullscreen);
+let leaving = false;
+const fsSave = v => { try{ sessionStorage.setItem('fs', v ? '1' : '0'); }catch(_){} };
+const fsWanted = () => { try{ return sessionStorage.getItem('fs')==='1'; }catch(_){ return false; } };
+function fsReq(){ const f = FSD.requestFullscreen || FSD.webkitRequestFullscreen; try{ const p = f && f.call(FSD); if(p && p.catch) p.catch(()=>{}); }catch(_){} }
+function fsExit(){ const f = document.exitFullscreen || document.webkitExitFullscreen; try{ const p = f && f.call(document); if(p && p.catch) p.catch(()=>{}); }catch(_){} }
+function toggleFS(){ fsHint(false); if(fsOn()) fsExit(); else fsReq(); }
+function paintFS(){ const b = document.getElementById('fsbtn'); if(!b) return;
+  b.style.display = fsCan ? '' : 'none';
+  b.innerHTML = fsOn() ? '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+                       : '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  b.title = fsOn() ? '全画面を やめる（F）' : '全画面（F）'; }
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev, ()=>{ if(!leaving) fsSave(fsOn()); paintFS(); setTimeout(fit, 50); }));
+/* ページを 離れる とき（次の プリント・一覧・読み込み直し）：全画面だったか どうかを 覚える */
+addEventListener('pagehide', ()=>{ leaving = true; });
+addEventListener('beforeunload', ()=>{ leaving = true; fsSave(fsOn()); });
+document.addEventListener('click', e=>{ if(e.target.closest('a[href]')){ leaving = true; fsSave(fsOn()); } }, true);
+/* 全画面の まま 来た ときは、最初の タップ・キーで 全画面に 戻す（ブラウザは 操作なしの 全画面を 許さない） */
+const fsh = document.createElement('div'); fsh.id = 'fshint'; fsh.textContent = '画面に ふれると 全画面に 戻ります'; document.body.appendChild(fsh);
+function fsHint(on){ fsh.classList.toggle('show', on); }
+if(fsCan && fsWanted() && !fsOn()){
+  fsHint(true);
+  let swallow = false;   // 戻す ための タップでは ページを 進めない
+  addEventListener('click', e=>{ if(swallow){ swallow = false; if(!e.target.closest('a,button')){ e.stopPropagation(); e.preventDefault(); } } }, true);
+  const back = e => { if(e.type==='pointerdown') swallow = true;
+    if(e.type==='keydown' && e.key==='Escape'){ fsSave(false); } else fsReq();
+    fsHint(false); ['pointerdown','keydown'].forEach(t=>removeEventListener(t, back, true)); };
+  ['pointerdown','keydown'].forEach(t=>addEventListener(t, back, true));
+}
+paintFS();
+const tocOpen = on => { jump.classList.toggle('open', on); if(on){ const c=jump.querySelector('.ti.on'); if(c) c.scrollIntoView({block:'center'}); } };
+jump.addEventListener('click', e=>{
+  if(e.target.closest('a')) return;
+  e.stopPropagation();
+  if(e.target.closest('#fsbtn')) return toggleFS();
+  if(e.target.closest('#themebtn')) return toggleTheme();
+  if(e.target.closest('#memobtn')) return toggleMemo();
+  if(e.target.closest('.tocbtn')) return tocOpen(!jump.classList.contains('open'));
+  if(e.target.closest('.tocx,.tocbg')) return tocOpen(false);
+  const b = e.target.closest('.ti'); if(!b) return;
+  stopAuto(); si = +b.dataset.i; st = 0; render(); tocOpen(false);
+});
+
+/* 先生用メモ：話す 内容。ふだんは 出さない（N か「メモ」の ボタン） */
+const memo = document.createElement('div'); memo.id = 'memo'; document.body.appendChild(memo);
+function toggleMemo(){ const on = memo.classList.toggle('open'); document.getElementById('memobtn').classList.toggle('on', on); }
+
+let si = 0, st = 0, timer = null;
+function render(){
+  els.forEach((el,i)=>{
+    const now = i===si, t = now ? st : -1;   // ほかの ページは 何も 出ていない 状態に もどす（入った とき 動きが 見える）
+    el.classList.toggle('active', now);
+    if(now) drawStep(el, DECK.pages[i], t);
+    else if(el.dataset.t) clearStep(el);
+  });
+  const total = maxStep.reduce((a,m)=>a+m+1,0), done = maxStep.slice(0,si).reduce((a,m)=>a+m+1,0)+st+1;
+  bar.style.width = (done/total*100)+'%';
+  jump.querySelectorAll('.ti').forEach(b=>b.classList.toggle('on', +b.dataset.i===si));
+  jump.querySelector('.pgno').textContent = `${si+1} / ${els.length}`;
+  memo.textContent = DECK.pages[si].steps[st].memo || '';
+}
+function next(){ if(endOpen()) return; if(st<maxStep[si]) st++; else if(si<els.length-1){ si++; st=0; } else { stopAuto(); return endShow(true); } render(); }
+function prev(){ if(endOpen()) return endShow(false); if(st>0) st--; else if(si>0){ si--; st=maxStep[si]; } render(); }
+
+/* 終わりの パネル：最後の ページの 先で 出す。次の プリント・もう一度・一覧 を 選ぶ */
+const endp = document.createElement('div'); endp.id = 'endp'; stage.appendChild(endp);
+(function(){
+  const i = SERIES.findIndex(d=>d.f===ME), nx = SERIES[i+1], pv = SERIES[i-1];
+  const url = d => `${d.f}.html?v=${encodeURIComponent(d.v)}`;
+  endp.innerHTML = `<div class="ein">
+    <div class="ek">${DECK.title}</div><div class="eh">おわり</div>
+    ${nx ? `<a class="enext" href="${url(nx)}"><span class="el">次の プリントへ</span><span class="en">${nx.no}</span><span class="et">${nx.t}</span><span class="ea">→</span></a>`
+         : `<div class="elast">スライドは ここまで です</div>`}
+    <div class="ebtns"><button class="eagain">↺ もう一度 最初から</button>
+      ${pv ? `<a href="${url(pv)}">← 前の プリント（${pv.no}）</a>` : ''}</div>
+    <div class="elist">${SERIES.map(d=>`<a class="${d.f===ME?'me':''}" href="${url(d)}"><b>${d.no}</b>${d.t}</a>`).join('')}</div>
+    <button class="eback">← 最後の ページに 戻る</button></div>`;
+  endp.querySelector('.eagain').addEventListener('click', e=>{ e.stopPropagation(); endShow(false); si=0; st=0; render(); });
+  endp.querySelector('.eback').addEventListener('click', e=>{ e.stopPropagation(); endShow(false); });
+})();
+function endOpen(){ return endp.classList.contains('open'); }
+function endShow(on){ endp.classList.toggle('open', on); if(on){ bar.style.width='100%'; jump.querySelector('.pgno').textContent='おわり'; } else render(); }
+function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
+function toggleAuto(){ if(timer) stopAuto(); else timer=setInterval(next,4000); }
+
+document.addEventListener('keydown', e=>{
+  const k = e.key;
+  if(['ArrowRight','ArrowDown',' ','Enter','PageDown'].includes(k)){ e.preventDefault(); stopAuto(); next(); }
+  else if(['ArrowLeft','ArrowUp','Backspace','PageUp'].includes(k)){ e.preventDefault(); stopAuto(); prev(); }
+  else if(k==='Home'){ stopAuto(); si=0; st=0; render(); }
+  else if(k==='End'){ stopAuto(); si=els.length-1; st=maxStep[si]; render(); }
+  else if(k==='p'||k==='P') toggleAuto();
+  else if(k==='f'||k==='F') toggleFS();
+  else if(k==='h'||k==='H'){ ui.classList.toggle('hide'); bar.classList.toggle('hide'); jump.classList.toggle('hide'); }
+  else if(k==='t'||k==='T') toggleTheme();
+  else if(k==='n'||k==='N') toggleMemo();
+  else if(k==='Escape'){ tocOpen(false); if(endOpen()) endShow(false); }
+});
+/* 画面の 左 1/3 を 押すと 戻る、それ以外は 進む */
+document.addEventListener('click', e=>{
+  if(e.target.closest('a,button,#jump,#inkbar,#endp,#memo')) return;
+  stopAuto(); if(e.clientX < document.documentElement.clientWidth/3) prev(); else next();
+});
+/* 画面に 合わせる：縦長（スマホ）なら 720×1280、横長なら 1280×720 */
+function fit(){
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+  const portrait = vh > vw;
+  document.body.classList.toggle('portrait', portrait);
+  const W = portrait?720:1280, H = portrait?1280:720;
+  stage.style.setProperty('--s', Math.min(vw/W, vh/H));
+}
+addEventListener('resize', fit);
+/* URL の #3-2 で 4ページ目の 2番から 始める（撮影・リンク用）。#3-e は その ページの 最後。?final で 動きを 止める */
+(function(){
+  const m = location.hash.match(/^#(\d+)-(\d+|e)$/); if(!m) return;
+  si = Math.min(+m[1], els.length-1); st = m[2]==='e' ? maxStep[si] : Math.min(+m[2], maxStep[si]);
+})();
+/* 再読み込み したら、その ページ・その 番から 再開する（sessionStorage に デッキごとに 覚える。一覧から 開いた ときは 最初から） */
+const POSKEY = 'pos:' + location.pathname;
+(function(){
+  if(location.hash) return;
+  let nav = ''; try{ nav = (performance.getEntriesByType('navigation')[0]||{}).type || ''; }catch(_){}
+  if(nav !== 'reload' && nav !== 'back_forward') return;
+  try{ const p = JSON.parse(sessionStorage.getItem(POSKEY) || 'null'); if(!p) return;
+    si = Math.min(Math.max(0, p.si|0), els.length-1); st = Math.min(Math.max(0, p.st|0), maxStep[si]);
+    if(p.end) setTimeout(()=>endShow(true), 0);
+  }catch(_){}
+})();
+const posSave = () => { try{ sessionStorage.setItem(POSKEY, JSON.stringify({si, st, end:endOpen()})); }catch(_){} };
+const _render = render; render = function(){ _render(); posSave(); };
+const _endShow = endShow; endShow = function(on){ _endShow(on); posSave(); };
+if(/final/.test(location.search)) document.body.classList.add('final');
+fit(); render();
+if(location.hash==='#end') endShow(true);
+
+/* ====== 手書き（授業中に スライドの上から 書きこむ。数学Ⅰ の ink.js から コピー、2026-10-29 に「スライドに 戻る」の ボタンと 直しを 写した） ======
+   右上の ✏ ボタン か W キーで 書く。やめる ときは 左下の 大きな「スライドに 戻る」（または W・Esc）。ペンの 後ろ（消しゴム側）で なぞると 消える。
+   ペン（Surface ペンなど）で 画面に さわると、自動で 書くモードに なる。
+   書いた線は スライドごとに 残る（ページを 開き直すと 消える）。
+   線は 台紙（1280×720 / 720×1280）の 座標で 覚えるので、画面の 大きさが 変わっても ずれない。 */
+var INK = {on:false, color:'#e0465e', tool:'pen', w:3.5, strokes:{}, cur:null};
+(function(){
+  const cv = document.createElement('canvas'); cv.id = 'ink'; document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  const bar = document.createElement('div'); bar.id = 'inkbar';
+  const COLORS = [['#e0465e','赤'],['#1f3f9e','青'],['#f07a12','オレンジ'],['#1f9a4a','緑'],['#33303d','黒']];
+  const SIZES = [[3.5,'細'],[5,'太']];   // 細 が 最初
+  bar.innerHTML = `<button class="ink-tg" title="書きこむ（W）">✏</button>
+    <span class="ink-tools">${COLORS.map(([c,n])=>`<button class="ink-c" data-c="${c}" title="${n}" style="--c:${c}"></button>`).join('')}
+    <span class="ink-sep"></span>${SIZES.map(([w,n])=>`<button class="ink-w" data-w="${w}" title="${n}"><i style="width:${w*2}px;height:${w*2}px"></i></button>`).join('')}<span class="ink-sep"></span>
+    <button class="ink-er" title="消しゴム（E）">消</button><button class="ink-un" title="1つ戻す（Ctrl+Z）">↶</button>
+    <button class="ink-cl" title="このページを 全部 消す">全消</button></span>`;
+  document.body.appendChild(bar);
+  /* 書くモードから スライドに 戻る：大きな ボタンを 右下に 出す（右上の ✏ は 小さくて 押しにくい ため、2026-10-28） */
+  const back = document.createElement('button'); back.id = 'inkback'; back.type = 'button';
+  back.innerHTML = '<span class="ib-i">▶</span>スライドに 戻る'; back.title = '書くのを やめて スライドを 進める（W・Esc）';
+  /* 指・ペンで 押した とき は 離した 時点で 戻す（少し 動くと click が 来ない ことが ある ため）。マウス・キーボードは click */
+  let backDown = null;
+  /* ボタンを 押して 書くモードを やめると、ボタンが 消えて、同じ タップの click が 下の スライドに 届いて 前・次に 動いて しまった（2026-11-15 直した）：
+     押してから 0.7秒は click を すべて 止める（スライドは 動かさない） */
+  let backAt = 0;
+  const leave = () => { backAt = performance.now(); setOn(false); back.blur(); };
+  addEventListener('click', e=>{ if(e.target.closest && e.target.closest('#inkback')) return;   /* ボタン 自身の click は 通す（マウス） */
+  if(backAt && performance.now() - backAt < 700){ e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  back.addEventListener('pointerdown', e=>{ e.stopPropagation(); backDown = e.pointerId; backAt = performance.now(); try{ back.setPointerCapture(e.pointerId); }catch(_){} });
+  back.addEventListener('pointerup', e=>{ e.stopPropagation();
+    if(backDown===e.pointerId && e.pointerType!=='mouse') leave();
+    backDown = null; });
+  back.addEventListener('pointercancel', ()=>{ backDown = null; });
+  back.addEventListener('click', e=>{ e.stopPropagation(); e.preventDefault(); if(INK.on) leave(); });
+  document.body.appendChild(back);
+  const key = () => si + (document.body.classList.contains('portrait') ? 'p' : 'l');
+  const list = () => (INK.strokes[key()] ||= []);
+  /* 画面の点 ⇔ 台紙の点 */
+  const box = () => stage.getBoundingClientRect();
+  const sz  = () => document.body.classList.contains('portrait') ? [720,1280] : [1280,720];
+  const toStage = (x,y) => { const b=box(), [W,H]=sz(); return [(x-b.left)/b.width*W, (y-b.top)/b.height*H]; };
+  function size(){
+    const r = devicePixelRatio || 1;
+    cv.width = innerWidth * r; cv.height = innerHeight * r;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    draw();
+  }
+  function draw(){
+    const r = devicePixelRatio || 1, b = box(), [W] = sz(), k = b.width / W;
+    ctx.setTransform(r,0,0,r,0,0); ctx.clearRect(0,0,innerWidth,innerHeight);
+    ctx.setTransform(r*k,0,0,r*k,r*b.left,r*b.top);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for(const s of list()){
+      ctx.strokeStyle = s.c; ctx.lineWidth = s.w; ctx.beginPath();
+      s.p.forEach(([x,y],i)=> i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+      if(s.p.length===1) ctx.lineTo(s.p[0][0]+.1, s.p[0][1]);
+      ctx.stroke();
+    }
+  }
+  function erase(x,y){
+    const L = list(), n = L.length;
+    for(let i=L.length-1;i>=0;i--) if(L[i].p.some(([a,b])=>Math.hypot(a-x,b-y)<16)) L.splice(i,1);
+    if(L.length!==n) draw();
+  }
+  function setOn(v){
+    INK.on = v; document.body.classList.toggle('inking', v);
+    if(!v) INK.cur = null;
+  }
+  function setTool(t,c){
+    INK.tool = t; if(c) INK.color = c;
+    bar.querySelectorAll('.ink-c').forEach(b=>b.classList.toggle('sel', t==='pen' && b.dataset.c===INK.color));
+    bar.querySelector('.ink-er').classList.toggle('sel', t==='er');
+    bar.querySelectorAll('.ink-w').forEach(b=>b.classList.toggle('sel', +b.dataset.w===INK.w));
+  }
+  function start(e){
+    e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    const p = toStage(e.clientX,e.clientY);
+    /* ペンの 後ろ（消しゴム側）で さわったら 消しゴム。Surface ペンなどは buttons に 32 が 入る */
+    const back = e.pointerType==='pen' && (e.button===5 || (e.buttons & 32));
+    if(INK.tool==='er' || back){ INK.cur = {er:true}; erase(...p); return; }
+    INK.cur = {c:INK.color, w:INK.w, p:[p]}; list().push(INK.cur); draw();
+  }
+  cv.addEventListener('pointerdown', e=>{ if(INK.on) start(e); });
+  /* ペンを 近づけた（さわる前の ホバー）時点で、ブラウザの スクロール・拡大の 判定を 止める。
+     止めないと、ペンで さわって すぐ 書き始めた線が 0.3秒ほどで 打ち切られる（pointercancel） */
+  const penSeen = e => { if(e.pointerType==='pen') document.body.classList.add('pen-dev'); };
+  ['pointerover','pointermove','pointerdown'].forEach(t=>document.addEventListener(t, penSeen, {capture:true, passive:true}));
+  /* ペンで 画面に さわったら、自動で 書くモードに する（ボタンや リンクは ふつうに 押せる）。
+     その ペンの さわりで 来る click だけ 止める（スライドが 進まない ように）。
+     線を 書いて ペンが 動いた ときは click が 来ないので、止める 印が 残って 次の「スライドに 戻る」が 効かなかった（2026-10-29 直した）：
+     止めるのは 0.8秒 以内・ボタン以外 だけ、次に さわったら 印は 消す */
+  let skipClick = 0;
+  document.addEventListener('pointerdown', e=>{
+    skipClick = 0;
+    if(INK.on || e.pointerType!=='pen' || e.target.closest('#inkbar,#jump,#inkback,a,button')) return;
+    setOn(true); if(INK.tool!=='er') setTool('pen'); skipClick = performance.now(); start(e);
+  }, true);
+  document.addEventListener('click', e=>{
+    const hit = skipClick && performance.now() - skipClick < 800 && !e.target.closest('a,button');
+    skipClick = 0;
+    if(hit){ e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  cv.addEventListener('pointermove', e=>{
+    if(!INK.cur) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for(const ev of evs){
+      const p = toStage(ev.clientX,ev.clientY);
+      if(INK.cur.er) erase(...p); else INK.cur.p.push(p);
+    }
+    if(!INK.cur.er) draw();
+  });
+  const end = () => { INK.cur = null; };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('click', e=>e.stopPropagation());
+  bar.addEventListener('click', e=>{
+    e.stopPropagation();
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.classList.contains('ink-tg')){ setOn(!INK.on); if(INK.on) setTool('pen'); }
+    else if(b.classList.contains('ink-c')) setTool('pen', b.dataset.c);
+    else if(b.classList.contains('ink-w')){ INK.w = +b.dataset.w; setTool('pen'); }
+    else if(b.classList.contains('ink-er')) setTool('er');
+    else if(b.classList.contains('ink-un')){ list().pop(); draw(); }
+    else if(b.classList.contains('ink-cl')){ INK.strokes[key()] = []; draw(); }
+    b.blur();
+  });
+  document.addEventListener('keydown', e=>{
+    const k = e.key;
+    if(k==='w'||k==='W'){ setOn(!INK.on); if(INK.on) setTool('pen'); }
+    else if(INK.on && (k==='e'||k==='E')) setTool(INK.tool==='er' ? 'pen' : 'er');
+    else if(INK.on && k==='Escape') setOn(false);
+    else if(k==='h'||k==='H') bar.classList.toggle('hide');
+    else if((e.ctrlKey||e.metaKey) && (k==='z'||k==='Z')){ e.preventDefault(); list().pop(); draw(); }
+  });
+  /* ページを めくったら、そのページの 線を かく */
+  const r0 = render; render = function(){ r0(); draw(); };
+  addEventListener('resize', size);
+  setTool('pen'); size();
+})();
+
+/* ====== 自動更新（2026-12-08、先生の 指示） ======
+   公開して いる ページ（GitHub Pages）が 新しく なったら、開いて いる 画面も 新しい 版に 切りかえる。
+   1分ごと（画面が 見えて いる ときだけ）に この ページ 自身（と 同じ サイトの js・css）を HEAD で 聞き、ETag（なければ Last-Modified）が 変わったら 更新。
+   ・15秒 さわって いない ときに 読みこみ直す（見て いた ページ・番は engine の 再開の しくみで 戻る）
+   ・全画面・手書き（書くモード、書いた 線が ある）・音声の 再生中 は 勝手に 切りかえず、下に「新しい 版が あります」の ボタンを 出す
+   ・file:// で 開いた とき・HEAD に 答えない ところ では 何も しない
+   数学Ⅰ・数学C・数学Ⅲ で 同じ もの（部品は 共有しないので、それぞれの _作成用/ に 写しを 置く） */
+(function(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  const EVERY = 60000, IDLE = 15000;
+  const url = () => location.href.split('#')[0].split('?')[0];
+  const media = new Set(), play0 = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function(){ media.add(this); return play0.apply(this, arguments); };
+  let tag0 = null, found = false, last = Date.now(), btn = null;
+  ['pointerdown','keydown','wheel','touchstart'].forEach(t => addEventListener(t, () => { last = Date.now(); }, {capture:true, passive:true}));
+  /* ページと、同じ サイトから 読む js・css（別ファイルに して いる スライド用）を 全部 聞く */
+  const files = () => [url(), ...[...document.querySelectorAll('script[src],link[rel=stylesheet][href]')].map(e => e.src || e.href).filter(u => u.startsWith(location.origin)).map(u => u.split('?')[0])];
+  const one = async u => {
+    const r = await fetch(u + '?au=' + Date.now(), {method:'HEAD', cache:'no-store'});
+    if(!r.ok) throw 0;
+    const t = r.headers.get('etag') || r.headers.get('last-modified'); if(!t) throw 0; return t;
+  };
+  const sig = async () => { try{ return (await Promise.all(files().map(one))).join('|'); }catch(_){ return null; } };
+  const inkBusy = () => { try{ return !!(window.INK && (INK.on || Object.values(INK.strokes||{}).some(a => a && a.length))); }catch(_){ return false; } };
+  const busy = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || inkBusy() || [...media].some(m => !m.paused);
+  const show = () => {
+    if(btn) return;
+    btn = document.createElement('button'); btn.type = 'button'; btn.id = 'auNew';
+    btn.textContent = '↻ 新しい 版が あります（押すと 更新）';
+    btn.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;border:0;border-radius:22px;padding:9px 20px;font:700 15px sans-serif;color:#fff;background:rgba(40,44,60,.88);box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer';
+    ['pointerdown','pointerup','mousedown','touchstart'].forEach(t => btn.addEventListener(t, e => e.stopPropagation()));
+    btn.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); location.reload(); });
+    document.body.appendChild(btn);
+  };
+  const tryReload = () => {
+    if(!found) return;
+    if(busy()){ show(); setTimeout(tryReload, 10000); return; }
+    if(Date.now() - last < IDLE){ setTimeout(tryReload, 5000); return; }
+    location.reload();
+  };
+  const check = async () => {
+    if(found || document.hidden) return;
+    const t = await sig(); if(!t) return;
+    if(tag0 === null){ tag0 = t; return; }
+    if(t !== tag0){ found = true; tryReload(); }
+  };
+  check();
+  setInterval(check, EVERY);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden){ found ? tryReload() : check(); } });
+})();
+
+</script>
+</body>
+</html>

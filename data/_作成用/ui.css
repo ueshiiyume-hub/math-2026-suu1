@@ -1,0 +1,79 @@
+/* 操作の 部品（目次・全画面・手書き・終わりの パネル）。数学Ⅲ の slide.css から 写した もの（2026-12-25） */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--main);transition:width .3s;z-index:20}
+#bar.hide,#ui.hide,#jump.hide{opacity:0;pointer-events:none}
+#jump{position:fixed;right:14px;bottom:14px;z-index:24;display:flex;align-items:center;gap:8px}
+#jump > button,#jump .pgno{height:38px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;
+  padding:0 14px;display:flex;align-items:center;box-shadow:var(--shadow);cursor:pointer}
+#jump .pgno{cursor:default;color:var(--muted)}
+#jump #themebtn{width:38px;padding:0;justify-content:center;font-size:17px}
+#jump .tocp{position:fixed;top:0;right:0;bottom:0;width:min(360px,86vw);background:var(--paper);border-left:1px solid var(--line);
+  box-shadow:var(--shadow);transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;z-index:2}
+#jump.open .tocp{transform:none}
+#jump .tocbg{position:fixed;inset:0;background:rgba(0,0,0,.18);display:none;z-index:1}
+#jump.open .tocbg{display:block}
+#jump .toch{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--main);font-size:17px}
+#jump .tocx{border:none;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+#jump .home{display:block;padding:10px 18px;font-size:14px;color:var(--deep);text-decoration:none;border-bottom:1px solid var(--line)}
+#jump .tocl{overflow:auto;padding:8px 0}
+#jump .ti{display:block;width:100%;text-align:left;border:none;background:none;color:var(--ink);font:400 16px "Noto Sans JP",sans-serif;padding:9px 18px;border-left:4px solid transparent;cursor:pointer}
+#jump .ti.on{border-left-color:var(--main);background:var(--pale);font-weight:700}
+#ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
+body.inking #ink{pointer-events:auto;cursor:crosshair}
+body.pen-dev, body.pen-dev *{touch-action:none}
+#inkbar{position:fixed;z-index:25;right:12px;top:10px;display:flex;align-items:center;gap:6px;padding:5px;
+  background:color-mix(in srgb,var(--paper) 90%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);transition:opacity .3s}
+#inkbar.hide{opacity:0;pointer-events:none}
+#inkbar button{font:500 15px "Noto Sans JP",sans-serif;height:34px;min-width:34px;padding:0 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+#inkbar .ink-tg{font-size:17px}
+body.inking #inkbar .ink-tg{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+#inkbar .ink-tools{display:none;gap:6px;align-items:center}
+body.inking #inkbar .ink-tools{display:flex}
+#inkbar .ink-c{width:34px;padding:0;background:var(--c);border-color:transparent}
+#inkbar .ink-c.sel{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--c)}
+#inkbar .ink-er.sel{background:var(--pale)}
+#inkbar .ink-w{width:34px;padding:0;display:flex;align-items:center;justify-content:center}
+#inkbar .ink-w i{display:block;border-radius:50%;background:var(--ink)}
+#inkbar .ink-w.sel{border-color:var(--deep);background:var(--pale)}
+#inkbar .ink-sep{width:1px;height:24px;background:var(--line);margin:0 2px}
+body.portrait #inkbar .ink-tools{flex-wrap:wrap;max-width:calc(100vw - 70px)}
+body.portrait #inkbar{top:6px;right:6px}
+#endp{position:absolute;inset:0;z-index:5;background:var(--paper);display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#endp.open{opacity:1;visibility:visible}
+#endp .ein{width:min(980px,90%);display:flex;flex-direction:column;align-items:center;gap:20px}
+#endp .ek{font-size:20px;letter-spacing:.2em;color:var(--deep);font-weight:500}
+#endp .eh{font-size:44px;font-weight:700;letter-spacing:.2em;margin-top:-8px;padding-bottom:10px;border-bottom:3px solid var(--main)}
+#endp a{color:inherit;text-decoration:none}
+#endp .enext{display:flex;align-items:center;gap:18px;width:100%;padding:18px 26px;background:var(--pale);border:1.5px solid var(--main);
+  border-left:8px solid var(--deep);font-size:28px;transition:background .2s}
+#endp .enext:hover{background:color-mix(in srgb,var(--main) 30%,var(--paper))}
+#endp .enext .el{font-size:18px;color:var(--muted);letter-spacing:.06em}
+#endp .enext .en{background:var(--deep);color:var(--paper);font-weight:700;padding:0 12px}
+#endp .enext .et{font-weight:700}
+#endp .enext .ea{margin-left:auto;color:var(--deep);font-size:34px;font-weight:700}
+#endp .elast{font-size:24px;color:var(--muted)}
+#endp .ebtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#endp .ebtns > *{font:500 19px "Noto Sans JP",sans-serif;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 18px;cursor:pointer}
+#endp .ebtns > *:hover{background:var(--pale)}
+#endp .elist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;width:100%;border-top:1px solid var(--line);padding-top:14px}
+#endp .elist a{font-size:16px;padding:5px 10px;border-left:4px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#endp .elist a b{color:var(--deep);margin-right:.5em}
+#endp .elist a:hover{background:var(--pale)}
+#endp .elist a.me{border-left-color:var(--main);background:var(--pale);font-weight:700}
+#endp .eback{border:none;background:none;color:var(--muted);font:400 16px "Noto Sans JP",sans-serif;cursor:pointer}
+body.portrait #endp .elist{grid-template-columns:1fr 1fr}
+body.portrait #endp .enext{flex-wrap:wrap;font-size:26px}
+body.portrait #endp .eh{font-size:40px}
+#jump #fsbtn{width:38px;padding:0;justify-content:center}
+#jump #fsbtn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#fshint{position:fixed;left:50%;top:14px;transform:translate(-50%,-10px);z-index:30;background:var(--deep);color:var(--paper);
+  font:500 15px "Noto Sans JP",sans-serif;padding:8px 18px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#fshint.show{opacity:.95;transform:translate(-50%,0)}
+#jump .ti .tadd{margin-left:.5em;font-size:12px;font-weight:700;color:#fff;background:var(--a);padding:1px 6px;vertical-align:1px}
+#inkback{display:none;position:fixed;z-index:27;left:18px;bottom:18px;align-items:center;gap:10px;height:58px;padding:0 24px 0 18px;
+  border:2px solid var(--paper);background:var(--deep);color:var(--paper);font:700 19px "Noto Sans JP",sans-serif;cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);touch-action:manipulation}
+#inkback .ib-i{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:rgba(255,255,255,.22);font-size:14px}
+#inkback:active{transform:scale(.96)}
+body.inking #inkback{display:inline-flex}
+body.portrait #inkback{left:12px;bottom:14px;height:54px;font-size:18px}
