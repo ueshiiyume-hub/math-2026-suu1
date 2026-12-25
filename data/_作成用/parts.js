@@ -1,7 +1,9 @@
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
-   call＝[棒, ことば]（棒の 上の 吹き出し、1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る） */
+   call＝[棒, ことば]（棒の 上の 吹き出し、1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る）
+   ask＝発問（文字か {q 問い, a 答え}、side:'r' で 右）。答えの 図・式は 次の 番に。同じ 聞き方を くり返さない。late＝動きが 終わってから 出す
+   扉：dask＝扉の 発問、doorN＝扉の 最後の 番（picS＝図が 出る 番） */
 const N10 = [1,10,45,120,210,252,210,120,45,10,1], P10 = N10.map(n => (n/1024).toFixed(3));
 const YM = 0.312;
 /* 色の ついた 棒の 上に 出る 小さな コイン 10枚（表 k枚）＝この 棒は どんな 結果か */
@@ -38,8 +40,9 @@ function drawStep(el, p, t){
   el.dataset.t = t; halt(el); if(p.run) p.run(el, t, fwd);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
-  const door = el.querySelector('.door'); if(door) door.classList.toggle('on', t===0);
-  if(t===1 && fwd && door) grow(el.querySelector('.ttl'));
+  const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door) door.classList.toggle('on', t<=dn);
+  setAsk(el, s.late && fwd && !still() ? null : s.ask);
+  if(t===dn+1 && fwd && door) grow(el.querySelector('.ttl'));
   el.querySelectorAll('svg.ch').forEach(v => {
     v.querySelectorAll('g[data-k]').forEach(g => {
       const k = +g.dataset.k, n = (s.lit||[]).indexOf(k), was = g.classList.contains('lit');
@@ -51,7 +54,8 @@ function drawStep(el, p, t){
   if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
 function clearStep(el){ halt(el); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
-const still = () => document.body.classList.contains('final') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 動きは 説明の 中身なので、パソコンの「アニメーション効果」が オフでも 動かす（止めるのは 撮影用の ?final だけ） */
+const still = () => document.body.classList.contains('final');
 const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);
 /* 扉の 題が 左上へ 移る */
 function grow(e){ if(still()) return; const r = e.getBoundingClientRect(), b = stage.getBoundingClientRect(), k = sc(), z = Math.min(1.8, b.width*.92/r.width);
@@ -75,9 +79,12 @@ const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { if(p.cover) ret
 const pageHtml = p => p.cover ? p.body : `<header class="hd"><b>${DECK.no}</b><h2>${DECK.part}</h2><div class="nav">${NAV(p)}</div></header>
   <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>
   ${p.body ? p.body : `<div class="rows">${p.rows}</div>` + chart('l', 1240, 532, 25, 30) + chart('v', 700, 770, 22, 36)}
-  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre}</div>` : ''}<div class="qq">${p.big || p.t}</div>${p.pic || ''}</div>`}`;
+  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre}</div>` : ''}<div class="qq">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
 document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
 
+/* 発問：説明の 吹き出し（黒）・答えの 枠（赤）と ちがう 形＝白い 箱に 大きな「？」 */
+const ASK = (a, at) => { const q = a.q || a; return `<div class="ask${a.side ? ' '+a.side : ''}"${at || ''}><i>？</i><p>${q}${a.a ? `<b>→ ${a.a}</b>` : ''}</p></div>`; };
+function setAsk(el, a){ const g = el.querySelector('.aq'); if(!g) return; const q = a ? a.q || a : '', same = g.dataset.q === q; g.dataset.q = q; g.innerHTML = a ? ASK(a) : ''; if(a && !same && !still()) g.firstChild.classList.add('new'); }
 /* 表紙（動かさない）。o = {no, t, sub, print}。コインの 山＝1回 投げる ごとに 1枚 積んだ 形 */
 const COVER = o => `<div class="cv"><div class="ct"><div class="k">大学で使うデータ分析</div><div class="no">${o.no}</div><h1>${o.t}</h1><p>${o.sub}</p></div>
   <div class="pile">${[1,3,5,7,5,3,1].map(n => `<div>${'<s></s>'.repeat(n)}</div>`).join('')}</div><div class="cb"><b>${o.print}</b><span>${VER}</span></div></div>`;

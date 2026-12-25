@@ -40,12 +40,12 @@ function lab1(el, t, go){
   box.classList.toggle('one', one); el.querySelector('.again').style.visibility = t===1 || t>=3 ? '' : 'hidden';
   hist.innerHTML = '';
   if(t===0){ setCoins(box, [true]); cap.innerHTML = 'コインを1枚、投げる'; return; }
-  if(t===1){ if(go) LAB1.one = Math.random() < .5; const ms = setCoins(box, [LAB1.one], A && {up:150, d:1100, hold:0});
-    cap.innerHTML = LAB1.one ? '<b>表</b>が出た' : '裏が出た'; if(A) later(cap, 1150); return; }
-  if(t===2){ LAB1.rs = []; setCoins(box, Array(10).fill(true)); box.querySelectorAll('.n').forEach(n => n.textContent = ''); cap.innerHTML = '今度は<b>10枚</b>を、いっぺんに投げる';
+  if(t===1){ if(go) LAB1.one = Math.random() < .5; const ms = setCoins(box, [LAB1.one], A && {up:150, d:1400, hold:0});
+    cap.innerHTML = LAB1.one ? '<b>表</b>が出た' : '裏が出た'; if(A) later(cap, 1450); return; }
+  if(t===2){ LAB1.rs = []; setCoins(box, Array(10).fill(true)); box.querySelectorAll('.n').forEach(n => n.textContent = ''); cap.innerHTML = '今度は<b>10枚</b>を、<br class="pb">いっぺんに投げる';
     if(A) box.querySelectorAll('.cn').forEach((c,i) => c.animate([{opacity:0, transform:'scale(.5)'},{opacity:1, transform:'none'}], {duration:250, delay:i*60, fill:'backwards'})); return; }
   if(go) LAB1.rs.push(flip10()); else { LAB1.rs.length = Math.min(LAB1.rs.length, t-2); while(LAB1.rs.length < t-2) LAB1.rs.push(flip10()); }
-  const R = LAB1.rs, a = R[R.length-1], h = heads(a), ms = setCoins(box, a, A && {up:130, d:1100, hold:500});
+  const R = LAB1.rs, a = R[R.length-1], h = heads(a), ms = setCoins(box, a, A && {up:150, d:1500, hold:600});
   cap.innerHTML = `表は <b>${h}枚</b>` + (t>=5 ? '<small>投げるたびに、結果は変わる</small>' : '');
   hist.innerHTML = R.map((r,i) => `<span class="chip${i===R.length-1?' now':''}">${i+1}回目<b>${heads(r)}枚</b></span>`).slice(-6).join('');
   if(A){ later(cap, ms+200+h*160); later(hist.lastChild, ms+500+h*160); }
@@ -78,18 +78,21 @@ async function lab2(el, t, go){
   while(S.seq.length < need) S.seq.push(heads(flip10()));
   el.querySelector('.again').style.visibility = t>=1 && t<=3 ? '' : 'hidden';
   const say = (n) => cap.innerHTML = `<i>${n}回目</i>　表は <b>${S.seq[n-1]}枚</b>`;
-  const drop = (k, ms) => svgs(el).forEach(v => { const q = [...v.querySelectorAll(`.blk[data-b="${k}"]`)].pop(); if(q) q.animate([{transform:'translateY(-260px)', opacity:.3},{transform:'none', opacity:1}], {duration:ms, easing:'cubic-bezier(.5,0,.9,.6)'}); });
+  const drop = (k, ms) => svgs(el).forEach(v => { const q = [...v.querySelectorAll(`.blk[data-b="${k}"]`)].pop(); if(q) q.animate([{transform:'translateY(-260px)', opacity:.3},{transform:'none', opacity:1}], {duration:ms, easing:'cubic-bezier(.5,0,.9,.6)'}); if(q) q.animate([{fill:'var(--acc)'},{fill:'var(--acc)', offset:.7},{fill:'var(--bar)'}], ms*1.8); });
   if(t<=1){
     if(t===0 || !A){ paint2(el, 'blk', tally(t)); setCoins(box, arrOf(S.seq[0])); if(t) say(1); return; }
     paint2(el, 'blk', tally(0)); cap.innerHTML = '';
     const ms = setCoins(box, arrOf(S.seq[0]), {up:22, d:900, hold:300}); await wait(ms+S.seq[0]*160+200); if(!ok()) return;
-    say(1); paint2(el, 'blk', tally(1)); drop(S.seq[0], 450); return;
+    say(1); paint2(el, 'blk', tally(1)); drop(S.seq[0], 600); return;
   }
-  if(t===2){
-    if(A) for(let n=2;n<=20;n++){ const d = Math.max(170, 620-n*50); setCoins(box, arrOf(S.seq[n-1]), {up:20, d, hold:d*.3}); await wait(d*1.35); if(!ok()) return;
-      say(n); paint2(el, 'blk', tally(n)); drop(S.seq[n-1], d*.6); await wait(d*.65); if(!ok()) return; }
+  if(t===2){ const q = DECK.pages[si].steps[2].ask;
+    if(A) setAsk(el, null);
+    if(A) for(let n=2;n<=20;n++){ const slow = n<=3, d = slow ? 1000 : 150;   // 3回目までは ゆっくり、あとは 一気に
+      const ms = setCoins(box, arrOf(S.seq[n-1]), {up:slow ? 22 : 14, d, hold:slow ? 350 : 0}); await wait(slow ? ms+150 : 150); if(!ok()) return;
+      say(n); if(slow){ await wait(450); if(!ok()) return; }
+      paint2(el, 'blk', tally(n)); drop(S.seq[n-1], slow ? 600 : 160); await wait(slow ? 1000 : 110); if(!ok()) return; }
     else { setCoins(box, arrOf(S.seq[19])); say(20); paint2(el, 'blk', tally(20)); }
-    return;
+    setAsk(el, q); return;
   }
   if(t===3 && A){
     const T0 = performance.now(), D = 4500; let lc = 0;
