@@ -53,7 +53,7 @@
 | ○× | `TF`（1問）、`TFL`（一覧） |
 | 実験 | `lab1`・`lab2`（コイン）、`avgLab`（平均が近づく）、`diceLab`（サイコロ） |
 | 図 | `MAP`（結果を数に）、`spread`（散らばり）、`four`（4つのグラフ）、`lots`（くじ100本）、`HILL`（山の形） |
-| 箱ひげ図・点 | `BX({lo, hi, st, lab, rows:[{n, f, b, dots, ds, off}], ex})`。`ex` に足す線・区間は `VL`・`SH`・`AR2`。点を落とすのは `run:dropRun` |
+| 箱ひげ図・点 | `BX({lo, hi, st, lab, rows:[{n, f, b, dots, ds, off}], ex})`。`ex` に足す線・区間は `VL`・`SH`・`AR2`、箱の下の値は `VAL`。点を落とすのは `run:dropRun` |
 | 小さい順に並べる | `SORT(o)` と `run:sortRun(o)`（10人用） |
 | ヒストグラム2つ | `HIST({D, n, f, hb, pk, …})` |
 | 表紙 | `COVER({no, t, sub, print, art})` |

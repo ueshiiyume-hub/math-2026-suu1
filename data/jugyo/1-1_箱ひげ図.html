@@ -317,7 +317,9 @@ body.portrait .dt{left:10px;width:651px;top:200px;--h:56px} body.portrait .tw>*{
 body.portrait .dz{top:330px} body.portrait .dl .cap{top:600px!important} body.portrait .dl .hist{top:720px} body.portrait :is(.dl)~.aq{top:930px}
 /* 小さな グラフ 4つ */
 .g4{position:absolute;left:36px;right:36px;top:178px;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px} .gb{position:relative;border:3px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 10px 0 54px;transition:opacity .4s,border-color .4s} .gb>b{position:absolute;left:14px;top:8px;font-size:32px} .gb svg{display:block;width:100%;height:238px;overflow:visible} .gb text{text-anchor:middle;fill:var(--ink)} .gb .br{fill:var(--bar);stroke:var(--main)} .gb .ax{stroke:var(--ink);stroke-width:2} .gb .ml{stroke:var(--acc);stroke-width:3} .gb .ar{fill:none;stroke:var(--acc);stroke-width:3.5}
-:is([data-t="2"],[data-t="3"],[data-t="4"]) .gb.x1,:is([data-t="3"],[data-t="4"]) .gb.x2{opacity:.22} [data-t="4"] .gb.ok{border-color:var(--acc);border-width:5px}
+.gb text.v{fill:var(--acc);font-weight:700} .gb .in,.gb .ml,.gb .ar,.gb .v{transition:opacity .4s} .gb[data-off].offd{opacity:1;border-color:var(--line);background:transparent} .gb.offd :is(.in,.ar,.ml){opacity:.25} .gb.offd .v{opacity:.55} .gb.hl{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.gb .ng path{stroke:var(--main);stroke-width:9;stroke-linecap:round} .gb .ng text{font-weight:700}
+.clue{display:inline-block;border:3px solid var(--line);border-radius:10px;background:var(--paper);padding:3px 16px;margin-right:14px;font-size:28px;font-weight:700;white-space:nowrap} .clue.hl{border-color:var(--acc);background:var(--acc);color:#fff}
 body.portrait .g4{left:20px;right:20px;top:340px;grid-template-columns:1fr;gap:12px} body.portrait .gb svg{height:200px}
 /* くじ */
 .lots{position:absolute;left:30px;right:30px;top:166px;display:flex;gap:30px} .lot{flex:1;min-width:0} .lot h3{margin:0 0 6px;font-size:30px;line-height:1.2} .lot h3 small{font-size:21px;font-weight:500;color:var(--muted);margin-left:14px}
@@ -392,7 +394,7 @@ body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait 
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.1　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.1_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.3_2026-12-25"}], ME = "1-1_箱ひげ図";
+const VER = "ver 1.2　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.2_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.4_2026-12-25"}], ME = "1-1_箱ひげ図";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -766,11 +768,13 @@ async function diceLab(el, t, go){ const z = el.querySelector('.dz'), cap = el.q
   cap.innerHTML = ''; for(let i=0;i<9;i++){ z.innerHTML = DIE(d6())+DIE(d6()); [...z.children].forEach((d,j) => { const s = Math.sin((i+1)/9*Math.PI)*90; d.style.transform = `translateY(${-s}px) rotate(${(i-8)*(j?26:-22)}deg)`; }); await wait(85); if(my !== RUN) return; }
   done(); }
 
-/* ---- 小さな グラフ 4つ（問③-1B）。keep＝番ごとの 残る もの、はじめに 平均、次に 広がり */
+/* ---- 小さな グラフ 4つ（問③-1B）。番：2 全部の 平均 → 3 平均が ちがう 2つに × → 4 のこりの 標準偏差 → 5 ちがう 1つに ×・答え */
 const G4 = [['ア',7,{'-1':.25,0:.5,1:.25}],['イ',3,{'-3':.1,'-2':.15,'-1':.15,0:.2,1:.15,2:.15,3:.1}],['ウ',3,{'-1':.25,0:.5,1:.25}],['エ',7,{'-3':.1,'-2':.15,'-1':.15,0:.2,1:.15,2:.15,3:.1}]];
-const four = (m, wide) => `<div class="g4">${G4.map(([n,c,p]) => { const w = Object.keys(p).length > 3, W = 600, b = 176, cw = W/11, sd = w ? 1.8 : .7, X = k => (k+.5)*cw, good = c===m && w===wide;
-  return `<div class="gb${c!==m ? ' x1' : ''}${c===m && !good ? ' x2' : ''}${good ? ' ok' : ''}"><b>${n}</b><svg viewBox="0 0 ${W} 226">${Object.entries(p).map(([k,v]) => `<rect class="br" x="${X(c+ +k)-cw*.32}" y="${b-v*260}" width="${cw*.64}" height="${v*260}"/>`).join('')}<line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
-    <g data-s="2"><line class="ml" x1="${X(c)}" x2="${X(c)}" y1="22" y2="${b}"/></g><g data-s="3"><path class="ar" d="M${X(c-sd)} 28H${X(c+sd)}M${X(c-sd)+10} 20L${X(c-sd)} 28L${X(c-sd)+10} 36M${X(c+sd)-10} 20L${X(c+sd)} 28L${X(c+sd)-10} 36"/></g>${Array.from({length:11}, (_,k) => `<text x="${X(k)}" y="${b+34}" font-size="26">${k}</text>`).join('')}</svg></div>`; }).join('')}</div>`;
+const four = (m, wide) => `<div class="g4">${G4.map(([n,c,p]) => { const w = Object.keys(p).length > 3, W = 600, b = 190, cw = W/11, sd = w ? 1.8 : .7, X = k => (k+.5)*cw, y = 52, k = c!==m ? 3 : w!==wide ? 5 : 0, vx = c > 5 ? 120 : 480;
+  return `<div class="gb"${k ? ` data-off="${k}-"` : ' data-hl="5"'}><b>${n}</b><svg viewBox="0 0 ${W} 236"><g class="in">${Object.entries(p).map(([k,v]) => `<rect class="br" x="${X(c+ +k)-cw*.32}" y="${b-v*230}" width="${cw*.64}" height="${v*230}"/>`).join('')}<line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>${Array.from({length:11}, (_,k) => `<text x="${X(k)}" y="${b+34}" font-size="26">${k}</text>`).join('')}</g>
+    <g data-s="2"><line class="ml" x1="${X(c)}" x2="${X(c)}" y1="34" y2="${b}"/><text class="v" x="${X(c)}" y="25" font-size="28">平均 ${c}</text></g>
+    ${c===m ? `<g data-s="4"><path class="ar" d="M${X(c-sd)} ${y}H${X(c+sd)}M${X(c-sd)+10} ${y-8}L${X(c-sd)} ${y}L${X(c-sd)+10} ${y+8}M${X(c+sd)-10} ${y-8}L${X(c+sd)} ${y}L${X(c+sd)-10} ${y+8}"/><text class="v" x="${X(c+sd)+8}" y="${y+10}" font-size="28" style="text-anchor:start">約${sd}</text></g>` : ''}
+    ${k ? `<g class="ng" data-s="${k}"><path d="M${vx-22} 78l44 44m0 -44l-44 44"/><text x="${vx}" y="154" font-size="25">${k===3 ? `平均が ${m} でない` : `約${wide ? 1.8 : .7} でない`}</text></g>` : ''}</svg></div>`; }).join('')}</div>`;
 
 /* ---- くじ：100本 引いたと すると */
 const LOT = [{n:'くじA', g:[[0,50,'z'],[100,40,'s'],[500,10,'l']]}, {n:'くじB', g:[[0,91,'z'],[1000,9,'h']]}];
@@ -809,6 +813,8 @@ const BX = o => [['l',1240,532,27],['v',700,770,26]].map(([c,W,H,f]) => {
 /* 足す 図：たての 線と ことば／区間に 色／両はし矢印。w＝見える 番（'2-' のように） */
 const on_ = w => w ? ` data-on="${w}"` : '';
 const VL = (g, x, t, w, y=g.T+g.f, c='rd') => `<g${on_(w)}><line class="ml" x1="${g.X(x)}" x2="${g.X(x)}" y1="${y+10}" y2="${g.B}"/>${TXT(g.X(x), y, t, g.f*1.05, c)}</g>`;
+/* 箱の 下に 値を 書く。j＝5つの 値の 何番目、cut より 小さければ 線の 左に */
+const VAL = (g, D, j, u, w, cut=0) => D.map(([n,f],i) => `<g${on_(w)}>${TXT(g.X(f[j])+(f[j]<cut ? 5 : -5), g.Y(i)+g.h+g.f*1.02, f[j]+u, g.f, 'rd', f[j]<cut ? 'end' : 'start')}</g>`).join('');
 const SH = (g, a, b, w, y0=g.T, y1=g.B) => `<rect class="shd"${on_(w)} x="${g.X(a)}" y="${y0}" width="${g.X(b)-g.X(a)}" height="${y1-y0}"/>`;
 const AR2 = (g, a, b, y, t, w, dy=-14) => { const p = g.X(a)+2, q = g.X(b)-2; return `<g${on_(w)}><path class="ar" d="M${p} ${y}H${q}M${p+12} ${y-8}L${p} ${y}L${p+12} ${y+8}M${q-12} ${y-8}L${q} ${y}L${q-12} ${y+8}"/>${TXT((p+q)/2, y+dy, t, g.f*1.05, 'rd')}</g>`; };
 
@@ -900,9 +906,9 @@ const S1 = [
 
 /* No.2 の 例：3つの 学校の 通学時間（40人ずつ） */
 const SC = [['P校',[5,20,35,50,70]],['Q校',[10,15,25,40,60]],['R校',[15,25,30,35,50]]];
-const S3 = (ex, off={}) => BX({lo:0, hi:80, st:10, lab:'通学時間（分）', top:40, h:32, rows:SC.map(([n,f]) => ({n, f, off:off[n]})), ex});
+const S3 = (ex, off={}) => BX({lo:0, hi:80, st:10, lab:'通学時間（分）', top:40, at:.42, h:30, rows:SC.map(([n,f]) => ({n, f, off:off[n]})), ex});
 const CL = [['1組',[22,48,58,70,95]],['2組',[35,55,62,68,85]],['3組',[15,40,65,82,98]],['4組',[30,45,52,60,100]]];
-const C4 = (ex, off={}) => BX({lo:0, hi:100, st:10, lab:'（点）', top:40, h:27, rows:CL.map(([n,f]) => ({n, f, off:off[n]})), ex});
+const C4 = (ex, off={}) => BX({lo:0, hi:100, st:10, lab:'（点）', top:40, at:.42, h:27, rows:CL.map(([n,f]) => ({n, f, off:off[n]})), ex});
 const MD = (g, D, w) => D.map(([n,f],i) => `<line class="bl md r"${on_(w)} x1="${g.X(f[2])}" x2="${g.X(f[2])}" y1="${g.Y(i)-g.h}" y2="${g.Y(i)+g.h}"/>`).join('');
 const PA = 'プリント No.2　問①-1A ', PB_ = 'プリント No.2　問①-1B ', PC = 'プリント No.2　問①-1C ';
 const Aq = (n, o) => Q(PA+n, n, {cd:T2, nv:(n==='⑴'?'A':'')+n, ...o});
@@ -913,19 +919,21 @@ const HX = [22,30,34,37,39,41,42,43,44,45,45,47,49,51,52,53,54,55,56,57,59,60,61
 const H2 = o => HIST({D:[HX,HY], n:['5組','6組'], f:[22,45,58,70,92], ...o});
 
 const S2 = [
-  {tag:'例1', name:'半分以上が30分以上', t:'<b>半分以上</b>の人が、30分以上かかる学校は？', big:'<b>半分以上</b>の人が、<br>30分以上かかる学校は？', pre:'3つの学校（各40人）の通学時間', body:R1(J('P校 と R校',5,5)) + S3(g => VL(g,30,'30分','2-',g.T-14) + MD(g,SC,'4-'), {'Q校':'5-'}), steps:[
+  {tag:'例1', name:'半分以上が30分以上', t:'<b>半分以上</b>の人が、30分以上かかる学校は？', big:'<b>半分以上</b>の人が、<br>30分以上かかる学校は？', pre:'3つの学校（各40人）の通学時間', body:R1(J('P校 と R校',6,6)) + S3(g => VL(g,30,'30分','2-',g.T-14) + MD(g,SC,'4-') + VAL(g,SC,2,'分','4-',30), {'Q校':'5-'}), steps:[
       {memo:'「半分」ということばに注目。'},
       {memo:'3つの学校の箱ひげ図。学校ごとに40人。'},
       {memo:'30分のところに線を引く。'},
       {ask:'5つの値のうち、どれを見る？', memo:'「半分」なので、真ん中の値。'},
       {memo:'中央値。中央値より大きい方に、半分の人がいる。'},
+      {memo:'Q校の中央値は25分。30分より短いので、ちがう。'},
       {memo:'中央値が30分以上のP校（35分）とR校（30分）。'}]},
-  {tag:'例2', name:'10人以上が45分以上', t:'<b>10人以上</b>が、45分以上かかる学校は？', big:'<b>10人以上</b>が、<br>45分以上かかる学校は？', pre:'3つの学校（各40人）の通学時間', body:R1(J('P校',5,5)) + S3(g => VL(g,45,'45分','2-',g.T-14) + SC.map(([n,f],i) => `<g data-on="4-">${SH(g,f[3],f[4],'',g.Y(i)-g.h,g.Y(i)+g.h)}${TXT((g.X(f[3])+g.X(f[4]))/2, g.Y(i)-g.h-8, '10人', g.f, 'rd')}</g>`).join(''), {'Q校':'5-','R校':'5-'}), steps:[
+  {tag:'例2', name:'10人以上が45分以上', t:'<b>10人以上</b>が、45分以上かかる学校は？', big:'<b>10人以上</b>が、<br>45分以上かかる学校は？', pre:'3つの学校（各40人）の通学時間', body:R1(J('P校',6,6)) + S3(g => VL(g,45,'45分','2-',g.T-14) + VAL(g,SC,3,'分','4-',45) + SC.map(([n,f],i) => `<g data-on="4-">${SH(g,f[3],f[4],'',g.Y(i)-g.h,g.Y(i)+g.h)}${TXT((g.X(f[3])+g.X(f[4]))/2, g.Y(i)-g.h-8, '10人', g.f, 'rd')}</g>`).join(''), {'Q校':'5-','R校':'5-'}), steps:[
       {memo:'今度は人数。40人のうちの10人。'},
       {memo:'同じ図。'},
       {memo:'45分のところに線を引く。'},
       {ask:'10人は、40人の何分のいくつ？', memo:'4分の1。箱ひげ図は、人数を4つに分けた図だった。'},
       {memo:'右のひげに、約10人いる。'},
+      {memo:'Q校とR校は、ひげが45分より短い所から始まる。10人全員が45分以上とは言えない。'},
       {memo:'右のひげが全部45分以上なら、10人以上と言ってよい。第3四分位数が45分以上のP校（50分）。'}]},
   {tag:'例3', name:'図からわからないこと', t:'「Q校の平均は25分」と言ってよい？', big:'「Q校の平均は25分」<br>と言ってよい？', pre:'3つの学校（各40人）の通学時間', body:R1(L_('25分は中央値。平均は',4), J('わからない',4,4)) + S3(g => `<g data-on="2-"><line class="ml" x1="${g.X(25)}" x2="${g.X(25)}" y1="${g.Y(1)-g.h}" y2="${g.Y(1)+g.h}"/>${TXT(g.X(25), g.Y(1)-g.h-10, '25分', g.f*1.05, 'rd')}</g>`, {'P校':'2-','R校':'2-'}), steps:[
       {memo:'言ってよいかどうかを考える。'},
@@ -933,10 +941,10 @@ const S2 = [
       {memo:'25分のところに、たしかに線がある。'},
       {ask:'この線は、何を表す？', memo:'平均と答える人が多い。'},
       {memo:'中央値と平均は別のもの。箱ひげ図には平均がかかれていないので、この図からはわからない。'}]},
-  Aq('⑴', {name:'中央値がいちばん高い', t:'<b>中央値</b>がいちばん高いクラスは？', big:'<b>中央値</b>が<br>いちばん高いクラスは？', body:R1(J('3組',3,1)) + C4(g => MD(g,CL,'2-') + `<g data-on="3">${TXT(g.X(65)+16, g.Y(2)+g.f*.35, '65点', g.f, 'rd', 'start')}</g>`), steps:[{memo:'プリントの問題。'},{memo:'書く時間をとる。'},{memo:'箱の中の線が中央値。'},{memo:'いちばん右にあるのは3組。'}]}),
+  Aq('⑴', {name:'中央値がいちばん高い', t:'<b>中央値</b>がいちばん高いクラスは？', big:'<b>中央値</b>が<br>いちばん高いクラスは？', body:R1(J('3組',3,1)) + C4(g => MD(g,CL,'2-') + VAL(g,CL,2,'点','2-')), steps:[{memo:'プリントの問題。'},{memo:'書く時間をとる。'},{memo:'箱の中の線が中央値。'},{memo:'いちばん右にあるのは3組。'}]}),
   Aq('⑵', {name:'四分位範囲がいちばん小さい', t:'<b>四分位範囲</b>がいちばん小さいクラスは？', big:'<b>四分位範囲</b>が<br>いちばん小さいクラスは？', body:R1(J('2組',3,1)) + C4(g => CL.map(([n,f],i) => AR2(g,f[1],f[3],g.Y(i)-g.h-12,`${f[3]-f[1]}`,'2-',-6)).join('')), steps:[{memo:'四分位範囲は箱の長さ。'},{memo:'書く時間をとる。'},{memo:'2組と4組が近いので、数を読んでくらべる。'},{memo:'68 − 55 ＝ 13点。'}]}),
-  Aq('⑶', {name:'半分以上が60点以上', t:'<b>半分以上</b>の人が、60点以上のクラスは？', big:'<b>半分以上</b>の人が、<br>60点以上と言えるクラスは？<br>（すべて）', body:R1(J('2組、3組',3,1)) + C4(g => VL(g,60,'60点','2-',g.T-14) + MD(g,CL,'2-'), {'1組':'3','4組':'3'}), steps:[{memo:'「30分以上」の例と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'「半分」なので中央値を見る。'},{memo:'中央値が60点以上の2組（62点）と3組（65点）。'}]}),
-  Aq('⑷', {name:'80点以上が10人以上', t:'80点以上が<b>10人以上</b>いるクラスは？', big:'80点以上の人が<br><b>10人以上</b>いると<br>言えるクラスは？', body:R1(J('3組',3,1)) + C4(g => VL(g,80,'80点','2-',g.T-14) + CL.map(([n,f],i) => SH(g,f[3],f[4],'2-',g.Y(i)-g.h,g.Y(i)+g.h)).join(''), {'1組':'3','2組':'3','4組':'3'}), steps:[{memo:'「45分以上」の例と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'右のひげに、約10人いる。'},{memo:'右のひげが全部80点以上なのは3組だけ（第3四分位数が82点）。'}]}),
+  Aq('⑶', {name:'半分以上が60点以上', t:'<b>半分以上</b>の人が、60点以上のクラスは？', big:'<b>半分以上</b>の人が、<br>60点以上と言えるクラスは？<br>（すべて）', body:R1(J('2組、3組',4,1)) + C4(g => VL(g,60,'60点','2-',g.T-14) + MD(g,CL,'2-') + VAL(g,CL,2,'点','2-',60), {'1組':'3-','4組':'3-'}), steps:[{memo:'「30分以上」の例と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'「半分」なので中央値を見る。'},{memo:'1組（58点）と4組（52点）は、60点より低いのでちがう。'},{memo:'中央値が60点以上の2組（62点）と3組（65点）。'}]}),
+  Aq('⑷', {name:'80点以上が10人以上', t:'80点以上が<b>10人以上</b>いるクラスは？', big:'80点以上の人が<br><b>10人以上</b>いると<br>言えるクラスは？', body:R1(J('3組',4,1)) + C4(g => VL(g,80,'80点','2-',g.T-14) + VAL(g,CL,3,'点','2-',80) + CL.map(([n,f],i) => SH(g,f[3],f[4],'2-',g.Y(i)-g.h,g.Y(i)+g.h)).join(''), {'1組':'3-','2組':'3-','4組':'3-'}), steps:[{memo:'「45分以上」の例と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'右のひげに、約10人いる。'},{memo:'1組・2組・4組は、ひげが80点より低い所から始まる。10人全員が80点以上とは言えない。'},{memo:'右のひげが全部80点以上なのは3組だけ（第3四分位数が82点）。'}]}),
   Bq('⑴','2組は、全員が35点以上である。','○', g => VL(g,35,'35点','2-',g.T-14), only('2組'), ['2組の最小値を見る。','最小値が35点なので、全員35点以上。']),
   Bq('⑵','3組は、半分以上の人が70点以上である。','×', g => VL(g,70,'70点','2-',g.T-14) + MD(g,[0,0,CL[2]].map(c => c || ['',[0,0,-99]]),'2-').replace(/<line[^>]*x1="-[^>]*>/g,''), only('3組'), ['「半分」なので、中央値を70点とくらべる。','中央値は65点。70点以上の人は、半分より少ない。']),
   Bq('⑶','4組には、100点の人がいる。','○', g => VL(g,100,'100点','2-',g.T-14), only('4組'), ['4組の右のはしを見る。','最大値が100点なので、100点の人がいる。']),

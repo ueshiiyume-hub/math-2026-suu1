@@ -317,7 +317,9 @@ body.portrait .dt{left:10px;width:651px;top:200px;--h:56px} body.portrait .tw>*{
 body.portrait .dz{top:330px} body.portrait .dl .cap{top:600px!important} body.portrait .dl .hist{top:720px} body.portrait :is(.dl)~.aq{top:930px}
 /* 小さな グラフ 4つ */
 .g4{position:absolute;left:36px;right:36px;top:178px;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px} .gb{position:relative;border:3px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 10px 0 54px;transition:opacity .4s,border-color .4s} .gb>b{position:absolute;left:14px;top:8px;font-size:32px} .gb svg{display:block;width:100%;height:238px;overflow:visible} .gb text{text-anchor:middle;fill:var(--ink)} .gb .br{fill:var(--bar);stroke:var(--main)} .gb .ax{stroke:var(--ink);stroke-width:2} .gb .ml{stroke:var(--acc);stroke-width:3} .gb .ar{fill:none;stroke:var(--acc);stroke-width:3.5}
-:is([data-t="2"],[data-t="3"],[data-t="4"]) .gb.x1,:is([data-t="3"],[data-t="4"]) .gb.x2{opacity:.22} [data-t="4"] .gb.ok{border-color:var(--acc);border-width:5px}
+.gb text.v{fill:var(--acc);font-weight:700} .gb .in,.gb .ml,.gb .ar,.gb .v{transition:opacity .4s} .gb[data-off].offd{opacity:1;border-color:var(--line);background:transparent} .gb.offd :is(.in,.ar,.ml){opacity:.25} .gb.offd .v{opacity:.55} .gb.hl{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.gb .ng path{stroke:var(--main);stroke-width:9;stroke-linecap:round} .gb .ng text{font-weight:700}
+.clue{display:inline-block;border:3px solid var(--line);border-radius:10px;background:var(--paper);padding:3px 16px;margin-right:14px;font-size:28px;font-weight:700;white-space:nowrap} .clue.hl{border-color:var(--acc);background:var(--acc);color:#fff}
 body.portrait .g4{left:20px;right:20px;top:340px;grid-template-columns:1fr;gap:12px} body.portrait .gb svg{height:200px}
 /* くじ */
 .lots{position:absolute;left:30px;right:30px;top:166px;display:flex;gap:30px} .lot{flex:1;min-width:0} .lot h3{margin:0 0 6px;font-size:30px;line-height:1.2} .lot h3 small{font-size:21px;font-weight:500;color:var(--muted);margin-left:14px}
@@ -392,7 +394,7 @@ body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait 
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.3　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.1_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.3_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 1.4　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.2_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.4_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -766,11 +768,13 @@ async function diceLab(el, t, go){ const z = el.querySelector('.dz'), cap = el.q
   cap.innerHTML = ''; for(let i=0;i<9;i++){ z.innerHTML = DIE(d6())+DIE(d6()); [...z.children].forEach((d,j) => { const s = Math.sin((i+1)/9*Math.PI)*90; d.style.transform = `translateY(${-s}px) rotate(${(i-8)*(j?26:-22)}deg)`; }); await wait(85); if(my !== RUN) return; }
   done(); }
 
-/* ---- 小さな グラフ 4つ（問③-1B）。keep＝番ごとの 残る もの、はじめに 平均、次に 広がり */
+/* ---- 小さな グラフ 4つ（問③-1B）。番：2 全部の 平均 → 3 平均が ちがう 2つに × → 4 のこりの 標準偏差 → 5 ちがう 1つに ×・答え */
 const G4 = [['ア',7,{'-1':.25,0:.5,1:.25}],['イ',3,{'-3':.1,'-2':.15,'-1':.15,0:.2,1:.15,2:.15,3:.1}],['ウ',3,{'-1':.25,0:.5,1:.25}],['エ',7,{'-3':.1,'-2':.15,'-1':.15,0:.2,1:.15,2:.15,3:.1}]];
-const four = (m, wide) => `<div class="g4">${G4.map(([n,c,p]) => { const w = Object.keys(p).length > 3, W = 600, b = 176, cw = W/11, sd = w ? 1.8 : .7, X = k => (k+.5)*cw, good = c===m && w===wide;
-  return `<div class="gb${c!==m ? ' x1' : ''}${c===m && !good ? ' x2' : ''}${good ? ' ok' : ''}"><b>${n}</b><svg viewBox="0 0 ${W} 226">${Object.entries(p).map(([k,v]) => `<rect class="br" x="${X(c+ +k)-cw*.32}" y="${b-v*260}" width="${cw*.64}" height="${v*260}"/>`).join('')}<line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
-    <g data-s="2"><line class="ml" x1="${X(c)}" x2="${X(c)}" y1="22" y2="${b}"/></g><g data-s="3"><path class="ar" d="M${X(c-sd)} 28H${X(c+sd)}M${X(c-sd)+10} 20L${X(c-sd)} 28L${X(c-sd)+10} 36M${X(c+sd)-10} 20L${X(c+sd)} 28L${X(c+sd)-10} 36"/></g>${Array.from({length:11}, (_,k) => `<text x="${X(k)}" y="${b+34}" font-size="26">${k}</text>`).join('')}</svg></div>`; }).join('')}</div>`;
+const four = (m, wide) => `<div class="g4">${G4.map(([n,c,p]) => { const w = Object.keys(p).length > 3, W = 600, b = 190, cw = W/11, sd = w ? 1.8 : .7, X = k => (k+.5)*cw, y = 52, k = c!==m ? 3 : w!==wide ? 5 : 0, vx = c > 5 ? 120 : 480;
+  return `<div class="gb"${k ? ` data-off="${k}-"` : ' data-hl="5"'}><b>${n}</b><svg viewBox="0 0 ${W} 236"><g class="in">${Object.entries(p).map(([k,v]) => `<rect class="br" x="${X(c+ +k)-cw*.32}" y="${b-v*230}" width="${cw*.64}" height="${v*230}"/>`).join('')}<line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>${Array.from({length:11}, (_,k) => `<text x="${X(k)}" y="${b+34}" font-size="26">${k}</text>`).join('')}</g>
+    <g data-s="2"><line class="ml" x1="${X(c)}" x2="${X(c)}" y1="34" y2="${b}"/><text class="v" x="${X(c)}" y="25" font-size="28">平均 ${c}</text></g>
+    ${c===m ? `<g data-s="4"><path class="ar" d="M${X(c-sd)} ${y}H${X(c+sd)}M${X(c-sd)+10} ${y-8}L${X(c-sd)} ${y}L${X(c-sd)+10} ${y+8}M${X(c+sd)-10} ${y-8}L${X(c+sd)} ${y}L${X(c+sd)-10} ${y+8}"/><text class="v" x="${X(c+sd)+8}" y="${y+10}" font-size="28" style="text-anchor:start">約${sd}</text></g>` : ''}
+    ${k ? `<g class="ng" data-s="${k}"><path d="M${vx-22} 78l44 44m0 -44l-44 44"/><text x="${vx}" y="154" font-size="25">${k===3 ? `平均が ${m} でない` : `約${wide ? 1.8 : .7} でない`}</text></g>` : ''}</svg></div>`; }).join('')}</div>`;
 
 /* ---- くじ：100本 引いたと すると */
 const LOT = [{n:'くじA', g:[[0,50,'z'],[100,40,'s'],[500,10,'l']]}, {n:'くじB', g:[[0,91,'z'],[1000,9,'h']]}];
@@ -809,6 +813,8 @@ const BX = o => [['l',1240,532,27],['v',700,770,26]].map(([c,W,H,f]) => {
 /* 足す 図：たての 線と ことば／区間に 色／両はし矢印。w＝見える 番（'2-' のように） */
 const on_ = w => w ? ` data-on="${w}"` : '';
 const VL = (g, x, t, w, y=g.T+g.f, c='rd') => `<g${on_(w)}><line class="ml" x1="${g.X(x)}" x2="${g.X(x)}" y1="${y+10}" y2="${g.B}"/>${TXT(g.X(x), y, t, g.f*1.05, c)}</g>`;
+/* 箱の 下に 値を 書く。j＝5つの 値の 何番目、cut より 小さければ 線の 左に */
+const VAL = (g, D, j, u, w, cut=0) => D.map(([n,f],i) => `<g${on_(w)}>${TXT(g.X(f[j])+(f[j]<cut ? 5 : -5), g.Y(i)+g.h+g.f*1.02, f[j]+u, g.f, 'rd', f[j]<cut ? 'end' : 'start')}</g>`).join('');
 const SH = (g, a, b, w, y0=g.T, y1=g.B) => `<rect class="shd"${on_(w)} x="${g.X(a)}" y="${y0}" width="${g.X(b)-g.X(a)}" height="${y1-y0}"/>`;
 const AR2 = (g, a, b, y, t, w, dy=-14) => { const p = g.X(a)+2, q = g.X(b)-2; return `<g${on_(w)}><path class="ar" d="M${p} ${y}H${q}M${p+12} ${y-8}L${p} ${y}L${p+12} ${y+8}M${q-12} ${y-8}L${q} ${y}L${q-12} ${y+8}"/>${TXT((p+q)/2, y+dy, t, g.f*1.05, 'rd')}</g>`; };
 
@@ -1031,8 +1037,8 @@ const S16A = [
   A('⑷',{name:'m − σ 〜 m ＋ σ', t:'<span class="mt"><i>m</i> − σ</span> 〜 <span class="mt"><i>m</i> ＋ σ</span> を求めよう', big:'<span class="mt"><i>m</i> − σ</span> 〜 <span class="mt"><i>m</i> ＋ σ</span> を<br>求めよう', cd:DICEQ+'　σ ≒ 2.4', rows:RG(7,'2.4','4.6','9.4',1,2), steps:[{memo:'σ は約2.4と与えられている。平均は⑶の7。'},{mk:{m:7, ml:'m ＝ 7'}, memo:'書く時間をとる。'},{mk:mA({ml:'m ＝ 7'}), memo:'4.6 から 9.4 まで。'}]}),
   A('⑸',{name:'範囲に入る確率', li:Xi+' が ⑷ の範囲に入る確率は、<b>およそ何分の何</b>？', t:'4.6 〜 9.4 に入る確率は、<b>およそ何分の何</b>？', big:'4.6 〜 9.4 に入る確率は、<br><b>およそ何分の何</b>？', rows:RW(TK('範囲に入る確率は　およそ',1,'t'), AN('3分の2',3,1,'答え','jp')), steps:[{memo:'⑷の続き。'},{mk:mA(), memo:'まず、入る整数を考える。'},{lit:[5,6,7,8,9], mk:mA(), memo:'5・6・7・8・9。'},{lit:[5,6,7,8,9], mk:mA(), memo:'5本をたすと約0.667。36分の24で、ちょうど3分の2。コインのときと同じ。'}]}),
 ];
-const B = (n, m, w, sd, a) => Q('プリント No.17　問③-1B '+n, n, {nv:'B'+n, name:`平均 ${m}、標準偏差 ${sd}`, t:`${Ex} ＝ ${m}、${Sx} ≒ ${sd} のグラフは？`, big:`${Ex} ＝ ${m}、${Sx} ≒ ${sd}<br>のグラフはどれ？`, body:`<div class="rows">${RW(TK('あてはまるグラフ',1,'t'), AN(a,4,1,'答え','jp'))}</div>`+four(m,w), steps:[
-  {memo:'平均と標準偏差の2つから、グラフを選ぶ。'},{memo:'平均でしぼるか、標準偏差でしぼるか。書く時間をとる。'},{memo:`平均が ${m} のものは2つ。中心の場所を見る。`},{memo:`標準偏差が ${w?'大きいので、広い方':'小さいので、せまい方'}。`},{memo:`答えは ${a}。`}]});
+const B = (n, m, w, sd, a) => Q('プリント No.17　問③-1B '+n, n, {nv:'B'+n, name:`平均 ${m}、標準偏差 ${sd}`, t:`${Ex} ＝ ${m}、${Sx} ≒ ${sd} のグラフは？`, big:`${Ex} ＝ ${m}、${Sx} ≒ ${sd}<br>のグラフはどれ？`, body:`<div class="rows">${RW(`<span class="clue" data-s="1" data-hl="2,3">① 平均が ${m}</span>`, `<span class="clue" data-s="1" data-hl="4,5">② 標準偏差が 約${sd}</span>`, BR, TK('あてはまるのは',1,'t'), AN(a,5,1,'答え','jp'))}</div>`+four(m,w), steps:[
+  {memo:'平均と標準偏差の2つから、グラフを選ぶ。'},{memo:'手がかりは2つ。書く時間をとる。'},{memo:'まず ① 平均。4つのグラフの、つり合う所を見る。3 が2つ、7 が2つ。'},{memo:`平均が ${m} でない2つは、ちがう。のこりは2つ。`},{memo:'次に ② 標準偏差。のこった2つの、横への広がりをくらべる。約0.7 と 約1.8。'},{memo:`標準偏差が 約${sd} なのは、${w?'広がりが大きい':'平均の近くに集まっている'}方。答えは ${a}。`}]});
 const C = (n, o) => Q('プリント No.17　問③-1C '+n, n, {nv:'C'+n, ...o}), Dq = (n, st, a, why, memo, pic) => Q('プリント No.17　問③-1D '+n+'　○ か × か', n, {nv:'D'+n, name:st.replace(/<br>/g,''), t:'正しければ ○、まちがいなら ×', big:st, body:TF(st, a, why, pic), steps:[{memo:'文をゆっくり読む。'},{memo:'○か×か、手を挙げさせてもよい。'},{memo:'理由も聞く。'},{memo}]});
 const S17 = [
   B('⑴',3,false,0.7,'ウ'), B('⑵',7,true,1.8,'エ'), B('⑶',3,true,1.8,'イ'), B('⑷',7,false,0.7,'ア'),

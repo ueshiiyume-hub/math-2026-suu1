@@ -67,11 +67,13 @@ async function diceLab(el, t, go){ const z = el.querySelector('.dz'), cap = el.q
   cap.innerHTML = ''; for(let i=0;i<9;i++){ z.innerHTML = DIE(d6())+DIE(d6()); [...z.children].forEach((d,j) => { const s = Math.sin((i+1)/9*Math.PI)*90; d.style.transform = `translateY(${-s}px) rotate(${(i-8)*(j?26:-22)}deg)`; }); await wait(85); if(my !== RUN) return; }
   done(); }
 
-/* ---- 小さな グラフ 4つ（問③-1B）。keep＝番ごとの 残る もの、はじめに 平均、次に 広がり */
+/* ---- 小さな グラフ 4つ（問③-1B）。番：2 全部の 平均 → 3 平均が ちがう 2つに × → 4 のこりの 標準偏差 → 5 ちがう 1つに ×・答え */
 const G4 = [['ア',7,{'-1':.25,0:.5,1:.25}],['イ',3,{'-3':.1,'-2':.15,'-1':.15,0:.2,1:.15,2:.15,3:.1}],['ウ',3,{'-1':.25,0:.5,1:.25}],['エ',7,{'-3':.1,'-2':.15,'-1':.15,0:.2,1:.15,2:.15,3:.1}]];
-const four = (m, wide) => `<div class="g4">${G4.map(([n,c,p]) => { const w = Object.keys(p).length > 3, W = 600, b = 176, cw = W/11, sd = w ? 1.8 : .7, X = k => (k+.5)*cw, good = c===m && w===wide;
-  return `<div class="gb${c!==m ? ' x1' : ''}${c===m && !good ? ' x2' : ''}${good ? ' ok' : ''}"><b>${n}</b><svg viewBox="0 0 ${W} 226">${Object.entries(p).map(([k,v]) => `<rect class="br" x="${X(c+ +k)-cw*.32}" y="${b-v*260}" width="${cw*.64}" height="${v*260}"/>`).join('')}<line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
-    <g data-s="2"><line class="ml" x1="${X(c)}" x2="${X(c)}" y1="22" y2="${b}"/></g><g data-s="3"><path class="ar" d="M${X(c-sd)} 28H${X(c+sd)}M${X(c-sd)+10} 20L${X(c-sd)} 28L${X(c-sd)+10} 36M${X(c+sd)-10} 20L${X(c+sd)} 28L${X(c+sd)-10} 36"/></g>${Array.from({length:11}, (_,k) => `<text x="${X(k)}" y="${b+34}" font-size="26">${k}</text>`).join('')}</svg></div>`; }).join('')}</div>`;
+const four = (m, wide) => `<div class="g4">${G4.map(([n,c,p]) => { const w = Object.keys(p).length > 3, W = 600, b = 190, cw = W/11, sd = w ? 1.8 : .7, X = k => (k+.5)*cw, y = 52, k = c!==m ? 3 : w!==wide ? 5 : 0, vx = c > 5 ? 120 : 480;
+  return `<div class="gb"${k ? ` data-off="${k}-"` : ' data-hl="5"'}><b>${n}</b><svg viewBox="0 0 ${W} 236"><g class="in">${Object.entries(p).map(([k,v]) => `<rect class="br" x="${X(c+ +k)-cw*.32}" y="${b-v*230}" width="${cw*.64}" height="${v*230}"/>`).join('')}<line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>${Array.from({length:11}, (_,k) => `<text x="${X(k)}" y="${b+34}" font-size="26">${k}</text>`).join('')}</g>
+    <g data-s="2"><line class="ml" x1="${X(c)}" x2="${X(c)}" y1="34" y2="${b}"/><text class="v" x="${X(c)}" y="25" font-size="28">平均 ${c}</text></g>
+    ${c===m ? `<g data-s="4"><path class="ar" d="M${X(c-sd)} ${y}H${X(c+sd)}M${X(c-sd)+10} ${y-8}L${X(c-sd)} ${y}L${X(c-sd)+10} ${y+8}M${X(c+sd)-10} ${y-8}L${X(c+sd)} ${y}L${X(c+sd)-10} ${y+8}"/><text class="v" x="${X(c+sd)+8}" y="${y+10}" font-size="28" style="text-anchor:start">約${sd}</text></g>` : ''}
+    ${k ? `<g class="ng" data-s="${k}"><path d="M${vx-22} 78l44 44m0 -44l-44 44"/><text x="${vx}" y="154" font-size="25">${k===3 ? `平均が ${m} でない` : `約${wide ? 1.8 : .7} でない`}</text></g>` : ''}</svg></div>`; }).join('')}</div>`;
 
 /* ---- くじ：100本 引いたと すると */
 const LOT = [{n:'くじA', g:[[0,50,'z'],[100,40,'s'],[500,10,'l']]}, {n:'くじB', g:[[0,91,'z'],[1000,9,'h']]}];

@@ -219,7 +219,9 @@ body.portrait .dt{left:10px;width:651px;top:200px;--h:56px} body.portrait .tw>*{
 body.portrait .dz{top:330px} body.portrait .dl .cap{top:600px!important} body.portrait .dl .hist{top:720px} body.portrait :is(.dl)~.aq{top:930px}
 /* 小さな グラフ 4つ */
 .g4{position:absolute;left:36px;right:36px;top:178px;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px} .gb{position:relative;border:3px solid var(--line);border-radius:12px;background:var(--paper);padding:6px 10px 0 54px;transition:opacity .4s,border-color .4s} .gb>b{position:absolute;left:14px;top:8px;font-size:32px} .gb svg{display:block;width:100%;height:238px;overflow:visible} .gb text{text-anchor:middle;fill:var(--ink)} .gb .br{fill:var(--bar);stroke:var(--main)} .gb .ax{stroke:var(--ink);stroke-width:2} .gb .ml{stroke:var(--acc);stroke-width:3} .gb .ar{fill:none;stroke:var(--acc);stroke-width:3.5}
-:is([data-t="2"],[data-t="3"],[data-t="4"]) .gb.x1,:is([data-t="3"],[data-t="4"]) .gb.x2{opacity:.22} [data-t="4"] .gb.ok{border-color:var(--acc);border-width:5px}
+.gb text.v{fill:var(--acc);font-weight:700} .gb .in,.gb .ml,.gb .ar,.gb .v{transition:opacity .4s} .gb[data-off].offd{opacity:1;border-color:var(--line);background:transparent} .gb.offd :is(.in,.ar,.ml){opacity:.25} .gb.offd .v{opacity:.55} .gb.hl{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.gb .ng path{stroke:var(--main);stroke-width:9;stroke-linecap:round} .gb .ng text{font-weight:700}
+.clue{display:inline-block;border:3px solid var(--line);border-radius:10px;background:var(--paper);padding:3px 16px;margin-right:14px;font-size:28px;font-weight:700;white-space:nowrap} .clue.hl{border-color:var(--acc);background:var(--acc);color:#fff}
 body.portrait .g4{left:20px;right:20px;top:340px;grid-template-columns:1fr;gap:12px} body.portrait .gb svg{height:200px}
 /* くじ */
 .lots{position:absolute;left:30px;right:30px;top:166px;display:flex;gap:30px} .lot{flex:1;min-width:0} .lot h3{margin:0 0 6px;font-size:30px;line-height:1.2} .lot h3 small{font-size:21px;font-weight:500;color:var(--muted);margin-left:14px}
