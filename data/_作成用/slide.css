@@ -156,19 +156,22 @@ body.portrait .r2{font-size:128px;height:200px} body.portrait .ra span{height:90
 body.portrait .ct{left:50px;top:200px} body.portrait .ct h1{font-size:64px} body.portrait .pile{right:auto;left:50%;transform:translateX(-50%);bottom:230px} body.portrait .pile s{width:62px;height:62px} body.portrait .cb{left:50px;bottom:80px}
 .slide:not(.active) .tbl{display:none}
 /* 発問 */
-.ask{position:absolute;left:36px;top:268px;width:310px;background:var(--paper);border:3px solid var(--deep);border-radius:20px;padding:30px 16px 16px;text-align:center;z-index:1}
-.ask i{position:absolute;left:50%;top:-29px;margin-left:-26px;width:52px;height:52px;border-radius:50%;background:var(--deep);color:var(--paper);font:700 36px/52px "Noto Sans JP",sans-serif}
-.ask p{margin:0;font-size:30px;font-weight:700;line-height:1.45} .ask b{display:block;color:var(--acc);font-size:36px} .ask .ch4{font-size:32px;white-space:nowrap}
+.ask{position:absolute;left:36px;top:268px;width:318px;background:var(--q);border:4px solid var(--deep);border-radius:20px;padding:36px 12px 16px;box-shadow:0 6px 18px rgba(0,0,0,.22);text-align:center;z-index:1}
+.ask i{position:absolute;left:50%;top:-34px;margin-left:-32px;width:64px;height:64px;border-radius:50%;background:var(--deep);color:var(--q);text-align:center;font:700 46px/62px "Noto Sans JP",sans-serif}
+.ask p{margin:0;font-size:32px;font-weight:700;line-height:1.45} .ask b{display:block;color:var(--acc);font-size:36px}
 .ask.r{left:auto;right:28px}
-.ask.new,.door .ask.show.fd{animation:ask .45s cubic-bezier(.3,1.5,.5,1)} @keyframes ask{from{transform:scale(.6);opacity:0}}
+.ask.new,.door .ask.show.fd{animation:ask .9s ease-out} @keyframes ask{0%{transform:scale(.5);opacity:0}35%{transform:scale(1.1);opacity:1}55%{transform:none}75%{transform:scale(1.05)}100%{transform:none}}
 .door .ask,.lab~.aq .ask{position:relative;inset:auto;width:auto;display:flex;align-items:center;gap:18px;padding:12px 36px 12px 14px;border-radius:50px}
 .door .ask i,.lab~.aq .ask i{position:static;margin:0;flex:none} .door .ask p{font-size:36px}
 .lab~.aq{position:absolute;left:0;right:0;top:566px;display:flex;justify-content:center} .lab~.aq .ask p{font-size:36px}
 .lab.two~.aq{top:250px;left:36px;right:auto} .lab.two~.aq .ask{border-radius:20px;padding:14px 22px 14px 14px;gap:12px} .lab.two~.aq .ask p{font-size:28px;text-align:left}
-body.portrait .ask{left:24px;right:24px;top:252px;width:auto;display:flex;align-items:center;gap:16px;padding:12px 20px 12px 14px;text-align:left} body.portrait .ask i{position:static;margin:0;flex:none} body.portrait .aq .ask p br{display:none} body.portrait .ask .ch4{margin-left:.6em}
+body.portrait .ask{left:24px;right:24px;top:252px;width:auto;display:flex;align-items:center;gap:16px;padding:12px 20px 12px 14px;text-align:left} body.portrait .ask i{position:static;margin:0;flex:none;width:54px;height:54px;font-size:38px;line-height:52px} body.portrait .aq .ask p br{display:none}
 body.portrait .ask p{font-size:31px;line-height:1.35} body.portrait .ask b{display:inline;margin-left:.4em}
 body.portrait .door .ask{left:auto;right:auto;top:auto} body.portrait .door .ask p{font-size:33px}
 body.portrait .lab~.aq{top:900px} body.portrait .lab~.aq .ask{left:auto;right:auto;top:auto} body.portrait .lab.two~.aq{top:316px;left:206px;right:20px}
 body.portrait .aq .ask.low{top:392px} body.portrait .ask p{word-break:auto-phrase}
 /* 扉が すべって 入る あいだ、下の 中身（扉の あとで 見せる もの）を 見せない */
 .slide.active.dr>:not(.door):not(.hd),.slide.active.dr>:not(.door):not(.hd) *{visibility:hidden!important}
+/* 発問の 色（発問 だけに 使う 黄色） */
+:root{--q:#ffe699} :root[data-theme="dark"]{--q:#5a4a16} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--q:#5a4a16}}
+body:not(.portrait) .aq .ask p{letter-spacing:-.02em}
