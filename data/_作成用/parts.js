@@ -70,10 +70,28 @@ const FM = (ex, s) => `<span class="fm mt"${s==null?'':` data-s="${s}"`}><i clas
 const FR = o => { const one = o.bars.length === 1, at = one ? o.a : o.v, ab = o.q ? '約' : '';
   return `<div class="fr">${FM(o.ex, o.s)}${one ? '' : `<span class="sbr"></span><span class="eq" data-s="${at}">＝</span><span class="sum mt">${o.bars.map((k,i) => `${i?`<u data-s="${at}">＋</u>`:''}<span class="num" data-s="${at}" data-fly="${k}">${P10[k]}</span>`).join('')}</span><span class="sbr"></span>`}
   <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
-const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { const c = p.q ? 'q' : p.run ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
+const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { if(p.cover) return ''; const c = p.q ? 'q' : p.lab ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
   return `${b}<button class="${c}${p===me?' me':''}" data-go="${i}">${p.tag}</button>`; }).join(''); };
-const pageHtml = p => `<header class="hd"><b>${DECK.no}</b><h2>${DECK.part}</h2><div class="nav">${NAV(p)}</div></header>
+const pageHtml = p => p.cover ? p.body : `<header class="hd"><b>${DECK.no}</b><h2>${DECK.part}</h2><div class="nav">${NAV(p)}</div></header>
   <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>
   ${p.body ? p.body : `<div class="rows">${p.rows}</div>` + chart('l', 1240, 532, 25, 30) + chart('v', 700, 770, 22, 36)}
   ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre}</div>` : ''}<div class="qq">${p.big || p.t}</div>${p.pic || ''}</div>`}`;
 document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
+
+/* 表紙（動かさない）。o = {no, t, sub, print}。コインの 山＝1回 投げる ごとに 1枚 積んだ 形 */
+const COVER = o => `<div class="cv"><div class="ct"><div class="k">大学で使うデータ分析</div><div class="no">${o.no}</div><h1>${o.t}</h1><p>${o.sub}</p></div>
+  <div class="pile">${[1,3,5,7,5,3,1].map(n => `<div>${'<s></s>'.repeat(n)}</div>`).join('')}</div><div class="cb"><b>${o.print}</b><span>${VER}</span></div></div>`;
+/* ことば ⇔ 記号 の 対応：左の 列＝確率（赤）、右の 列＝どうなる（灰）。上下で 同じ 列に そろえる。
+   back＝記号が 上（記号 → ことば）。s＝[X の 番, P の 番] か、back の とき ことばの 番 */
+const TR = (k, o) => { const w = `<div class="r1${o.back ? ' sw' : ''}"><div class="cd e"${o.back ? ` data-s="${o.back}"` : ''}>${row(k)}<span>表が${k}枚になる</span></div><div class="cd p"${o.back ? ` data-s="${o.back}"` : ''}><span>確率</span></div></div>`,
+    a = o.s ? [` data-s="${o.s[0]}"`, ` data-s="${o.s[1]}"`] : ['',''], f = c => o.s ? ` data-fly=".r1 .${c} > span"` : '',
+    ar = o.back ? [` data-s="${o.back}"`, ` data-s="${o.back}"`] : a;
+  const arrow = `<div class="ra"><span${ar[1]}>↓</span><span${ar[0]}>↓</span></div>`;
+  const g = `<div class="r2 mt"><div class="p"><i${a[1]}${f('p')}>P</i></div><div class="e"><span${a[1]}>(</span><span class="x"${a[0]}${f('e')}><i>X</i><span>＝</span><span>${k}</span></span><span${a[1]}>)</span></div></div>`;
+  const n = o.back ? '' : `<div class="rn"><span${a[1]}><b>P</b>robability（確率）の頭文字</span><span${a[0]}><i class="mt">X</i> は、表の枚数</span></div>`;
+  return `<div class="tr">${o.back ? g + arrow + w : w + arrow + g + n}</div>`; };
+/* 「表が4枚になる 確率」→ 2つに 分けて、確率を 前へ */
+function swap(el, t, go){ const r = el.querySelector('.r1'), cs = [...r.children], A = go && t===2 && !still(), k = sc();
+  const at = c => { const q = c.querySelector(':scope > span').getBoundingClientRect(); return [q.left+q.width/2, q.top]; };   // 箱ではなく 文字の 場所で 合わせる
+  const f = cs.map(at); r.classList.toggle('sw', t>=2);
+  if(A) cs.forEach((c,i) => { const n = at(c); c.animate([{transform:`translate(${(f[i][0]-n[0])/k}px,${(f[i][1]-n[1])/k}px)`},{transform:'none'}], {duration:1000, easing:'cubic-bezier(.5,0,.2,1)'}); }); }

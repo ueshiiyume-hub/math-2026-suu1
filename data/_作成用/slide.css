@@ -41,7 +41,6 @@ body.portrait #stage{width:720px;height:1280px}
 .door.on .coins s{animation:turn .45s calc(.35s + var(--i)*45ms) backwards} @keyframes turn{from{transform:translateY(-60px) rotateX(540deg);opacity:0}}
 .final .door.on .coins s{animation:none}
 .cset.m .coins s{width:44px;height:44px;font-size:20px;line-height:40px}
-.sy .l1{display:flex;align-items:center;gap:24px} .sy .l1 .coins{gap:5px} .sy .l1 .coins s{width:46px;height:46px;font-size:21px;line-height:41px}
 .coins s{width:56px;height:56px;border-radius:50%;text-decoration:none;font-size:25px;line-height:51px;border:2.5px solid var(--main);color:var(--muted);background:var(--paper)}
 .coins s.h{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
 /* 題：扉の あとも 左上に 残る */
@@ -65,19 +64,24 @@ body.portrait #stage{width:720px;height:1280px}
 .ans .num{min-width:2.4em;text-align:center}
 .nt{font-size:28px;font-weight:700;margin-left:20px}
 .dim{opacity:.45}
-/* 記号の ページ（グラフなし） */
-.sy{position:absolute;left:0;right:0;top:112px;bottom:10px;display:grid;grid-template-rows:80px 92px 156px 122px 1fr;justify-items:center;align-items:center}
-.sy .l1{font-size:46px;font-weight:700}
-.sy .l2{font-size:46px;display:flex;align-items:center;gap:14px} .sy .l2 .c{background:var(--pale);border-radius:8px;padding:4px 16px} .sy .l2 .p{color:var(--acc);font-weight:700;display:inline-block}
-.sy .l2 .c{display:inline-block}
-.sy small{font-size:24px;color:var(--muted);font-weight:500;margin-left:18px}
-.sy .big{display:flex;align-items:center;font-size:120px;line-height:1} .sy .big .p{color:var(--acc);display:inline-block;width:110px;text-align:center}
-.sy .big .c{display:flex;gap:.2em;align-items:center;justify-content:center;background:var(--pale);border-radius:12px;width:430px;height:140px}
-.sy .tags{display:flex;font-size:26px;font-weight:700;text-align:center;line-height:1.35} .sy .tags div{width:270px} .sy .tags div:first-child{color:var(--acc)} .sy .tags div+div{width:490px}
-.sy .tags div::before{content:"↑";display:block;line-height:1}
-.sy .tags{align-self:start}
-.sy .ck{border-top:2px dashed var(--line);width:1160px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:36px;height:100%}
-.sy .ck .tg{font-size:22px;padding:3px 14px}
+/* 記号の ページ：左の 列＝確率（赤）、右の 列＝どうなる（灰）。上の ことばと 下の 記号を 同じ 列に */
+.tr{position:absolute;left:0;right:0;top:146px;--p:230px;--e:620px;--g:20px;display:flex;flex-direction:column;align-items:center}
+.r1,.r2,.ra,.rn{display:flex;gap:var(--g);justify-content:center} .tr .p{width:var(--p)} .tr .e{width:var(--e)}
+.cd{height:180px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:58px;font-weight:700;line-height:1.1;white-space:nowrap;transition:background .5s}
+.cd{background:var(--paper)} .r1 .p{color:var(--acc);position:relative;z-index:1}
+.r1:not(.sw){gap:0} .r1:not(.sw) .cd{width:auto;justify-content:flex-end} .r1.sw .p{order:-1;background:var(--accp)} .r1.sw .e{background:var(--pale)}
+.cd .coins{gap:6px} .cd .coins s{width:48px;height:48px;font-size:22px;line-height:43px}
+.ra span{height:58px;font-size:40px;line-height:58px;color:var(--muted);text-align:center} .ra span,.rn>span{width:var(--e);text-align:center} .ra span:first-child,.rn>span:first-child{width:var(--p)}
+.r2{font-size:150px;line-height:1;height:180px;align-items:center} .r2 .p{text-align:center;color:var(--acc)} .r2 .p i{display:inline-block}
+.r2 .e{display:flex;align-items:center;justify-content:space-between} .r2 .x{display:inline-flex;gap:.16em;align-items:center}
+.rn{font-size:26px;color:var(--muted);margin-top:8px;white-space:nowrap} .rn>span:first-child{display:flex;justify-content:center} .rn b{color:var(--acc)}
+/* 表紙 */
+.cv{position:absolute;inset:0;background:#3a3f47;color:#fff}
+.ct{position:absolute;left:80px;top:150px} .ct .k{font-size:26px;letter-spacing:.12em;color:#d3cfc9} .ct .no{display:inline-block;margin-top:34px;background:#b8323f;font-size:38px;font-weight:700;padding:4px 24px;border-radius:6px}
+.ct h1{font-size:72px;line-height:1.25;margin:22px 0 18px;white-space:nowrap} .ct p{font-size:32px;margin:0;color:#efeeec}
+.pile{position:absolute;right:70px;bottom:100px;display:flex;align-items:flex-end;gap:8px;border-bottom:3px solid #d3cfc9;padding:0 14px 6px} .pile div{display:flex;flex-direction:column;gap:5px}
+.pile s{width:46px;height:46px;border-radius:50%;background:#d2cec8;box-shadow:inset 0 0 0 4px #d2cec8,inset 0 0 0 6px #8f8b85} .pile div:nth-child(4) s{background:#b8323f;box-shadow:inset 0 0 0 4px #b8323f,inset 0 0 0 6px #fff}
+.cb{position:absolute;left:80px;bottom:44px;display:flex;gap:24px;align-items:baseline;font-size:26px} .cb span{font-size:16px;color:#a9a6a1}
 /* 図 */
 svg.ch{position:absolute;display:block}
 svg.ch.l{left:20px;top:180px;width:1240px;height:532px} svg.ch.v{display:none}
@@ -107,15 +111,15 @@ body.inking #jump{visibility:hidden}
 body.portrait .hd{height:104px;flex-wrap:wrap;align-content:center;gap:4px 12px} body.portrait .hd h2{font-size:26px} body.portrait .hd>b{font-size:20px}
 body.portrait .hd .nav{width:100%;margin:0;gap:5px} body.portrait .hd .nav button{font-size:19px;padding:4px 8px}
 body.portrait .slide.q::before,body.portrait .door{top:104px}
-body.portrait .door .qq{font-size:58px} body.portrait .door .pre{font-size:34px} body.portrait .cset.m .coins s{width:48px;height:48px;line-height:43px} body.portrait .sy .l1{flex-direction:column;gap:12px} body.portrait .coins{gap:7px} body.portrait .coins s{width:58px;height:58px}
+body.portrait .door .qq{font-size:58px} body.portrait .door .pre{font-size:34px} body.portrait .cset.m .coins s{width:48px;height:48px;line-height:43px} body.portrait .coins{gap:7px} body.portrait .coins s{width:58px;height:58px}
 body.portrait .ttl{left:24px;top:116px;font-size:30px} body.portrait .ttl.s{font-size:26px}
 body.portrait .rows{left:24px;top:172px;width:680px}
 body.portrait .fr{flex-wrap:wrap;height:auto;row-gap:8px} body.portrait .fm{font-size:58px} body.portrait .fm .c{width:270px;height:66px}
 body.portrait .sum{font-size:40px} body.portrait .sbr{width:100%} body.portrait .nt{font-size:30px}
 body.portrait .fr+.fr{margin-top:12px}
-body.portrait .sy{top:190px;bottom:80px;grid-template-rows:110px 190px 220px 130px 1fr} body.portrait .sy .l2{flex-wrap:wrap;justify-content:center} body.portrait .sy small{width:100%;text-align:center;margin:0;font-size:28px}
-body.portrait .sy .big .c{width:400px} body.portrait .sy .tags div{width:220px} body.portrait .sy .tags div+div{width:440px}
-body.portrait .sy .ck{flex-direction:column;width:660px;font-size:42px}
+
+
+
 body.portrait svg.ch.l{display:none} body.portrait svg.ch.v{display:block;left:10px;top:440px;width:700px;height:770px}
 body.portrait #jump{top:auto;bottom:10px;right:10px}
 body.portrait #inkbar{top:auto;bottom:10px;left:10px;right:auto}
@@ -146,3 +150,7 @@ body.portrait .lab .cap{top:660px} body.portrait .hist{top:850px;flex-wrap:wrap;
 body.portrait .lab.two .tbl{left:24px;top:172px;width:680px;height:70px;gap:8px;flex-wrap:nowrap;--z:58px} body.portrait .lab.two .cap{left:24px;top:252px;font-size:40px}
 body.portrait .lab.two .again{left:24px;top:330px;width:170px;height:52px}
 .coins s{text-align:center;flex:none}
+body.portrait .tr{top:250px;--p:190px;--e:470px;--g:12px} body.portrait .cd{height:210px;font-size:50px} body.portrait .cd .coins{gap:4px} body.portrait .cd .coins s{width:39px;height:39px;font-size:18px;line-height:34px}
+body.portrait .r2{font-size:128px;height:200px} body.portrait .ra span{height:90px;line-height:90px} body.portrait .rn>span:first-child{white-space:normal;display:block}
+body.portrait .ct{left:50px;top:200px} body.portrait .ct h1{font-size:64px} body.portrait .pile{right:auto;left:50%;transform:translateX(-50%);bottom:230px} body.portrait .pile s{width:62px;height:62px} body.portrait .cb{left:50px;bottom:80px}
+.slide:not(.active) .tbl{display:none}
