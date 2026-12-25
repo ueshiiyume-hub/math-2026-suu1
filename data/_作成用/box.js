@@ -38,3 +38,15 @@ const HIST = o => [['l',1240,532,24],['v',700,770,24]].map(([c,W,H,f]) => `<svg 
     <line class="ax" x1="${L}" x2="${w-30}" y1="${B}" y2="${B}"/>${Array.from({length:11}, (_,i) => i%2 && c==='v' ? '' : TXT(X(i*10), B+f*1.15, i*10, f*.85)).join('')}
     ${o.bx ? `<rect class="shd" data-on="${o.bx}" x="${L-10}" y="${y-30}" width="${w-L-10}" height="60" rx="8"/>` : ''}<rect class="bx" x="${q[1]}" y="${y-h}" width="${q[3]-q[1]}" height="${h*2}"/><path class="bl" d="M${q[0]} ${y}H${q[1]}M${q[3]} ${y}H${q[4]}M${q[0]} ${y-11}V${y+11}M${q[4]} ${y-11}V${y+11}"/><line class="bl md" x1="${q[2]}" x2="${q[2]}" y1="${y-h}" y2="${y+h}"/>
     ${TXT(L+24, T+30, o.n[k], f*1.25, 'nm', 'start')}</g>`; }).join('')}</svg>`).join('');
+
+/* 小テストの 場面：受ける（0）→ 1人目を 採点（1）→ 全員の 点（2）→ 点が 表に 入る（3〜）。o＝{A, B 点（番号順）} */
+const SEAT = (v, i) => `<svg class="seat" viewBox="0 0 100 122" style="--i:${i}"><path class="bd" d="M16 74q0-32 34-32t34 32z"/><circle class="hd0" cx="50" cy="24" r="18"/><text class="sn" x="50" y="60">${i%10+1}</text><rect class="dk" x="2" y="68" width="96" height="52" rx="6"/><rect class="pp" x="22" y="72" width="56" height="44" rx="3"/><path class="wr" pathLength="1" d="M29 82H71M29 91H66M29 100H71M29 109H58"/><g class="pc"><path d="M52 98l4-12 22-22 8 8-22 22z"/></g><text class="sv" x="50" y="106">${v}</text></svg>`;
+const NGQ = [4,7,8,12,15,18,19];   // 1人目（13点）の まちがい
+const QUIZ = o => `<div class="qz0">${[['A組',o.A,0],['B組',o.B,10]].map(([n,D,k]) => `<div class="room"><b>${n}</b>${D.map((v,i) => SEAT(v, i+k)).join('')}</div>`).join('')}
+  <div class="sheet"><h4>小テスト　<span>A組 1番</span><small>1問1点・20問</small></h4><div class="ms">${Array.from({length:20}, (_,i) => `<i class="${NGQ.includes(i) ? 'n' : ''}" style="--i:${i}"><s>${i+1}</s>${NGQ.includes(i) ? '×' : '○'}</i>`).join('')}</div><div class="tot"><b>${o.A[0]}</b>点</div></div></div>`;
+const quizRun = (el, t, go) => { const q = el.querySelector('.qz0'), A = go && !still(), k = sc(), was = q.dataset.t; q.dataset.t = t; q.classList.toggle('mv', !still());
+  const seats = [...q.querySelectorAll('.seat')], sh = q.querySelector('.sheet');
+  if(!A || was === undefined) return;
+  if(t === 1){ const a = seats[0].querySelector('.pp').getBoundingClientRect(), b = sh.getBoundingClientRect(); sh.animate([{transform:`translate(${(a.left+a.width/2-b.left-b.width/2)/k}px,${(a.top+a.height/2-b.top-b.height/2)/k}px) scale(${a.width/b.width})`, opacity:.4},{transform:'none', opacity:1}], {duration:380, easing:'ease-out'}); }
+  if(t === 3){ const R = seats.map(s => s.querySelector('.pp').getBoundingClientRect());
+    el.querySelectorAll('.ptb.wide td').forEach((c,i) => { const b = c.getBoundingClientRect(), a = R[i], s = c.firstElementChild; s.animate([{transform:`translate(${(a.left+a.width/2-b.left-b.width/2)/k}px,${(a.top+a.height/2-b.top-b.height/2)/k}px)`, color:'var(--acc)'},{transform:'none', color:'var(--ink)'}], {duration:620, delay:i*22, easing:'cubic-bezier(.4,0,.2,1)', fill:'backwards'}); }); } };
