@@ -4,13 +4,15 @@
    call＝[棒, ことば]（棒の 上の 吹き出し、1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る） */
 const N10 = [1,10,45,120,210,252,210,120,45,10,1], P10 = N10.map(n => (n/1024).toFixed(3));
 const YM = 0.312;
+/* 色の ついた 棒の 上に 出る 小さな コイン 10枚（表 k枚）＝この 棒は どんな 結果か */
+const mini = (k, x, y, r) => `<g class="mc">${N10.slice(1).map((_,i) => `<circle class="${i<k?'h':''}" cx="${x+(i%5-2)*r*2.3}" cy="${y-r-(i<5?2.3*r:0)}" r="${r}"/>`).join('')}</g>`;
 const chart = (cls, W, H, fv, fx) => {
   const b = H - fx*2.75, w = W/11, h = k => N10[k]/1024/YM*(b-10);
   return `<svg class="ch ${cls}" viewBox="0 0 ${W} ${H}" data-w="${W}" data-b="${b}" data-f="${fv}" role="img" aria-label="コイン10枚の表の枚数の確率分布">
-    ${N10.map((_,k) => `<g data-k="${k}"><rect class="col" x="${k*w+3}" y="60" width="${w-6}" height="${b+fx*1.5-56}" rx="8"/>
+    ${N10.map((_,k) => `<g data-k="${k}"><rect class="col" x="${k*w+3}" y="${Math.min(60, b-h(k)-9-fv*1.2-w*.4)}" width="${w-6}" height="${b+fx*1.5+4-Math.min(60, b-h(k)-9-fv*1.2-w*.4)}" rx="8"/>
       <rect class="br" x="${k*w+w*.16}" y="${b-h(k)}" width="${w*.68}" height="${h(k)}"/>
       <text class="vl" x="${(k+.5)*w}" y="${b-h(k)-9}" font-size="${fv}">${P10[k]}</text>
-      <text class="xn" x="${(k+.5)*w}" y="${b+fx*1.15}" font-size="${fx}">${k}</text></g>`).join('')}
+      <text class="xn" x="${(k+.5)*w}" y="${b+fx*1.15}" font-size="${fx}">${k}</text>${mini(k, (k+.5)*w, b-h(k)-9-fv*1.12, w*.077)}</g>`).join('')}
     <line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
     <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text><g class="cg"></g></svg>`;
 };
@@ -33,7 +35,7 @@ function call(svg, c){
 let LAST = [-1,-1];
 function drawStep(el, p, t){
   const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
-  el.dataset.t = t;
+  el.dataset.t = t; halt(el); if(p.run) p.run(el, t, fwd);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
   const door = el.querySelector('.door'); if(door) door.classList.toggle('on', t===0);
@@ -44,11 +46,11 @@ function drawStep(el, p, t){
       g.querySelectorAll('rect,text').forEach(q => q.style.transitionDelay = n > 0 && !was ? n*.35+'s' : '0s');
       g.classList.toggle('lit', n >= 0); g.classList.toggle('off', (s.off||[]).includes(k));
     });
-    call(v, s.call);
+    v.classList.toggle('nc', !!s.call || !!p.run); call(v, s.call);
   });
   if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
-function clearStep(el){ delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
+function clearStep(el){ halt(el); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
 const still = () => document.body.classList.contains('final') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);
 /* 扉の 題が 左上へ 移る */
@@ -68,10 +70,10 @@ const FM = (ex, s) => `<span class="fm mt"${s==null?'':` data-s="${s}"`}><i clas
 const FR = o => { const one = o.bars.length === 1, at = one ? o.a : o.v, ab = o.q ? '約' : '';
   return `<div class="fr">${FM(o.ex, o.s)}${one ? '' : `<span class="sbr"></span><span class="eq" data-s="${at}">＝</span><span class="sum mt">${o.bars.map((k,i) => `${i?`<u data-s="${at}">＋</u>`:''}<span class="num" data-s="${at}" data-fly="${k}">${P10[k]}</span>`).join('')}</span><span class="sbr"></span>`}
   <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
-const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { const c = p.q ? 'q' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
+const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { const c = p.q ? 'q' : p.run ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
   return `${b}<button class="${c}${p===me?' me':''}" data-go="${i}">${p.tag}</button>`; }).join(''); };
 const pageHtml = p => `<header class="hd"><b>${DECK.no}</b><h2>${DECK.part}</h2><div class="nav">${NAV(p)}</div></header>
   <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>
   ${p.body ? p.body : `<div class="rows">${p.rows}</div>` + chart('l', 1240, 532, 25, 30) + chart('v', 700, 770, 22, 36)}
-  <div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre}</div>` : ''}<div class="qq">${p.big || p.t}</div>${p.pic || ''}</div>`;
+  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre}</div>` : ''}<div class="qq">${p.big || p.t}</div>${p.pic || ''}</div>`}`;
 document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });

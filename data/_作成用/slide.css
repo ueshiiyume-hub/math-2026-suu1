@@ -36,7 +36,12 @@ body.portrait #stage{width:720px;height:1280px}
 .door .pre{font-size:30px;color:var(--muted)}
 .door .qq{font-size:62px;font-weight:700;line-height:1.35}
 .door .qq b,.ttl b{color:var(--acc)}
-.coins{display:flex;gap:10px;justify-content:center}
+.cset{display:grid;gap:12px} .coins{display:flex;gap:10px;justify-content:center;align-items:center}
+.coins em{font:700 28px "Noto Sans JP",sans-serif;width:84px;text-align:right;color:var(--ink)}
+.door.on .coins s{animation:turn .45s calc(.35s + var(--i)*45ms) backwards} @keyframes turn{from{transform:translateY(-60px) rotateX(540deg);opacity:0}}
+.final .door.on .coins s{animation:none}
+.cset.m .coins s{width:44px;height:44px;font-size:20px;line-height:40px}
+.sy .l1{display:flex;align-items:center;gap:24px} .sy .l1 .coins{gap:5px} .sy .l1 .coins s{width:46px;height:46px;font-size:21px;line-height:41px}
 .coins s{width:56px;height:56px;border-radius:50%;text-decoration:none;font-size:25px;line-height:51px;border:2.5px solid var(--main);color:var(--muted);background:var(--paper)}
 .coins s.h{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
 /* 題：扉の あとも 左上に 残る */
@@ -100,9 +105,9 @@ body.inking #jump{visibility:hidden}
 #memo.open:not(:empty){display:block}
 /* 縦長（スマホ） */
 body.portrait .hd{height:104px;flex-wrap:wrap;align-content:center;gap:4px 12px} body.portrait .hd h2{font-size:26px} body.portrait .hd>b{font-size:20px}
-body.portrait .hd .nav{width:100%;margin:0;gap:5px} body.portrait .hd .nav button{font-size:21px;padding:4px 11px}
+body.portrait .hd .nav{width:100%;margin:0;gap:5px} body.portrait .hd .nav button{font-size:19px;padding:4px 8px}
 body.portrait .slide.q::before,body.portrait .door{top:104px}
-body.portrait .door .qq{font-size:58px} body.portrait .door .pre{font-size:34px} body.portrait .coins{gap:7px} body.portrait .coins s{width:58px;height:58px}
+body.portrait .door .qq{font-size:58px} body.portrait .door .pre{font-size:34px} body.portrait .cset.m .coins s{width:48px;height:48px;line-height:43px} body.portrait .sy .l1{flex-direction:column;gap:12px} body.portrait .coins{gap:7px} body.portrait .coins s{width:58px;height:58px}
 body.portrait .ttl{left:24px;top:116px;font-size:30px} body.portrait .ttl.s{font-size:26px}
 body.portrait .rows{left:24px;top:172px;width:680px}
 body.portrait .fr{flex-wrap:wrap;height:auto;row-gap:8px} body.portrait .fm{font-size:58px} body.portrait .fm .c{width:270px;height:66px}
@@ -117,3 +122,27 @@ body.portrait #inkbar{top:auto;bottom:10px;left:10px;right:auto}
 body.portrait #inkback{bottom:66px} body.portrait #memo{bottom:60px;font-size:16px}
 body.inking #memo{display:none!important}
 .ttl .pb{display:none!important}
+
+/* 小さな コイン（棒の 上） */
+.ch .mc{opacity:0;transition:opacity .3s} .ch .lit .mc{opacity:1} .ch.nc .lit .mc{opacity:0}
+.ch .mc circle{fill:var(--paper);stroke:var(--muted);stroke-width:1.6} .ch .mc .h{fill:var(--acc);stroke:var(--acc)}
+/* 実験 */
+.blk{fill:var(--bar);stroke:var(--main);stroke-width:1.2}
+.tbl{position:absolute;left:40px;top:180px;width:1200px;height:230px;background:var(--pale);border-radius:18px;display:flex;align-items:center;justify-content:center;gap:12px;--z:100px}
+.cn{position:relative;width:var(--z);height:var(--z);flex:none} .cn .jp,.cn .fl{position:absolute;inset:0} .cn .jp{perspective:700px}
+.cn .fl{transform-style:preserve-3d} .cn.t .fl{transform:rotateX(180deg)}
+.cn .fc{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font:700 calc(var(--z)*.44) "Noto Sans JP",sans-serif;background:var(--acc);color:var(--paper);border:calc(var(--z)*.045) solid var(--acc);box-shadow:inset 0 0 0 calc(var(--z)*.03) var(--paper)}
+.cn .fc.u{transform:rotateX(180deg);background:var(--paper);color:var(--muted);border-color:var(--main);box-shadow:inset 0 0 0 calc(var(--z)*.03) var(--line)}
+.cn .n{position:absolute;left:0;right:0;top:calc(100% + 6px);text-align:center;font-size:26px;color:var(--acc)}
+.tbl.one{--z:170px} .tbl.one .cn+.cn{display:none}
+.lab .cap{position:absolute;left:0;right:0;top:436px;text-align:center;font-size:54px;font-weight:700;line-height:1.3} .lab .cap b{color:var(--acc)} .lab .cap small{display:block;font-size:34px;font-weight:700}
+.hist{position:absolute;left:0;right:0;top:606px;display:flex;gap:14px;justify-content:center}
+.chip{border:2px solid var(--line);border-radius:10px;padding:8px 18px;font-size:25px;color:var(--muted);white-space:nowrap} .chip b{color:var(--ink);font-size:32px;margin-left:10px} .chip.now{border-color:var(--acc)} .chip.now b{color:var(--acc)}
+.again{position:absolute;right:24px;top:60px;height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--main);color:var(--paper);font:700 20px "Noto Sans JP",sans-serif;cursor:pointer;z-index:1}
+.lab.two .tbl{left:36px;top:118px;width:610px;height:66px;background:none;justify-content:flex-start;gap:8px;--z:50px} .lab.two .n{display:none}
+.lab.two .cap{left:680px;right:20px;top:126px;text-align:left;font-size:36px} .lab.two .cap i{font-style:normal;color:var(--muted);font-size:28px}
+body.portrait .tbl{left:20px;top:220px;width:680px;height:400px;flex-wrap:wrap;align-content:center;gap:50px 18px;--z:112px} body.portrait .tbl.one{--z:220px}
+body.portrait .lab .cap{top:660px} body.portrait .hist{top:850px;flex-wrap:wrap;padding:0 30px} body.portrait .again{right:auto;left:240px;top:1130px;width:240px;height:60px;padding:0;font-size:24px}
+body.portrait .lab.two .tbl{left:24px;top:172px;width:680px;height:70px;gap:8px;flex-wrap:nowrap;--z:58px} body.portrait .lab.two .cap{left:24px;top:252px;font-size:40px}
+body.portrait .lab.two .again{left:24px;top:330px;width:170px;height:52px}
+.coins s{text-align:center;flex:none}
