@@ -58,7 +58,7 @@ function lab1(el, t, go){
 
 /* ---- 実験2：くり返して 積む → 1000回 → 割合＝確率。グラフは 例の ページと 同じ 場所・同じ 大きさ */
 const NT = 1000, U0 = 34, LAB2 = {seq:[], cnt:[]};
-const lab2Html = `<div class="lab two"><div class="tbl">${COIN.repeat(10)}</div><div class="cap"></div><button class="again">↻ もう一度</button><div class="kind"></div></div>` + chart('l sim', 1240, 532, 25, 30) + chart('v sim', 700, 770, 22, 36);
+const lab2Html = `<div class="lab two"><div class="tbl">${COIN.repeat(10)}</div><div class="cap"></div><button class="again">↻ もう一度</button><div class="kind"></div></div>` + chart('l sim', 1240, 532, 25, 30, {...D10, noX:true}) + chart('v sim', 700, 770, 22, 36, {...D10, noX:true});
 const svgs = el => [...el.querySelectorAll('svg.sim')];
 const tally = n => { const c = Array(11).fill(0); for(let i=0;i<n;i++) c[LAB2.seq[i]]++; return c; };
 /* mode：blk＝1回 1つの 箱、bar＝棒（u＝1回の 高さ）、r＝実験の 割合、p＝計算した 確率 */
@@ -70,7 +70,7 @@ function paint2(el, mode, c, u){
       x.setAttribute('y', b-9-(mode==='p' && c ? Math.max(h, c[k]*uu) : h));   // 点線（実験）と 数字が 重ならない ように
       x.textContent = mode==='p' ? P10[k] : mode==='r' ? (c[k]/NT).toFixed(3) : mode==='bar' ? c[k]+'回' : c[k] || '';
     });
-    const B = v.querySelector('.blks') || (() => { const q = document.createElementNS('http://www.w3.org/2000/svg','g'); q.setAttribute('class','blks'); v.insertBefore(q, v.querySelector('.ax')); return q; })();
+    const B = v.querySelector('.blks') || (() => { const q = document.createElementNS('http://www.w3.org/2000/svg','g'); q.setAttribute('class','blks'); v.querySelector('.ax').before(q); return q; })();
     B.innerHTML = mode==='blk' ? c.map((n,k) => Array.from({length:n}, (_,j) => `<rect class="blk" data-b="${k}" x="${k*W+W*.16}" y="${b-(j+1)*U0+1.5}" width="${W*.68}" height="${U0-3}" rx="3"/>`).join('')).join('') : '';
   });
 }
@@ -122,4 +122,4 @@ async function lab2(el, t, go, again){
 }
 const ghost = (el, c) => svgs(el).forEach(v => { const b = +v.dataset.b, W = +v.dataset.w/11, u = (b-10)/YM/NT;
   v.querySelector('.blks').innerHTML = c.map((n,k) => `<rect class="gh" x="${k*W+W*.1}" y="${b-n*u}" width="${W*.8}" height="${n*u}"/>`).join(''); });
-document.addEventListener('click', e => { const b = e.target.closest('.again'); if(!b) return; stopAuto(); const el = els[si]; halt(el); DECK.pages[si].run(el, st, true, true); b.blur(); });
+document.addEventListener('click', e => { const b = e.target.closest('.again'); if(!b) return; stopAuto(); const el = els[si]; halt(el); DECK.pages[si].run(el, DECK.pages[si].redo ?? st, true, true); b.blur(); });

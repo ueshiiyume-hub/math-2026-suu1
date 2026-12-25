@@ -6,7 +6,7 @@ import os, json
 B = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(B, '..', 'jugyo')
 rd = lambda f: open(os.path.join(B, f), encoding='utf-8').read()
 DECKS = [  # ファイル名, 番号, 題, デッキ, 版, 日付
-    ('3-1_確率変数と確率分布', '③-1', '確率変数と確率分布', 'deck_3-1.js', '0.9（試作 No.13）', '2026-12-25'),
+    ('3-1_確率変数と確率分布', '③-1', '確率変数と確率分布', 'deck_3-1.js', '1.0', '2026-12-25'),
 ]
 head = rd('head.html').replace('{{CSS}}', rd('ui.css') + rd('slide.css'))
 ser = [dict(f=f, no=n, t=t, v=v[:3] + '_' + d) for f, n, t, _, v, d in DECKS]
@@ -15,5 +15,5 @@ for f, n, t, js, v, d in DECKS:
     open(os.path.join(OUT, f + '.html'), 'w', encoding='utf-8').write(
         head.replace('{{TITLE}}', f'{n} {t}') + '<body>\n<div id="stage"></div>\n<div id="bar"></div>\n<div id="jump"></div><div id="ui"></div>\n<script>\n'
         + f'const VER = {json.dumps(f"ver {v}　{d}", ensure_ascii=False)}, SERIES = {json.dumps(ser, ensure_ascii=False)}, ME = {json.dumps(f, ensure_ascii=False)};\n'
-        + '\n'.join(rd(x) for x in ('parts.js', 'coin.js', js, 'engine.js', 'ink.js', 'autoupdate.js')) + '\n</script>\n</body>\n</html>\n')
+        + '\n'.join(rd(x) for x in ('parts.js', 'coin.js', 'figs.js', js, 'engine.js', 'ink.js', 'autoupdate.js')) + '\n</script>\n</body>\n</html>\n')
     print('ok', f)
