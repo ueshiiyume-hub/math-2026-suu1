@@ -394,7 +394,7 @@ body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait 
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.3　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.3_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.5_2026-12-25"}], ME = "1-1_箱ひげ図";
+const VER = "ver 1.3　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.3_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.6_2026-12-25"}], ME = "1-1_箱ひげ図";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -780,7 +780,7 @@ const four = (m, wide) => `<div class="g4">${G4.map(([n,c,p]) => { const w = Obj
 const LOT = [{n:'くじA', g:[[0,50,'z'],[100,40,'s'],[500,10,'l']]}, {n:'くじB', g:[[0,91,'z'],[1000,9,'h']]}];
 const lots = (fa, fb) => `<div class="lots">${LOT.map((L,i) => `<div class="lot"><h3>${L.n}<small>100本引いたとすると</small></h3><div class="tks">${L.g.flatMap(([v,n,c]) => Array(n).fill(`<i class="${c}">${v}</i>`)).join('')}</div><div class="lg">${L.g.map(([v,n,c]) => `<span><i class="${c}">${v}</i>${n}本</span>`).join('')}</div><div class="lt">${[fa,fb][i]}</div></div>`).join('')}</div>`;
 
-/* ---- 山の 形：cs＝[{m, s, n 名前, c a|b, lx 名前の 場所}]、ad＝[{s 番, i どの 山, a, b（ぬる）, c}|{s, x, t（たての 線と ことば）}|{s, bt:[x0,x1,ことば,段]}] */
+/* ---- 山の 形：cs＝[{m, s, n 名前, c a|b, lx 名前の 場所}]、ad＝[{s 番, i どの 山, a, b（ぬる）, c}|{s, x, t（たての 線と ことば）}|{s, bt:[x0,x1,ことば,段]}|{s, br:[x0,x1,ことば]}（はなれた 2か所を まとめる）] */
 const HILL = o => [['l',1240,532,28],['v',700,770,27]].map(([c,W,H,f]) => { const B = H-90, T = 150, X = x => 40+(W-80)*(x-o.lo)/(o.hi-o.lo), pk = Math.max(...o.cs.map(q => 1/q.s)), Y = (q,x) => B-(B-T)*Math.exp(-(((x-q.m)/q.s)**2)/2)/q.s/pk;
   const path = (q,a,b) => { let d = ''; for(let i=0;i<=240;i++){ const x = a+(b-a)*i/240; d += `${i?'L':'M'}${X(x).toFixed(1)} ${Y(q,x).toFixed(1)}`; } return d; };
   return `<svg class="ch ${c}" viewBox="0 0 ${W} ${H}">${o.ad.filter(a => a.a != null).map(a => `<path class="sh ${a.c||''}" data-s="${a.s}" d="${path(o.cs[a.i],a.a,a.b)}L${X(a.b)} ${B}L${X(a.a)} ${B}z"/>`).join('')}
@@ -788,6 +788,7 @@ const HILL = o => [['l',1240,532,28],['v',700,770,27]].map(([c,W,H,f]) => { cons
     ${o.tk.map(x => `<line class="ax" x1="${X(x)}" x2="${X(x)}" y1="${B}" y2="${B+8}"/><text x="${X(x)}" y="${B+f*1.35}" font-size="${f}">${x}</text>`).join('')}<text x="${W/2}" y="${H-8}" font-size="${f*.9}">${o.lab}</text>
     ${o.ad.filter(a => a.x != null).map(a => `<g data-s="${a.s}"><line class="ml" x1="${X(a.x)}" x2="${X(a.x)}" y1="${T-20-(a.r||0)*48}" y2="${B}"/><text class="rd" x="${X(a.x)}" y="${T-32-(a.r||0)*48}" font-size="${f*1.1}">${MI(a.t)}</text></g>`).join('')}
     ${o.ad.filter(a => a.bt).map(a => { const [p,q,t,yy] = a.bt, y = B-(B-T)*yy, m = (X(p)+X(q))/2; return `<g data-s="${a.s}"><path class="ar" d="M${X(p)+3} ${y}H${X(q)-3}M${X(p)+14} ${y-8}L${X(p)+3} ${y}L${X(p)+14} ${y+8}M${X(q)-14} ${y-8}L${X(q)-3} ${y}L${X(q)-14} ${y+8}"/><text class="rd" x="${m}" y="${y-12}" font-size="${f}">${t}</text></g>`; }).join('')}
+    ${o.ad.filter(a => a.br).map(a => { const [p,q,t] = a.br, e = B-(B-T)*.62; return `<g data-s="${a.s}"><path class="ar" d="M${X(p)} ${e}V72H${X(q)}V${e}${[p,q].map(v => `M${X(v)-9} ${e-13}L${X(v)} ${e}L${X(v)+9} ${e-13}`).join('')}"/><text class="rd" x="${(X(p)+X(q))/2}" y="54" font-size="${f*1.05}">${t}</text></g>`; }).join('')}
     ${o.ad.filter(a => a.tx).map(a => `<g data-s="${a.s}"><text class="rd" x="${X(a.tx[0])}" y="${B-(B-T)*a.tx[1]}" font-size="${f}">${a.tx[2]}</text></g>`).join('')}</svg>`; }).join('');
 
 /* ---- ○× */
