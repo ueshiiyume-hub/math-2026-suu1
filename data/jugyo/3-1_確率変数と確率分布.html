@@ -276,7 +276,7 @@ body.portrait .aq .ask.low{top:392px} body.portrait .ask p{word-break:auto-phras
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 0.5（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.5_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 0.6（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.6_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -414,6 +414,11 @@ function setCoins(box, arr, anim){
   });
   return d + hold + g;
 }
+/* 扉と 同じ 簡単な 動き：表を 左に そろえた まま、左から 順に くるっと 出る（gap＝1枚ごとの ずれ） */
+function turnRow(box, k, ms, gap){ setCoins(box, Array.from({length:10}, (_,i) => i<k));
+  box.querySelectorAll('.cn').forEach((c,i) => { const o = {duration:ms, delay:i*gap, fill:'backwards', easing:'ease-out'}, z = i<k ? 0 : 180;
+    c.querySelector('.fl').animate([{transform:`rotateX(${z+360}deg)`},{transform:`rotateX(${z}deg)`}], o);
+    if(gap) c.querySelector('.jp').animate([{transform:'translateY(-40px)', opacity:0},{transform:'none', opacity:1}], o); }); }
 const later = (e, ms) => e.animate([{opacity:0},{opacity:0, offset:.99},{opacity:1}], ms);
 
 /* ---- 実験1：1枚 → 10枚。投げる たびに 結果が 変わる */
@@ -453,11 +458,11 @@ function paint2(el, mode, c, u){
   });
 }
 const arrOf = h => { const a = Array.from({length:10}, (_,i) => i<h); for(let i=9;i>0;i--){ const j = Math.random()*(i+1)|0; [a[i],a[j]] = [a[j],a[i]]; } return a; };
-async function lab2(el, t, go){
+async function lab2(el, t, go, again){
   const box = el.querySelector('.tbl'), cap = el.querySelector('.cap'), my = RUN, ok = () => my === RUN, A = go && !still(), S = LAB2;
   const need = t<=1 ? 1 : t===2 ? 20 : NT;
   if(t===0 || (go && t===1)) S.seq = [];
-  if(go && t===2) S.seq.length = Math.min(1, S.seq.length);
+  if(go && t===2) S.seq.length = again ? 0 : Math.min(1, S.seq.length);
   if(go && t===3) S.seq.length = Math.min(20, S.seq.length);
   while(S.seq.length < need) S.seq.push(heads(flip10()));
   el.querySelector('.again').style.visibility = t>=1 && t<=3 ? '' : 'hidden';
@@ -470,11 +475,10 @@ async function lab2(el, t, go){
     say(1); paint2(el, 'blk', tally(1)); drop(S.seq[0], 600); return;
   }
   if(t===2){ const q = DECK.pages[si].steps[2].ask;
-    if(A) setAsk(el, null);
-    if(A) for(let n=2;n<=20;n++){ const slow = n<=3, d = slow ? 1000 : 150;   // 3回目までは ゆっくり、あとは 一気に
-      const ms = setCoins(box, arrOf(S.seq[n-1]), {up:slow ? 22 : 14, d, hold:slow ? 350 : 0}); await wait(slow ? ms+150 : 150); if(!ok()) return;
-      say(n); if(slow){ await wait(450); if(!ok()) return; }
-      paint2(el, 'blk', tally(n)); drop(S.seq[n-1], slow ? 600 : 160); await wait(slow ? 1000 : 110); if(!ok()) return; }
+    if(A){ setAsk(el, null); if(again) paint2(el, 'blk', tally(0)); }
+    if(A) for(let n=again ? 1 : 2;n<=20;n++){ const slow = n<=3 && !again, k = S.seq[n-1];   // 3回目までは ゆっくり、あとは 一気に。「もう一度」は はじめから 一気に
+      turnRow(box, k, slow ? 450 : 130, slow ? 45 : 0); say(n); await wait(slow ? 900 : 110); if(!ok()) return;
+      paint2(el, 'blk', tally(n)); drop(k, slow ? 500 : 150); await wait(slow ? 800 : 110); if(!ok()) return; }
     else { setCoins(box, arrOf(S.seq[19])); say(20); paint2(el, 'blk', tally(20)); }
     setAsk(el, q); return;
   }
@@ -494,7 +498,7 @@ async function lab2(el, t, go){
     const f = now => { if(!ok()) return; const s = Math.min(1, Math.max(0, (now-T0)/700)); paint2(el, 'bar', c0.map((n,k) => n + (N10[k]/1024*NT-n)*s)); if(s < 1){ svgs(el).forEach(v => v.querySelectorAll('.vl').forEach(q => q.textContent = '')); requestAnimationFrame(f); } else paint2(el, 'p'); };
     f(T0); }
 }
-document.addEventListener('click', e => { const b = e.target.closest('.again'); if(!b) return; stopAuto(); const el = els[si]; halt(el); DECK.pages[si].run(el, st, true); b.blur(); });
+document.addEventListener('click', e => { const b = e.target.closest('.again'); if(!b) return; stopAuto(); const el = els[si]; halt(el); DECK.pages[si].run(el, st, true, true); b.blur(); });
 
 /* ③-1 確率変数と確率分布。いまは No.13（確率の記号 P）だけの 試作 ver 0.5
    説明の 例は プリントの 問（X＝3・X≧8・X＝5）と ちがう 数で（同じ ことを 2回 聞かない） */
