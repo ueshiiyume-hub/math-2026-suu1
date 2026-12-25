@@ -6,8 +6,8 @@ import os, json
 B = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(B, '..', 'jugyo')
 rd = lambda f: open(os.path.join(B, f), encoding='utf-8').read()
 DECKS = [  # ファイル名, 番号, 題, デッキ, 版, 日付
-    ('1-1_箱ひげ図', '①-1', '箱ひげ図', 'deck_1-1.js', '1.2', '2026-12-25'),
-    ('3-1_確率変数と確率分布', '③-1', '確率変数と確率分布', 'deck_3-1.js', '1.4', '2026-12-25'),
+    ('1-1_箱ひげ図', '①-1', '箱ひげ図', 'deck_1-1.js', '1.3', '2026-12-25'),
+    ('3-1_確率変数と確率分布', '③-1', '確率変数と確率分布', 'deck_3-1.js', '1.5', '2026-12-25'),
 ]
 head = rd('head.html').replace('{{CSS}}', rd('ui.css') + rd('slide.css'))
 ser = [dict(f=f, no=n, t=t, v=v[:3] + '_' + d) for f, n, t, _, v, d in DECKS]
@@ -18,3 +18,4 @@ for f, n, t, js, v, d in DECKS:
         + f'const VER = {json.dumps(f"ver {v}　{d}", ensure_ascii=False)}, SERIES = {json.dumps(ser, ensure_ascii=False)}, ME = {json.dumps(f, ensure_ascii=False)};\n'
         + '\n'.join(rd(x) for x in ('parts.js', 'coin.js', 'figs.js', 'box.js', js, 'engine.js', 'ink.js', 'autoupdate.js')) + '\n</script>\n</body>\n</html>\n')
     print('ok', f)
+import menu; menu.write(ser, os.path.join(B, '..'))   # 入口の ページ（トップ・スライドの 一覧）

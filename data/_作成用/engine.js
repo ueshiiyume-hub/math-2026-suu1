@@ -19,6 +19,7 @@ const maxStep = DECK.pages.map(p=>p.steps.length-1);
 const bar = document.getElementById('bar'), ui = document.getElementById('ui'), jump = document.getElementById('jump');
 jump.innerHTML = `<button id="fsbtn" title="全画面（F）"></button><button id="themebtn" title="明るく／暗く（T）"></button><button id="memobtn" title="先生用メモ（N）">メモ</button><button class="tocbtn" title="目次">≡ 目次</button><span class="pgno"></span>
   <div class="tocbg"></div><div class="tocp"><div class="toch"><b>${DECK.title}</b><button class="tocx" title="閉じる">✕</button></div>
+  <a class="home" href="index.html">← スライドの一覧</a><a class="home" href="../index.html">← データ分析トップ</a>
   <div class="tocl">${names.map((n,i)=>`<button class="ti${DECK.pages[i].head?' hh':''}" data-i="${i}"><b>${DECK.pages[i].tag}</b>　${n}${DECK.pages[i].add?'<span class="tadd">追加</span>':''}</button>`).join('')}</div><div class="keys">←→ 進む・戻る　N メモ　F 全画面　W 書きこむ<br>T 明るさ　P 自動再生　H ボタンを隠す</div></div>`;
 window.paintTheme = () => { const b=document.getElementById('themebtn'); b.textContent = isDark() ? '☀' : '☾'; };
 paintTheme();
@@ -102,7 +103,7 @@ const endp = document.createElement('div'); endp.id = 'endp'; stage.appendChild(
     ${nx ? `<a class="enext" href="${url(nx)}"><span class="el">次の プリントへ</span><span class="en">${nx.no}</span><span class="et">${nx.t}</span><span class="ea">→</span></a>`
          : `<div class="elast">スライドは ここまで です</div>`}
     <div class="ebtns"><button class="eagain">↺ もう一度 最初から</button>
-      ${pv ? `<a href="${url(pv)}">← 前の プリント（${pv.no}）</a>` : ''}</div>
+      ${pv ? `<a href="${url(pv)}">← 前の プリント（${pv.no}）</a>` : ''}<a href="index.html">スライドの一覧</a><a href="../index.html">データ分析トップ</a></div>
     <div class="elist">${SERIES.map(d=>`<a class="${d.f===ME?'me':''}" href="${url(d)}"><b>${d.no}</b>${d.t}</a>`).join('')}</div>
     <button class="eback">← 最後の ページに 戻る</button></div>`;
   endp.querySelector('.eagain').addEventListener('click', e=>{ e.stopPropagation(); endShow(false); si=0; st=0; render(); });
