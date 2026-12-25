@@ -8,10 +8,11 @@ const SQ = (v, ans) => ({v:srt(v), sort:0, half:0, nm:[1,1,1,1,1], va:[4,3,2,3,4
 
 const S1 = [
   {tag:'例題1', nv:'例題1', q:true, nodoor:true, name:'結果は「同じ」と言える？', t:'2つのクラスの結果は「<b>同じ</b>」と言える？', cd:'', run:quizRun,
-    body:`<div class="pst">A組とB組（各10人）で、20点満点の小テストをした。<br><span data-s="4"><b>平均点は同じ</b>だった。</span></div>` + PTB([['番号',1,2,3,4,5,6,7,8,9,10],['A組',...AB],['B組',...BB]]).replace('"ptb"','"ptb wide" data-s="3"').replace(/<td>(\d+)/g,'<td><span>$1</span>') + QUIZ({A:AB, B:BB}), steps:[
+    body:`<div class="pst">A組とB組（各10人）で、20点満点の小テストをした。</div><div class="avg" data-s="3">平均点は、2クラスとも<b>同じ</b>だった</div>` + PTB([['番号',1,2,3,4,5,6,7,8,9,10],['A組',...AB],['B組',...BB]]).replace('"ptb"','"ptb wide" data-s="4"').replace(/<td>(\d+)/g,'<td><span>$1</span>') + QUIZ({A:AB, B:BB}), steps:[
       {memo:'プリントの例題1の場面。A組とB組の生徒10人ずつが、小テストを受けている。胸の数字は出席番号。'},
       {memo:'A組の1番の答案。○が13個なので13点。'},
       {memo:'残りの人も採点した。紙の赤い数字が点数。'},
+      {memo:'ここが大切。平均点を計算すると、A組とB組で同じになった。何点だったかは、①-2で計算する。'},
       {memo:'点数を番号順に表にした。プリントの表と同じ。'},
       {ask:'平均点が同じなら、結果も「同じ」？', memo:'ねらい：平均だけで決めてよいかを、自分の考えとして持たせる。手を挙げさせる。答えはまだ言わない。最後のページでもう一度聞く。'}]},
   {tag:'例題1', nv:'点', q:true, nodoor:true, name:'点数を、数直線にのせる', t:'表の点数を、<b>数直線</b>にのせる', cd:T1, run:dropRun,
