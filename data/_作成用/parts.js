@@ -40,7 +40,7 @@ function drawStep(el, p, t){
   el.dataset.t = t; halt(el); if(p.run) p.run(el, t, fwd);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
-  const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door) door.classList.toggle('on', t<=dn);
+  const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door){ door.classList.toggle('on', t<=dn); el.classList.toggle('dr', t<=dn); }
   setAsk(el, s.late && fwd && !still() ? null : s.ask);
   if(t===dn+1 && fwd && door) grow(el.querySelector('.ttl'));
   el.querySelectorAll('svg.ch').forEach(v => {

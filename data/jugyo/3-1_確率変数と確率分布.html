@@ -268,6 +268,8 @@ body.portrait .ask p{font-size:31px;line-height:1.35} body.portrait .ask b{displ
 body.portrait .door .ask{left:auto;right:auto;top:auto} body.portrait .door .ask p{font-size:33px}
 body.portrait .lab~.aq{top:900px} body.portrait .lab~.aq .ask{left:auto;right:auto;top:auto} body.portrait .lab.two~.aq{top:316px;left:206px;right:20px}
 body.portrait .aq .ask.low{top:392px} body.portrait .ask p{word-break:auto-phrase}
+/* 扉が すべって 入る あいだ、下の 中身（扉の あとで 見せる もの）を 見せない */
+.slide.active.dr>:not(.door):not(.hd),.slide.active.dr>:not(.door):not(.hd) *{visibility:hidden!important}
 
 </style>
 </head>
@@ -276,7 +278,7 @@ body.portrait .aq .ask.low{top:392px} body.portrait .ask p{word-break:auto-phras
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 0.6（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.6_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 0.7（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.7_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -319,7 +321,7 @@ function drawStep(el, p, t){
   el.dataset.t = t; halt(el); if(p.run) p.run(el, t, fwd);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
-  const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door) door.classList.toggle('on', t<=dn);
+  const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door){ door.classList.toggle('on', t<=dn); el.classList.toggle('dr', t<=dn); }
   setAsk(el, s.late && fwd && !still() ? null : s.ask);
   if(t===dn+1 && fwd && door) grow(el.querySelector('.ttl'));
   el.querySelectorAll('svg.ch').forEach(v => {

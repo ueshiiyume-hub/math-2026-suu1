@@ -6,7 +6,7 @@ import os, json
 B = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(B, '..', 'jugyo')
 rd = lambda f: open(os.path.join(B, f), encoding='utf-8').read()
 DECKS = [  # ファイル名, 番号, 題, デッキ, 版, 日付
-    ('3-1_確率変数と確率分布', '③-1', '確率変数と確率分布', 'deck_3-1.js', '0.6（試作 No.13）', '2026-12-25'),
+    ('3-1_確率変数と確率分布', '③-1', '確率変数と確率分布', 'deck_3-1.js', '0.7（試作 No.13）', '2026-12-25'),
 ]
 head = rd('head.html').replace('{{CSS}}', rd('ui.css') + rd('slide.css'))
 ser = [dict(f=f, no=n, t=t, v=v[:3] + '_' + d) for f, n, t, _, v, d in DECKS]

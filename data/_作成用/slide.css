@@ -170,3 +170,5 @@ body.portrait .ask p{font-size:31px;line-height:1.35} body.portrait .ask b{displ
 body.portrait .door .ask{left:auto;right:auto;top:auto} body.portrait .door .ask p{font-size:33px}
 body.portrait .lab~.aq{top:900px} body.portrait .lab~.aq .ask{left:auto;right:auto;top:auto} body.portrait .lab.two~.aq{top:316px;left:206px;right:20px}
 body.portrait .aq .ask.low{top:392px} body.portrait .ask p{word-break:auto-phrase}
+/* 扉が すべって 入る あいだ、下の 中身（扉の あとで 見せる もの）を 見せない */
+.slide.active.dr>:not(.door):not(.hd),.slide.active.dr>:not(.door):not(.hd) *{visibility:hidden!important}
