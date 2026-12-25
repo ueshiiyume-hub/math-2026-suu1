@@ -11,38 +11,71 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino 
 #stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
 body.portrait #stage{width:720px;height:1280px}
 #ui{display:none}
-/* ページの 切りかえは 一瞬（同じ 図が 同じ 場所に ある ので、つながって 見える） */
 .slide{position:absolute;inset:0;visibility:hidden}
 .slide.active{visibility:visible}
-/* 見出し：細い 1行。右は ボタンの 場所 */
-.hd{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:14px;padding-left:24px;border-bottom:1.5px solid var(--line)}
-.hd b{background:var(--deep);color:var(--paper);font-size:18px;padding:1px 10px}
-.hd h2{font-size:22px;margin:0;font-weight:700}
-.hd span{font-size:16px;color:var(--muted)}
-/* 上：式と ことば */
-.top{position:absolute;left:24px;right:24px;top:56px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.top.in{animation:in .35s}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.q{font-size:36px;font-weight:700;line-height:1.4}
-.w{font-size:30px;line-height:1.35}
-.f{font-size:62px;line-height:1.2;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;white-space:nowrap}
-.f i,.w i,.ask i{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
-.f .n{font-size:44px}
-.p{color:var(--acc)} .c{background:var(--pale);border-radius:8px;padding:0 .18em}
-.res{color:var(--acc);font-weight:700}
-.f small{font-size:.62em;font-family:"Noto Sans JP",sans-serif}
+/* 見出し：細い 1行。いまの 例・問に 色。右は ボタンの 場所 */
+.hd{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:12px;padding-left:20px;border-bottom:1.5px solid var(--line);background:var(--paper);z-index:3;white-space:nowrap}
+.hd>b{background:var(--deep);color:var(--paper);font-size:18px;padding:1px 10px}
+.hd h2{font-size:20px;margin:0;font-weight:700}
+.hd .nav{display:flex;gap:4px;margin-left:10px;align-items:center}
+.hd .nav button{font:500 15px "Noto Sans JP",sans-serif;border:0;background:var(--pale);color:var(--muted);padding:3px 9px;cursor:pointer;border-radius:4px}
+.hd .nav button.me{background:var(--deep);color:var(--paper);font-weight:700}
+.hd .nav button.me.q{background:var(--acc);color:#fff}
+.hd .nav i{width:1.5px;height:20px;background:var(--line);margin:0 5px}
+/* 問の ページ：プリントの 例題と 同じ うすい 赤と 左の 線（説明・例は 白） */
+.slide.q{background:color-mix(in srgb,var(--accp) 45%,var(--paper))}
+.slide.q::before{content:"";position:absolute;left:0;top:48px;bottom:0;width:10px;background:var(--acc)}
+/* 扉：例・問が 切りかわった ことを 画面ごと 見せる（グラフも 式も ない） */
+.door{position:absolute;left:0;right:0;top:48px;bottom:0;z-index:2;background:var(--pale);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;visibility:hidden}
+.slide.q .door{background:var(--accp)}
+.active .door.on{visibility:visible;animation:door .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes door{from{transform:translateX(100%)}}
+.tg{display:inline-block;background:var(--deep);color:var(--paper);font-weight:700;border-radius:6px;white-space:nowrap}
+.slide.q .tg{background:var(--acc);color:#fff}
+.door .tg{font-size:40px;padding:4px 30px}
+.door .pre{font-size:30px;color:var(--muted)}
+.door .qq{font-size:62px;font-weight:700;line-height:1.35}
+.door .qq b,.ttl b{color:var(--acc)}
 .coins{display:flex;gap:10px;justify-content:center}
-.coins s{width:44px;height:44px;border-radius:50%;text-decoration:none;font-size:20px;line-height:40px;border:2px solid var(--main);color:var(--muted);background:var(--paper)}
+.coins s{width:56px;height:56px;border-radius:50%;text-decoration:none;font-size:25px;line-height:51px;border:2.5px solid var(--main);color:var(--muted);background:var(--paper)}
 .coins s.h{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
-/* プリントに 書く ページ */
-.ask{display:flex;flex-direction:column;gap:12px;align-items:center}
-.ask .t{font-size:24px;font-weight:700} .ask .t b{background:var(--acc);color:var(--paper);padding:2px 12px;margin-right:12px}
-.ask .r{display:flex;gap:26px;font-size:32px;white-space:nowrap}
-.ask .r>div{padding:2px 12px;border-radius:8px} .ask .r>div.now{background:var(--accp)}
-.fill{display:inline-block;min-width:3.4em;height:1.45em;line-height:1.4em;border:1.5px solid var(--line);background:var(--pale);text-align:center;color:var(--acc);font-weight:700;margin-left:.2em;vertical-align:middle}
+/* 題：扉の あとも 左上に 残る */
+.ttl{position:absolute;left:36px;top:58px;height:46px;display:flex;align-items:center;gap:14px;font-size:29px;font-weight:700;white-space:nowrap;transform-origin:0 50%}
+.ttl .tg{font-size:23px;padding:3px 14px}
+/* 式：はじめから 場所を とって おき、番が 来たら 見える（出た ものは 動かない）。P と ＝ は どの ページでも 同じ 位置 */
+[data-s]{visibility:hidden} .active [data-s].show{visibility:visible}
+.active [data-s].show.fd{animation:fd .35s} @keyframes fd{from{opacity:0}}
+.rows{position:absolute;left:36px;top:108px}
+.fr{display:flex;align-items:center;height:64px;white-space:nowrap}
+.mt,.mt i{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
+.fm{display:flex;align-items:center;font-size:50px;line-height:1}
+.fm .p{color:var(--acc);margin-right:.06em}
+.fm .c{background:var(--pale);border-radius:8px;width:236px;height:56px;display:flex;align-items:center;justify-content:center;margin:0 3px;gap:.18em}
+.slide.q .fm .c{background:var(--paper)}
+.eq{width:52px;text-align:center;font-size:38px;font-family:serif;flex:none}
+.sum{display:flex;align-items:center;font-size:36px} .sum u{text-decoration:none;padding:0 5px}
+.num{display:inline-block}
+.ans{display:inline-flex;align-items:center;gap:12px;border:3px solid var(--acc);border-radius:8px;background:var(--paper);height:56px;padding-right:18px;font-size:42px;font-weight:700;color:var(--acc)}
+.ans em{font:700 20px "Noto Sans JP",sans-serif;background:var(--acc);color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 12px}
+.ans .num{min-width:2.4em;text-align:center}
+.nt{font-size:28px;font-weight:700;margin-left:20px}
+.dim{opacity:.45}
+/* 記号の ページ（グラフなし） */
+.sy{position:absolute;left:0;right:0;top:112px;bottom:10px;display:grid;grid-template-rows:80px 92px 156px 122px 1fr;justify-items:center;align-items:center}
+.sy .l1{font-size:46px;font-weight:700}
+.sy .l2{font-size:46px;display:flex;align-items:center;gap:14px} .sy .l2 .c{background:var(--pale);border-radius:8px;padding:4px 16px} .sy .l2 .p{color:var(--acc);font-weight:700;display:inline-block}
+.sy .l2 .c{display:inline-block}
+.sy small{font-size:24px;color:var(--muted);font-weight:500;margin-left:18px}
+.sy .big{display:flex;align-items:center;font-size:120px;line-height:1} .sy .big .p{color:var(--acc);display:inline-block;width:110px;text-align:center}
+.sy .big .c{display:flex;gap:.2em;align-items:center;justify-content:center;background:var(--pale);border-radius:12px;width:430px;height:140px}
+.sy .tags{display:flex;font-size:26px;font-weight:700;text-align:center;line-height:1.35} .sy .tags div{width:270px} .sy .tags div:first-child{color:var(--acc)} .sy .tags div+div{width:490px}
+.sy .tags div::before{content:"↑";display:block;line-height:1}
+.sy .tags{align-self:start}
+.sy .ck{border-top:2px dashed var(--line);width:1160px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:36px;height:100%}
+.sy .ck .tg{font-size:22px;padding:3px 14px}
 /* 図 */
 svg.ch{position:absolute;display:block}
-svg.ch.l{left:20px;top:200px;width:1240px;height:512px} svg.ch.v{display:none}
+svg.ch.l{left:20px;top:180px;width:1240px;height:532px} svg.ch.v{display:none}
 .ch text{font-family:inherit;fill:var(--ink);text-anchor:middle}
 .ch .ax{stroke:var(--ink);stroke-width:2.5}
 .ch .col{fill:var(--accp);opacity:0;transition:opacity .3s}
@@ -66,15 +99,21 @@ body.inking #jump{visibility:hidden}
   font-size:20px;line-height:1.65;padding:12px 22px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 #memo.open:not(:empty){display:block}
 /* 縦長（スマホ） */
-body.portrait .hd{height:64px} body.portrait .hd h2{font-size:28px} body.portrait .hd b{font-size:22px}
-body.portrait .top{top:80px;height:330px;gap:16px}
-body.portrait .q{font-size:42px} body.portrait .w{font-size:36px}
-body.portrait .f{font-size:76px} body.portrait .f .n{font-size:40px;display:block}
-body.portrait .f .n .eq0{display:none}
-body.portrait .coins{gap:8px} body.portrait .coins s{width:56px;height:56px;line-height:52px;font-size:26px}
-body.portrait .ask .r{flex-direction:column;gap:8px;font-size:42px;align-items:flex-start} body.portrait .ask .t{font-size:28px}
-body.portrait svg.ch.l{display:none} body.portrait svg.ch.v{display:block;left:10px;top:420px;width:700px;height:790px}
+body.portrait .hd{height:104px;flex-wrap:wrap;align-content:center;gap:4px 12px} body.portrait .hd h2{font-size:26px} body.portrait .hd>b{font-size:20px}
+body.portrait .hd .nav{width:100%;margin:0;gap:5px} body.portrait .hd .nav button{font-size:21px;padding:4px 11px}
+body.portrait .slide.q::before,body.portrait .door{top:104px}
+body.portrait .door .qq{font-size:58px} body.portrait .door .pre{font-size:34px} body.portrait .coins{gap:7px} body.portrait .coins s{width:58px;height:58px}
+body.portrait .ttl{left:24px;top:116px;font-size:30px} body.portrait .ttl.s{font-size:26px}
+body.portrait .rows{left:24px;top:172px;width:680px}
+body.portrait .fr{flex-wrap:wrap;height:auto;row-gap:8px} body.portrait .fm{font-size:58px} body.portrait .fm .c{width:270px;height:66px}
+body.portrait .sum{font-size:40px} body.portrait .sbr{width:100%} body.portrait .nt{font-size:30px}
+body.portrait .fr+.fr{margin-top:12px}
+body.portrait .sy{top:190px;bottom:80px;grid-template-rows:110px 190px 220px 130px 1fr} body.portrait .sy .l2{flex-wrap:wrap;justify-content:center} body.portrait .sy small{width:100%;text-align:center;margin:0;font-size:28px}
+body.portrait .sy .big .c{width:400px} body.portrait .sy .tags div{width:220px} body.portrait .sy .tags div+div{width:440px}
+body.portrait .sy .ck{flex-direction:column;width:660px;font-size:42px}
+body.portrait svg.ch.l{display:none} body.portrait svg.ch.v{display:block;left:10px;top:440px;width:700px;height:770px}
 body.portrait #jump{top:auto;bottom:10px;right:10px}
 body.portrait #inkbar{top:auto;bottom:10px;left:10px;right:auto}
 body.portrait #inkback{bottom:66px} body.portrait #memo{bottom:60px;font-size:16px}
 body.inking #memo{display:none!important}
+.ttl .pb{display:none!important}

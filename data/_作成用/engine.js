@@ -5,7 +5,7 @@
 const stage = document.getElementById('stage');
 const names = DECK.pages.map(p=>p.name);
 document.title = DECK.title;
-stage.innerHTML = DECK.pages.map(p=>`<section class="slide${p.add?' addp':''}">${pageHtml(p)}</section>`).join('');
+stage.innerHTML = DECK.pages.map(p=>`<section class="slide${p.q?' q':''}">${pageHtml(p)}</section>`).join('');
 /* 追加解説（授業の 板書から あとで 足した ページ）：{name, html, add:'10/26'} → 見出しの 横に 印 */
 stage.querySelectorAll('.slide').forEach((el,i)=>{
   const a = DECK.pages[i].add; if(!a) return;
@@ -19,7 +19,7 @@ const maxStep = DECK.pages.map(p=>p.steps.length-1);
 const bar = document.getElementById('bar'), ui = document.getElementById('ui'), jump = document.getElementById('jump');
 jump.innerHTML = `<button id="fsbtn" title="全画面（F）"></button><button id="themebtn" title="明るく／暗く（T）"></button><button id="memobtn" title="先生用メモ（N）">メモ</button><button class="tocbtn" title="目次">≡ 目次</button><span class="pgno"></span>
   <div class="tocbg"></div><div class="tocp"><div class="toch"><b>${DECK.title}</b><button class="tocx" title="閉じる">✕</button></div>
-  <div class="tocl">${names.map((n,i)=>`<button class="ti" data-i="${i}">${n}${DECK.pages[i].add?'<span class="tadd">追加</span>':''}</button>`).join('')}</div><div class="keys">←→ 進む・戻る　N メモ　F 全画面　W 書きこむ<br>T 明るさ　P 自動再生　H ボタンを隠す</div></div>`;
+  <div class="tocl">${names.map((n,i)=>`<button class="ti" data-i="${i}"><b>${DECK.pages[i].tag}</b>　${n}${DECK.pages[i].add?'<span class="tadd">追加</span>':''}</button>`).join('')}</div><div class="keys">←→ 進む・戻る　N メモ　F 全画面　W 書きこむ<br>T 明るさ　P 自動再生　H ボタンを隠す</div></div>`;
 window.paintTheme = () => { const b=document.getElementById('themebtn'); b.textContent = isDark() ? '☀' : '☾'; };
 paintTheme();
 

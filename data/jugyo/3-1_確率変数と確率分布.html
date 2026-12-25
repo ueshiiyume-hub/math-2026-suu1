@@ -109,38 +109,71 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino 
 #stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
 body.portrait #stage{width:720px;height:1280px}
 #ui{display:none}
-/* ページの 切りかえは 一瞬（同じ 図が 同じ 場所に ある ので、つながって 見える） */
 .slide{position:absolute;inset:0;visibility:hidden}
 .slide.active{visibility:visible}
-/* 見出し：細い 1行。右は ボタンの 場所 */
-.hd{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:14px;padding-left:24px;border-bottom:1.5px solid var(--line)}
-.hd b{background:var(--deep);color:var(--paper);font-size:18px;padding:1px 10px}
-.hd h2{font-size:22px;margin:0;font-weight:700}
-.hd span{font-size:16px;color:var(--muted)}
-/* 上：式と ことば */
-.top{position:absolute;left:24px;right:24px;top:56px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.top.in{animation:in .35s}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.q{font-size:36px;font-weight:700;line-height:1.4}
-.w{font-size:30px;line-height:1.35}
-.f{font-size:62px;line-height:1.2;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;white-space:nowrap}
-.f i,.w i,.ask i{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
-.f .n{font-size:44px}
-.p{color:var(--acc)} .c{background:var(--pale);border-radius:8px;padding:0 .18em}
-.res{color:var(--acc);font-weight:700}
-.f small{font-size:.62em;font-family:"Noto Sans JP",sans-serif}
+/* 見出し：細い 1行。いまの 例・問に 色。右は ボタンの 場所 */
+.hd{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;gap:12px;padding-left:20px;border-bottom:1.5px solid var(--line);background:var(--paper);z-index:3;white-space:nowrap}
+.hd>b{background:var(--deep);color:var(--paper);font-size:18px;padding:1px 10px}
+.hd h2{font-size:20px;margin:0;font-weight:700}
+.hd .nav{display:flex;gap:4px;margin-left:10px;align-items:center}
+.hd .nav button{font:500 15px "Noto Sans JP",sans-serif;border:0;background:var(--pale);color:var(--muted);padding:3px 9px;cursor:pointer;border-radius:4px}
+.hd .nav button.me{background:var(--deep);color:var(--paper);font-weight:700}
+.hd .nav button.me.q{background:var(--acc);color:#fff}
+.hd .nav i{width:1.5px;height:20px;background:var(--line);margin:0 5px}
+/* 問の ページ：プリントの 例題と 同じ うすい 赤と 左の 線（説明・例は 白） */
+.slide.q{background:color-mix(in srgb,var(--accp) 45%,var(--paper))}
+.slide.q::before{content:"";position:absolute;left:0;top:48px;bottom:0;width:10px;background:var(--acc)}
+/* 扉：例・問が 切りかわった ことを 画面ごと 見せる（グラフも 式も ない） */
+.door{position:absolute;left:0;right:0;top:48px;bottom:0;z-index:2;background:var(--pale);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;visibility:hidden}
+.slide.q .door{background:var(--accp)}
+.active .door.on{visibility:visible;animation:door .4s cubic-bezier(.2,.8,.3,1)}
+@keyframes door{from{transform:translateX(100%)}}
+.tg{display:inline-block;background:var(--deep);color:var(--paper);font-weight:700;border-radius:6px;white-space:nowrap}
+.slide.q .tg{background:var(--acc);color:#fff}
+.door .tg{font-size:40px;padding:4px 30px}
+.door .pre{font-size:30px;color:var(--muted)}
+.door .qq{font-size:62px;font-weight:700;line-height:1.35}
+.door .qq b,.ttl b{color:var(--acc)}
 .coins{display:flex;gap:10px;justify-content:center}
-.coins s{width:44px;height:44px;border-radius:50%;text-decoration:none;font-size:20px;line-height:40px;border:2px solid var(--main);color:var(--muted);background:var(--paper)}
+.coins s{width:56px;height:56px;border-radius:50%;text-decoration:none;font-size:25px;line-height:51px;border:2.5px solid var(--main);color:var(--muted);background:var(--paper)}
 .coins s.h{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:700}
-/* プリントに 書く ページ */
-.ask{display:flex;flex-direction:column;gap:12px;align-items:center}
-.ask .t{font-size:24px;font-weight:700} .ask .t b{background:var(--acc);color:var(--paper);padding:2px 12px;margin-right:12px}
-.ask .r{display:flex;gap:26px;font-size:32px;white-space:nowrap}
-.ask .r>div{padding:2px 12px;border-radius:8px} .ask .r>div.now{background:var(--accp)}
-.fill{display:inline-block;min-width:3.4em;height:1.45em;line-height:1.4em;border:1.5px solid var(--line);background:var(--pale);text-align:center;color:var(--acc);font-weight:700;margin-left:.2em;vertical-align:middle}
+/* 題：扉の あとも 左上に 残る */
+.ttl{position:absolute;left:36px;top:58px;height:46px;display:flex;align-items:center;gap:14px;font-size:29px;font-weight:700;white-space:nowrap;transform-origin:0 50%}
+.ttl .tg{font-size:23px;padding:3px 14px}
+/* 式：はじめから 場所を とって おき、番が 来たら 見える（出た ものは 動かない）。P と ＝ は どの ページでも 同じ 位置 */
+[data-s]{visibility:hidden} .active [data-s].show{visibility:visible}
+.active [data-s].show.fd{animation:fd .35s} @keyframes fd{from{opacity:0}}
+.rows{position:absolute;left:36px;top:108px}
+.fr{display:flex;align-items:center;height:64px;white-space:nowrap}
+.mt,.mt i{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
+.fm{display:flex;align-items:center;font-size:50px;line-height:1}
+.fm .p{color:var(--acc);margin-right:.06em}
+.fm .c{background:var(--pale);border-radius:8px;width:236px;height:56px;display:flex;align-items:center;justify-content:center;margin:0 3px;gap:.18em}
+.slide.q .fm .c{background:var(--paper)}
+.eq{width:52px;text-align:center;font-size:38px;font-family:serif;flex:none}
+.sum{display:flex;align-items:center;font-size:36px} .sum u{text-decoration:none;padding:0 5px}
+.num{display:inline-block}
+.ans{display:inline-flex;align-items:center;gap:12px;border:3px solid var(--acc);border-radius:8px;background:var(--paper);height:56px;padding-right:18px;font-size:42px;font-weight:700;color:var(--acc)}
+.ans em{font:700 20px "Noto Sans JP",sans-serif;background:var(--acc);color:#fff;align-self:stretch;display:flex;align-items:center;padding:0 12px}
+.ans .num{min-width:2.4em;text-align:center}
+.nt{font-size:28px;font-weight:700;margin-left:20px}
+.dim{opacity:.45}
+/* 記号の ページ（グラフなし） */
+.sy{position:absolute;left:0;right:0;top:112px;bottom:10px;display:grid;grid-template-rows:80px 92px 156px 122px 1fr;justify-items:center;align-items:center}
+.sy .l1{font-size:46px;font-weight:700}
+.sy .l2{font-size:46px;display:flex;align-items:center;gap:14px} .sy .l2 .c{background:var(--pale);border-radius:8px;padding:4px 16px} .sy .l2 .p{color:var(--acc);font-weight:700;display:inline-block}
+.sy .l2 .c{display:inline-block}
+.sy small{font-size:24px;color:var(--muted);font-weight:500;margin-left:18px}
+.sy .big{display:flex;align-items:center;font-size:120px;line-height:1} .sy .big .p{color:var(--acc);display:inline-block;width:110px;text-align:center}
+.sy .big .c{display:flex;gap:.2em;align-items:center;justify-content:center;background:var(--pale);border-radius:12px;width:430px;height:140px}
+.sy .tags{display:flex;font-size:26px;font-weight:700;text-align:center;line-height:1.35} .sy .tags div{width:270px} .sy .tags div:first-child{color:var(--acc)} .sy .tags div+div{width:490px}
+.sy .tags div::before{content:"↑";display:block;line-height:1}
+.sy .tags{align-self:start}
+.sy .ck{border-top:2px dashed var(--line);width:1160px;display:flex;align-items:center;justify-content:center;gap:22px;font-size:36px;height:100%}
+.sy .ck .tg{font-size:22px;padding:3px 14px}
 /* 図 */
 svg.ch{position:absolute;display:block}
-svg.ch.l{left:20px;top:200px;width:1240px;height:512px} svg.ch.v{display:none}
+svg.ch.l{left:20px;top:180px;width:1240px;height:532px} svg.ch.v{display:none}
 .ch text{font-family:inherit;fill:var(--ink);text-anchor:middle}
 .ch .ax{stroke:var(--ink);stroke-width:2.5}
 .ch .col{fill:var(--accp);opacity:0;transition:opacity .3s}
@@ -164,18 +197,24 @@ body.inking #jump{visibility:hidden}
   font-size:20px;line-height:1.65;padding:12px 22px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 #memo.open:not(:empty){display:block}
 /* 縦長（スマホ） */
-body.portrait .hd{height:64px} body.portrait .hd h2{font-size:28px} body.portrait .hd b{font-size:22px}
-body.portrait .top{top:80px;height:330px;gap:16px}
-body.portrait .q{font-size:42px} body.portrait .w{font-size:36px}
-body.portrait .f{font-size:76px} body.portrait .f .n{font-size:40px;display:block}
-body.portrait .f .n .eq0{display:none}
-body.portrait .coins{gap:8px} body.portrait .coins s{width:56px;height:56px;line-height:52px;font-size:26px}
-body.portrait .ask .r{flex-direction:column;gap:8px;font-size:42px;align-items:flex-start} body.portrait .ask .t{font-size:28px}
-body.portrait svg.ch.l{display:none} body.portrait svg.ch.v{display:block;left:10px;top:420px;width:700px;height:790px}
+body.portrait .hd{height:104px;flex-wrap:wrap;align-content:center;gap:4px 12px} body.portrait .hd h2{font-size:26px} body.portrait .hd>b{font-size:20px}
+body.portrait .hd .nav{width:100%;margin:0;gap:5px} body.portrait .hd .nav button{font-size:21px;padding:4px 11px}
+body.portrait .slide.q::before,body.portrait .door{top:104px}
+body.portrait .door .qq{font-size:58px} body.portrait .door .pre{font-size:34px} body.portrait .coins{gap:7px} body.portrait .coins s{width:58px;height:58px}
+body.portrait .ttl{left:24px;top:116px;font-size:30px} body.portrait .ttl.s{font-size:26px}
+body.portrait .rows{left:24px;top:172px;width:680px}
+body.portrait .fr{flex-wrap:wrap;height:auto;row-gap:8px} body.portrait .fm{font-size:58px} body.portrait .fm .c{width:270px;height:66px}
+body.portrait .sum{font-size:40px} body.portrait .sbr{width:100%} body.portrait .nt{font-size:30px}
+body.portrait .fr+.fr{margin-top:12px}
+body.portrait .sy{top:190px;bottom:80px;grid-template-rows:110px 190px 220px 130px 1fr} body.portrait .sy .l2{flex-wrap:wrap;justify-content:center} body.portrait .sy small{width:100%;text-align:center;margin:0;font-size:28px}
+body.portrait .sy .big .c{width:400px} body.portrait .sy .tags div{width:220px} body.portrait .sy .tags div+div{width:440px}
+body.portrait .sy .ck{flex-direction:column;width:660px;font-size:42px}
+body.portrait svg.ch.l{display:none} body.portrait svg.ch.v{display:block;left:10px;top:440px;width:700px;height:770px}
 body.portrait #jump{top:auto;bottom:10px;right:10px}
 body.portrait #inkbar{top:auto;bottom:10px;left:10px;right:auto}
 body.portrait #inkback{bottom:66px} body.portrait #memo{bottom:60px;font-size:16px}
 body.inking #memo{display:none!important}
+.ttl .pb{display:none!important}
 
 </style>
 </head>
@@ -184,25 +223,23 @@ body.inking #memo{display:none!important}
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 0.1（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.1_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 0.2（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.2_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
-   ページ＝{name, steps:[{top, lit, off, call, memo}, …]}（→ で 1番ずつ）
-   top＝上の 式・ことば（前の 番と 同じなら 動かない）／lit＝色を つける 棒（左から 順に つく）／off＝点線で かこむ 棒（入らない）
-   call＝[棒, ことば]：棒の 上の 吹き出し（1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る） */
+   ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
+   steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
+   call＝[棒, ことば]（棒の 上の 吹き出し、1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る） */
 const N10 = [1,10,45,120,210,252,210,120,45,10,1], P10 = N10.map(n => (n/1024).toFixed(3));
-const YM = 0.29;
+const YM = 0.312;
 const chart = (cls, W, H, fv, fx) => {
   const b = H - fx*2.75, w = W/11, h = k => N10[k]/1024/YM*(b-10);
   return `<svg class="ch ${cls}" viewBox="0 0 ${W} ${H}" data-w="${W}" data-b="${b}" data-f="${fv}" role="img" aria-label="コイン10枚の表の枚数の確率分布">
-    ${N10.map((_,k) => `<g data-k="${k}"><rect class="col" x="${k*w+3}" y="4" width="${w-6}" height="${b+fx*1.5}" rx="8"/>
+    ${N10.map((_,k) => `<g data-k="${k}"><rect class="col" x="${k*w+3}" y="60" width="${w-6}" height="${b+fx*1.5-56}" rx="8"/>
       <rect class="br" x="${k*w+w*.16}" y="${b-h(k)}" width="${w*.68}" height="${h(k)}"/>
       <text class="vl" x="${(k+.5)*w}" y="${b-h(k)-9}" font-size="${fv}">${P10[k]}</text>
       <text class="xn" x="${(k+.5)*w}" y="${b+fx*1.15}" font-size="${fx}">${k}</text></g>`).join('')}
     <line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
     <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text><g class="cg"></g></svg>`;
 };
-const pageHtml = p => `<header class="hd"><b>${DECK.no}</b><h2>${p.name}</h2><span>${p.no||''}</span></header><div class="top"></div>`
-  + chart('l', 1240, 512, 25, 30) + chart('v', 700, 790, 22, 36);
 function call(svg, c){
   const g = svg.querySelector('.cg'), key = c ? c.join() : ''; if(g.dataset.c === key) return; g.dataset.c = key;
   if(!c){ g.innerHTML = ''; return; }
@@ -218,59 +255,115 @@ function call(svg, c){
   }
   g.innerHTML = `<g class="call"><path d="M${l+r} ${u}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}H${x+11}L${x} ${y}L${x-11} ${y-12}H${l+r}q${-r} 0 ${-r} ${-r}v${-(h-2*r)}q0 ${-r} ${r} ${-r}z"/><text x="${l+w/2}" y="${u+h*.68}" font-size="${f}">${t}</text></g>`;
 }
+/* 番ごとの 絵。data-s＝その番から 見える（場所は はじめから ある ので、ほかの ものは 動かない） */
+let LAST = [-1,-1];
 function drawStep(el, p, t){
-  const s = p.steps[t], top = el.querySelector('.top');
-  if(top._h !== s.top){ top._h = s.top; top.innerHTML = s.top; top.classList.remove('in'); void top.offsetWidth; top.classList.add('in'); }
+  const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
   el.dataset.t = t;
+  el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
+  el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
+  const door = el.querySelector('.door'); if(door) door.classList.toggle('on', t===0);
+  if(t===1 && fwd && door) grow(el.querySelector('.ttl'));
   el.querySelectorAll('svg.ch').forEach(v => {
     v.querySelectorAll('g[data-k]').forEach(g => {
-      const k = +g.dataset.k, i = (s.lit||[]).indexOf(k), was = g.classList.contains('lit');
-      g.querySelectorAll('rect,text').forEach(q => q.style.transitionDelay = i > 0 && !was ? i*.35+'s' : '0s');
-      g.classList.toggle('lit', i >= 0); g.classList.toggle('off', (s.off||[]).includes(k));
+      const k = +g.dataset.k, n = (s.lit||[]).indexOf(k), was = g.classList.contains('lit');
+      g.querySelectorAll('rect,text').forEach(q => q.style.transitionDelay = n > 0 && !was ? n*.35+'s' : '0s');
+      g.classList.toggle('lit', n >= 0); g.classList.toggle('off', (s.off||[]).includes(k));
     });
     call(v, s.call);
   });
+  if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
-function clearStep(el){ delete el.dataset.t; el.querySelectorAll('.lit,.off').forEach(g => g.classList.remove('lit','off')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); el.querySelector('.top')._h = null; }
-/* 式：PX('X ≧ 8')＝P は えんじ・かっこの 中は 灰色の 面。X は 斜体 */
-const it = t => t.replace(/X/g, '<i>X</i>');
-const PX = t => `<i class="p">P</i>(<span class="c">${it(t)}</span>)`;
+function clearStep(el){ delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
+const still = () => document.body.classList.contains('final') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);
+/* 扉の 題が 左上へ 移る */
+function grow(e){ if(still()) return; const r = e.getBoundingClientRect(), b = stage.getBoundingClientRect(), k = sc(), z = Math.min(1.8, b.width*.92/r.width);
+  e.animate([{transform:`translate(${(b.left+b.width/2-r.width*z/2-r.left)/k}px,${(b.top+b.height/2-r.top-r.height/2)/k}px) scale(${z})`},{transform:'none'}], {duration:500, easing:'cubic-bezier(.3,.7,.3,1)'}); }
+/* 値・記号を 元の 場所から 運ぶ：data-fly＝棒の 番号（棒の 上の 数から）か、元の 要素の セレクタ */
+function fly(el, e, n){ if(still()) return; const w = e.dataset.fly, svg = [...el.querySelectorAll('svg.ch')].find(v => v.getBoundingClientRect().width);
+  const src = /^\d+$/.test(w) ? svg && svg.querySelector(`[data-k="${w}"] .vl`) : el.querySelector(w); if(!src) return;
+  const a = src.getBoundingClientRect(), b = e.getBoundingClientRect(), k = sc(), z = a.height/b.height;
+  e.animate([{transform:`translate(${(a.left+a.width/2-b.left-b.width/2)/k}px,${(a.top+a.height/2-b.top-b.height/2)/k}px) scale(${z})`},{transform:'none'}],
+    {duration:800, delay:n*300, easing:'cubic-bezier(.4,0,.2,1)', fill:'backwards'}); }
 
-/* ③-1 確率変数と確率分布。いまは No.13（確率の記号 P）だけの 試作 */
-const COINS = `<div class="coins">${[...'表裏裏表裏裏裏表裏裏'].map(c => `<s class="${c==='表'?'h':''}">${c}</s>`).join('')}</div>`;
-const Q1 = `<div class="q">コインを10枚投げて、<br class="pb">表がちょうど3枚になる確率は？</div>${COINS}`;
-const W1 = `<div class="w"><span class="c"><i>X</i> が 3</span> になる <span class="p">確率</span></div>`;
-const FM = (w, ex, r) => `<div class="w">${it(w)}</div><div class="f">${PX(ex)}${r ? `<span class="n"> ＝ ${r}</span>` : ''}</div>`;
-const ASK = n => `<div class="ask"><div class="t"><b>プリント No.13</b>グラフから読み取って書こう</div><div class="r">${
-  [['①','X ＝ 3','0.117'],['②','X ≧ 8','0.055'],['③','X ＝ 5','0.246']].map(([m,e,a],i) =>
-  `<div class="${i===n-1?'now':''}">${m} <i>P</i>(${it(e)})＝約<span class="fill">${i<n?a:''}</span></div>`).join('')}</div></div>`;
-const NO = 'プリント No.13';
-const DECK = {no:'③-1', title:'③-1 確率変数と確率分布', pages:[
-  {name:'確率の記号 P', no:NO, steps:[
-    {top:Q1, call:[5,'棒の高さ ＝ 確率'], memo:'No.12の表を棒グラフにしたもの。横が表の枚数 X、高さがその枚数になる確率。どの棒を見ればよいか、先に予想させる。'},
-    {top:Q1, lit:[3], call:[3,'3枚になる確率'], memo:'X＝3 の棒だけを見る。ほかの棒は関係ない。'},
-    {top:W1, lit:[3], memo:'「表が3枚」を「X が 3」と言いかえる。X は表の枚数のこと。'},
-    {top:W1 + `<div class="f">${PX('X ＝ 3')}</div>`, lit:[3], memo:'P は Probability（確率）の頭文字。かっこの中は「どうなる確率か」。P×X ではない。「ピー、エックス イコール 3」と読む。'},
-    {top:W1 + `<div class="f">${PX('X ＝ 3')}<span class="n"> ＝ <span class="res">0.117</span></span></div>`, lit:[3], call:[3,'高さを読む'], memo:'10枚投げることを100回やると、3枚になるのは12回くらい、ということ。'},
-  ]},
-  {name:'「以上」は棒を合わせる', no:NO, steps:[
-    {top:FM('X が 8 <b>以上</b> になる確率','X ≧ 8'), memo:'かっこの中が変わった。どの棒を見ればよいか、指で数えさせる。'},
-    {top:FM('X が 8 <b>以上</b> になる確率','X ≧ 8'), lit:[8,9,10], call:[8,'「以上」は8も入る'], memo:'8枚か、9枚か、10枚。どれでもよいので3本を合わせる。'},
-    {top:FM('X が 8 <b>以上</b> になる確率','X ≧ 8','0.044＋0.010＋0.001 ＝ <span class="res">0.055</span>'), lit:[8,9,10], call:[8,'3本の高さをたす'], memo:'8枚と9枚が同時に起こることはないので、そのままたしてよい（数学A）。'},
-    {top:FM('X が 8 <b>より大きい</b> 確率','X ＞ 8','0.010＋0.001 ＝ <span class="res">0.011</span>'), lit:[9,10], off:[8], call:[8,'8は入らない'], memo:'≧ と ＞ のちがい。＝ がついていれば、その数も入る。'},
-  ]},
-  {name:'「以下」と「間」', no:NO, steps:[
-    {top:FM('X が 2 <b>以下</b> になる確率','X ≦ 2'), memo:'今度は左側。どの棒か答えさせてから進む。'},
-    {top:FM('X が 2 <b>以下</b> になる確率','X ≦ 2','0.001＋0.010＋0.044 ＝ <span class="res">0.055</span>'), lit:[0,1,2], call:[2,'0・1・2 の3本'], memo:'0枚を忘れやすい。P(X≧8) と同じ値になるのは、グラフが左右対称だから。'},
-    {top:FM('X が 4 <b>以上</b> 6 <b>以下</b> になる確率','4 ≦ X ≦ 6'), memo:'不等号が2つ。4から6までの間、と見る。'},
-    {top:FM('X が 4 <b>以上</b> 6 <b>以下</b> になる確率','4 ≦ X ≦ 6','0.205＋0.246＋0.205 ＝ <span class="res">0.656</span>'), lit:[4,5,6], call:[5,'まん中の3本で約3分の2'], memo:'この 4〜6 は、No.15 の標準偏差でもう一度出てくる。'},
-  ]},
-  {name:'プリントに書こう', no:NO, steps:[
-    {top:ASK(0), memo:'書く時間をとる。できた人は、隣の人と棒を指して確かめる。'},
-    {top:ASK(1), lit:[3], call:[3,'3の棒'], memo:'① 3の棒の、上の数。'},
-    {top:ASK(2), lit:[8,9,10], call:[8,'3本をたす'], memo:'② 0.044＋0.010＋0.001＝0.055。'},
-    {top:ASK(3), lit:[5], call:[5,'いちばん高い棒'], memo:'③ いちばん出やすい5枚でも、4回に1回くらい。'},
-  ]},
+/* ---- 上の 段 */
+const it = t => t.replace(/X/g, '<i>X</i>').split(' ').map(q => `<span>${q}</span>`).join('');
+const FM = (ex, s) => `<span class="fm mt"${s==null?'':` data-s="${s}"`}><i class="p">P</i>(<span class="c">${it(ex)}</span>)</span>`;
+/* 式の 1行：o = {ex, s（式が 出る番）, bars（値を 読む 棒）, v（たす 番）, a（答えの 番）, ans, q（問：答えの 枠は はじめから・約）} */
+const FR = o => { const one = o.bars.length === 1, at = one ? o.a : o.v, ab = o.q ? '約' : '';
+  return `<div class="fr">${FM(o.ex, o.s)}${one ? '' : `<span class="sbr"></span><span class="eq" data-s="${at}">＝</span><span class="sum mt">${o.bars.map((k,i) => `${i?`<u data-s="${at}">＋</u>`:''}<span class="num" data-s="${at}" data-fly="${k}">${P10[k]}</span>`).join('')}</span><span class="sbr"></span>`}
+  <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
+const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { const c = p.q ? 'q' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
+  return `${b}<button class="${c}${p===me?' me':''}" data-go="${i}">${p.tag}</button>`; }).join(''); };
+const pageHtml = p => `<header class="hd"><b>${DECK.no}</b><h2>${DECK.part}</h2><div class="nav">${NAV(p)}</div></header>
+  <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>
+  ${p.body ? p.body : `<div class="rows">${p.rows}</div>` + chart('l', 1240, 532, 25, 30) + chart('v', 700, 770, 22, 36)}
+  <div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre}</div>` : ''}<div class="qq">${p.big || p.t}</div>${p.pic || ''}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
+
+/* ③-1 確率変数と確率分布。いまは No.13（確率の記号 P）だけの 試作 ver 0.2
+   説明の 例は プリントの 問（X＝3・X≧8・X＝5）と ちがう 数で（同じ ことを 2回 聞かない） */
+const COINS = `<div class="coins">${[...'表裏表裏裏表裏裏表裏'].map(c => `<s class="${c==='表'?'h':''}">${c}</s>`).join('')}</div>`;
+const PRE = 'コインを10枚投げる', NO = 'プリント No.13　例題6 ⑴';
+const Pq = ex => `<span class="mt"><i>P</i>(${ex.replace('X','<i>X</i>')})</span>`;
+const DECK = {no:'③-1', part:'確率の記号 P', title:'③-1 確率変数と確率分布', pages:[
+  {tag:'説明', name:'確率を記号で書く', t:'確率を、記号で短く書く', body:`<div class="sy">
+      <div class="l1" data-s="1">表が4枚になる確率</div>
+      <div class="l2" data-s="2"><span class="c"><i class="mt">X</i> が 4</span>になる<span class="p">確率</span><small><i class="mt">X</i> ＝ 表の枚数</small></div>
+      <div class="big mt"><i class="p" data-s="3" data-fly=".l2 .p">P</i><span data-s="3">(</span><span class="c" data-s="3" data-fly=".l2 .c"><i>X</i><span>＝</span><span>4</span></span><span data-s="3">)</span></div>
+      <div class="tags" data-s="4"><div>確率<br>Probability</div><div>どうなる確率か</div></div>
+      <div class="ck" data-s="5"><span class="tg">確かめ</span><span>${Pq('X ＝ 7')} は、何の確率？</span><b data-s="6" style="color:var(--acc)">表が7枚になる確率</b></div></div>`,
+    steps:[
+      {memo:'ここで初めて出てくる書き方。数学Aでは「確率は」とことばで書いていた。'},
+      {memo:'何度も書くには長い。これを短くしていく。'},
+      {memo:'X は表の枚数（No.12）。「表が4枚」を「X が 4」と言いかえる。'},
+      {memo:'「確率」が P に、「X が 4」がかっこの中に入る。順番は日本語と逆になる。'},
+      {memo:'P は Probability（確率）の頭文字。かっこの中は「どうなる確率か」。P×X というかけ算ではない。'},
+      {memo:'記号からことばにもどす練習。声に出して答えさせる。'},
+      {memo:'かっこの中の数だけが変わる。'}]},
+  {tag:'例1', name:'ちょうど4枚', t:'表が<b>ちょうど4枚</b><br class="pb">になる確率は？', pre:PRE, pic:COINS,
+    rows:FR({ex:'X ＝ 4', s:3, bars:[4], a:4, ans:'0.205'}), steps:[
+      {memo:'例1。10枚のうち4枚が表。'},
+      {call:[5,'棒の高さ ＝ 確率'], memo:'No.12の表を棒グラフにしたもの。横が表の枚数 X。どの棒を見ればよいか、先に予想させる。'},
+      {lit:[4], call:[4,'4枚になる確率'], memo:'4の棒だけを見る。'},
+      {lit:[4], memo:'さっきの書き方で書く。'},
+      {lit:[4], memo:'棒の上の数がそのまま答え。10枚投げることを100回やると、4枚になるのは20回くらい。'}]},
+  {tag:'例2', name:'7枚以上', t:'表が<b>7枚以上</b><br class="pb">になる確率は？', pre:PRE,
+    rows:FR({ex:'X ≧ 7', s:3, bars:[7,8,9,10], v:5, a:6, ans:'0.172'})
+      + `<div class="fr" data-dim="5">${FM('X ＞ 7', 4)}<span class="nt" data-s="4">なら、7は入らない</span></div>`, steps:[
+      {memo:'例2。今度は1本ではない。'},
+      {memo:'どの棒を見ればよいか、本数を答えさせる。'},
+      {lit:[7,8,9,10], call:[7,'「以上」は7も入る'], memo:'7枚、8枚、9枚、10枚のどれでもよいので、4本を合わせる。'},
+      {lit:[7,8,9,10], memo:'「以上」は ≧。＝ がついているので 7 も入る。'},
+      {lit:[8,9,10], off:[7], call:[7,'＞ なら入らない'], memo:'＝ がない ＞ は「7より大きい」。7の棒がはずれる。'},
+      {lit:[7,8,9,10], memo:'もとの ≧ にもどる。7枚と8枚が同時に起こることはないので、そのままたしてよい（数学A）。'},
+      {lit:[7,8,9,10], memo:'4本をたした値。'}]},
+  {tag:'例3', name:'2枚以下', t:'表が<b>2枚以下</b><br class="pb">になる確率は？', pre:PRE,
+    rows:FR({ex:'X ≦ 2', s:3, bars:[0,1,2], v:4, a:5, ans:'0.055'}), steps:[
+      {memo:'例3。「以下」。'},
+      {memo:'今度は左側。どの棒か答えさせる。'},
+      {lit:[0,1,2], call:[2,'0も入る'], memo:'0枚を忘れやすい。'},
+      {lit:[0,1,2], memo:'「以下」は ≦。'},
+      {lit:[0,1,2], memo:'3本をたす。'},
+      {lit:[0,1,2], memo:'あとで出てくる P(X≧8) と同じ値になる。グラフが左右対称だから。'}]},
+  {tag:'例4', name:'4枚以上6枚以下', t:'表が<b>4枚以上6枚以下</b>になる確率は？', big:'表が<b>4枚以上6枚以下</b><br>になる確率は？', pre:PRE,
+    rows:FR({ex:'4 ≦ X ≦ 6', s:3, bars:[4,5,6], v:4, a:5, ans:'0.656'}), steps:[
+      {memo:'例4。両側から区切る。'},
+      {memo:'どこからどこまでか答えさせる。'},
+      {lit:[4,5,6], call:[5,'4も6も入る'], memo:'まん中の3本。'},
+      {lit:[4,5,6], memo:'X を 4 と 6 ではさむ。4以上と6以下を1つの式に書いたもの。'},
+      {lit:[4,5,6], memo:'3本をたす。'},
+      {lit:[4,5,6], memo:'全体の約3分の2。この 4〜6 は、No.15 の標準偏差でもう一度出てくる。'}]},
+  ...[['①','X ＝ 3',[3],'0.117','3の棒','3の棒の、上の数。'],['②','X ≧ 8',[8,9,10],'0.055','8も入る','例2と同じ。8・9・10の3本。'],['③','X ＝ 5',[5],'0.246','いちばん高い棒','いちばん出やすい5枚でも、4回に1回くらい。']].map(([n,ex,b,a,c,m]) => {
+    const one = b.length === 1;
+    return {tag:'問'+n, q:true, name:Pq(ex), t:`${Pq(ex)} をグラフから読み取ろう`, big:`${Pq(ex)} を<br>グラフから読み取ろう`, pre:NO+' '+n,
+      rows:FR({ex, s:1, bars:b, v:3, a:one?3:4, ans:a, q:true}), steps:[
+        {memo:'プリントの問題。ここからは自分で答える。'},
+        {memo:'書く時間をとる。できた人は、隣の人と棒を指して確かめる。'},
+        {lit:b, call:[b[0],c], memo:m},
+        ...(one ? [] : [{lit:b, memo:'3本をたす。'}]),
+        {lit:b, memo:'プリントの答えを確かめる。'}]}; }),
 ]};
 
 /* ====== 組み立て・操作（データ分析。数学Ⅲ の engine.js を 元に した 別もの、2026-12-25） ======
@@ -280,7 +373,7 @@ const DECK = {no:'③-1', title:'③-1 確率変数と確率分布', pages:[
 const stage = document.getElementById('stage');
 const names = DECK.pages.map(p=>p.name);
 document.title = DECK.title;
-stage.innerHTML = DECK.pages.map(p=>`<section class="slide${p.add?' addp':''}">${pageHtml(p)}</section>`).join('');
+stage.innerHTML = DECK.pages.map(p=>`<section class="slide${p.q?' q':''}">${pageHtml(p)}</section>`).join('');
 /* 追加解説（授業の 板書から あとで 足した ページ）：{name, html, add:'10/26'} → 見出しの 横に 印 */
 stage.querySelectorAll('.slide').forEach((el,i)=>{
   const a = DECK.pages[i].add; if(!a) return;
@@ -294,7 +387,7 @@ const maxStep = DECK.pages.map(p=>p.steps.length-1);
 const bar = document.getElementById('bar'), ui = document.getElementById('ui'), jump = document.getElementById('jump');
 jump.innerHTML = `<button id="fsbtn" title="全画面（F）"></button><button id="themebtn" title="明るく／暗く（T）"></button><button id="memobtn" title="先生用メモ（N）">メモ</button><button class="tocbtn" title="目次">≡ 目次</button><span class="pgno"></span>
   <div class="tocbg"></div><div class="tocp"><div class="toch"><b>${DECK.title}</b><button class="tocx" title="閉じる">✕</button></div>
-  <div class="tocl">${names.map((n,i)=>`<button class="ti" data-i="${i}">${n}${DECK.pages[i].add?'<span class="tadd">追加</span>':''}</button>`).join('')}</div><div class="keys">←→ 進む・戻る　N メモ　F 全画面　W 書きこむ<br>T 明るさ　P 自動再生　H ボタンを隠す</div></div>`;
+  <div class="tocl">${names.map((n,i)=>`<button class="ti" data-i="${i}"><b>${DECK.pages[i].tag}</b>　${n}${DECK.pages[i].add?'<span class="tadd">追加</span>':''}</button>`).join('')}</div><div class="keys">←→ 進む・戻る　N メモ　F 全画面　W 書きこむ<br>T 明るさ　P 自動再生　H ボタンを隠す</div></div>`;
 window.paintTheme = () => { const b=document.getElementById('themebtn'); b.textContent = isDark() ? '☀' : '☾'; };
 paintTheme();
 

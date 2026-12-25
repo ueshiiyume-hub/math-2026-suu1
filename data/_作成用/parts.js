@@ -1,21 +1,19 @@
 /* ====== データ分析の 部品 ======
-   ページ＝{name, steps:[{top, lit, off, call, memo}, …]}（→ で 1番ずつ）
-   top＝上の 式・ことば（前の 番と 同じなら 動かない）／lit＝色を つける 棒（左から 順に つく）／off＝点線で かこむ 棒（入らない）
-   call＝[棒, ことば]：棒の 上の 吹き出し（1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る） */
+   ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
+   steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
+   call＝[棒, ことば]（棒の 上の 吹き出し、1回に 1つ・20字まで）／memo＝先生用メモ（N で 出る） */
 const N10 = [1,10,45,120,210,252,210,120,45,10,1], P10 = N10.map(n => (n/1024).toFixed(3));
-const YM = 0.29;
+const YM = 0.312;
 const chart = (cls, W, H, fv, fx) => {
   const b = H - fx*2.75, w = W/11, h = k => N10[k]/1024/YM*(b-10);
   return `<svg class="ch ${cls}" viewBox="0 0 ${W} ${H}" data-w="${W}" data-b="${b}" data-f="${fv}" role="img" aria-label="コイン10枚の表の枚数の確率分布">
-    ${N10.map((_,k) => `<g data-k="${k}"><rect class="col" x="${k*w+3}" y="4" width="${w-6}" height="${b+fx*1.5}" rx="8"/>
+    ${N10.map((_,k) => `<g data-k="${k}"><rect class="col" x="${k*w+3}" y="60" width="${w-6}" height="${b+fx*1.5-56}" rx="8"/>
       <rect class="br" x="${k*w+w*.16}" y="${b-h(k)}" width="${w*.68}" height="${h(k)}"/>
       <text class="vl" x="${(k+.5)*w}" y="${b-h(k)-9}" font-size="${fv}">${P10[k]}</text>
       <text class="xn" x="${(k+.5)*w}" y="${b+fx*1.15}" font-size="${fx}">${k}</text></g>`).join('')}
     <line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
     <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text><g class="cg"></g></svg>`;
 };
-const pageHtml = p => `<header class="hd"><b>${DECK.no}</b><h2>${p.name}</h2><span>${p.no||''}</span></header><div class="top"></div>`
-  + chart('l', 1240, 512, 25, 30) + chart('v', 700, 790, 22, 36);
 function call(svg, c){
   const g = svg.querySelector('.cg'), key = c ? c.join() : ''; if(g.dataset.c === key) return; g.dataset.c = key;
   if(!c){ g.innerHTML = ''; return; }
@@ -31,20 +29,49 @@ function call(svg, c){
   }
   g.innerHTML = `<g class="call"><path d="M${l+r} ${u}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}H${x+11}L${x} ${y}L${x-11} ${y-12}H${l+r}q${-r} 0 ${-r} ${-r}v${-(h-2*r)}q0 ${-r} ${r} ${-r}z"/><text x="${l+w/2}" y="${u+h*.68}" font-size="${f}">${t}</text></g>`;
 }
+/* 番ごとの 絵。data-s＝その番から 見える（場所は はじめから ある ので、ほかの ものは 動かない） */
+let LAST = [-1,-1];
 function drawStep(el, p, t){
-  const s = p.steps[t], top = el.querySelector('.top');
-  if(top._h !== s.top){ top._h = s.top; top.innerHTML = s.top; top.classList.remove('in'); void top.offsetWidth; top.classList.add('in'); }
+  const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
   el.dataset.t = t;
+  el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
+  el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
+  const door = el.querySelector('.door'); if(door) door.classList.toggle('on', t===0);
+  if(t===1 && fwd && door) grow(el.querySelector('.ttl'));
   el.querySelectorAll('svg.ch').forEach(v => {
     v.querySelectorAll('g[data-k]').forEach(g => {
-      const k = +g.dataset.k, i = (s.lit||[]).indexOf(k), was = g.classList.contains('lit');
-      g.querySelectorAll('rect,text').forEach(q => q.style.transitionDelay = i > 0 && !was ? i*.35+'s' : '0s');
-      g.classList.toggle('lit', i >= 0); g.classList.toggle('off', (s.off||[]).includes(k));
+      const k = +g.dataset.k, n = (s.lit||[]).indexOf(k), was = g.classList.contains('lit');
+      g.querySelectorAll('rect,text').forEach(q => q.style.transitionDelay = n > 0 && !was ? n*.35+'s' : '0s');
+      g.classList.toggle('lit', n >= 0); g.classList.toggle('off', (s.off||[]).includes(k));
     });
     call(v, s.call);
   });
+  if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
-function clearStep(el){ delete el.dataset.t; el.querySelectorAll('.lit,.off').forEach(g => g.classList.remove('lit','off')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); el.querySelector('.top')._h = null; }
-/* 式：PX('X ≧ 8')＝P は えんじ・かっこの 中は 灰色の 面。X は 斜体 */
-const it = t => t.replace(/X/g, '<i>X</i>');
-const PX = t => `<i class="p">P</i>(<span class="c">${it(t)}</span>)`;
+function clearStep(el){ delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
+const still = () => document.body.classList.contains('final') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);
+/* 扉の 題が 左上へ 移る */
+function grow(e){ if(still()) return; const r = e.getBoundingClientRect(), b = stage.getBoundingClientRect(), k = sc(), z = Math.min(1.8, b.width*.92/r.width);
+  e.animate([{transform:`translate(${(b.left+b.width/2-r.width*z/2-r.left)/k}px,${(b.top+b.height/2-r.top-r.height/2)/k}px) scale(${z})`},{transform:'none'}], {duration:500, easing:'cubic-bezier(.3,.7,.3,1)'}); }
+/* 値・記号を 元の 場所から 運ぶ：data-fly＝棒の 番号（棒の 上の 数から）か、元の 要素の セレクタ */
+function fly(el, e, n){ if(still()) return; const w = e.dataset.fly, svg = [...el.querySelectorAll('svg.ch')].find(v => v.getBoundingClientRect().width);
+  const src = /^\d+$/.test(w) ? svg && svg.querySelector(`[data-k="${w}"] .vl`) : el.querySelector(w); if(!src) return;
+  const a = src.getBoundingClientRect(), b = e.getBoundingClientRect(), k = sc(), z = a.height/b.height;
+  e.animate([{transform:`translate(${(a.left+a.width/2-b.left-b.width/2)/k}px,${(a.top+a.height/2-b.top-b.height/2)/k}px) scale(${z})`},{transform:'none'}],
+    {duration:800, delay:n*300, easing:'cubic-bezier(.4,0,.2,1)', fill:'backwards'}); }
+
+/* ---- 上の 段 */
+const it = t => t.replace(/X/g, '<i>X</i>').split(' ').map(q => `<span>${q}</span>`).join('');
+const FM = (ex, s) => `<span class="fm mt"${s==null?'':` data-s="${s}"`}><i class="p">P</i>(<span class="c">${it(ex)}</span>)</span>`;
+/* 式の 1行：o = {ex, s（式が 出る番）, bars（値を 読む 棒）, v（たす 番）, a（答えの 番）, ans, q（問：答えの 枠は はじめから・約）} */
+const FR = o => { const one = o.bars.length === 1, at = one ? o.a : o.v, ab = o.q ? '約' : '';
+  return `<div class="fr">${FM(o.ex, o.s)}${one ? '' : `<span class="sbr"></span><span class="eq" data-s="${at}">＝</span><span class="sum mt">${o.bars.map((k,i) => `${i?`<u data-s="${at}">＋</u>`:''}<span class="num" data-s="${at}" data-fly="${k}">${P10[k]}</span>`).join('')}</span><span class="sbr"></span>`}
+  <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
+const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { const c = p.q ? 'q' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
+  return `${b}<button class="${c}${p===me?' me':''}" data-go="${i}">${p.tag}</button>`; }).join(''); };
+const pageHtml = p => `<header class="hd"><b>${DECK.no}</b><h2>${DECK.part}</h2><div class="nav">${NAV(p)}</div></header>
+  <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>
+  ${p.body ? p.body : `<div class="rows">${p.rows}</div>` + chart('l', 1240, 532, 25, 30) + chart('v', 700, 770, 22, 36)}
+  <div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre}</div>` : ''}<div class="qq">${p.big || p.t}</div>${p.pic || ''}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
