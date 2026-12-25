@@ -363,7 +363,7 @@ body.portrait .s5{top:96px;width:132px;margin-left:-66px} body.portrait .s5 em{f
 body.portrait .two2{top:270px;transform:scale(.97)}
 .ans.nl em{display:none} .ans.nl{padding-left:18px} .ans.sy .num{font-size:50px;font-weight:700} :is(.bxs,.srt)~.aq .ask b{display:inline;margin-left:.6em}
 body:not(.portrait) .bxs~.aq{top:106px;justify-content:flex-end;right:28px} body.portrait .s5:is(:nth-of-type(12),:nth-of-type(16)){width:100px;margin-left:-50px}
-.cond{position:absolute;right:36px;top:58px;height:46px;display:flex;align-items:center;font-size:20px;color:var(--muted);white-space:nowrap} .slide:has(.again) .cond{right:196px}
+.cond{position:absolute;right:36px;top:58px;height:46px;display:flex;align-items:center;font-size:20px;color:var(--muted);white-space:nowrap} .slide:has(.again) .cond{right:262px}
 body.portrait .ttl{top:106px} body.portrait .cond,body.portrait .slide:has(.again) .cond{left:24px;right:auto;top:150px;height:24px;font-size:20px}
 :is(.bxs,.srt)~.aq .ask b{white-space:nowrap;display:inline-block} body.portrait :is(.bxs,.srt)~.aq .ask{padding-right:20px} body.portrait :is(.bxs,.srt)~.aq .ask p{font-size:28px}
 .rel{position:absolute;left:0;right:0;top:0;bottom:0} .rc{position:absolute;top:240px;width:420px;height:210px;border-radius:16px;text-align:center;font-size:56px;white-space:nowrap} .rc.sd{left:60px;background:var(--pale)} .rc.v{right:60px;background:var(--accp)} .rc small{display:block;font:700 34px/1 "Noto Sans JP",sans-serif;margin:30px 0 22px} .rc b{color:var(--acc);font-size:66px;display:inline-block;min-width:1.1em} .rc .ans{vertical-align:middle;height:70px}
@@ -375,6 +375,16 @@ body.portrait .door .pre{font-size:30px} body.portrait .door .pre>span{font-size
 .cv .art .bl:not(.md){stroke:var(--paper)}
 .mt6 .v{width:390px;white-space:nowrap} .mt6 .vv6{color:var(--ink);font-weight:400} .mt6 .vv6 .mt{font-size:34px} body.portrait .mt6 .v{width:290px;font-size:30px} body.portrait .mt6 .vv6 .mt{font-size:27px} body.portrait .mt6 td{font-size:24px}
 
+/* ====== 問題演習（PRAC） ====== */
+.cv.pr{background:#b8323f} .pr .ct{top:230px} .pr .ct p{color:#fff} .prl{position:absolute;left:560px;right:60px;top:90px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.prl button,.pls button{display:flex;align-items:center;gap:20px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:700 29px "Noto Sans JP",sans-serif;text-align:left;padding:0 24px;min-height:80px;cursor:pointer} .prl b{color:var(--acc);white-space:nowrap;min-width:140px} .prl span{flex:1} .prl em{font:500 20px "Noto Sans JP",sans-serif;color:var(--muted);white-space:nowrap}
+.pst{position:absolute;left:36px;right:36px;top:112px;font-size:29px;font-weight:700;line-height:1.55} .pls{position:absolute;left:36px;right:36px;bottom:38px;display:flex;flex-direction:column;gap:10px} .pls button{min-height:72px;font-size:27px;font-weight:500} .pls button>b{color:var(--acc);font-size:30px} .pls span b{font-weight:inherit;color:inherit}
+.ptb{position:absolute;left:36px;top:228px;border-collapse:collapse;background:var(--paper)} .ptb td,.ptb th{border:1.5px solid var(--line);padding:0 20px;height:46px;font-size:23px;text-align:center;white-space:nowrap} .ptb th{background:var(--pale)}
+.hd.prac h2{color:var(--acc)} .hd .nav .g{display:flex;gap:4px;align-items:center} .hd .nav .g.on{background:var(--accp);border-radius:6px;padding:3px 5px} .hd .nav .g button:first-child{font-weight:700}
+body.portrait .pr .ct{top:110px} body.portrait .pr .ct p br{display:none} body.portrait .pr .ct p{font-size:28px} body.portrait .prl{left:40px;right:40px;top:380px;bottom:auto} body.portrait .prl button{min-height:104px;flex-wrap:wrap;gap:0 16px;padding:12px 24px;font-size:28px} body.portrait .prl em{margin-left:auto} body.portrait .prl span{flex:1 0 100%;order:3}
+body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait .pls{left:24px;right:24px;top:510px;bottom:auto;gap:14px} body.portrait .pls button{min-height:104px;font-size:26px;padding:8px 20px} body.portrait .ptb{left:20px;top:362px} body.portrait .ptb td,body.portrait .ptb th{font-size:17px;padding:0 8px;height:40px}
+.cond.two{white-space:normal;font-size:17px;line-height:1.3;justify-content:flex-end;text-align:right;text-wrap:balance} body.portrait .cond.two{left:24px!important;white-space:nowrap;font-size:20px;text-align:left}
+
 </style>
 </head>
 <body>
@@ -382,7 +392,7 @@ body.portrait .door .pre{font-size:30px} body.portrait .door .pre>span{font-size
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.0　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.0_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.2_2026-12-25"}], ME = "1-1_箱ひげ図";
+const VER = "ver 1.1　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.1_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.3_2026-12-25"}], ME = "1-1_箱ひげ図";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -449,7 +459,7 @@ let LAST = [-1,-1];
 const inR = (s, t) => s.split(',').some(q => { const [a,b] = q.split('-'); return a !== '' && t >= +a && t <= (b === undefined ? +a : b === '' ? 1e9 : +b); });
 function drawStep(el, p, t){
   const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
-  el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd); link(el);
+  el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd); link(el); fitCond(el);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   for(const [a,c] of [['on','show'],['hl','hl'],['off','offd']]) el.querySelectorAll(`[data-${a}]`).forEach(e => e.classList.toggle(c, inR(e.dataset[a], t)));
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
@@ -487,17 +497,19 @@ const FM = (ex, s) => `<span class="fm mt"${s==null?'':` data-s="${s}"`}><i clas
 const FR = o => { const D = o.d || D10, one = o.bars.length === 1, at = one ? o.a : o.v, ab = o.q ? '約' : '';
   return `<div class="fr">${FM(o.ex, o.s)}${one ? '' : `<span class="sbr"></span><span class="eq" data-s="${at}">＝</span><span class="sum mt">${o.bars.map((k,i) => `${i?`<u data-s="${at}">＋</u>`:''}<span class="num" data-s="${at}" data-fly="${k}">${val(D,k)}</span>`).join('')}</span><span class="sbr"></span>`}
   <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
-const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { if(p.cover || p.sec !== me.sec) return ''; const c = p.q ? 'q' : p.lab ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
-  return `${b}<button class="${c}${p===me?' me':''}" data-go="${i}">${p.nv || p.tag}</button>`; }).join(''); };
+const BTN = (p, me, t) => `<button class="${p.q ? 'q' : p.lab ? 'l' : 'e'}${p===me ? ' me' : ''}" data-go="${DECK.pages.indexOf(p)}">${t || p.nv || p.tag}</button>`;
+/* 上の ボタン：ふつうは その 部の ページ。問題演習では 問 A・B・C… の 一覧＋いまの 問の 小問 */
+const NAV = me => { if(me.sec.prac) return me.sec.prac.map(g => `<span class="g${g===me.sec.g ? ' on' : ''}">${BTN(g.intro, me, g.q.slice(-1))}${g===me.sec.g ? g.all.map(p => BTN(p, me)).join('') : ''}</span>`).join('');
+  let g = ''; return DECK.pages.map(p => { if(p.cover || p.sec !== me.sec) return ''; const c = p.q ? 'q' : p.lab ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c; return b + BTN(p, me); }).join(''); };
 /* スマホの 扉：いちばん 長い 行が 1行に 入る 大きさ */
 const doorFz = h => Math.min(58, Math.floor(680/Math.max(...h.split(/<br>/).map(l => [...l.replace(/<[^>]+>/g,'').replace(/ /g,'')].reduce((s,c) => s + (c.charCodeAt(0) < 256 ? .62 : 1), .6)))));
 /* 場面・条件：扉の あとも 題の 右（スマホは 題の 下）に 小さく 出した まま に する。cd（問は かならず 書く）が なければ pre */
 const condOf = p => p.cd ?? (p.q ? '' : p.pre || '');
-const pageHtml = p => p.cover ? p.body : `<header class="hd"><b>${p.sec.no}</b><h2>${p.sec.t}</h2><div class="nav${DECK.pages.filter(q => q.sec === p.sec).length > 11 ? ' many' : ''}">${NAV(p)}</div></header>
+const pageHtml = p => p.cover ? (p.body.call ? p.body() : p.body) : `<header class="hd${p.sec.prac ? ' prac' : ''}"><b>${p.sec.no}</b><h2>${p.sec.t}</h2><div class="nav${!p.sec.prac && DECK.pages.filter(q => q.sec === p.sec).length > 11 ? ' many' : ''}">${NAV(p)}</div></header>
   <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>${condOf(p) ? `<div class="cond"><span>${condOf(p).replace(/<br>/g,'　')}</span></div>` : ''}
-  ${p.body ? p.body : `${p.tbl ? TBL(p.d) : ''}<div class="rows">${p.rows}</div>` + charts(p.d)}
-  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre.split('　').map(q => `<span>${q}</span>`).join('　')}${p.q && p.cd ? `<br><span>${p.cd}</span>` : ''}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
-document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
+  ${p.body ? (p.body.call ? p.body() : p.body) : `${p.tbl ? TBL(p.d) : ''}<div class="rows">${p.rows}</div>` + charts(p.d)}
+  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.q ? 'プリント ' : ''}${p.tag}</span>${p.pre || (p.q && p.cd) ? `<div class="pre">${[...(p.pre || '').split('　').filter(q => q).map(q => `<span>${q}</span>`), ...(p.q && p.cd ? [`${p.pre ? '<br>' : ''}<span>${p.cd}</span>`] : [])].join('　')}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
+document.addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
 
 /* 発問：説明の 吹き出し（黒）・答えの 枠（赤）と ちがう 形＝黄色の 箱に 大きな「？」 */
 const ASK = (a, at) => { const q = a.q || a; return `<div class="ask${a.side ? ' '+a.side : ''}"${at || ''}><i>？</i><p>${q}${a.a ? `<b>→ ${a.a}</b>` : ''}</p></div>`; };
@@ -522,6 +534,8 @@ const TX = o => { const at = n => ` data-s="${n}"`, S = o.s || [0,0], fy = c => 
   const g = `<div class="r2 mt"><div class="p"><i${q[1]}${o.y==='σ' ? ' style="font-style:normal"' : ''}>${o.y}</i></div><div class="e"><span${b0}>(</span><span class="x"${q[0]}>${it(o.x)}</span><span${b0}>)</span></div></div>`;
   const ar = ARW(o.back ? bk : at(S[1]), o.back ? bk : at(S[0])), n = o.no ? `<div class="rn"><span${b0}>${o.no}</span>${o.nx ? `<span${at(S[0])}>${o.nx}</span>` : ''}</div>` : '';
   return `<div class="tr tx" style="--n:${n0}">${o.back ? g + ar + w : w + ar + g + n}</div>`; };
+/* 場面の 文が 題に かかる ときは、のこりの 幅で 2行に する（横長の 画面だけ） */
+function fitCond(el){ const c = el.querySelector('.cond'), t = el.querySelector('.ttl span:last-child'); if(!c || !t || c.dataset.f || document.body.classList.contains('portrait')) return; c.dataset.f = 1; const k = sc(), S = stage.getBoundingClientRect().left, r = t.getBoundingClientRect().right; if(c.getBoundingClientRect().left < r+14*k){ c.style.left = (r-S)/k+22+'px'; c.classList.add('two'); } }
 /* 上の 段と 下の 段の、同じ 色の ものどうしを 矢印で 結ぶ（場所は 出る たびに はかる） */
 const ARW = (p, e) => `<div class="ra"><svg><path data-c="p"${p}/><path data-c="e"${e}/></svg></div>`;
 function link(el){ const ra = el.querySelector('.ra'); if(!ra) return; const k = sc(), R = ra.getBoundingClientRect(), c = q => { const r = el.querySelector(q).getBoundingClientRect(); return (r.left+r.width/2-R.left)/k; }, up = ra.previousElementSibling.classList.contains('r1');
@@ -538,7 +552,19 @@ const ms = q => `<i>m</i> ${q} σ`;
 const RG = (m, sd, lo, hi, a, b, bx) => RW(TK(`${ms('−')} ＝ ${m} − ${sd} ＝`, a), AN(lo, b, bx ?? a, '答え', 'sm'), BR, TK(`<u></u>${ms('＋')} ＝ ${m} ＋ ${sd} ＝`, a), AN(hi, b, bx ?? a, '答え', 'sm'));
 /* 部の はじまり（動かさない）と、部ごとの まとめ */
 const SECP = (no, t, sub) => ({tag:no, name:t, cover:true, head:true, body:`<div class="cv sc"><div class="ct"><div class="no">${no}</div><h1>${t}</h1><p>${sub}</p></div></div>`, steps:[{memo:'ここからプリントの '+no+'。'}]});
-const SEC = (no, t, sub, pages, first) => { const s = {no, t}; return [...(first || []), ...(sub ? [SECP(no, t, sub)] : []), ...pages].map(p => (p.sec = s, p)); };
+const SEC = (no, t, sub, pages, first) => { const s = {no, t}; return [...(first || []), ...(sub ? [SECP(no, t, sub)] : []), ...names_(pages)].map(p => (p.sec = s, p)); };
+/* 名前：番号が つくのは プリントに ある もの だけ。実験1 → 実験、例1 → スライドの例、問は プリントの 番号（例題6 ⑴①・問③-1A ⑴） */
+const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q && (p.pre || '').match(/^プリント No\.\d+　(例題\d+|問[①-⑳]-\d[A-Z]) ([⑴-⒇]?) ?([①-⑳]?)(.*)$/);
+  if(m){ p.pre = m[4].trim(); p.tag = `${m[1]} ${m[2]}${m[3]}`; const k = m[3] ? m[1]+m[2] : m[1]; p.nv = m[1][0] === '問' || k === last ? m[3] || m[2] : p.tag; last = k; }
+  else if(/^例\d$/.test(p.tag)){ p.tag = 'スライドの例'; p.nv = '例'; } else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
+const PTB = R => `<table class="ptb">${R.map((r,i) => `<tr>${r.map((c,j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+/* 問題演習：PRAC([{no:'No.16', q:'③-1A', t:'題', st:'問題文', tb:表など, lab:[問題文の あとに 見せる 実験], pages:[小問]}, …])
+   見出し（問の 一覧）→ 問ごとに「問題文と 小問の 一覧」→ 実験 → 小問。小問の li＝一覧に 出す 文（なければ big。前の 問の 答えが 入って いる ときは かならず 書く） */
+const PRAC = G => { G.forEach(g => { g.all = names_([...(g.lab || []), ...g.pages]); const flat = h => h.replace(/<br>/g,'').replace(/○・×・△？$/,'');
+    g.intro = {tag:'問'+g.q, name:g.t, q:true, head:true, nodoor:true, cd:'', t:g.t, body:() => `<div class="pst">${g.st}</div>${g.tb || ''}<div class="pls">${g.pages.map(p => `<button data-go="${DECK.pages.indexOf(p)}"><b>${p.nv}</b><span>${flat(p.li || p.big || p.t)}</span></button>`).join('')}</div>`, steps:[{memo:'問題文を読む。下は小問の一覧で、押すとその問に進む。'}]};
+    [g.intro, ...g.all].forEach(p => p.sec = {no:g.no, t:'問題演習', prac:G, g}); });
+  const top = {tag:'問題演習', name:'ここから問題演習', cover:true, head:true, sec:{}, body:() => `<div class="cv pr"><div class="ct"><h1>問題演習</h1><p>ここからは、<br>プリントの問を解く</p></div><div class="prl">${G.map(g => `<button data-go="${DECK.pages.indexOf(g.intro)}"><b>問${g.q}</b><span>${g.t}</span><em>${g.no}　${g.pages.length}問</em></button>`).join('')}</div></div>`, steps:[{memo:'ここから問題演習。押すと、その問に進む。'}]};
+  return [top, ...G.flatMap(g => [g.intro, ...g.all])]; };
 /* 「表が4枚になる 確率」→ 2つに 分けて、確率を 前へ */
 function swap(el, t, go){ const r = el.querySelector('.r1'), cs = [...r.children], A = go && t===2 && !still(), k = sc();
   const at = c => { const q = c.querySelector(':scope > span').getBoundingClientRect(); return [q.left+q.width/2, q.top]; };   // 箱ではなく 文字の 場所で 合わせる
@@ -888,33 +914,33 @@ const H2 = o => HIST({D:[HX,HY], n:['5組','6組'], f:[22,45,58,70,92], ...o});
 
 const S2 = [
   {tag:'例1', name:'半分以上が30分以上', t:'<b>半分以上</b>の人が、30分以上かかる学校は？', big:'<b>半分以上</b>の人が、<br>30分以上かかる学校は？', pre:'3つの学校（各40人）の通学時間', body:R1(J('P校 と R校',5,5)) + S3(g => VL(g,30,'30分','2-',g.T-14) + MD(g,SC,'4-'), {'Q校':'5-'}), steps:[
-      {memo:'例1。「半分」ということばに注目。'},
+      {memo:'「半分」ということばに注目。'},
       {memo:'3つの学校の箱ひげ図。学校ごとに40人。'},
       {memo:'30分のところに線を引く。'},
       {ask:'5つの値のうち、どれを見る？', memo:'「半分」なので、真ん中の値。'},
       {memo:'中央値。中央値より大きい方に、半分の人がいる。'},
       {memo:'中央値が30分以上のP校（35分）とR校（30分）。'}]},
   {tag:'例2', name:'10人以上が45分以上', t:'<b>10人以上</b>が、45分以上かかる学校は？', big:'<b>10人以上</b>が、<br>45分以上かかる学校は？', pre:'3つの学校（各40人）の通学時間', body:R1(J('P校',5,5)) + S3(g => VL(g,45,'45分','2-',g.T-14) + SC.map(([n,f],i) => `<g data-on="4-">${SH(g,f[3],f[4],'',g.Y(i)-g.h,g.Y(i)+g.h)}${TXT((g.X(f[3])+g.X(f[4]))/2, g.Y(i)-g.h-8, '10人', g.f, 'rd')}</g>`).join(''), {'Q校':'5-','R校':'5-'}), steps:[
-      {memo:'例2。今度は人数。40人のうちの10人。'},
+      {memo:'今度は人数。40人のうちの10人。'},
       {memo:'同じ図。'},
       {memo:'45分のところに線を引く。'},
       {ask:'10人は、40人の何分のいくつ？', memo:'4分の1。箱ひげ図は、人数を4つに分けた図だった。'},
       {memo:'右のひげに、約10人いる。'},
       {memo:'右のひげが全部45分以上なら、10人以上と言ってよい。第3四分位数が45分以上のP校（50分）。'}]},
   {tag:'例3', name:'図からわからないこと', t:'「Q校の平均は25分」と言ってよい？', big:'「Q校の平均は25分」<br>と言ってよい？', pre:'3つの学校（各40人）の通学時間', body:R1(L_('25分は中央値。平均は',4), J('わからない',4,4)) + S3(g => `<g data-on="2-"><line class="ml" x1="${g.X(25)}" x2="${g.X(25)}" y1="${g.Y(1)-g.h}" y2="${g.Y(1)+g.h}"/>${TXT(g.X(25), g.Y(1)-g.h-10, '25分', g.f*1.05, 'rd')}</g>`, {'P校':'2-','R校':'2-'}), steps:[
-      {memo:'例3。言ってよいかどうかを考える。'},
+      {memo:'言ってよいかどうかを考える。'},
       {memo:'Q校を見る。'},
       {memo:'25分のところに、たしかに線がある。'},
       {ask:'この線は、何を表す？', memo:'平均と答える人が多い。'},
       {memo:'中央値と平均は別のもの。箱ひげ図には平均がかかれていないので、この図からはわからない。'}]},
   Aq('⑴', {name:'中央値がいちばん高い', t:'<b>中央値</b>がいちばん高いクラスは？', big:'<b>中央値</b>が<br>いちばん高いクラスは？', body:R1(J('3組',3,1)) + C4(g => MD(g,CL,'2-') + `<g data-on="3">${TXT(g.X(65)+16, g.Y(2)+g.f*.35, '65点', g.f, 'rd', 'start')}</g>`), steps:[{memo:'プリントの問題。'},{memo:'書く時間をとる。'},{memo:'箱の中の線が中央値。'},{memo:'いちばん右にあるのは3組。'}]}),
   Aq('⑵', {name:'四分位範囲がいちばん小さい', t:'<b>四分位範囲</b>がいちばん小さいクラスは？', big:'<b>四分位範囲</b>が<br>いちばん小さいクラスは？', body:R1(J('2組',3,1)) + C4(g => CL.map(([n,f],i) => AR2(g,f[1],f[3],g.Y(i)-g.h-12,`${f[3]-f[1]}`,'2-',-6)).join('')), steps:[{memo:'四分位範囲は箱の長さ。'},{memo:'書く時間をとる。'},{memo:'2組と4組が近いので、数を読んでくらべる。'},{memo:'68 − 55 ＝ 13点。'}]}),
-  Aq('⑶', {name:'半分以上が60点以上', t:'<b>半分以上</b>の人が、60点以上のクラスは？', big:'<b>半分以上</b>の人が、<br>60点以上と言えるクラスは？<br>（すべて）', body:R1(J('2組、3組',3,1)) + C4(g => VL(g,60,'60点','2-',g.T-14) + MD(g,CL,'2-'), {'1組':'3','4組':'3'}), steps:[{memo:'例1と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'「半分」なので中央値を見る。'},{memo:'中央値が60点以上の2組（62点）と3組（65点）。'}]}),
-  Aq('⑷', {name:'80点以上が10人以上', t:'80点以上が<b>10人以上</b>いるクラスは？', big:'80点以上の人が<br><b>10人以上</b>いると<br>言えるクラスは？', body:R1(J('3組',3,1)) + C4(g => VL(g,80,'80点','2-',g.T-14) + CL.map(([n,f],i) => SH(g,f[3],f[4],'2-',g.Y(i)-g.h,g.Y(i)+g.h)).join(''), {'1組':'3','2組':'3','4組':'3'}), steps:[{memo:'例2と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'右のひげに、約10人いる。'},{memo:'右のひげが全部80点以上なのは3組だけ（第3四分位数が82点）。'}]}),
+  Aq('⑶', {name:'半分以上が60点以上', t:'<b>半分以上</b>の人が、60点以上のクラスは？', big:'<b>半分以上</b>の人が、<br>60点以上と言えるクラスは？<br>（すべて）', body:R1(J('2組、3組',3,1)) + C4(g => VL(g,60,'60点','2-',g.T-14) + MD(g,CL,'2-'), {'1組':'3','4組':'3'}), steps:[{memo:'「30分以上」の例と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'「半分」なので中央値を見る。'},{memo:'中央値が60点以上の2組（62点）と3組（65点）。'}]}),
+  Aq('⑷', {name:'80点以上が10人以上', t:'80点以上が<b>10人以上</b>いるクラスは？', big:'80点以上の人が<br><b>10人以上</b>いると<br>言えるクラスは？', body:R1(J('3組',3,1)) + C4(g => VL(g,80,'80点','2-',g.T-14) + CL.map(([n,f],i) => SH(g,f[3],f[4],'2-',g.Y(i)-g.h,g.Y(i)+g.h)).join(''), {'1組':'3','2組':'3','4組':'3'}), steps:[{memo:'「45分以上」の例と同じ考え方。'},{memo:'書く時間をとる。'},{memo:'右のひげに、約10人いる。'},{memo:'右のひげが全部80点以上なのは3組だけ（第3四分位数が82点）。'}]}),
   Bq('⑴','2組は、全員が35点以上である。','○', g => VL(g,35,'35点','2-',g.T-14), only('2組'), ['2組の最小値を見る。','最小値が35点なので、全員35点以上。']),
   Bq('⑵','3組は、半分以上の人が70点以上である。','×', g => VL(g,70,'70点','2-',g.T-14) + MD(g,[0,0,CL[2]].map(c => c || ['',[0,0,-99]]),'2-').replace(/<line[^>]*x1="-[^>]*>/g,''), only('3組'), ['「半分」なので、中央値を70点とくらべる。','中央値は65点。70点以上の人は、半分より少ない。']),
   Bq('⑶','4組には、100点の人がいる。','○', g => VL(g,100,'100点','2-',g.T-14), only('4組'), ['4組の右のはしを見る。','最大値が100点なので、100点の人がいる。']),
-  Bq('⑷','1組の平均点は58点である。','△', g => VL(g,58,'58点','2-',g.T-14), only('1組'), ['58点の線は、何の値か。','58点は中央値。平均点は、この図からはわからない（例3と同じ）。']),
+  Bq('⑷','1組の平均点は58点である。','△', g => VL(g,58,'58点','2-',g.T-14), only('1組'), ['58点の線は、何の値か。','58点は中央値。平均点は、この図からはわからない（Q校の例と同じ）。']),
   Q(PB_+'⑸　△ ＝ この図からはわからない', '⑸', {cd:T2, nv:'⑸', name:'3組で、20点台の人は1人もいない。', t:'3組で、20点台の人は1人もいない。', big:'3組で、20点台の人は<br>1人もいない。<br>○・×・△？', body:R1(AN('△',5,1,'答え','jp sy'), `<span class="tk t" data-on="3-4"><u></u>同じ箱ひげ図になる</span>`) + C4(g => { const y = g.Y(1)+g.h*.4; return SH(g,20,30,'2-',g.Y(1)-g.h*1.6,g.Y(2)+g.h) + `<g data-on="2-">${TXT(g.X(25), g.Y(1)-g.h*1.9, '20点台', g.f, 'rd')}</g>` + hd(g,[15,16,17,18,31,33,35,37,38,39],y+g.bd-g.h-14,'3') + hd(g,[15,18,21,23,25,28,31,34,36,39],y+g.bd-g.h-14,'4-'); }, {'1組':'2-','2組':'2-','4組':'2-'}), steps:[
       {memo:'いちばん考えさせたい問題。'},{memo:'書く時間をとる。'},{memo:'最小値15点と第1四分位数40点の間に、約10人いる。'},{memo:'こうなら、20点台は0人。'},{memo:'こうなら、20点台は4人。どちらも箱ひげ図は同じ。'},{memo:'ひげの中の、どこに人がいるかはわからない。だから△。'}]}),
   Q(PC+'⑴', '⑴', {cd:T3, nv:'C⑴', name:'50点以上60点未満の人数', t:'<b>50点以上60点未満</b>の人数は？', big:'<b>50点以上60点未満</b><br>の人数は？', body:R1(L_('5組',1), J('8人',3,1), L_('　6組',1), J('2人',3,1)) + H2({hb:5, hw:'2-', vs:3}), steps:[{memo:'5組と6組は、箱ひげ図がまったく同じ。'},{memo:'書く時間をとる。'},{memo:'50と60の間の棒。'},{memo:'同じ箱ひげ図なのに、人数がちがう。'}]}),
@@ -924,7 +950,12 @@ const S2 = [
 const ART = `<svg viewBox="0 0 430 300">${[[60,20,110,200,300,410],[160,120,190,220,250,320],[260,60,90,160,280,360]].map(([y,a,b,m,c,z]) => `<path class="bl" d="M${a} ${y}H${b}M${c} ${y}H${z}M${a} ${y-18}V${y+18}M${z} ${y-18}V${y+18}"/><rect class="bx" x="${b}" y="${y-30}" width="${c-b}" height="60"/><line class="bl md" x1="${m}" x2="${m}" y1="${y-30}" y2="${y+30}"/>`).join('')}</svg>`;
 const DECK = {title:'①-1 箱ひげ図', pages:[
   ...SEC('No.1','四分位数と箱ひげ図','',S1,[{tag:'表紙', name:'箱ひげ図', cover:true, body:COVER({no:'①-1', t:'箱ひげ図', sub:'平均だけではわからない、<br class="pb">「散らばり」を見る', print:'プリント No.1・2', art:ART}), steps:[{memo:'データの散らばりを図で見る。'}]}]),
-  ...SEC('No.2','箱ひげ図から読み取る','わかること・わからないこと',S2),
+  ...SEC('No.2','箱ひげ図から読み取る','わかること・わからないこと',S2.slice(0,3)),
+  ...PRAC([
+    {no:'No.2', q:'①-1A', t:'4クラスの箱ひげ図', st:T2+'の結果を、箱ひげ図にした。<br>⑴〜⑷は、それぞれ何組？', pages:S2.slice(3,7)},
+    {no:'No.2', q:'①-1B', t:'この図から言えるか', st:'問①-1A と同じ図から、次のことは言えるか。<br>○ 言える　× まちがい　△ この図からはわからない', pages:S2.slice(7,12)},
+    {no:'No.2', q:'①-1C', t:'箱ひげ図とヒストグラム', st:'5組と6組（各40人）のテストの結果。<br>箱ひげ図は、2つのクラスでまったく同じ。', pages:S2.slice(12)},
+  ]),
 ]};
 
 /* ====== 組み立て・操作（データ分析。数学Ⅲ の engine.js を 元に した 別もの、2026-12-25） ======

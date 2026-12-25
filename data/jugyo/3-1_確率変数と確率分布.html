@@ -363,7 +363,7 @@ body.portrait .s5{top:96px;width:132px;margin-left:-66px} body.portrait .s5 em{f
 body.portrait .two2{top:270px;transform:scale(.97)}
 .ans.nl em{display:none} .ans.nl{padding-left:18px} .ans.sy .num{font-size:50px;font-weight:700} :is(.bxs,.srt)~.aq .ask b{display:inline;margin-left:.6em}
 body:not(.portrait) .bxs~.aq{top:106px;justify-content:flex-end;right:28px} body.portrait .s5:is(:nth-of-type(12),:nth-of-type(16)){width:100px;margin-left:-50px}
-.cond{position:absolute;right:36px;top:58px;height:46px;display:flex;align-items:center;font-size:20px;color:var(--muted);white-space:nowrap} .slide:has(.again) .cond{right:196px}
+.cond{position:absolute;right:36px;top:58px;height:46px;display:flex;align-items:center;font-size:20px;color:var(--muted);white-space:nowrap} .slide:has(.again) .cond{right:262px}
 body.portrait .ttl{top:106px} body.portrait .cond,body.portrait .slide:has(.again) .cond{left:24px;right:auto;top:150px;height:24px;font-size:20px}
 :is(.bxs,.srt)~.aq .ask b{white-space:nowrap;display:inline-block} body.portrait :is(.bxs,.srt)~.aq .ask{padding-right:20px} body.portrait :is(.bxs,.srt)~.aq .ask p{font-size:28px}
 .rel{position:absolute;left:0;right:0;top:0;bottom:0} .rc{position:absolute;top:240px;width:420px;height:210px;border-radius:16px;text-align:center;font-size:56px;white-space:nowrap} .rc.sd{left:60px;background:var(--pale)} .rc.v{right:60px;background:var(--accp)} .rc small{display:block;font:700 34px/1 "Noto Sans JP",sans-serif;margin:30px 0 22px} .rc b{color:var(--acc);font-size:66px;display:inline-block;min-width:1.1em} .rc .ans{vertical-align:middle;height:70px}
@@ -375,6 +375,16 @@ body.portrait .door .pre{font-size:30px} body.portrait .door .pre>span{font-size
 .cv .art .bl:not(.md){stroke:var(--paper)}
 .mt6 .v{width:390px;white-space:nowrap} .mt6 .vv6{color:var(--ink);font-weight:400} .mt6 .vv6 .mt{font-size:34px} body.portrait .mt6 .v{width:290px;font-size:30px} body.portrait .mt6 .vv6 .mt{font-size:27px} body.portrait .mt6 td{font-size:24px}
 
+/* ====== 問題演習（PRAC） ====== */
+.cv.pr{background:#b8323f} .pr .ct{top:230px} .pr .ct p{color:#fff} .prl{position:absolute;left:560px;right:60px;top:90px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.prl button,.pls button{display:flex;align-items:center;gap:20px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:700 29px "Noto Sans JP",sans-serif;text-align:left;padding:0 24px;min-height:80px;cursor:pointer} .prl b{color:var(--acc);white-space:nowrap;min-width:140px} .prl span{flex:1} .prl em{font:500 20px "Noto Sans JP",sans-serif;color:var(--muted);white-space:nowrap}
+.pst{position:absolute;left:36px;right:36px;top:112px;font-size:29px;font-weight:700;line-height:1.55} .pls{position:absolute;left:36px;right:36px;bottom:38px;display:flex;flex-direction:column;gap:10px} .pls button{min-height:72px;font-size:27px;font-weight:500} .pls button>b{color:var(--acc);font-size:30px} .pls span b{font-weight:inherit;color:inherit}
+.ptb{position:absolute;left:36px;top:228px;border-collapse:collapse;background:var(--paper)} .ptb td,.ptb th{border:1.5px solid var(--line);padding:0 20px;height:46px;font-size:23px;text-align:center;white-space:nowrap} .ptb th{background:var(--pale)}
+.hd.prac h2{color:var(--acc)} .hd .nav .g{display:flex;gap:4px;align-items:center} .hd .nav .g.on{background:var(--accp);border-radius:6px;padding:3px 5px} .hd .nav .g button:first-child{font-weight:700}
+body.portrait .pr .ct{top:110px} body.portrait .pr .ct p br{display:none} body.portrait .pr .ct p{font-size:28px} body.portrait .prl{left:40px;right:40px;top:380px;bottom:auto} body.portrait .prl button{min-height:104px;flex-wrap:wrap;gap:0 16px;padding:12px 24px;font-size:28px} body.portrait .prl em{margin-left:auto} body.portrait .prl span{flex:1 0 100%;order:3}
+body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait .pls{left:24px;right:24px;top:510px;bottom:auto;gap:14px} body.portrait .pls button{min-height:104px;font-size:26px;padding:8px 20px} body.portrait .ptb{left:20px;top:362px} body.portrait .ptb td,body.portrait .ptb th{font-size:17px;padding:0 8px;height:40px}
+.cond.two{white-space:normal;font-size:17px;line-height:1.3;justify-content:flex-end;text-align:right;text-wrap:balance} body.portrait .cond.two{left:24px!important;white-space:nowrap;font-size:20px;text-align:left}
+
 </style>
 </head>
 <body>
@@ -382,7 +392,7 @@ body.portrait .door .pre{font-size:30px} body.portrait .door .pre>span{font-size
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.2　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.0_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.2_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 1.3　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "1.1_2026-12-25"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "1.3_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -449,7 +459,7 @@ let LAST = [-1,-1];
 const inR = (s, t) => s.split(',').some(q => { const [a,b] = q.split('-'); return a !== '' && t >= +a && t <= (b === undefined ? +a : b === '' ? 1e9 : +b); });
 function drawStep(el, p, t){
   const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
-  el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd); link(el);
+  el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd); link(el); fitCond(el);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   for(const [a,c] of [['on','show'],['hl','hl'],['off','offd']]) el.querySelectorAll(`[data-${a}]`).forEach(e => e.classList.toggle(c, inR(e.dataset[a], t)));
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
@@ -487,17 +497,19 @@ const FM = (ex, s) => `<span class="fm mt"${s==null?'':` data-s="${s}"`}><i clas
 const FR = o => { const D = o.d || D10, one = o.bars.length === 1, at = one ? o.a : o.v, ab = o.q ? '約' : '';
   return `<div class="fr">${FM(o.ex, o.s)}${one ? '' : `<span class="sbr"></span><span class="eq" data-s="${at}">＝</span><span class="sum mt">${o.bars.map((k,i) => `${i?`<u data-s="${at}">＋</u>`:''}<span class="num" data-s="${at}" data-fly="${k}">${val(D,k)}</span>`).join('')}</span><span class="sbr"></span>`}
   <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
-const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { if(p.cover || p.sec !== me.sec) return ''; const c = p.q ? 'q' : p.lab ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c;
-  return `${b}<button class="${c}${p===me?' me':''}" data-go="${i}">${p.nv || p.tag}</button>`; }).join(''); };
+const BTN = (p, me, t) => `<button class="${p.q ? 'q' : p.lab ? 'l' : 'e'}${p===me ? ' me' : ''}" data-go="${DECK.pages.indexOf(p)}">${t || p.nv || p.tag}</button>`;
+/* 上の ボタン：ふつうは その 部の ページ。問題演習では 問 A・B・C… の 一覧＋いまの 問の 小問 */
+const NAV = me => { if(me.sec.prac) return me.sec.prac.map(g => `<span class="g${g===me.sec.g ? ' on' : ''}">${BTN(g.intro, me, g.q.slice(-1))}${g===me.sec.g ? g.all.map(p => BTN(p, me)).join('') : ''}</span>`).join('');
+  let g = ''; return DECK.pages.map(p => { if(p.cover || p.sec !== me.sec) return ''; const c = p.q ? 'q' : p.lab ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c; return b + BTN(p, me); }).join(''); };
 /* スマホの 扉：いちばん 長い 行が 1行に 入る 大きさ */
 const doorFz = h => Math.min(58, Math.floor(680/Math.max(...h.split(/<br>/).map(l => [...l.replace(/<[^>]+>/g,'').replace(/ /g,'')].reduce((s,c) => s + (c.charCodeAt(0) < 256 ? .62 : 1), .6)))));
 /* 場面・条件：扉の あとも 題の 右（スマホは 題の 下）に 小さく 出した まま に する。cd（問は かならず 書く）が なければ pre */
 const condOf = p => p.cd ?? (p.q ? '' : p.pre || '');
-const pageHtml = p => p.cover ? p.body : `<header class="hd"><b>${p.sec.no}</b><h2>${p.sec.t}</h2><div class="nav${DECK.pages.filter(q => q.sec === p.sec).length > 11 ? ' many' : ''}">${NAV(p)}</div></header>
+const pageHtml = p => p.cover ? (p.body.call ? p.body() : p.body) : `<header class="hd${p.sec.prac ? ' prac' : ''}"><b>${p.sec.no}</b><h2>${p.sec.t}</h2><div class="nav${!p.sec.prac && DECK.pages.filter(q => q.sec === p.sec).length > 11 ? ' many' : ''}">${NAV(p)}</div></header>
   <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>${condOf(p) ? `<div class="cond"><span>${condOf(p).replace(/<br>/g,'　')}</span></div>` : ''}
-  ${p.body ? p.body : `${p.tbl ? TBL(p.d) : ''}<div class="rows">${p.rows}</div>` + charts(p.d)}
-  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre.split('　').map(q => `<span>${q}</span>`).join('　')}${p.q && p.cd ? `<br><span>${p.cd}</span>` : ''}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
-document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
+  ${p.body ? (p.body.call ? p.body() : p.body) : `${p.tbl ? TBL(p.d) : ''}<div class="rows">${p.rows}</div>` + charts(p.d)}
+  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.q ? 'プリント ' : ''}${p.tag}</span>${p.pre || (p.q && p.cd) ? `<div class="pre">${[...(p.pre || '').split('　').filter(q => q).map(q => `<span>${q}</span>`), ...(p.q && p.cd ? [`${p.pre ? '<br>' : ''}<span>${p.cd}</span>`] : [])].join('　')}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
+document.addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
 
 /* 発問：説明の 吹き出し（黒）・答えの 枠（赤）と ちがう 形＝黄色の 箱に 大きな「？」 */
 const ASK = (a, at) => { const q = a.q || a; return `<div class="ask${a.side ? ' '+a.side : ''}"${at || ''}><i>？</i><p>${q}${a.a ? `<b>→ ${a.a}</b>` : ''}</p></div>`; };
@@ -522,6 +534,8 @@ const TX = o => { const at = n => ` data-s="${n}"`, S = o.s || [0,0], fy = c => 
   const g = `<div class="r2 mt"><div class="p"><i${q[1]}${o.y==='σ' ? ' style="font-style:normal"' : ''}>${o.y}</i></div><div class="e"><span${b0}>(</span><span class="x"${q[0]}>${it(o.x)}</span><span${b0}>)</span></div></div>`;
   const ar = ARW(o.back ? bk : at(S[1]), o.back ? bk : at(S[0])), n = o.no ? `<div class="rn"><span${b0}>${o.no}</span>${o.nx ? `<span${at(S[0])}>${o.nx}</span>` : ''}</div>` : '';
   return `<div class="tr tx" style="--n:${n0}">${o.back ? g + ar + w : w + ar + g + n}</div>`; };
+/* 場面の 文が 題に かかる ときは、のこりの 幅で 2行に する（横長の 画面だけ） */
+function fitCond(el){ const c = el.querySelector('.cond'), t = el.querySelector('.ttl span:last-child'); if(!c || !t || c.dataset.f || document.body.classList.contains('portrait')) return; c.dataset.f = 1; const k = sc(), S = stage.getBoundingClientRect().left, r = t.getBoundingClientRect().right; if(c.getBoundingClientRect().left < r+14*k){ c.style.left = (r-S)/k+22+'px'; c.classList.add('two'); } }
 /* 上の 段と 下の 段の、同じ 色の ものどうしを 矢印で 結ぶ（場所は 出る たびに はかる） */
 const ARW = (p, e) => `<div class="ra"><svg><path data-c="p"${p}/><path data-c="e"${e}/></svg></div>`;
 function link(el){ const ra = el.querySelector('.ra'); if(!ra) return; const k = sc(), R = ra.getBoundingClientRect(), c = q => { const r = el.querySelector(q).getBoundingClientRect(); return (r.left+r.width/2-R.left)/k; }, up = ra.previousElementSibling.classList.contains('r1');
@@ -538,7 +552,19 @@ const ms = q => `<i>m</i> ${q} σ`;
 const RG = (m, sd, lo, hi, a, b, bx) => RW(TK(`${ms('−')} ＝ ${m} − ${sd} ＝`, a), AN(lo, b, bx ?? a, '答え', 'sm'), BR, TK(`<u></u>${ms('＋')} ＝ ${m} ＋ ${sd} ＝`, a), AN(hi, b, bx ?? a, '答え', 'sm'));
 /* 部の はじまり（動かさない）と、部ごとの まとめ */
 const SECP = (no, t, sub) => ({tag:no, name:t, cover:true, head:true, body:`<div class="cv sc"><div class="ct"><div class="no">${no}</div><h1>${t}</h1><p>${sub}</p></div></div>`, steps:[{memo:'ここからプリントの '+no+'。'}]});
-const SEC = (no, t, sub, pages, first) => { const s = {no, t}; return [...(first || []), ...(sub ? [SECP(no, t, sub)] : []), ...pages].map(p => (p.sec = s, p)); };
+const SEC = (no, t, sub, pages, first) => { const s = {no, t}; return [...(first || []), ...(sub ? [SECP(no, t, sub)] : []), ...names_(pages)].map(p => (p.sec = s, p)); };
+/* 名前：番号が つくのは プリントに ある もの だけ。実験1 → 実験、例1 → スライドの例、問は プリントの 番号（例題6 ⑴①・問③-1A ⑴） */
+const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q && (p.pre || '').match(/^プリント No\.\d+　(例題\d+|問[①-⑳]-\d[A-Z]) ([⑴-⒇]?) ?([①-⑳]?)(.*)$/);
+  if(m){ p.pre = m[4].trim(); p.tag = `${m[1]} ${m[2]}${m[3]}`; const k = m[3] ? m[1]+m[2] : m[1]; p.nv = m[1][0] === '問' || k === last ? m[3] || m[2] : p.tag; last = k; }
+  else if(/^例\d$/.test(p.tag)){ p.tag = 'スライドの例'; p.nv = '例'; } else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
+const PTB = R => `<table class="ptb">${R.map((r,i) => `<tr>${r.map((c,j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+/* 問題演習：PRAC([{no:'No.16', q:'③-1A', t:'題', st:'問題文', tb:表など, lab:[問題文の あとに 見せる 実験], pages:[小問]}, …])
+   見出し（問の 一覧）→ 問ごとに「問題文と 小問の 一覧」→ 実験 → 小問。小問の li＝一覧に 出す 文（なければ big。前の 問の 答えが 入って いる ときは かならず 書く） */
+const PRAC = G => { G.forEach(g => { g.all = names_([...(g.lab || []), ...g.pages]); const flat = h => h.replace(/<br>/g,'').replace(/○・×・△？$/,'');
+    g.intro = {tag:'問'+g.q, name:g.t, q:true, head:true, nodoor:true, cd:'', t:g.t, body:() => `<div class="pst">${g.st}</div>${g.tb || ''}<div class="pls">${g.pages.map(p => `<button data-go="${DECK.pages.indexOf(p)}"><b>${p.nv}</b><span>${flat(p.li || p.big || p.t)}</span></button>`).join('')}</div>`, steps:[{memo:'問題文を読む。下は小問の一覧で、押すとその問に進む。'}]};
+    [g.intro, ...g.all].forEach(p => p.sec = {no:g.no, t:'問題演習', prac:G, g}); });
+  const top = {tag:'問題演習', name:'ここから問題演習', cover:true, head:true, sec:{}, body:() => `<div class="cv pr"><div class="ct"><h1>問題演習</h1><p>ここからは、<br>プリントの問を解く</p></div><div class="prl">${G.map(g => `<button data-go="${DECK.pages.indexOf(g.intro)}"><b>問${g.q}</b><span>${g.t}</span><em>${g.no}　${g.pages.length}問</em></button>`).join('')}</div></div>`, steps:[{memo:'ここから問題演習。押すと、その問に進む。'}]};
+  return [top, ...G.flatMap(g => [g.intro, ...g.all])]; };
 /* 「表が4枚になる 確率」→ 2つに 分けて、確率を 前へ */
 function swap(el, t, go){ const r = el.querySelector('.r1'), cs = [...r.children], A = go && t===2 && !still(), k = sc();
   const at = c => { const q = c.querySelector(':scope > span').getBoundingClientRect(); return [q.left+q.width/2, q.top]; };   // 箱ではなく 文字の 場所で 合わせる
@@ -835,7 +861,7 @@ const S12 = [
       {ask:'表の枚数で分けると、いくつの組になる？', memo:'0枚・1枚・2枚・3枚の4組。予想させてから動かす。'},
       {memo:'同じ枚数のものが集まる。1枚と2枚は3通りずつ。'},
       {memo:'この「表の枚数」に X という名前をつける。結果（表裏）が、数にかわった。'},
-      {memo:'確率変数の「変」は、投げるたびに変わるという意味。実験2で積み上げた枚数も、これ。'}]},
+      {memo:'確率変数の「変」は、投げるたびに変わるという意味。10枚の実験で積み上げた枚数も、これ。'}]},
   {tag:'確かめ', name:'確率変数といえる？', t:'<b>確率変数</b>といえる？', big:'<b>確率変数</b>といえる？', pre:'投げるまで（やってみるまで）わからない数か', body:TFL([['サイコロを1回投げて、出る目','○','1から6のどれか。投げるまでわからない'],['サイコロの面の数','×','いつも6。はじめから決まっている'],['くじを1回引いて、もらえる金額','○','引くまでわからない']]), steps:[
       {memo:'3つ聞く。手を挙げさせてもよい。'},{memo:'少し待ってから答えを出す。'},{memo:'どの目も6分の1の確率。'},{memo:'これは変わらない数。'},{memo:'「数」でも、決まっていれば確率変数ではない。'},{memo:'このくじは No.18 で出てくる。'},{memo:'金額が X になる。枚数や目だけでなく、お金や時間でもよい。'}]},
   {tag:'説明2', name:'X の値と確率（確率分布）', t:`${Xi} の値に、<b>確率</b>をつける`, big:`${Xi} の値に、<br><b>確率</b>をつける`, pre:'コインを3枚投げる　X ＝ 表の枚数',
@@ -850,7 +876,7 @@ const S12 = [
     rows:'', tbl:true, steps:[
       {memo:'プリントの例題6。10枚になっても考え方は同じ。'},
       {nb:true, memo:'プリントの表。0.117 などは、数学Aの組合せで計算した値（求め方は付録）。'},
-      {memo:'表の確率を、棒の高さにしたもの。実験2で見た形と同じ。'},
+      {memo:'表の確率を、棒の高さにしたもの。10枚の実験で見た形と同じ。'},
       {ask:'棒の高さを<br>全部たすと、<br>いくつ？', memo:'さっきの8分の8を思い出させる。'},
       {ask:{q:'棒の高さを<br>全部たすと、<br>いくつ？', a:'1'}, memo:'必ず 0〜10枚のどれかになるから。このグラフをもとに、⑴〜⑶ を順に考えていく。'}]},
 ];
@@ -866,7 +892,7 @@ const S13 = [
       {memo:'さっきと上下が逆。かっこの中の数だけが変わる。'}]},
   {tag:'例1', name:'ちょうど4枚', t:'表が<b>ちょうど4枚</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, pic:rows([4]),
     rows:FR({ex:'X ＝ 4', s:4, bars:[4], a:5, ans:'0.205'}), steps:[
-      {memo:'例1。10枚のうち4枚が表。'},
+      {memo:'10枚のうち4枚が表。'},
       {call:[5,'棒の高さ ＝ 確率'], memo:'No.12の実験のグラフ。横が表の枚数 X、棒の高さが確率。'},
       {ask:'4枚になる確率は、<br>どの棒？', memo:'前に来て指させてもよい。'},
       {lit:[4], call:[4,'4枚になる確率'], memo:'4の棒だけを見る。'},
@@ -877,7 +903,7 @@ const S13 = [
   {tag:'例2', name:'7枚以上', t:'表が<b>7枚以上</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, dask:'7枚以上って、何枚から何枚まで？', pic:rows([7,8,9,10]), picS:2, doorN:2,
     rows:FR({ex:'X ≧ 7', s:4, bars:[7,8,9,10], v:7, a:8, ans:'0.172'})
       + `<div class="fr" data-dim="7">${FM('X ＞ 7', 5)}<span class="nt" data-s="6">は、7が入らない</span></div>`, steps:[
-      {memo:'例2。今度は「ちょうど」ではない。'},
+      {memo:'今度は「ちょうど」ではない。'},
       {memo:'7が入るか、いちばん多くて何枚か、の2つを確かめる。'},
       {memo:'7枚・8枚・9枚・10枚の4通り。'},
       {lit:[7,8,9,10], memo:'4通りが、グラフの4本の棒にあたる。'},
@@ -888,23 +914,23 @@ const S13 = [
       {lit:[7,8,9,10], memo:'4本をたした値。'}]},
   {tag:'例3', name:'2枚以下', t:'表が<b>2枚以下</b><br class="pb">になる確率は？', pre:PRE, cd:COINQ, pic:rows([0,1,2]), picS:1, doorN:1,
     rows:FR({ex:'X ≦ 2', s:4, bars:[0,1,2], v:5, a:6, ans:'0.055'}), steps:[
-      {memo:'例3。「以下」。例2と同じように考えさせて、すぐ図を出す。'},
+      {memo:'「以下」。「7枚以上」の例と同じように考えさせて、すぐ図を出す。'},
       {memo:'0枚を忘れやすい。'},
       {lit:[0,1,2], call:[2,'0も入る'], memo:'今度は左の3本。'},
-      {lit:[0,1,2], ask:{q:'「2枚以下」は、<br>式でどのように<br>書く？', side:'r'}, memo:'P(X ≦ 2) をノートか余白に書かせる。例2の「7枚以上」を思い出させるとよい。＜ か ≦ かがポイント。'},
+      {lit:[0,1,2], ask:{q:'「2枚以下」は、<br>式でどのように<br>書く？', side:'r'}, memo:'P(X ≦ 2) をノートか余白に書かせる。前の例の「7枚以上」を思い出させるとよい。＜ か ≦ かがポイント。'},
       {lit:[0,1,2], memo:'2も入るので ≦。'},
       {lit:[0,1,2], memo:'3本をたす。'},
-      {lit:[0,1,2], memo:'たした答え。例2の 7枚以上より小さい。'}]},
+      {lit:[0,1,2], memo:'たした答え。前の例の 7枚以上より小さい。'}]},
   {tag:'例4', name:'4枚以上6枚以下', t:'表が<b>4枚以上6枚以下</b>になる確率は？', big:'表が<b>4枚以上6枚以下</b><br>になる確率は？', pre:PRE, cd:COINQ, pic:rows([4,5,6]), picS:1, doorN:1,
     rows:FR({ex:'4 ≦ X ≦ 6', s:3, bars:[4,5,6], v:5, a:6, ans:'0.656'}), steps:[
-      {memo:'例4。両側から区切る。'},
+      {memo:'両側から区切る。'},
       {memo:'4も6も入る。'},
       {lit:[4,5,6], memo:'まん中の3本。'},
       {lit:[4,5,6], memo:'X を 4 と 6 ではさむ。4以上と6以下を1つの式に書いたもの。'},
       {lit:[4,5,6], ask:{q:'この3本だけで、<br>半分（0.5）を<br>こえる？', side:'r low'}, memo:'計算する前に、見た目で予想させる。'},
       {lit:[4,5,6], ask:{q:'この3本だけで、<br>半分（0.5）を<br>こえる？', side:'r low'}, memo:'3本をたす。'},
       {lit:[4,5,6], ask:{q:'この3本だけで、<br>半分（0.5）を<br>こえる？', side:'r low', a:'約3分の2'}, memo:'11本のうち3本だけで、全体の約3分の2。この 4〜6 は、No.15 の標準偏差でもう一度出てくる。'}]},
-  ...[['①','X ＝ 3',[3],'0.117','3の棒','3の棒の、上の数。'],['②','X ≧ 8',[8,9,10],'0.055','8も入る','例2と同じ。8・9・10の3本。'],['③','X ＝ 5',[5],'0.246','いちばん高い棒','いちばん出やすい5枚でも、4回に1回くらい。']].map(([n,ex,b,a,c,m]) => {
+  ...[['①','X ＝ 3',[3],'0.117','3の棒','3の棒の、上の数。'],['②','X ≧ 8',[8,9,10],'0.055','8も入る','「7枚以上」の例と同じ。8・9・10の3本。'],['③','X ＝ 5',[5],'0.246','いちばん高い棒','いちばん出やすい5枚でも、4回に1回くらい。']].map(([n,ex,b,a,c,m]) => {
     const one = b.length === 1;
     return {tag:'問'+n, q:true, name:Pq(ex), t:`${Pq(ex)} をグラフから読み取ろう`, big:`${Pq(ex)} を<br>グラフから読み取ろう`, pre:NO+' '+n, cd:COINQ,
       rows:FR({ex, s:1, bars:b, v:3, a:one?3:4, ans:a, q:true}), steps:[
@@ -932,7 +958,7 @@ const S14 = [
       {memo:'平均は E。期待値ともいう。E×X というかけ算ではない。'}]},
   {tag:'説明2', name:'E(X) と m は同じ値', t:`${Ex} を、短く <span class="mt"><i>m</i></span> と書く`, pre:'コインを3枚投げて、表の枚数を X とする', body:TWO({cap:'表の枚数の平均', v:'1.5', a:'<i>E</i>(<i>X</i>)', an:'「X の平均」とわかる', b:'<i>m</i>', bn:'mean（平均）の頭文字', end:`<span class="mt"><i>E</i>(<i>X</i>) ＝ <i>m</i> ＝ 1.5</span>　<br class="pb">同じ値の、2つの書き方`}), steps:[
       {memo:'新しい量ではなく、同じ値の別の書き方。'},
-      {memo:'実験3で近づいていった値。'},
+      {memo:'3枚の実験で近づいていった値。'},
       {memo:'さっきの書き方。何の平均かがわかる。'},
       {memo:'式の中で何度も使うので、短く m とも書く。mean（平均）の頭文字。'},
       {memo:'どちらも 1.5 を指す。正規分布（④）では μ（ミュー）と書く。どれも平均のこと。'}]},
@@ -944,7 +970,7 @@ const S14 = [
       {bal:{f:1.5}, memo:'さっきの実験で近づいた 1.5 と同じ。つり合う点が平均。左右対称なら、まん中になる。'}]},
   {tag:'例1', name:'サイコロの目の平均', t:`サイコロの目の平均 ${Ex} は？`, big:`サイコロの目の平均<br>${Ex} は？`, pre:'サイコロを1つ投げて、出た目を X とする', d:DIp,
     rows:RW(TK(`${Ex} ＝ `, 3), AN('3.5', 4, 4)), steps:[
-      {memo:'例1。1から6まで、どの目も6分の1。'},
+      {memo:'1から6まで、どの目も6分の1。'},
       {memo:'高さが全部同じグラフ。'},
       {ask:{q:'どこで支えると、<br>つり合う？', side:'up'}, memo:'3という答えが多い。3だと右の方が重い。'},
       {bal:{f:3.5}, memo:'3と4のまん中。左右に3本ずつ。'},
@@ -969,13 +995,13 @@ const S15 = [
   {tag:'確かめ', name:'分散から標準偏差へ', t:`${Vx} ＝ 25 のとき、${Sx} は？`, big:`${Vx} ＝ 25 のとき、<br>${Sx} は？`, pre:'今度は、分散から標準偏差へ', cd:'', body:REL({sd:[5,3], v:[25,1], rt:2, box:'sd'}), steps:[
       {memo:'さっきと逆。'},{memo:'分散が25。標準偏差はいくつか答えさせる。'},{memo:'分散から標準偏差へは、ルートをとる。'},{memo:'ルート25で5。'}]},
   {tag:'例1', name:'m − σ から m ＋ σ まで', t:'<span class="mt"><i>m</i> − σ</span> から <span class="mt"><i>m</i> ＋ σ</span> まで', big:'<span class="mt"><i>m</i> − σ</span> から <span class="mt"><i>m</i> ＋ σ</span> までは、<br>いくつからいくつまで？', pre:'コインを8枚投げる　平均 4、標準偏差 約1.41', d:D8s, rows:RG(4,'1.41','2.59','5.41',3,4,4), steps:[
-      {memo:'例1。コイン8枚。σ はここでは与えられた値を使う（求め方は付録）。'},
+      {memo:'コイン8枚。σ はここでは与えられた値を使う（求め方は付録）。'},
       {mk:{m:4, ml:'m ＝ 4'}, memo:'まず平均の線。'},
       {mk:{m:4, ml:'m ＝ 4', sd:1.41, ll:'m − σ', hl:'m ＋ σ'}, memo:'平均から左右に、標準偏差1つ分ずつ。'},
       {mk:{m:4, ml:'m ＝ 4', sd:1.41, ll:'m − σ', hl:'m ＋ σ'}, memo:'ひき算とたし算をさせる。'},
       {mk:{m:4, ml:'m ＝ 4', sd:1.41, ll:'2.59', hl:'5.41'}, memo:'2.59 から 5.41 まで。「平均の近く」といえる範囲。'}]},
   {tag:'例2', name:'その間に、どれくらい入る？', t:'2.59 から 5.41 に、<b>どれくらい</b>入る？', big:'2.59 から 5.41 の間に、<br>全体の<b>どれくらい</b>が入る？', pre:'コインを8枚投げる', cd:COINQ.replace('10枚','8枚'), d:D8s, rows:FR({d:D8s, ex:'3 ≦ X ≦ 5', s:3, bars:[3,4,5], v:4, a:5, ans:'0.711'}), steps:[
-      {memo:'例1の続き。'},
+      {memo:'前のページの続き。'},
       {mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, ask:'間に入る整数は、<br>どれ？', memo:'枚数は整数だけなので、棒で考える。'},
       {lit:[3,4,5], mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, memo:'3・4・5の3本。'},
       {lit:[3,4,5], mk:{m:4, sd:1.41, ll:'2.59', hl:'5.41'}, memo:'No.13 でやった、はさむ書き方。'},
@@ -986,20 +1012,24 @@ const S15 = [
   Q('プリント No.15　例題6 ⑶ ②', '②', {name:'間にある整数', cd:COINQ, t:'3.42 と 6.58 の間にある<b>整数</b>は？', big:'3.42 と 6.58 の間にある<br><b>整数</b>は？', d:D10s, rows:RW(TK('間にある整数',1,'t'), AN('4、5、6',2,1,'答え','w')), steps:[
       {memo:'①の続き。'},{mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'3は入るか、7は入るか。'},{lit:[4,5,6], mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'3 は 3.42 より小さく、7 は 6.58 より大きいので、入らない。'}]}),
   Q('プリント No.15　例題6 ⑶ ③', '③', {name:Pq('4 ≦ X ≦ 6'), cd:COINQ, t:`${Pq('4 ≦ X ≦ 6')} を求めよう`, big:`${Pq('4 ≦ X ≦ 6')} を<br>求めよう`, d:D10s, rows:FR({ex:'4 ≦ X ≦ 6', s:1, bars:[4,5,6], v:2, a:3, ans:'0.656', q:true}), steps:[
-      {memo:'②の3本をたす。'},{mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'棒の上の数を、プリントに3つ書かせる。'},{lit:[4,5,6], mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'3本をたす。電卓を使ってよい。'},{lit:[4,5,6], mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'約66％。全体の約3分の2。No.13の例4で見た3本は、平均 ± 標準偏差の範囲だった。'}]}),
+      {memo:'②の3本をたす。'},{mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'棒の上の数を、プリントに3つ書かせる。'},{lit:[4,5,6], mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'3本をたす。電卓を使ってよい。'},{lit:[4,5,6], mk:{m:5, sd:1.58, ll:'3.42', hl:'6.58'}, memo:'約66％。全体の約3分の2。No.13の「4枚以上6枚以下」で見た3本は、平均 ± 標準偏差の範囲だった。'}]}),
 ];
 const A = (n, o) => Q('プリント No.16　問③-1A '+n+'', n, {nv:'A'+n, cd:DICEQ, d:DD, ...o}), mA = (a={}) => ({m:7, ml:'7', sd:2.4, ll:'4.6', hl:'9.4', ...a});
 const VV = (f, q, v) => `<span class="vv6">${f} ${q}</span> <b>${v}</b>`;
 const MT = `<table class="mt6"><tr><th>記号</th><th>意味</th><th class="gr">グラフでは</th><th>コイン10枚のとき</th></tr>${[[`<i>X</i>`,'確率変数','横軸','<small>表の枚数</small>'],[Pq('X ＝ k').replace('k','<i>k</i>'),'<i class="mt">k</i> になる確率','<i class="mt">k</i> の棒の高さ',VV(Pq('X ＝ 3'),'≒','0.117')],[Pq('X ≧ k').replace('k','<i>k</i>'),'<i class="mt">k</i> 以上になる確率','<i class="mt">k</i> から右の棒の合計',VV(Pq('X ≧ 8'),'≒','0.055')],[`${Ex}、<i>m</i>`,'平均','つり合う点',VV(Ex,'＝','5')],[Sx,'標準偏差','横への広がり',VV(Sx,'≒','1.58')],[Vx,'分散（σの2乗）','—',VV(Vx,'≒','2.5')]].map(([a,b,c,d],i) => `<tr><td class="mt">${a}</td><td>${b}</td><td class="gr">${c}</td><td class="v"><span data-s="${i}">${d}</span></td></tr>`).join('')}</table>`;
 const S16 = [
   {tag:'まとめ', name:'記号と意味のまとめ', nodoor:true, t:'記号と意味のまとめ', body:MT, steps:['プリントのまとめの表。右の列に書きこむ。1行ずつ、答えさせてから出す。','No.13 の①。','No.13 の②。8・9・10の3本。','No.14。E(X) も m も同じ平均。','No.15 で使った値。','1.58×1.58 ＝ 2.4964。約2.5。'].map(memo => ({memo}))},
-  {tag:'実験4', name:'サイコロを2つ投げる', nodoor:true, lab:true, t:'サイコロを2つ投げて、目の和を調べる', body:diceHtml, run:diceLab, redo:1, steps:[
-      {memo:'次の問題の場面。目の和を X とする。'},{memo:'「もう一度投げる」で何回でも投げられる。'},{ask:`${Xi} は、いくつからいくつまである？`, memo:'1はないことに気づかせる。'},{ask:{q:`${Xi} は、いくつからいくつまである？`, a:'2 から 12'}, memo:'1＋1 が2、6＋6 が12。'}]},
+];
+const LABA = [
+  {tag:'実験4', name:'サイコロを2つ投げる', nodoor:true, lab:true, t:'問③-1A のサイコロを投げてみる', cd:DICEQ, body:diceHtml, run:diceLab, redo:1, steps:[
+      {memo:'問③-1A の場面を、実際に投げて見せる。目の和が X。'},{memo:'「もう一度投げる」で何回でも投げられる。'},{ask:`${Xi} は、いくつからいくつまである？`, memo:'1はないことに気づかせる。'},{ask:{q:`${Xi} は、いくつからいくつまである？`, a:'2 から 12'}, memo:'1＋1 が2、6＋6 が12。'}]},
+];
+const S16A = [
   A('⑴',{name:Pq('X ＝ 7'), t:`${Pq('X ＝ 7')} をグラフから読み取ろう`, big:`${Pq('X ＝ 7')} を<br>グラフから読み取ろう`, rows:FR({d:DD, ex:'X ＝ 7', s:1, bars:[7], a:2, ans:'0.167', q:true}), steps:[{memo:'場面はサイコロ2つの目の和。'},{memo:'No.13 と同じやり方。'},{lit:[7], memo:'いちばん出やすい。36通りのうち6通り。'}]}),
   A('⑵',{name:`${Pq('X ≦ 4')} はどの棒？`, t:`${Pq('X ≦ 4')} は、どの棒を合わせたもの？`, big:`${Pq('X ≦ 4')} は、<br>どの棒を合わせたもの？`, rows:RW(TK(Pq('X ≦ 4'),1), AN('2・3・4 の棒',2,1,'答え','jp')), steps:[{memo:'値ではなく、棒を答える問題。'},{memo:'4は入るか。いちばん左は何か。'},{lit:[2,3,4], memo:'「以下」なので4も入る。目の和は2から始まる。'}]}),
   A('⑶',{name:`${Ex} をグラフから`, t:`${Ex} をグラフから読み取ろう`, big:`${Ex} を<br>グラフから読み取ろう`, d:{...DD, plank:true, ym:.2}, rows:RW(TK(`${Ex} ＝ `,1), AN('7',2,1)), steps:[{memo:'つり合う点を探す。'},{memo:'書く時間をとる。'},{bal:{f:7}, memo:'左右対称なので、まん中の7。'}]}),
   A('⑷',{name:'m − σ 〜 m ＋ σ', t:'<span class="mt"><i>m</i> − σ</span> 〜 <span class="mt"><i>m</i> ＋ σ</span> を求めよう', big:'<span class="mt"><i>m</i> − σ</span> 〜 <span class="mt"><i>m</i> ＋ σ</span> を<br>求めよう', cd:DICEQ+'　σ ≒ 2.4', rows:RG(7,'2.4','4.6','9.4',1,2), steps:[{memo:'σ は約2.4と与えられている。平均は⑶の7。'},{mk:{m:7, ml:'m ＝ 7'}, memo:'書く時間をとる。'},{mk:mA({ml:'m ＝ 7'}), memo:'4.6 から 9.4 まで。'}]}),
-  A('⑸',{name:'範囲に入る確率', t:'4.6 〜 9.4 に入る確率は、<b>およそ何分の何</b>？', big:'4.6 〜 9.4 に入る確率は、<br><b>およそ何分の何</b>？', rows:RW(TK('範囲に入る確率は　およそ',1,'t'), AN('3分の2',3,1,'答え','jp')), steps:[{memo:'⑷の続き。'},{mk:mA(), memo:'まず、入る整数を考える。'},{lit:[5,6,7,8,9], mk:mA(), memo:'5・6・7・8・9。'},{lit:[5,6,7,8,9], mk:mA(), memo:'5本をたすと約0.667。36分の24で、ちょうど3分の2。コインのときと同じ。'}]}),
+  A('⑸',{name:'範囲に入る確率', li:Xi+' が ⑷ の範囲に入る確率は、<b>およそ何分の何</b>？', t:'4.6 〜 9.4 に入る確率は、<b>およそ何分の何</b>？', big:'4.6 〜 9.4 に入る確率は、<br><b>およそ何分の何</b>？', rows:RW(TK('範囲に入る確率は　およそ',1,'t'), AN('3分の2',3,1,'答え','jp')), steps:[{memo:'⑷の続き。'},{mk:mA(), memo:'まず、入る整数を考える。'},{lit:[5,6,7,8,9], mk:mA(), memo:'5・6・7・8・9。'},{lit:[5,6,7,8,9], mk:mA(), memo:'5本をたすと約0.667。36分の24で、ちょうど3分の2。コインのときと同じ。'}]}),
 ];
 const B = (n, m, w, sd, a) => Q('プリント No.17　問③-1B '+n, n, {nv:'B'+n, name:`平均 ${m}、標準偏差 ${sd}`, t:`${Ex} ＝ ${m}、${Sx} ≒ ${sd} のグラフは？`, big:`${Ex} ＝ ${m}、${Sx} ≒ ${sd}<br>のグラフはどれ？`, body:`<div class="rows">${RW(TK('あてはまるグラフ',1,'t'), AN(a,4,1,'答え','jp'))}</div>`+four(m,w), steps:[
   {memo:'平均と標準偏差の2つから、グラフを選ぶ。'},{memo:'平均でしぼるか、標準偏差でしぼるか。書く時間をとる。'},{memo:`平均が ${m} のものは2つ。中心の場所を見る。`},{memo:`標準偏差が ${w?'大きいので、広い方':'小さいので、せまい方'}。`},{memo:`答えは ${a}。`}]});
@@ -1013,7 +1043,7 @@ const S17 = [
   C('⑸',{name:'テストの点数', cd:'テストの点数を '+Xi+' とする', t:`${Ex} ＝ 60、${Sx} ＝ 10 のテスト`, big:`${Ex} ＝ 60、${Sx} ＝ 10 のテスト。<br><b>平均</b>と、約3分の2が入る<b>範囲</b>は？`.replace('のテスト。<br>','<br>のテストの点数。<br>'), body:`<div class="rows">${RW(TK('平均',1,'t'), AN('60点',2,1,'答え','jp'), BR, TK('<u></u>約3分の2が入る',1,'t'), AN('50点 〜 70点',4,1,'答え','jp'))}</div>`+HILL({lo:20,hi:100,tk:[20,30,40,50,60,70,80,90,100],lab:'点数',cs:[{m:60,s:10,c:'a'}],ad:[{s:2,x:60,t:'平均 60'},{s:3,bt:[50,60,'10',.72]},{s:3,bt:[60,70,'10',.72]},{s:4,i:0,a:50,b:70},{s:4,tx:[60,.25,'約3分の2']}]}), steps:[
     {memo:'2つ答える。左右対称の山の形の分布。'},{memo:'E と σ のどちらが平均か。'},{memo:'E(X) が平均なので60点。'},{memo:'平均から左右に、標準偏差の10点ずつ。'},{memo:'60−10 ＝ 50、60＋10 ＝ 70。'}]}),
   Dq('⑴', `サイコロの目 ${Xi} は ${Ex} ＝ 3.5 なので、<br>1回投げると 3.5 が出やすい。`, '×', '3.5 の目はない。何度も投げたときの平均', '平均は「出やすい数」ではない。No.14 のコイン3枚の 1.5 と同じ。', `<div class="dc">${[1,2,3,4,5,6].map(DIE).join('')}</div>`),
-  Dq('⑵', 'サイコロを何度も投げると、<br>出た目の平均は 3.5 に近づく。', '○', 'くり返したときの平均が、期待値', 'No.14 の実験3と同じこと。⑴とくらべる。'),
+  Dq('⑵', 'サイコロを何度も投げると、<br>出た目の平均は 3.5 に近づく。', '○', 'くり返したときの平均が、期待値', 'No.14 の、くり返す実験と同じこと。⑴とくらべる。'),
   Dq('⑶', `${Sx} が大きいほど、<br>${Xi} の散らばりは大きい。`, '○', '標準偏差は、横への広がりの目安', 'No.15 の、広がったりせまくなったりするグラフ。'),
   Dq('⑷', `${Pq('X ≧ 8')} と ${Pq('X ＞ 8')} は、<br>いつも同じである。`, '×', '≧ は 8 が入る。＞ は 8 が入らない', '8の棒の分だけちがう。コイン10枚なら 0.055 と 0.011。'),
 ];
@@ -1040,9 +1070,15 @@ const DECK = {no:'③-1', title:'③-1 確率変数と確率分布', pages:[
   ...SEC('No.13','確率の記号 P','「出やすさ」を、記号で書く',S13),
   ...SEC('No.14','平均 E(X)','くり返すと、いくつに近づく？',S14),
   ...SEC('No.15','標準偏差 σ(X)','平均から、どれくらいずれる？',S15),
-  ...SEC('No.16','まとめと問題','グラフから読み取る',S16),
-  ...SEC('No.17','記号の問題','記号と、意味・グラフを結びつける',S17),
-  ...SEC('No.18','読み解く問題','くじとバス、どちらを選ぶ？',S18),
+  ...SEC('No.16','まとめ','No.13〜15 の記号をふり返る',S16),
+  ...PRAC([
+    {no:'No.16', q:'③-1A', t:'サイコロ2つの目の和', st:DICEQ+'。<br>'+Xi+' の確率分布のグラフを見て答えよう。', lab:LABA, pages:S16A},
+    {no:'No.17', q:'③-1B', t:'平均と標準偏差で選ぶ', st:'ア〜エ の確率分布のグラフから、<br>あてはまるものを選ぼう。', pages:S17.slice(0,4)},
+    {no:'No.17', q:'③-1C', t:'記号とことば', st:'記号とことばを行き来しよう。', pages:S17.slice(4,9)},
+    {no:'No.17', q:'③-1D', t:'○ か × か', st:'正しければ ○、まちがっていれば × を書こう。', pages:S17.slice(9)},
+    {no:'No.18', q:'③-1E', t:'2つのくじ', st:'2つのくじ A・B がある。'+LQ+'。', tb:PTB([['','0円','100円','500円','1000円','平均 '+Ex,'標準偏差 '+Sx],['くじA','0.5','0.4','0.1','—','90円','約145円'],['くじB','0.91','—','—','0.09','90円','約286円']]), pages:S18.slice(0,3)},
+    {no:'No.18', q:'③-1F', t:'2つのバス', st:'駅まで行くバスが2つある。かかる時間を '+Xi+' 分とする。<br>どちらも左右対称の山の形で、'+`<span class="mt"><i>m</i> − σ 〜 <i>m</i> ＋ σ</span>`+' に約3分の2が入る。', tb:PTB([['','平均 '+Ex,'標準偏差 '+Sx],['バスA','30分','2分'],['バスB','25分','8分']]), pages:S18.slice(3)},
+  ]),
 ]};
 
 /* ====== 組み立て・操作（データ分析。数学Ⅲ の engine.js を 元に した 別もの、2026-12-25） ======

@@ -265,7 +265,7 @@ body.portrait .s5{top:96px;width:132px;margin-left:-66px} body.portrait .s5 em{f
 body.portrait .two2{top:270px;transform:scale(.97)}
 .ans.nl em{display:none} .ans.nl{padding-left:18px} .ans.sy .num{font-size:50px;font-weight:700} :is(.bxs,.srt)~.aq .ask b{display:inline;margin-left:.6em}
 body:not(.portrait) .bxs~.aq{top:106px;justify-content:flex-end;right:28px} body.portrait .s5:is(:nth-of-type(12),:nth-of-type(16)){width:100px;margin-left:-50px}
-.cond{position:absolute;right:36px;top:58px;height:46px;display:flex;align-items:center;font-size:20px;color:var(--muted);white-space:nowrap} .slide:has(.again) .cond{right:196px}
+.cond{position:absolute;right:36px;top:58px;height:46px;display:flex;align-items:center;font-size:20px;color:var(--muted);white-space:nowrap} .slide:has(.again) .cond{right:262px}
 body.portrait .ttl{top:106px} body.portrait .cond,body.portrait .slide:has(.again) .cond{left:24px;right:auto;top:150px;height:24px;font-size:20px}
 :is(.bxs,.srt)~.aq .ask b{white-space:nowrap;display:inline-block} body.portrait :is(.bxs,.srt)~.aq .ask{padding-right:20px} body.portrait :is(.bxs,.srt)~.aq .ask p{font-size:28px}
 .rel{position:absolute;left:0;right:0;top:0;bottom:0} .rc{position:absolute;top:240px;width:420px;height:210px;border-radius:16px;text-align:center;font-size:56px;white-space:nowrap} .rc.sd{left:60px;background:var(--pale)} .rc.v{right:60px;background:var(--accp)} .rc small{display:block;font:700 34px/1 "Noto Sans JP",sans-serif;margin:30px 0 22px} .rc b{color:var(--acc);font-size:66px;display:inline-block;min-width:1.1em} .rc .ans{vertical-align:middle;height:70px}
@@ -276,3 +276,13 @@ body.portrait .rows{top:182px} body.portrait .eq2{margin:22px 0 0} .cond .mt{fon
 body.portrait .door .pre{font-size:30px} body.portrait .door .pre>span{font-size:27px;line-height:1.5;text-wrap:balance}
 .cv .art .bl:not(.md){stroke:var(--paper)}
 .mt6 .v{width:390px;white-space:nowrap} .mt6 .vv6{color:var(--ink);font-weight:400} .mt6 .vv6 .mt{font-size:34px} body.portrait .mt6 .v{width:290px;font-size:30px} body.portrait .mt6 .vv6 .mt{font-size:27px} body.portrait .mt6 td{font-size:24px}
+
+/* ====== 問題演習（PRAC） ====== */
+.cv.pr{background:#b8323f} .pr .ct{top:230px} .pr .ct p{color:#fff} .prl{position:absolute;left:560px;right:60px;top:90px;bottom:50px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.prl button,.pls button{display:flex;align-items:center;gap:20px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);font:700 29px "Noto Sans JP",sans-serif;text-align:left;padding:0 24px;min-height:80px;cursor:pointer} .prl b{color:var(--acc);white-space:nowrap;min-width:140px} .prl span{flex:1} .prl em{font:500 20px "Noto Sans JP",sans-serif;color:var(--muted);white-space:nowrap}
+.pst{position:absolute;left:36px;right:36px;top:112px;font-size:29px;font-weight:700;line-height:1.55} .pls{position:absolute;left:36px;right:36px;bottom:38px;display:flex;flex-direction:column;gap:10px} .pls button{min-height:72px;font-size:27px;font-weight:500} .pls button>b{color:var(--acc);font-size:30px} .pls span b{font-weight:inherit;color:inherit}
+.ptb{position:absolute;left:36px;top:228px;border-collapse:collapse;background:var(--paper)} .ptb td,.ptb th{border:1.5px solid var(--line);padding:0 20px;height:46px;font-size:23px;text-align:center;white-space:nowrap} .ptb th{background:var(--pale)}
+.hd.prac h2{color:var(--acc)} .hd .nav .g{display:flex;gap:4px;align-items:center} .hd .nav .g.on{background:var(--accp);border-radius:6px;padding:3px 5px} .hd .nav .g button:first-child{font-weight:700}
+body.portrait .pr .ct{top:110px} body.portrait .pr .ct p br{display:none} body.portrait .pr .ct p{font-size:28px} body.portrait .prl{left:40px;right:40px;top:380px;bottom:auto} body.portrait .prl button{min-height:104px;flex-wrap:wrap;gap:0 16px;padding:12px 24px;font-size:28px} body.portrait .prl em{margin-left:auto} body.portrait .prl span{flex:1 0 100%;order:3}
+body.portrait .pst{left:24px;right:24px;top:170px;font-size:27px} body.portrait .pls{left:24px;right:24px;top:510px;bottom:auto;gap:14px} body.portrait .pls button{min-height:104px;font-size:26px;padding:8px 20px} body.portrait .ptb{left:20px;top:362px} body.portrait .ptb td,body.portrait .ptb th{font-size:17px;padding:0 8px;height:40px}
+.cond.two{white-space:normal;font-size:17px;line-height:1.3;justify-content:flex-end;text-align:right;text-wrap:balance} body.portrait .cond.two{left:24px!important;white-space:nowrap;font-size:20px;text-align:left}
