@@ -16,7 +16,7 @@ const chart = (cls, W, H, fv, fx) => {
       <text class="vl" x="${(k+.5)*w}" y="${b-h(k)-9}" font-size="${fv}">${P10[k]}</text>
       <text class="xn" x="${(k+.5)*w}" y="${b+fx*1.15}" font-size="${fx}">${k}</text>${mini(k, (k+.5)*w, b-h(k)-9-fv*1.12, w*.077)}</g>`).join('')}
     <line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
-    <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text><g class="cg"></g></svg>`;
+    <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text>${/sim/.test(cls) ? '' : `<text class="src" x="${W-6}" y="${H-8}" font-size="${fx*.7}">高さ：計算した確率</text>`}<g class="cg"></g></svg>`;
 };
 function call(svg, c){
   const g = svg.querySelector('.cg'), key = c ? c.join() : ''; if(g.dataset.c === key) return; g.dataset.c = key;

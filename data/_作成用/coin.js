@@ -58,16 +58,17 @@ function lab1(el, t, go){
 
 /* ---- 実験2：くり返して 積む → 1000回 → 割合＝確率。グラフは 例の ページと 同じ 場所・同じ 大きさ */
 const NT = 1000, U0 = 34, LAB2 = {seq:[], cnt:[]};
-const lab2Html = `<div class="lab two"><div class="tbl">${COIN.repeat(10)}</div><div class="cap"></div><button class="again">↻ もう一度</button></div>` + chart('l sim', 1240, 532, 25, 30) + chart('v sim', 700, 770, 22, 36);
+const lab2Html = `<div class="lab two"><div class="tbl">${COIN.repeat(10)}</div><div class="cap"></div><button class="again">↻ もう一度</button><div class="kind"></div></div>` + chart('l sim', 1240, 532, 25, 30) + chart('v sim', 700, 770, 22, 36);
 const svgs = el => [...el.querySelectorAll('svg.sim')];
 const tally = n => { const c = Array(11).fill(0); for(let i=0;i<n;i++) c[LAB2.seq[i]]++; return c; };
-/* mode：blk＝1回 1つの 箱、bar＝棒（u＝1回の 高さ）、p＝確率 */
+/* mode：blk＝1回 1つの 箱、bar＝棒（u＝1回の 高さ）、r＝実験の 割合、p＝計算した 確率 */
 function paint2(el, mode, c, u){
   svgs(el).forEach(v => { const b = +v.dataset.b, W = +v.dataset.w/11;
     v.querySelectorAll('g[data-k]').forEach(g => { const k = +g.dataset.k, r = g.querySelector('.br'), x = g.querySelector('.vl');
       const uu = mode==='blk' ? U0 : u ?? (b-10)/YM/NT, h = mode==='p' ? N10[k]/1024/YM*(b-10) : c[k]*uu;
       r.style.opacity = mode==='blk' ? 0 : 1; r.setAttribute('y', b-h); r.setAttribute('height', h);
-      x.setAttribute('y', b-h-9); x.textContent = mode==='p' ? P10[k] : mode==='bar' ? c[k]+'回' : c[k] || '';
+      x.setAttribute('y', b-9-(mode==='p' && c ? Math.max(h, c[k]*uu) : h));   // 点線（実験）と 数字が 重ならない ように
+      x.textContent = mode==='p' ? P10[k] : mode==='r' ? (c[k]/NT).toFixed(3) : mode==='bar' ? c[k]+'回' : c[k] || '';
     });
     const B = v.querySelector('.blks') || (() => { const q = document.createElementNS('http://www.w3.org/2000/svg','g'); q.setAttribute('class','blks'); v.insertBefore(q, v.querySelector('.ax')); return q; })();
     B.innerHTML = mode==='blk' ? c.map((n,k) => Array.from({length:n}, (_,j) => `<rect class="blk" data-b="${k}" x="${k*W+W*.16}" y="${b-(j+1)*U0+1.5}" width="${W*.68}" height="${U0-3}" rx="3"/>`).join('')).join('') : '';
@@ -82,6 +83,7 @@ async function lab2(el, t, go, again){
   if(go && t===3) S.seq.length = Math.min(20, S.seq.length);
   while(S.seq.length < need) S.seq.push(heads(flip10()));
   el.querySelector('.again').style.visibility = t>=1 && t<=3 ? '' : 'hidden';
+  const kd = el.querySelector('.kind'); kd.className = 'kind' + (t===7 ? ' c' : ''); kd.innerHTML = t<3 ? '' : t<7 ? '<b>実験の値</b>' : '<b>計算した値</b><span>点線は、さっきの実験</span>';
   const say = (n) => cap.innerHTML = `<i>${n}回目</i>　表は <b>${S.seq[n-1]}枚</b>`;
   const drop = (k, ms) => svgs(el).forEach(v => { const q = [...v.querySelectorAll(`.blk[data-b="${k}"]`)].pop(); if(q) q.animate([{transform:'translateY(-260px)', opacity:.3},{transform:'none', opacity:1}], {duration:ms, easing:'cubic-bezier(.5,0,.9,.6)'}); if(q) q.animate([{fill:'var(--acc)'},{fill:'var(--acc)', offset:.7},{fill:'var(--bar)'}], ms*1.8); });
   if(t<=1){
@@ -107,11 +109,17 @@ async function lab2(el, t, go, again){
     if(!ok()) return;
   }
   setCoins(box, arrOf(t===3 ? S.seq[NT-1] : t===5 ? 9 : 5));   // まとめの 番は 話して いる 枚数の 絵 box.querySelectorAll('.n').forEach(q => q.textContent = '');
-  if(t<6){ paint2(el, 'bar', tally(NT)); cap.innerHTML = `<b>${NT}回</b> くり返した`; }
-  else { cap.innerHTML = `1000回中 約<b>246回</b> → <b>0.246</b>`;
-    if(!A){ paint2(el, 'p'); return; }
-    const c0 = tally(NT), T0 = performance.now();
-    const f = now => { if(!ok()) return; const s = Math.min(1, Math.max(0, (now-T0)/700)); paint2(el, 'bar', c0.map((n,k) => n + (N10[k]/1024*NT-n)*s)); if(s < 1){ svgs(el).forEach(v => v.querySelectorAll('.vl').forEach(q => q.textContent = '')); requestAnimationFrame(f); } else paint2(el, 'p'); };
-    f(T0); }
+  const c0 = tally(NT);
+  if(t<6){ paint2(el, 'bar', c0); cap.innerHTML = `<b>${NT}回</b> くり返した`; return; }
+  if(t===6){ paint2(el, 'r', c0); cap.innerHTML = `1000回中 <b>${c0[5]}回</b> → <b>${(c0[5]/NT).toFixed(3)}</b>`; return; }
+  /* 実験の 値 → 計算した 値。さっきの 実験の 高さを 点線で 残して、入れかわった ことを 見せる */
+  cap.innerHTML = `<span class="mt cal"><sub>10</sub>C<sub>5</sub> × <q>(</q><span class="fr2"><i>1</i><i>2</i></span><q>)</q><sup>10</sup> ＝ <b>0.246</b></span>`;
+  const end = () => { paint2(el, 'p', c0); ghost(el, c0); };
+  if(!A){ end(); return; }
+  const T0 = performance.now(), f = now => { if(!ok()) return; const s = Math.min(1, Math.max(0, (now-T0-700)/1000)); if(s >= 1) return end();
+    paint2(el, 'bar', c0.map((n,k) => n + (N10[k]/1024*NT-n)*s)); svgs(el).forEach(v => v.querySelectorAll('.vl').forEach(q => q.textContent = '')); ghost(el, c0); requestAnimationFrame(f); };
+  f(T0);
 }
+const ghost = (el, c) => svgs(el).forEach(v => { const b = +v.dataset.b, W = +v.dataset.w/11, u = (b-10)/YM/NT;
+  v.querySelector('.blks').innerHTML = c.map((n,k) => `<rect class="gh" x="${k*W+W*.1}" y="${b-n*u}" width="${W*.8}" height="${n*u}"/>`).join(''); });
 document.addEventListener('click', e => { const b = e.target.closest('.again'); if(!b) return; stopAuto(); const el = els[si]; halt(el); DECK.pages[si].run(el, st, true, true); b.blur(); });

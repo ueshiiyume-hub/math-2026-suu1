@@ -273,6 +273,13 @@ body.portrait .aq .ask.low{top:392px} body.portrait .ask p{word-break:auto-phras
 /* 発問の 色（発問 だけに 使う 黄色） */
 :root{--q:#ffe699} :root[data-theme="dark"]{--q:#5a4a16} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--q:#5a4a16}}
 body:not(.portrait) .aq .ask p{letter-spacing:-.02em}
+/* グラフが 実験の 値か、計算した 値か */
+.kind{position:absolute;left:36px;top:262px;text-align:center} .kind b{display:block;background:var(--main);color:var(--paper);font-size:32px;padding:6px 24px;border-radius:8px} .kind.c b{background:var(--acc)}
+.kind span{display:block;margin-top:10px;font-size:22px;color:var(--ink)}
+.gh{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 6} .ch .src{text-anchor:end;fill:var(--muted)}
+.cal{font-size:40px;display:inline-flex;align-items:center;white-space:pre;font-weight:400;line-height:1} .cal sub{font-size:.55em;align-self:flex-end;line-height:1;margin-bottom:-.1em} .cal sup{font-size:.55em;align-self:flex-start;line-height:1} .cal .fr2{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.15;text-align:center} .lab.two .cap .cal .fr2 i{font-size:1em;color:inherit;font-family:inherit} .cal .fr2 i:first-child{border-bottom:2px solid}
+body.portrait .kind{left:14px;top:470px} body.portrait .kind b{font-size:27px;padding:5px 14px} body.portrait .kind span{font-size:19px}
+.kind{z-index:2} .cal q{font-size:1.35em;font-weight:300;line-height:.8} .cal q::before,.cal q::after{content:none}
 
 </style>
 </head>
@@ -281,7 +288,7 @@ body:not(.portrait) .aq .ask p{letter-spacing:-.02em}
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 0.8（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.8_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 0.9（試作 No.13）　2026-12-25", SERIES = [{"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "0.9_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -300,7 +307,7 @@ const chart = (cls, W, H, fv, fx) => {
       <text class="vl" x="${(k+.5)*w}" y="${b-h(k)-9}" font-size="${fv}">${P10[k]}</text>
       <text class="xn" x="${(k+.5)*w}" y="${b+fx*1.15}" font-size="${fx}">${k}</text>${mini(k, (k+.5)*w, b-h(k)-9-fv*1.12, w*.077)}</g>`).join('')}
     <line class="ax" x1="0" x2="${W}" y1="${b}" y2="${b}"/>
-    <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text><g class="cg"></g></svg>`;
+    <text x="${W/2}" y="${H-8}" font-size="${fx*.78}">表の枚数 <tspan font-style="italic" font-family="Times New Roman,serif" font-size="${fx*.95}">X</tspan></text>${/sim/.test(cls) ? '' : `<text class="src" x="${W-6}" y="${H-8}" font-size="${fx*.7}">高さ：計算した確率</text>`}<g class="cg"></g></svg>`;
 };
 function call(svg, c){
   const g = svg.querySelector('.cg'), key = c ? c.join() : ''; if(g.dataset.c === key) return; g.dataset.c = key;
@@ -447,16 +454,17 @@ function lab1(el, t, go){
 
 /* ---- 実験2：くり返して 積む → 1000回 → 割合＝確率。グラフは 例の ページと 同じ 場所・同じ 大きさ */
 const NT = 1000, U0 = 34, LAB2 = {seq:[], cnt:[]};
-const lab2Html = `<div class="lab two"><div class="tbl">${COIN.repeat(10)}</div><div class="cap"></div><button class="again">↻ もう一度</button></div>` + chart('l sim', 1240, 532, 25, 30) + chart('v sim', 700, 770, 22, 36);
+const lab2Html = `<div class="lab two"><div class="tbl">${COIN.repeat(10)}</div><div class="cap"></div><button class="again">↻ もう一度</button><div class="kind"></div></div>` + chart('l sim', 1240, 532, 25, 30) + chart('v sim', 700, 770, 22, 36);
 const svgs = el => [...el.querySelectorAll('svg.sim')];
 const tally = n => { const c = Array(11).fill(0); for(let i=0;i<n;i++) c[LAB2.seq[i]]++; return c; };
-/* mode：blk＝1回 1つの 箱、bar＝棒（u＝1回の 高さ）、p＝確率 */
+/* mode：blk＝1回 1つの 箱、bar＝棒（u＝1回の 高さ）、r＝実験の 割合、p＝計算した 確率 */
 function paint2(el, mode, c, u){
   svgs(el).forEach(v => { const b = +v.dataset.b, W = +v.dataset.w/11;
     v.querySelectorAll('g[data-k]').forEach(g => { const k = +g.dataset.k, r = g.querySelector('.br'), x = g.querySelector('.vl');
       const uu = mode==='blk' ? U0 : u ?? (b-10)/YM/NT, h = mode==='p' ? N10[k]/1024/YM*(b-10) : c[k]*uu;
       r.style.opacity = mode==='blk' ? 0 : 1; r.setAttribute('y', b-h); r.setAttribute('height', h);
-      x.setAttribute('y', b-h-9); x.textContent = mode==='p' ? P10[k] : mode==='bar' ? c[k]+'回' : c[k] || '';
+      x.setAttribute('y', b-9-(mode==='p' && c ? Math.max(h, c[k]*uu) : h));   // 点線（実験）と 数字が 重ならない ように
+      x.textContent = mode==='p' ? P10[k] : mode==='r' ? (c[k]/NT).toFixed(3) : mode==='bar' ? c[k]+'回' : c[k] || '';
     });
     const B = v.querySelector('.blks') || (() => { const q = document.createElementNS('http://www.w3.org/2000/svg','g'); q.setAttribute('class','blks'); v.insertBefore(q, v.querySelector('.ax')); return q; })();
     B.innerHTML = mode==='blk' ? c.map((n,k) => Array.from({length:n}, (_,j) => `<rect class="blk" data-b="${k}" x="${k*W+W*.16}" y="${b-(j+1)*U0+1.5}" width="${W*.68}" height="${U0-3}" rx="3"/>`).join('')).join('') : '';
@@ -471,6 +479,7 @@ async function lab2(el, t, go, again){
   if(go && t===3) S.seq.length = Math.min(20, S.seq.length);
   while(S.seq.length < need) S.seq.push(heads(flip10()));
   el.querySelector('.again').style.visibility = t>=1 && t<=3 ? '' : 'hidden';
+  const kd = el.querySelector('.kind'); kd.className = 'kind' + (t===7 ? ' c' : ''); kd.innerHTML = t<3 ? '' : t<7 ? '<b>実験の値</b>' : '<b>計算した値</b><span>点線は、さっきの実験</span>';
   const say = (n) => cap.innerHTML = `<i>${n}回目</i>　表は <b>${S.seq[n-1]}枚</b>`;
   const drop = (k, ms) => svgs(el).forEach(v => { const q = [...v.querySelectorAll(`.blk[data-b="${k}"]`)].pop(); if(q) q.animate([{transform:'translateY(-260px)', opacity:.3},{transform:'none', opacity:1}], {duration:ms, easing:'cubic-bezier(.5,0,.9,.6)'}); if(q) q.animate([{fill:'var(--acc)'},{fill:'var(--acc)', offset:.7},{fill:'var(--bar)'}], ms*1.8); });
   if(t<=1){
@@ -496,13 +505,19 @@ async function lab2(el, t, go, again){
     if(!ok()) return;
   }
   setCoins(box, arrOf(t===3 ? S.seq[NT-1] : t===5 ? 9 : 5));   // まとめの 番は 話して いる 枚数の 絵 box.querySelectorAll('.n').forEach(q => q.textContent = '');
-  if(t<6){ paint2(el, 'bar', tally(NT)); cap.innerHTML = `<b>${NT}回</b> くり返した`; }
-  else { cap.innerHTML = `1000回中 約<b>246回</b> → <b>0.246</b>`;
-    if(!A){ paint2(el, 'p'); return; }
-    const c0 = tally(NT), T0 = performance.now();
-    const f = now => { if(!ok()) return; const s = Math.min(1, Math.max(0, (now-T0)/700)); paint2(el, 'bar', c0.map((n,k) => n + (N10[k]/1024*NT-n)*s)); if(s < 1){ svgs(el).forEach(v => v.querySelectorAll('.vl').forEach(q => q.textContent = '')); requestAnimationFrame(f); } else paint2(el, 'p'); };
-    f(T0); }
+  const c0 = tally(NT);
+  if(t<6){ paint2(el, 'bar', c0); cap.innerHTML = `<b>${NT}回</b> くり返した`; return; }
+  if(t===6){ paint2(el, 'r', c0); cap.innerHTML = `1000回中 <b>${c0[5]}回</b> → <b>${(c0[5]/NT).toFixed(3)}</b>`; return; }
+  /* 実験の 値 → 計算した 値。さっきの 実験の 高さを 点線で 残して、入れかわった ことを 見せる */
+  cap.innerHTML = `<span class="mt cal"><sub>10</sub>C<sub>5</sub> × <q>(</q><span class="fr2"><i>1</i><i>2</i></span><q>)</q><sup>10</sup> ＝ <b>0.246</b></span>`;
+  const end = () => { paint2(el, 'p', c0); ghost(el, c0); };
+  if(!A){ end(); return; }
+  const T0 = performance.now(), f = now => { if(!ok()) return; const s = Math.min(1, Math.max(0, (now-T0-700)/1000)); if(s >= 1) return end();
+    paint2(el, 'bar', c0.map((n,k) => n + (N10[k]/1024*NT-n)*s)); svgs(el).forEach(v => v.querySelectorAll('.vl').forEach(q => q.textContent = '')); ghost(el, c0); requestAnimationFrame(f); };
+  f(T0);
 }
+const ghost = (el, c) => svgs(el).forEach(v => { const b = +v.dataset.b, W = +v.dataset.w/11, u = (b-10)/YM/NT;
+  v.querySelector('.blks').innerHTML = c.map((n,k) => `<rect class="gh" x="${k*W+W*.1}" y="${b-n*u}" width="${W*.8}" height="${n*u}"/>`).join(''); });
 document.addEventListener('click', e => { const b = e.target.closest('.again'); if(!b) return; stopAuto(); const el = els[si]; halt(el); DECK.pages[si].run(el, st, true, true); b.blur(); });
 
 /* ③-1 確率変数と確率分布。いまは No.13（確率の記号 P）だけの 試作 ver 0.5
@@ -525,7 +540,8 @@ const DECK = {no:'③-1', part:'確率の記号 P', title:'③-1 確率変数と
       {memo:'1000回。「もう一度」を押すと、投げ直してもほとんど同じ形になる。'},
       {lit:[4,5,6], call:[5,'出やすい'], memo:'5枚のあたりが多い。'},
       {lit:[0,1,9,10], call:[9,'出にくい'], memo:'0枚や10枚は、1000回やっても1回くらい。0回のこともある。'},
-      {lit:[5], call:[5,'確率 ＝ 出やすさ'], memo:'回数をふやすほど割合が近づいていく値が、確率。実験しなくても、数学Aの反復試行の計算で求められる（No.12）。ここからのグラフの数字は、その計算の値。'}]},
+      {lit:[5], memo:'回数を割合に直す。これは「この実験での」値なので、やり直すと少し変わる。'},
+      {lit:[5], call:[5,'確率 ＝ 出やすさ'], memo:'ここからは実験ではなく計算。数学Aの反復試行の確率で、実験しなくても求められる。実験の値（点線）とほとんど重なる。回数をふやすほど、この値に近づく。ほかの棒も同じように計算した値で、このあとの例のグラフも、すべて計算した値。'}]},
   {tag:'説明', name:'確率を記号で書く', t:'確率を、記号で短く書く', pre:'コインを10枚投げて、表が4枚になる確率', pic:rows([4]), body:TR(4, {s:[3,4]}), run:swap, steps:[
       {memo:'ここで初めて出てくる書き方。数学Aでは「確率は」とことばで書いていた。'},
       {memo:'いまの実験の「出やすさ」を、ことばで書くとこうなる。何度も書くには長い。'},

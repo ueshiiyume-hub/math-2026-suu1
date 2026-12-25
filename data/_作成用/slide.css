@@ -175,3 +175,10 @@ body.portrait .aq .ask.low{top:392px} body.portrait .ask p{word-break:auto-phras
 /* 発問の 色（発問 だけに 使う 黄色） */
 :root{--q:#ffe699} :root[data-theme="dark"]{--q:#5a4a16} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--q:#5a4a16}}
 body:not(.portrait) .aq .ask p{letter-spacing:-.02em}
+/* グラフが 実験の 値か、計算した 値か */
+.kind{position:absolute;left:36px;top:262px;text-align:center} .kind b{display:block;background:var(--main);color:var(--paper);font-size:32px;padding:6px 24px;border-radius:8px} .kind.c b{background:var(--acc)}
+.kind span{display:block;margin-top:10px;font-size:22px;color:var(--ink)}
+.gh{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 6} .ch .src{text-anchor:end;fill:var(--muted)}
+.cal{font-size:40px;display:inline-flex;align-items:center;white-space:pre;font-weight:400;line-height:1} .cal sub{font-size:.55em;align-self:flex-end;line-height:1;margin-bottom:-.1em} .cal sup{font-size:.55em;align-self:flex-start;line-height:1} .cal .fr2{display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.15;text-align:center} .lab.two .cap .cal .fr2 i{font-size:1em;color:inherit;font-family:inherit} .cal .fr2 i:first-child{border-bottom:2px solid}
+body.portrait .kind{left:14px;top:470px} body.portrait .kind b{font-size:27px;padding:5px 14px} body.portrait .kind span{font-size:19px}
+.kind{z-index:2} .cal q{font-size:1.35em;font-weight:300;line-height:.8} .cal q::before,.cal q::after{content:none}
