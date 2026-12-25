@@ -60,10 +60,13 @@ function balance(svg, o){ const u = svg.querySelector('.ful'); if(!u) return; co
   if(o) u.style.transform = `translate(${x}px,${y}px)`; G.style.transform = `translate(${x}px,${y}px) rotate(${o && o.tilt || 0}deg) translate(${-x}px,${-y}px)`; }
 /* 番ごとの 絵。data-s＝その番から 見える（場所は はじめから ある ので、ほかの ものは 動かない） */
 let LAST = [-1,-1];
+/* 番の はんい：'2-4,6'・'3-'（3番から 後）。data-on＝見える、data-hl＝色、data-off＝うすく */
+const inR = (s, t) => s.split(',').some(q => { const [a,b] = q.split('-'); return a !== '' && t >= +a && t <= (b === undefined ? +a : b === '' ? 1e9 : +b); });
 function drawStep(el, p, t){
   const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
-  el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd);
+  el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd); link(el);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
+  for(const [a,c] of [['on','show'],['hl','hl'],['off','offd']]) el.querySelectorAll(`[data-${a}]`).forEach(e => e.classList.toggle(c, inR(e.dataset[a], t)));
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
   const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door){ door.classList.toggle('on', t<=dn); el.classList.toggle('dr', t<=dn); }
   setAsk(el, s.late && fwd && !still() ? null : s.ask);
@@ -103,10 +106,12 @@ const NAV = me => { let g = ''; return DECK.pages.map((p,i) => { if(p.cover || p
   return `${b}<button class="${c}${p===me?' me':''}" data-go="${i}">${p.nv || p.tag}</button>`; }).join(''); };
 /* スマホの 扉：いちばん 長い 行が 1行に 入る 大きさ */
 const doorFz = h => Math.min(58, Math.floor(680/Math.max(...h.split(/<br>/).map(l => [...l.replace(/<[^>]+>/g,'').replace(/ /g,'')].reduce((s,c) => s + (c.charCodeAt(0) < 256 ? .62 : 1), .6)))));
+/* 場面・条件：扉の あとも 題の 右（スマホは 題の 下）に 小さく 出した まま に する。cd（問は かならず 書く）が なければ pre */
+const condOf = p => p.cd ?? (p.q ? '' : p.pre || '');
 const pageHtml = p => p.cover ? p.body : `<header class="hd"><b>${p.sec.no}</b><h2>${p.sec.t}</h2><div class="nav${DECK.pages.filter(q => q.sec === p.sec).length > 11 ? ' many' : ''}">${NAV(p)}</div></header>
-  <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>
+  <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>${condOf(p) ? `<div class="cond"><span>${condOf(p).replace(/<br>/g,'　')}</span></div>` : ''}
   ${p.body ? p.body : `${p.tbl ? TBL(p.d) : ''}<div class="rows">${p.rows}</div>` + charts(p.d)}
-  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre.split('　').map(q => `<span>${q}</span>`).join('　')}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
+  ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.tag}</span>${p.pre ? `<div class="pre">${p.pre.split('　').map(q => `<span>${q}</span>`).join('　')}${p.q && p.cd ? `<br><span>${p.cd}</span>` : ''}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
 document.addEventListener('click', e => { const b = e.target.closest('.nav button'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
 
 /* 発問：説明の 吹き出し（黒）・答えの 枠（赤）と ちがう 形＝黄色の 箱に 大きな「？」 */
@@ -114,22 +119,33 @@ const ASK = (a, at) => { const q = a.q || a; return `<div class="ask${a.side ? '
 function setAsk(el, a){ const g = el.querySelector('.aq'); if(!g) return; const q = a ? a.q || a : '', same = g.dataset.q === q; g.dataset.q = q; g.innerHTML = a ? ASK(a) : ''; if(a && !same && !still()) g.firstChild.classList.add('new'); }
 /* 表紙（動かさない）。o = {no, t, sub, print}。コインの 山＝1回 投げる ごとに 1枚 積んだ 形 */
 const COVER = o => `<div class="cv"><div class="ct"><div class="k">大学で使うデータ分析</div><div class="no">${o.no}</div><h1>${o.t}</h1><p>${o.sub}</p></div>
-  <div class="pile">${[1,3,5,7,5,3,1].map(n => `<div>${'<s></s>'.repeat(n)}</div>`).join('')}</div><div class="cb"><b>${o.print}</b><span>${VER}</span></div></div>`;
+  ${o.art ? `<div class="pile art">${o.art}</div>` : `<div class="pile">${[1,3,5,7,5,3,1].map(n => `<div>${'<s></s>'.repeat(n)}</div>`).join('')}</div>`}<div class="cb"><b>${o.print}</b><span>${VER}</span></div></div>`;
 /* ことば ⇔ 記号 の 対応：左の 列＝確率（赤）、右の 列＝どうなる（灰）。上下で 同じ 列に そろえる。
    back＝記号が 上（記号 → ことば）。s＝[X の 番, P の 番] か、back の とき ことばの 番 */
 const TR = (k, o) => { const w = `<div class="r1${o.back ? ' sw' : ''}"><div class="cd e"${o.back ? ` data-s="${o.back}"` : ''}>${row(k)}<span>表が${k}枚になる</span></div><div class="cd p"${o.back ? ` data-s="${o.back}"` : ''}><span>確率</span></div></div>`,
     a = o.s ? [` data-s="${o.s[0]}"`, ` data-s="${o.s[1]}"`] : ['',''], f = c => o.s ? ` data-fly=".r1 .${c} > span"` : '',
     ar = o.back ? [` data-s="${o.back}"`, ` data-s="${o.back}"`] : a;
-  const arrow = `<div class="ra"><span${ar[1]}>↓</span><span${ar[0]}>↓</span></div>`;
+  const arrow = ARW(ar[1], ar[0]);
   const g = `<div class="r2 mt"><div class="p"><i${a[1]}${f('p')}>P</i></div><div class="e"><span${a[1]}>(</span><span class="x"${a[0]}${f('e')}><i>X</i><span>＝</span><span>${k}</span></span><span${a[1]}>)</span></div></div>`;
   const n = o.back ? '' : `<div class="rn"><span${a[1]}><b>P</b>robability（確率）の頭文字</span><span${a[0]}><i class="mt">X</i> は、表の枚数</span></div>`;
   return `<div class="tr">${o.back ? g + arrow + w : w + arrow + g + n}</div>`; };
-/* 一般の 対応：o = {w ことば, W 赤い ことば（確率・平均・標準偏差）, y 赤い 記号, x かっこの 中, s:[かっこの 番, 赤の 番], sw（はじめから 2つに 分けて おく）, back, no 頭文字の 説明, nx, al [＝ の 右, 番, 説明]} */
+/* 一般の 対応：o = {w ことば, W 赤い ことば（確率・平均・標準偏差）, y 赤い 記号, x かっこの 中, s:[かっこの 番, 赤の 番], sw（はじめから 2つに 分けて おく）, back, no 頭文字の 説明, nx}
+   記号は 1つの 式に 見える ように 字を つめ、上の ことばとは 矢印（ARW・link）で 結ぶ */
 const TX = o => { const at = n => ` data-s="${n}"`, S = o.s || [0,0], fy = c => ` data-fly=".r1 .${c} > span"`, bk = o.back ? at(o.back) : '', q = o.back ? ['',''] : [at(S[0])+fy('e'), at(S[1])+fy('p')], b0 = o.back ? '' : at(S[1]);
+  const n0 = [...o.w.replace(/<[^>]+>/g,'')].reduce((s,c) => s + (c.charCodeAt(0) < 256 ? .55 : 1), 0).toFixed(1);
   const w = `<div class="r1${o.sw || o.back ? ' sw' : ''}"><div class="cd e"${bk}><span>${o.w}</span></div><div class="cd p${o.W.length>3 ? ' lw' : ''}"${bk}><span>${o.W}</span></div></div>`;
-  const g = `<div class="r2 mt${o.al ? ' al' : ''}"><div class="p"><i${q[1]}${o.y==='σ' ? ' style="font-style:normal"' : ''}>${o.y}</i></div><div class="e"><span${b0}>(</span><span class="x"${q[0]}>${it(o.x)}</span><span${b0}>)</span>${o.al ? `<span class="am"${at(o.al[1])}>＝ <i>${o.al[0]}</i></span>` : ''}</div></div>`;
-  const ar = `<div class="ra"><span${o.back ? bk : at(S[1])}>↓</span><span${o.back ? bk : at(S[0])}>↓</span></div>`, n = o.no ? `<div class="rn"><span${b0}>${o.no}</span><span${o.al ? at(o.al[1]) : at(S[0])}>${o.al ? o.al[2] : o.nx || ''}</span></div>` : '';
-  return `<div class="tr">${o.back ? g + ar + w : w + ar + g + n}</div>`; };
+  const g = `<div class="r2 mt"><div class="p"><i${q[1]}${o.y==='σ' ? ' style="font-style:normal"' : ''}>${o.y}</i></div><div class="e"><span${b0}>(</span><span class="x"${q[0]}>${it(o.x)}</span><span${b0}>)</span></div></div>`;
+  const ar = ARW(o.back ? bk : at(S[1]), o.back ? bk : at(S[0])), n = o.no ? `<div class="rn"><span${b0}>${o.no}</span>${o.nx ? `<span${at(S[0])}>${o.nx}</span>` : ''}</div>` : '';
+  return `<div class="tr tx" style="--n:${n0}">${o.back ? g + ar + w : w + ar + g + n}</div>`; };
+/* 上の 段と 下の 段の、同じ 色の ものどうしを 矢印で 結ぶ（場所は 出る たびに はかる） */
+const ARW = (p, e) => `<div class="ra"><svg><path data-c="p"${p}/><path data-c="e"${e}/></svg></div>`;
+function link(el){ const ra = el.querySelector('.ra'); if(!ra) return; const k = sc(), R = ra.getBoundingClientRect(), c = q => { const r = el.querySelector(q).getBoundingClientRect(); return (r.left+r.width/2-R.left)/k; }, up = ra.previousElementSibling.classList.contains('r1');
+  ra.querySelectorAll('path').forEach(p => { const w = c('.r1 .'+p.dataset.c), s = c('.r2 .'+p.dataset.c), [a,b] = up ? [w,s] : [s,w], H = R.height/k, y0 = 8, y1 = H-6, L = Math.hypot(b-a, y1-y0), u = (b-a)/L, v = (y1-y0)/L, h = 15;
+    p.setAttribute('d', `M${a} ${y0}L${b} ${y1}M${b-h*u-h*.6*v} ${y1-h*v+h*.6*u}L${b} ${y1}L${b-h*u+h*.6*v} ${y1-h*v-h*.6*u}`); }); }
+/* 1つの 値に 名前が 2つ：E(X) と m */
+const TWO = o => `<div class="two2"><div class="vv0" data-s="1"><small>${o.cap}</small><b class="mt">${o.v}</b></div>
+  <svg viewBox="0 0 700 90"><path data-s="2" d="M150 84L292 12M274 12L292 12L283 27"/><path data-s="3" d="M550 84L408 12M426 12L408 12L417 27"/></svg>
+  <div class="nn"><div data-s="2"><b class="mt">${o.a}</b><small>${o.an}</small></div><div data-s="3"><b class="mt">${o.b}</b><small>${o.bn}</small></div></div><div class="eq2" data-s="4">${o.end}</div></div>`;
 /* 式の 1行を 自由に：RW(部品…)。TK＝文字、AN＝答えの 枠（box＝枠の 番、s＝答えの 番）、BR＝スマホで 改行 */
 const RW = (...a) => `<div class="fr">${a.join('')}</div>`, BR = '<span class="sbr"></span>', at_ = s => s == null ? '' : ` data-s="${s}"`;
 const TK = (h, s, c='mt') => `<span class="tk ${c}"${at_(s)}>${h}</span>`, AN = (v, s, box, lab='答え', c='') => `<span class="ans mt ${c}"${at_(box ?? s)}><em>${lab}</em><span class="num" data-s="${s}">${v}</span></span>`;

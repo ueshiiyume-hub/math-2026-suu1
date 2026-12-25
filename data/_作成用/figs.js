@@ -1,4 +1,4 @@
-/* ====== ③-1 の 図（結果を 数に・平均の 実験・散らばり・正方形・サイコロ・くじ・山の 形） ====== */
+/* ====== ③-1 の 図（結果を 数に・平均の 実験・散らばり・分散と 標準偏差・サイコロ・くじ・山の 形） ====== */
 /* ---- 結果 → 数：コイン 3枚の 8通りを、表の 枚数で 分ける。col＝はじめから 分けて ある */
 const O3 = [[0,0,0],[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]].map((c,i,A) => { const k = c[0]+c[1]+c[2]; return {c, k, r:A.slice(0,i).filter(q => q[0]+q[1]+q[2]===k).length, i}; });
 const FRC = (a, b) => `<span class="fq"><i>${a}</i><i>${b}</i></span>`;
@@ -15,7 +15,7 @@ const avgHtml = n => `<div class="lab two av" data-n="${n}"><div class="tbl">${C
   const L = 90, R = W-60, T = 30, B = H-86, y = v => B-(B-T)*v/n;
   return `<svg class="ch ${c} avs" viewBox="0 0 ${W} ${H}" data-l="${L}" data-r="${R}" data-t="${T}" data-bb="${B}">${Array.from({length:n+1}, (_,v) => n > 5 && v%2 && v !== 5 ? '' : `<line class="gd" x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-24}" y="${y(v)+f*.36}" font-size="${f}">${v}</text>`).join('')}
     ${[1,10,100,1000].map((v,i) => `<text x="${L+(R-L)*i/3}" y="${B+f*1.4}" font-size="${f}">${v}回</text>`).join('')}<line class="ax" x1="${L}" x2="${R}" y1="${B}" y2="${B}"/><text x="${(L+R)/2}" y="${H-10}" font-size="${f}">くり返した回数</text>
-    <g class="tg0"><line class="ml" x1="${L}" x2="${R}" y1="${y(n/2)}" y2="${y(n/2)}"/><text class="tv" x="${R-6}" y="${y(n/2)-14}" font-size="${f*1.5}">${n/2}</text></g><path class="pl"/><circle class="pd" r="9"/></svg>`; }).join('');
+    <text style="text-anchor:start" x="${L}" y="${T-9}" font-size="${f*.85}">ここまでの平均</text><g class="tg0"><line class="ml" x1="${L}" x2="${R}" y1="${y(n/2)}" y2="${y(n/2)}"/><text class="tv" x="${R-6}" y="${y(n/2)-14}" font-size="${f*1.5}">${n/2}</text></g><path class="pl"/><circle class="pd" r="9"/></svg>`; }).join('');
 const AV = {};
 function avgPaint(el, n, k){ const q = AV[n]; el.querySelectorAll('.avs').forEach(v => { const {l,r,t,bb} = Object.fromEntries(Object.entries(v.dataset).map(([a,b]) => [a,+b])), X = i => l+(r-l)*Math.log10(i)/3, Y = a => bb-(bb-t)*a/n;
   let d = ''; for(let i=1;i<=k;i++) if(i<60 || i%Math.ceil(i/60)===0 || i===k) d += `${d?'L':'M'}${X(i).toFixed(1)} ${Y(q.a[i-1]).toFixed(1)}`;
@@ -50,9 +50,9 @@ const spread = plan => (el, t, go) => { const my = RUN, [f, ar] = plan[Math.min(
   if(!A){ setTimeout(() => my === RUN && paint(1), 0); paint(1); return; }
   const T0 = performance.now(), fr = now => { if(my !== RUN) return; const s = Math.min(1, Math.max(0, (now-T0)/1100)), e = s<.5 ? 2*s*s : 1-2*(1-s)*(1-s); paint(e); if(s < 1) requestAnimationFrame(fr); }; paint(0); requestAnimationFrame(fr); };
 
-/* ---- 標準偏差と 分散：1辺が σ、面積が V の 正方形 */
-const SQR = (n, o) => `<div class="sqr" style="--n:${n}"><div class="sq" data-s="1">${`<i></i>`.repeat(n*n)}</div><div class="sd" data-s="1"><span class="mt">σ(<i>X</i>) ＝ </span><b class="mt" data-s="${o.sd}">${n}</b></div><div class="vv" data-s="1"><small>正方形の面積</small><span class="mt"><i>V</i>(<i>X</i>) ＝ </span><b class="mt" data-s="${o.v}">${n*n}</b></div>
-  <div class="sn" data-s="${o.n}">${o.sd > o.v ? `2乗して ${n*n} になる数` : `${n} の2乗`}</div></div>`;
+/* ---- 標準偏差 ⇄ 分散：2乗する・√ を とる。o＝{sd, v 値, sq 「2乗する」, rt 「√ を とる」 の 番（ない ときは 出さない）}、値は [数, 番]、box＝答えの 枠の ある 側 */
+const REL = o => { const c = (k, n, y, q) => `<div class="rc ${k}"><small>${n}</small><span class="mt">${y}(<i>X</i>) ＝ </span>${o.box===k ? AN(q[0], q[1], 1) : `<b class="mt" data-s="${q[1]}">${q[0]}</b>`}</div>`, r = (k, t, s) => s ? `<div class="rr ${k}" data-s="${s}"><span>${t}</span><svg viewBox="0 0 300 30"><path d="${k==='sq' ? 'M4 15H294M276 4L294 15L276 26' : 'M296 15H6M24 4L6 15L24 26'}"/></svg></div>` : '';
+  return `<div class="rel">${c('sd','標準偏差','σ',o.sd)}${c('v','分散','<i>V</i>',o.v)}${r('sq','2乗する',o.sq)}${r('rt','<span class="mt">√</span> をとる',o.rt)}</div>`; };
 
 /* ---- サイコロ 2つ */
 const PIP = [0,[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
