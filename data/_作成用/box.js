@@ -53,25 +53,32 @@ const quizRun = (el, t, go) => { const q = el.querySelector('.qz0'), A = go && !
 
 /* ---- 分散と 標準偏差（①-2） */
 const RT = t => `<span class="rt">√<i>${t}</i></span>`, sg_ = v => v > 0 ? '＋'+v : v < 0 ? '−'+(-v) : '0', mn_ = v => v < 0 ? '−'+(-v) : v;
-/* プリントの 表：番号・点・偏差・偏差の2乗・合計。o＝{n, v, sum 合計の 番, d／q:[1人目, 残り, 合計] の 番（ない ときは 空らん）} */
-const DEVT = o => { const m = o.v.reduce((a,b) => a+b)/o.v.length, D = o.v.map(v => v-m), R = (A, s, f) => A.map((v,i) => `<td class="wb">${s ? `<span${at_(i ? s[1] : s[0])}>${f(v)}</span>` : ''}</td>`).join('') + `<td class="wb">${s ? `<span${at_(s[2])}>${f(A.reduce((a,b) => a+b))}</span>` : ''}</td>`;
-  return `<table class="dvt"><tr><th>番号</th>${o.v.map((_,i) => `<th>${i+1}</th>`).join('')}<th>合計</th></tr><tr><th>${o.n}（点）</th>${o.v.map(v => `<td>${v}</td>`).join('')}<td><span${at_(o.sum)}>${o.v.reduce((a,b) => a+b)}</span></td></tr><tr><th>偏差</th>${R(D, o.d, mn_)}</tr><tr><th>偏差の2乗</th>${R(D.map(d => d*d), o.q, v => v)}</tr></table>`; };
-/* 1人ずつの ずれ（番号順に 上から）。o＝{v, m 平均, w:i => 見える 番} */
-const DEVF = o => [['l',1240,532,25],['v',700,770,26]].map(([c,W,H,f]) => { const L = c==='l' ? 130 : 88, R = W-46, T = 46, B = H-80, X = x => L+(R-L)*x/20, bd = (B-T)/o.v.length, r = c==='l' ? 18 : 17;
-  return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${[0,5,10,15,20].map(x => `<line class="gd" x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${B}"/>${TXT(X(x), B+f*1.3, x, f)}`).join('')}<line class="ax" x1="${X(0)}" x2="${X(20)}" y1="${B}" y2="${B}"/>${TXT(R, H-8, '（点）', f*.85, 'src', 'end')}
-    <g data-on="1-"><line class="ml" x1="${X(o.m)}" x2="${X(o.m)}" y1="${T-6}" y2="${B}"/>${TXT(X(o.m), T-14, '平均 '+o.m, f*1.1, 'rd')}</g>
-    ${o.v.map((v,i) => { const y = T+bd*(i+.5), d = v-o.m, s = Math.sign(d), e = X(v)-s*(r+3); return TXT(L-20, y+f*.35, i+1+'番', f*.9, '', 'end') + `<g data-on="${o.w(i)}">${d ? `<path class="ar" d="M${X(o.m)} ${y}H${e}M${e-s*11} ${y-8}L${e} ${y}L${e-s*11} ${y+8}"/>` : ''}${TXT(X(v)+(s < 0 ? -1 : 1)*(r+9), y+f*.38, sg_(d), f*1.15, 'rd', s < 0 ? 'end' : 'start')}</g><g class="dts"><circle cx="${X(v)}" cy="${y}" r="${r}"/>${TXT(X(v), y+r*.4, v, r*1.15, 'dn')}</g>`; }).join('')}</svg>`; }).join('');
-/* ずれの 正方形。o＝{d 偏差, avg, sd, w:[正方形, 合計, 平均の 正方形, 一辺] の 番} */
-const SQF = o => [['l',1240,532,27],['v',700,770,27]].map(([c,W,H,f]) => { const l = c==='l', u = l ? 41 : 46, G = l ? 26 : 34, A = +o.avg, S = o.d.reduce((a,b) => a+b*b, 0), n = l ? 10 : 5, wd = d => Math.max(Math.abs(d)*u, l ? 26 : 40);
-  let s = ''; for(let k=0;k<o.d.length;k+=n){ const row = o.d.slice(k,k+n), tw = row.reduce((a,d) => a+wd(d), 0)+G*(n-1); let x = l ? 20 : (W-tw)/2; const y = l ? 330 : [240,460][k/n];
-    row.forEach((d,j) => { const w = Math.abs(d)*u, cx = x+wd(d)/2, x0 = cx-w/2; s += `<g data-on="${o.w[0]}-"><rect class="sqr" x="${x0}" y="${y-w}" width="${w}" height="${w}"/>${TXT(cx, y+f*2.35, d*d, f*1.1, 'nm')}</g><g data-on="1-">${d ? `<line class="ml" x1="${x0}" x2="${x0+w}" y1="${y}" y2="${y}"/>` : `<circle cx="${cx}" cy="${y}" r="5" style="fill:var(--acc)"/>`}${TXT(cx, y+f*1.15, sg_(d), f, 'rd')}</g>`; x += wd(d)+G; }); if(l) s += ''; }
-  const a = Math.sqrt(A)*u, ax = l ? 1080 : 420, ay = l ? 330 : 690, tx = l ? 20 : 40;
-  s += l ? `<g data-on="${o.w[1]}-">${TXT(20, 452, `面積の合計 ${S}`, f*1.2, 'nm', 'start')}</g><g data-on="${o.w[2]}-"><path class="ar" d="M1000 280H1052M1040 270L1052 280L1040 290"/>${TXT(300, 452, `→　${S} ÷ 10 ＝ ${A}（点²）`, f*1.2, 'rd', 'start')}</g>`
-    : `<g data-on="${o.w[1]}-">${TXT(40, 600, `面積の合計 ${S}`, f*1.05, 'nm', 'start')}</g><g data-on="${o.w[2]}-">${TXT(40, 645, `${S} ÷ 10 ＝ ${A}（点²）`, f*1.05, 'rd', 'start')}</g>`;
-  s += `<g data-on="${o.w[2]}-"><rect class="sqr av" x="${ax}" y="${ay-a}" width="${a}" height="${a}"/>${TXT(ax+a/2, ay-a/2+f*.4, o.avg, f*1.15, 'rd')}${TXT(ax+a/2, ay-a-(l ? 18 : 14), '平均の面積', f*.95, 'nm')}</g><g data-on="${o.w[3]}-"><path class="ar" d="M${ax} ${ay+16}H${ax+a}M${ax} ${ay+8}v16M${ax+a} ${ay+8}v16"/>${TXT(ax+a/2, ay+f*1.95, `一辺 約${o.sd}点`, f*1.1, 'rd')}</g>`;
-  return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${s}</svg>`; }).join('');
+/* プリントの 表：番号・点・偏差・偏差の2乗・合計。o＝{n, v, sum 合計の 番, d／q:[1人目, 2人目, 残り, 合計] の 番（ない ときは 空らん）} */
+const DEVT = o => { const m = o.v.reduce((a,b) => a+b)/o.v.length, D = o.v.map(v => v-m), R = (A, s, f, K) => A.map((v,i) => `<td class="wb">${s ? `<span data-c="${K}${i}"${at_(s[Math.min(i, 2)])}>${f(v)}</span>` : ''}</td>`).join('') + `<td class="wb">${s ? `<span${at_(s[3])}>${f(A.reduce((a,b) => a+b))}</span>` : ''}</td>`;
+  return `<table class="dvt"><tr><th>番号</th>${o.v.map((_,i) => `<th>${i+1}</th>`).join('')}<th>合計</th></tr><tr><th>${o.n}（点）</th>${o.v.map(v => `<td>${v}</td>`).join('')}<td><span${at_(o.sum)}>${o.v.reduce((a,b) => a+b)}</span></td></tr><tr><th>偏差</th>${R(D, o.d, mn_, 'd')}</tr><tr><th>偏差の2乗</th>${R(D.map(d => d*d), o.q, v => v, 'q')}</tr></table>`; };
+/* 表を 出した まま うめる（①-2 A組）。図は 表の 列の 真下：点 → 平均からの 矢印 → 矢印が 一辺の 正方形。o＝{n, v, avg, sd, go:[[番, いま すること], …]}
+   番：1・2 平均値、3 1人目・4 2人目・5 残りの 偏差、7・8 平均すると 0、9 1・2人目・10 残りの 2乗、11 分散、13 標準偏差 */
+const DEVP = o => { const m = 12, D = o.v.map(v => v-m), w = i => i < 2 ? 3+i : 5, q = i => i < 2 ? 9 : 10, up = D.filter(d => d > 0).reduce((a,b) => a+b, 0);
+  const fig = [['l',1208,250,158,104,20,15,24],['v',696,330,86,62,13,12,22]].map(([c,W,H,L,Z,u,r,f]) => { const cw = (W-L-Z)/o.v.length, M = H/2, zx = W-Z/2, a = o.sd*u;
+    return `<svg class="ch dvf ${c}" viewBox="0 0 ${W} ${H}"><g data-on="2-"><line class="ml" x1="${L-6}" x2="${W}" y1="${M}" y2="${M}"/>${TXT(L-14, M+f*.35, '平均 '+m, f, 'rd', 'end')}</g>${D.map((d,i) => { const x = L+cw*(i+.5), y = M-d*u, s = d < 0 ? 1 : -1, A = Math.abs(d)*u, org = `style="transform-origin:${x}px ${M}px"`, ly = k => s < 0 ? y-k-7 : y+k+f*.85+5;
+      return `<g data-on="${q(i)}-">${d ? `<rect class="sqr" data-grow="${q(i)}" ${org} x="${x-A/2}" y="${Math.min(y,M)}" width="${A}" height="${A}"/>` : ''}<g data-lb="q${i}">${TXT(x, ly(0), d*d, f*1.1, 'nm')}</g></g>
+      ${d ? `<g data-on="${w(i)}-"><line class="ml dva" data-grow="${w(i)}" ${org} x1="${x}" x2="${x}" y1="${M}" y2="${y}"/></g>` : ''}<g data-on="0-${q(i)-1}"><g class="dts"><circle cx="${x}" cy="${y}" r="${r}"/>${TXT(x, y+r*.4, o.v[i], r*1.15, 'dn')}</g></g><g data-on="${w(i)}-${q(i)-1}"><g data-lb="d${i}">${TXT(x, ly(r), sg_(d), f, 'rd')}</g></g>`; }).join('')}
+      <g data-on="7-8">${TXT(zx, M-f*1.6, '＋'+up, f*1.35, 'rd')}${TXT(zx, M+f*2.4, '−'+up, f*1.35, 'rd')}</g>
+      <g data-on="11-"><rect class="sqr av" x="${zx-a/2}" y="${M-a}" width="${a}" height="${a}"/>${TXT(zx, c==='l' ? M-a/2+f*.33 : M-a-8, o.avg, f*.9, 'rd')}${TXT(zx, c==='l' ? M-a-12 : M-a-34, '平均', f*.9, 'nm')}</g>
+      <g data-on="13-"><line class="ml dva" x1="${zx-a/2}" x2="${zx+a/2}" y1="${M}" y2="${M}"/>${TXT(zx, M+f*1.35, '一辺', f*.9, 'rd')}${TXT(zx, M+f*2.4, o.sd+'点', f, 'rd')}</g></svg>`; }).join('');
+  const F = (c, h, a) => `<div class="${c}"${a}>${h}</div>`;
+  return `<div class="dvp"><div class="gol"><b>いま</b>${o.go.map(([k,t]) => `<p data-on="${k}">${t}</p>`).join('')}</div>${DEVT({n:o.n, v:o.v, sum:2, d:[3,4,5,7], q:[9,9,10,11]})}${fig}<div class="dvq">
+    ${F('f1', TK(`平均値 ＝ ${FRC('120', 10)} ＝`) + AN(m, 2, 1) + '<span class="un">点</span>', ' data-s="1"')}${F('f2', TK(`偏差の平均 ＝ ${FRC('0', 10)} ＝ <b class="z0">0</b>`), ' data-on="7-8"')}
+    ${F('f2', TK(`分散 ＝ ${FRC('44', 10)} ＝`) + AN(o.avg, 11), ' data-s="11"')}${F('f3', TK(`標準偏差 ＝ ${RT(o.avg)} ≒`) + AN(o.sd, 13) + '<span class="un">点</span>', ' data-s="13"')}</div></div>`; };
+/* 矢印が 平均の 線から のびる・矢印が 正方形に ひろがる・数が 表へ 上がる */
+const devRun = (el, t, go) => { if(!go || still()) return; const k = sc(), E = {duration:380, easing:'ease-out', fill:'backwards'}, f = [...el.querySelectorAll('.dvf')].find(s => s.getBoundingClientRect().width);
+  el.querySelectorAll(`[data-grow="${t}"]`).forEach(g => g.animate([{transform:g.tagName === 'rect' ? 'scaleX(0)' : 'scaleY(0)'},{transform:'none'}], E));
+  const m = {3:['d',0,1], 4:['d',1,2], 5:['d',2,10], 9:['q',0,2], 10:['q',2,10]}[t]; if(!m) return;
+  for(let i=m[1];i<m[2];i++){ const a = f.querySelector(`[data-lb="${m[0]}${i}"]`), c = el.querySelector(`[data-c="${m[0]}${i}"]`), A = a.getBoundingClientRect(), C = c.getBoundingClientRect(), dl = 380+(i-m[1])*45;
+    a.animate([{opacity:0},{opacity:1}], {duration:200, delay:180, fill:'backwards'});
+    c.animate([{transform:`translate(${(A.left+A.width/2-C.left-C.width/2)/k}px,${(A.top+A.height/2-C.top-C.height/2)/k}px)`, opacity:0},{opacity:1, offset:.15},{transform:'none', opacity:1}], {duration:520, delay:dl, easing:'cubic-bezier(.4,0,.2,1)', fill:'backwards'}); } };
 /* 求め方の 流れ（1つずつ 出る） */
-const FLOW = A => `<div class="flw">${A.map(([h,a,b],i) => `<div class="fb"><h3>${h}</h3><div${at_(i+1)}><p>${a}</p><p class="mt v">${b}</p></div></div>`).join('')}</div>`;
+const FLOW = A => `<div class="flw">${A.map(([h,a,b,c],i) => `<div class="fb"><h3>${h}</h3><div${at_(i+1)}><p class="w">${c}</p><p>${a}</p><p class="mt v">${b}</p></div></div>`).join('')}</div>`;
 /* 3科目の ヒストグラム（プリント 問①-2A）。o＝{w:{科目:答えの 番}, m 平均の 線の 番} */
 const H3D = {国語:[0,0,0,3,10,15,10,2,0,0], 数学:[0,1,3,5,7,8,7,5,3,1], 英語:[0,0,0,0,6,28,6,0,0,0]}, H3S = {国語:10, 数学:20, 英語:5};
 const HIST3 = o => [['l',1240,532,24],['v',700,770,22]].map(([c,W,H,f]) => `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${Object.entries(H3D).map(([n,N],k) => { const l = c==='l', w = l ? 400 : 690, h = l ? 500 : 252, L = 50, Rr = w-16, T = l ? 74 : 40, B = h-46, X = x => L+(Rr-L)*x/100, Y = v => B-(B-T)*v/30, sd = H3S[n], y = T+(l ? 16 : 1), s = o.w[n];

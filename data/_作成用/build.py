@@ -7,7 +7,7 @@ B = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(B, '..', 'jug
 rd = lambda f: open(os.path.join(B, f), encoding='utf-8').read()
 DECKS = [  # ファイル名, 番号, 題, デッキ, 版, 日付
     ('1-1_箱ひげ図', '①-1', '箱ひげ図', 'deck_1-1.js', '2.2', '2026-12-25'),
-    ('1-2_分散と標準偏差', '①-2', '分散と標準偏差', 'deck_1-2.js', '1.0', '2026-12-25'),
+    ('1-2_分散と標準偏差', '①-2', '分散と標準偏差', 'deck_1-2.js', '2.0', '2026-12-25'),
     ('3-1_確率変数と確率分布', '③-1', '確率変数と確率分布', 'deck_3-1.js', '2.1', '2026-12-25'),
 ]
 head = rd('head.html').replace('{{CSS}}', rd('ui.css') + rd('slide.css'))
