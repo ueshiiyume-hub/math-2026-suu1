@@ -367,3 +367,5 @@ body.portrait .bil{left:24px;right:24px;top:236px;gap:20px} body.portrait .bil>d
 body.portrait .bkj{left:24px;right:24px;top:350px;grid-template-columns:1fr} body.portrait .bkj>div{height:190px} body.portrait .ch.bik.v{left:30px;width:660px;height:700px}
 .rows.bi21{top:166px} .bi21~svg.ch.l{height:460px;top:252px;bottom:auto} body.portrait .rows.bi21{top:246px} body.portrait .bi21~svg.ch.v{height:720px;top:470px;bottom:auto}
 .fr .ans .num .fqr{font-size:.6em;margin:0 .1em} .bia .ans .num .fqr{font-size:.72em}
+.k3r{position:absolute;left:36px;top:352px;display:grid;gap:14px} .k3r>div{height:104px;display:flex;align-items:center;gap:18px;white-space:nowrap} .k3r .tk{font-size:40px} .k3r .tk.t{font-size:36px} .k3r .ans{height:64px;font-size:44px}
+body.portrait .k3r{left:24px;top:470px;gap:34px} body.portrait .k3r .tk{font-size:36px} body.portrait .k3r .tk.t{font-size:32px}

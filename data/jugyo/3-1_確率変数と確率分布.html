@@ -465,6 +465,8 @@ body.portrait .bil{left:24px;right:24px;top:236px;gap:20px} body.portrait .bil>d
 body.portrait .bkj{left:24px;right:24px;top:350px;grid-template-columns:1fr} body.portrait .bkj>div{height:190px} body.portrait .ch.bik.v{left:30px;width:660px;height:700px}
 .rows.bi21{top:166px} .bi21~svg.ch.l{height:460px;top:252px;bottom:auto} body.portrait .rows.bi21{top:246px} body.portrait .bi21~svg.ch.v{height:720px;top:470px;bottom:auto}
 .fr .ans .num .fqr{font-size:.6em;margin:0 .1em} .bia .ans .num .fqr{font-size:.72em}
+.k3r{position:absolute;left:36px;top:352px;display:grid;gap:14px} .k3r>div{height:104px;display:flex;align-items:center;gap:18px;white-space:nowrap} .k3r .tk{font-size:40px} .k3r .tk.t{font-size:36px} .k3r .ans{height:64px;font-size:44px}
+body.portrait .k3r{left:24px;top:470px;gap:34px} body.portrait .k3r .tk{font-size:36px} body.portrait .k3r .tk.t{font-size:32px}
 
 </style>
 </head>
@@ -473,7 +475,7 @@ body.portrait .bkj{left:24px;right:24px;top:350px;grid-template-columns:1fr} bod
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 2.1　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "2.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.2_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "1.0_2026-12-26"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 2.1　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.2_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "1.0_2026-12-26"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -1007,8 +1009,8 @@ const KCR = () => KSV((c,W,H,f) => { const l = c==='l', L = l ? 150 : 96, R = W-
     + KD.map(([n,x,,,,,h],i) => `<g data-on="1-"><line class="${i ? 'kln' : 'sl'}" x1="${X(x)}" x2="${Z(+h)}" y1="${y1}" y2="${y3}"/></g>${KDT(X(x), y1, x)}${TXT(X(x), y1-30, n, f, 'nm')}<g data-on="1-">${KDT(Z(+h), y3, h, 24, i ? '' : 'hot', `${X(x)-Z(+h)},${y1-y3}`)}${TXT(Z(+h), y3-34, n, f, i ? 'nm' : 'rd')}</g>`).join(''); });
 /* 問①-3A ⑴：同じ 長さの 差に、長さの ちがう ものさし。o＝{rows:[[科目, 平均, 標準偏差, 得点, ものさしの 番]], a 差の 番, e ひとことの 番} */
 const KRU = o => [['l',1240,532,27],['v',700,770,25]].map(([c,W,H,f]) => { const l = c==='l', L = l ? 230 : 120, u = l ? 58 : 38, bd = l ? 225 : 300;
-  return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${o.rows.map(([n,m,sd,x,s],i) => { const y = bd*i+92, X = k => L+k*sd*u, z = (x-m)/sd; return TXT(L-(l ? 60 : 34), y+f*.35, n, f*1.25, 'nm', 'end') + `<line class="ml" x1="${L}" x2="${L}" y1="${y-34}" y2="${y+92}"/>${TXT(L, y-46, '平均 '+m, f, 'rd')}<g data-on="${o.a}-">${ARH(L, X(z)-26, y)}${TXT((L+X(z))/2, y-14, '＋'+(x-m)+'点', f*1.1, 'rd')}</g>${KDT(X(z), y, x, 24)}<g data-on="${s}-">${KRL(X, z, y+38, 46, f)}${TXT(L, y+f+94, `標準偏差 ${sd}点　→　${z}個分`, f, 'nm', 'start')}</g>`; }).join('')}<g data-on="${o.e}-">${TXT(W/2, l ? 500 : 700, l ? '同じ12点上でも、散らばりが小さい数学の方が、偏差値は高い' : '散らばりが小さい数学の方が、偏差値は高い', f*1.1, 'rd')}</g></svg>`; }).join('');
-/* 問①-3A ⑵⑶：偏差値の 目もりに ものさし */
+  return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${o.rows.map(([n,m,sd,x,s],i) => { const y = bd*i+92, X = k => L+k*sd*u, z = (x-m)/sd; return TXT(L-(l ? 60 : 34), y+f*.35, n, f*1.25, 'nm', 'end') + `<line class="ml" x1="${L}" x2="${L}" y1="${y-34}" y2="${y+92}"/>${TXT(L, y-46, '平均 '+m, f, 'rd')}<g data-on="${o.a}-">${ARH(L, X(z)-26, y)}${TXT((L+X(z))/2, y-14, '＋'+(x-m)+'点', f*1.1, 'rd')}</g>${KDT(X(z), y, x, 24)}<g data-on="${s}-">${KRL(X, z, y+38, 46, f)}${TXT(L, y+f+94, `標準偏差 ${sd}点　→　${z}個分`, f, 'nm', 'start')}</g>`; }).join('')}</svg>`; }).join('');
+/* 問①-3A ⑶⑷：偏差値の 目もりに ものさし */
 const KHS = o => [['l',1240,532,30],['v',700,770,27]].map(([c,W,H,f]) => { const l = c==='l', y = l ? 330 : 400, X = k => W/2+k*(l ? 215 : 122), v = 50+10*o.z;
   return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${KAX(X(-2.4), X(2.4), y)}${[-2,-1,0,1,2].map(k => `<path class="ax" d="M${X(k)} ${y-12}v24"/>${TXT(X(k), y+f*2, 50+10*k, f*1.15, k ? '' : 'rd')}`).join('')}${TXT(X(0), y+f*3.3, '平均', f, 'rd')}<line class="ml" x1="${X(0)}" x2="${X(0)}" y1="${y-190}" y2="${y}"/><g data-on="2-">${ARH(X(0), X(o.z), y-150)}${TXT((X(0)+X(o.z))/2, y-168, (o.z < 0 ? '−' : '＋')+Math.abs(o.z*10), f*1.2, 'rd')}</g><g data-on="3-">${KRL(X, o.z, y-110, 56, f*1.1)}</g>${KDT(X(o.z), y, v, 27)}</svg>`; }).join('');
 /* ものさしが 1個ずつ のびる・点が 得点の 目もりから 偏差値の 目もりへ 動く */
