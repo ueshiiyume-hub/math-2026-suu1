@@ -213,3 +213,17 @@ const mvRun = L => (el, t, go) => { cancelAnimationFrame(el._ma); const p = L[t]
       ['pointerup','pointercancel'].forEach(n => v.addEventListener(n, () => { id = -1; })); v.addEventListener('click', e => { if(sw || Math.hypot(e.clientX-x0, e.clientY-y0) > 8) e.stopPropagation(); sw = 0; }); }); }
   if(!p || !go || still() || (from[0] === p[1] && from[1] === p[2])) return mvSet(el, p);
   mvSet(el, [p[0], ...from]); let t0; const f = n => { t0 = t0 ?? n; const u = Math.min(1, (n-t0)/1400), w = u*u*(3-2*u); el._mv[p[0]-1] = [from[0]+(p[1]-from[0])*w, from[1]+(p[2]-from[1])*w]; mvDraw(el); if(u < 1) el._ma = requestAnimationFrame(f); }; el._ma = requestAnimationFrame(f); };
+/* 2項分布（③-2）。BIB＝B(n, p) の 棒グラフ。o = {n, p, lo, hi（横軸の はんい）, tk 目もりの 間, lab, ym 縦の いちばん上（無ければ 自動）, sz:[[横長],[縦長]], cls, on（棒が 出る 番）, hit:[a, b, 番]（色を つける 棒）, m:[番, ことば], sd:[番, σ, 左, 右, 矢印の 下の 字], ex:g => 足す 絵} */
+const binP = (n, p) => { let c = 1; return Array.from({length:n+1}, (_,k) => { if(k) c = c*(n-k+1)/k; return c*p**k*(1-p)**(n-k); }); };
+const BIB = o => { const P = binP(o.n, o.p), S = o.sz || [[1240,532],[700,770]]; return [['l',...S[0],26],['v',...S[1],25]].map(([c,W,H,f]) => { const small = !!o.sz, top = o.top ?? (o.sd ? f*4.4 : f*2.2), B = H-f*(o.lab ? 2.9 : 1.6), w = (W-16)/(o.hi-o.lo+1), X = k => 8+(k-o.lo+.5)*w, ym = o.ym || Math.max(...P), Y = q => B-(B-top)*q/ym, m = o.n*o.p, at = n => !n ? '' : ` data-on="${n}-"`, g = {X,Y,f,W,H,B,top,w,P,l:c==='l'};
+  return `<svg class="ch ${o.cls || 'bxs'} bib ${c}" viewBox="0 0 ${W} ${H}"><g${at(o.on)}>${P.map((q,k) => k < o.lo || k > o.hi ? '' : `<rect class="bir"${o.hit && k >= o.hit[0] && k <= o.hit[1] ? ` data-hl="${o.hit[2]}-"` : ''} x="${X(k)-w*.4}" y="${Y(q)}" width="${w*.8}" height="${B-Y(q)}"/>`).join('')}</g>
+    <path class="ax" d="M0 ${B}H${W}"/>${Array.from({length:Math.floor((o.hi-o.lo)/o.tk)+1}, (_,i) => o.lo+i*o.tk).map(k => TXT(X(k), B+f*1.15, k, f)).join('')}${o.lab ? TXT(W/2, H-6, o.lab, f*.9) : ''}
+    ${o.m ? `<g${at(o.m[0])}><path class="ml" d="M${X(m)} ${f*1.3}V${B}"/>${TXT(X(m), f*.95, o.m[1], f*1.12, 'rd')}</g>` : ''}
+    ${o.sd ? `<g${at(o.sd[0])}>${[-1,1].map(d => { const x = X(m+d*o.sd[1]), y = f*2.5; return `<path class="sl" d="M${x} ${f*1.4}V${B}"/>${ARS(X(m)+d*3, y, x-d*3, y, 'ar')}${TXT((X(m)+x)/2, y+f*1.25, o.sd[4] || 'σ', f*1.1, 'rd')}${TXT(x+d*8, f*1.35, o.sd[d < 0 ? 2 : 3], f*1.12, 'rd', d < 0 ? 'end' : 'start')}`; }).join('')}</g>` : ''}${o.ex ? o.ex(g) : ''}</svg>`; }).join(''); };
+/* コイン 10枚を 1回ずつに 分ける（例題7） */
+const BIC = seq => `<div class="bic">${[...seq].map((q,i) => `<div><s class="${q === '1' ? 'h' : ''}">${q === '1' ? '表' : '裏'}</s><em data-s="2">${i+1}回目</em></div>`).join('')}</div>`;
+/* 1000回の うち 1回 */
+const BI1K = (s) => [['l',1180,460,50,20],['v',660,700,25,40]].map(([c,W,H,a,b]) => `<svg class="ch bxs bik ${c}" viewBox="0 0 ${W} ${H}">${Array.from({length:a*b}, (_,i) => `<circle cx="${(i%a+.5)*W/a}" cy="${(Math.floor(i/a)+.5)*H/b}" r="${Math.min(W/a,H/b)*.32}"${i === Math.floor(a*b*.44)+7 ? ` data-hl="${s}-"` : ''}/>`).join('')}</svg>`).join('');
+/* くじ：もどさずに 引く */
+const BIK = () => { const t = (a, b, n) => `<div class="bkt">${'<s class="h">当たり</s>'.repeat(a)}${'<s>はずれ</s>'.repeat(b)}<b>当たる確率 ${FQ(a, n)}</b></div>`;
+  return `<div class="bkj"><div><h4>1本目</h4>${t(2,3,5)}</div><div data-s="1"><h4>1本目が<b>当たり</b>だったら、2本目は</h4>${t(1,3,4)}</div><div data-s="2"><h4>1本目が<b>はずれ</b>だったら、2本目は</h4>${t(2,2,4)}</div></div>`; };
