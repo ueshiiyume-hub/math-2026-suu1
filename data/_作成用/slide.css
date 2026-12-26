@@ -369,3 +369,5 @@ body.portrait .bkj{left:24px;right:24px;top:350px;grid-template-columns:1fr} bod
 .fr .ans .num .fqr{font-size:.6em;margin:0 .1em} .bia .ans .num .fqr{font-size:.72em}
 .k3r{position:absolute;left:36px;top:352px;display:grid;gap:14px} .k3r>div{height:104px;display:flex;align-items:center;gap:18px;white-space:nowrap} .k3r .tk{font-size:40px} .k3r .tk.t{font-size:36px} .k3r .ans{height:64px;font-size:44px}
 body.portrait .k3r{left:24px;top:470px;gap:34px} body.portrait .k3r .tk{font-size:36px} body.portrait .k3r .tk.t{font-size:32px}
+.k3r.b7{top:210px;gap:34px} .k3r.b7>div{height:128px} .k3r.b7 .tk.t{font-size:40px} .k3r.b7 .ans{height:104px;font-size:52px} .k3r .ans .num .fqr{font-size:.72em}
+body.portrait .k3r.b7{top:300px} body.portrait .k3r.b7 .tk.t{font-size:36px}
