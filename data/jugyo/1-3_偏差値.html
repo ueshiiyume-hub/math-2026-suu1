@@ -428,6 +428,7 @@ body.portrait .flw{left:24px;right:24px;top:210px;grid-template-columns:1fr;gap:
 .kst{position:absolute;left:36px;top:164px;width:1208px;table-layout:fixed;border-collapse:collapse;background:var(--paper)} .kst td,.kst th{border:1.5px solid var(--line);height:47px;padding:0;text-align:center;font-size:30px;font-weight:700} .kst th{background:var(--pale);font-size:26px} .kst tr:first-child th{height:50px;font-size:22px;line-height:1.1} .kst .wb{color:var(--acc)} .kst th:nth-child(4),.kst td:nth-child(4){border-right-width:4px}
 .dvp svg.ch.kfg{position:absolute;left:36px;top:320px;width:1208px;height:290px} .rul{fill:var(--accp);stroke:var(--acc);stroke-width:2.5} .ch .hot circle{fill:var(--acc)} .kln{stroke:var(--muted);stroke-width:2.2;stroke-dasharray:9 6} .kst~.dvq .ans{height:56px;font-size:40px} .kst~.dvq .tk{font-size:36px} .kst~.dvq .tk.t{font-size:32px} .kst~.dvq .ans.jp .num{padding:0 12px;font-size:34px}
 body.portrait .kst{left:12px;width:696px;top:240px} body.portrait .kst td,body.portrait .kst th{height:54px;font-size:26px} body.portrait .kst th{font-size:23px} body.portrait .kst tr:first-child th{height:52px;font-size:17px} body.portrait .dvp svg.ch.kfg{left:12px;top:412px;width:696px;height:410px} body.portrait .kst~.dvq .f1{top:840px}
+.zm0.offd{display:none}
 
 </style>
 </head>
@@ -436,7 +437,7 @@ body.portrait .kst{left:12px;width:696px;top:240px} body.portrait .kst td,body.p
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.0　2026-12-26", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.0_2026-12-25"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "1.0_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}], ME = "1-3_偏差値";
+const VER = "ver 1.0　2026-12-26", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "1.0_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}], ME = "1-3_偏差値";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -898,22 +899,31 @@ const DEVT = o => { const m = o.v.reduce((a,b) => a+b)/o.v.length, D = o.v.map(v
 /* 題の 下の「いま すること」。go＝[[番, 文], …] */
 const GOL = go => `<div class="gol"><b>いま</b>${go.map(([k,t]) => `<p data-on="${k}">${t}</p>`).join('')}</div>`;
 /* 表を 出した まま うめる（①-2 A組）。図は 表の 列の 真下：点 → 平均からの 矢印 → 矢印が 一辺の 正方形。o＝{n, v, avg, sd, go:[[番, いま すること], …]}
-   番：1・2 平均値、3 1人目・4 2人目・5 残りの 偏差、7・8 平均すると 0、9 1・2人目・10 残りの 2乗、11 分散、13 標準偏差 */
+   番：1・2 平均値、3 1人目・4 2人目・5 残りの 偏差、7・8 平均すると 0、9 1・2人目・10 残りの 2乗、11 分散、12〜15 正方形を 2つ 大きく（12 面積・13 単位・14 一辺は？・15 √）、16 もとの 図 */
 const DEVP = o => { const m = 12, D = o.v.map(v => v-m), w = i => i < 2 ? 3+i : 5, q = i => i < 2 ? 9 : 10, up = D.filter(d => d > 0).reduce((a,b) => a+b, 0);
   const fig = [['l',1208,250,158,104,20,15,24],['v',696,330,86,62,13,12,22]].map(([c,W,H,L,Z,u,r,f]) => { const cw = (W-L-Z)/o.v.length, M = H/2, zx = W-Z/2, a = o.sd*u;
-    return `<svg class="ch dvf ${c}" viewBox="0 0 ${W} ${H}"><g data-on="2-"><line class="ml" x1="${L-6}" x2="${W}" y1="${M}" y2="${M}"/>${TXT(L-14, M+f*.35, '平均 '+m, f, 'rd', 'end')}</g>${D.map((d,i) => { const x = L+cw*(i+.5), y = M-d*u, s = d < 0 ? 1 : -1, A = Math.abs(d)*u, org = `style="transform-origin:${x}px ${M}px"`, ly = k => s < 0 ? y-k-7 : y+k+f*.85+5;
+    return `<svg class="ch dvf ${c}" viewBox="0 0 ${W} ${H}"><g class="zm0" data-off="12-15"><g data-on="2-"><line class="ml" x1="${L-6}" x2="${W}" y1="${M}" y2="${M}"/>${TXT(L-14, M+f*.35, '平均 '+m, f, 'rd', 'end')}</g>${D.map((d,i) => { const x = L+cw*(i+.5), y = M-d*u, s = d < 0 ? 1 : -1, A = Math.abs(d)*u, org = `style="transform-origin:${x}px ${M}px"`, ly = k => s < 0 ? y-k-7 : y+k+f*.85+5;
       return `<g data-on="${q(i)}-">${d ? `<rect class="sqr" data-grow="${q(i)}" ${org} x="${x-A/2}" y="${Math.min(y,M)}" width="${A}" height="${A}"/>` : ''}<g data-lb="q${i}">${TXT(x, ly(0), d*d, f*1.1, 'nm')}</g></g>
       ${d ? `<g data-on="${w(i)}-"><line class="ml dva" data-grow="${w(i)}" ${org} x1="${x}" x2="${x}" y1="${M}" y2="${y}"/></g>` : ''}<g data-on="0-${q(i)-1}"><g class="dts"><circle cx="${x}" cy="${y}" r="${r}"/>${TXT(x, y+r*.4, o.v[i], r*1.15, 'dn')}</g></g><g data-on="${w(i)}-${q(i)-1}"><g data-lb="d${i}">${TXT(x, ly(r), sg_(d), f, 'rd')}</g></g>`; }).join('')}
       <g data-on="7-8">${TXT(zx, M-f*1.6, '＋'+up, f*1.35, 'rd')}${TXT(zx, M+f*2.4, '−'+up, f*1.35, 'rd')}</g>
       <g data-on="11-"><rect class="sqr av" x="${zx-a/2}" y="${M-a}" width="${a}" height="${a}"/>${TXT(zx, c==='l' ? M-a/2+f*.33 : M-a-8, o.avg, f*.9, 'rd')}${TXT(zx, c==='l' ? M-a-12 : M-a-34, '平均', f*.9, 'nm')}</g>
-      <g data-on="13-"><line class="ml dva" x1="${zx-a/2}" x2="${zx+a/2}" y1="${M}" y2="${M}"/>${TXT(zx, M+f*1.35, '一辺', f*.9, 'rd')}${TXT(zx, M+f*2.4, o.sd+'点', f, 'rd')}</g></svg>`; }).join('');
+      <g data-on="15-"><line class="ml dva" x1="${zx-a/2}" x2="${zx+a/2}" y1="${M}" y2="${M}"/>${TXT(zx, M+f*1.35, '一辺', f*.9, 'rd')}${TXT(zx, M+f*2.4, o.sd+'点', f, 'rd')}</g></g>${UNT(c, W, H, L+cw*1.5, zx, M, u)}</svg>`; }).join('');
   const F = (c, h, a) => `<div class="${c}"${a}>${h}</div>`;
   return `<div class="dvp">${GOL(o.go)}${DEVT({n:o.n, v:o.v, sum:2, d:[3,4,5,7], q:[9,9,10,11]})}${fig}<div class="dvq">
     ${F('f1', TK(`平均値 ＝ ${FRC('120', 10)} ＝`) + AN(m, 2, 1) + '<span class="un">点</span>', ' data-s="1"')}${F('f2', TK(`偏差の平均 ＝ ${FRC('0', 10)} ＝ <b class="z0">0</b>`), ' data-on="7-8"')}
-    ${F('f2', TK(`分散 ＝ ${FRC('44', 10)} ＝`) + AN(o.avg, 11), ' data-s="11"')}${F('f3', TK(`標準偏差 ＝ ${RT(o.avg)} ≒`) + AN(o.sd, 13) + '<span class="un">点</span>', ' data-s="13"')}</div></div>`; };
+    ${F('f2', TK(`分散 ＝ ${FRC('44', 10)} ＝`) + AN(o.avg, 11) + '<span class="un" data-s="13">点²</span>', ' data-s="11"')}${F('f3', TK(`標準偏差 ＝ ${RT(o.avg)} ≒`) + AN(o.sd, 15) + '<span class="un">点</span>', ' data-s="15"')}</div></div>`; };
+/* 2番の人の 正方形（一辺 4点 → 16点²）と 平均の 正方形（4.4点² → 一辺 2.1点）。x1・x2・M・u＝もとの 図の 場所（そこから 大きく なる） */
+const UNT = (c, W, H, x1, x2, M, u) => { const l = c==='l', U = l ? 40 : 38, f = l ? 27 : 23, B = l ? 206 : 240, g = (sd, t, cx, z0, area, un, side, w, c2) => { const a = sd*U, x = cx-a/2;
+    return `<g data-on="12-15"><g data-zm="${z0-cx},${M-B},${u/U}" style="transform-origin:${cx}px ${B}px"><rect class="sqr ${c2}" x="${x}" y="${B-a}" width="${a}" height="${a}"/></g>${TXT(cx, B-a-14, t, f*.95, 'nm')}</g>
+      <g data-on="12">${TXT(cx, B-a/2+f*.35, area, f*1.15, 'rd')}</g><g data-on="13-15">${TXT(cx, B-a/2+f*.35, area+'点²', f*(sd < 3 ? .92 : 1.15), 'rd')}</g><g data-on="12-15"><line class="ml dva" x1="${x}" x2="${x+a}" y1="${B}" y2="${B}"/></g>${side.map(([k,s]) => `<g data-on="${k}">${TXT(cx, B+f*1.3, '一辺 '+s, f, 'rd')}</g>`).join('')}`; };
+  const c1 = l ? 190 : 120, c3 = l ? 800 : 470, t1 = l ? 300 : 210, y = B-(l ? 74 : 70);
+  return g(4, '2番の人', c1, x1, '16', '', [['12-15','4点']], 0, '') + g(2.1, '10人の平均', c3, x2, '4.4', '', [['12-14','？'],['15','約2.1点']], 0, 'av')
+    + `<g data-on="13-15">${l ? TXT(t1, y, '4点 × 4点 ＝ 16点²', f*1.05, 'nm', 'start') + TXT(t1, y+f*1.5, '一辺 → 2乗 → 面積', f*.9, '', 'start') : TXT(t1, y, '4点 × 4点', f, 'nm', 'start') + TXT(t1, y+f*1.4, '＝ 16点²', f, 'nm', 'start')}</g>
+    <g data-on="15">${l ? TXT(c3+76, y+6, '√4.4 ≒ 2.1点', f*1.05, 'rd', 'start') + TXT(c3+76, y+6+f*1.5, '面積 → √ → 一辺', f*.9, '', 'start') : TXT(c3+58, y+10, '√4.4', f, 'rd', 'start') + TXT(c3+58, y+10+f*1.4, '≒ 2.1点', f, 'rd', 'start')}</g>`; };
 /* 矢印が 平均の 線から のびる・矢印が 正方形に ひろがる・数が 表へ 上がる */
 const devRun = (el, t, go) => { if(!go || still()) return; const k = sc(), E = {duration:380, easing:'ease-out', fill:'backwards'}, f = [...el.querySelectorAll('.dvf')].find(s => s.getBoundingClientRect().width);
   el.querySelectorAll(`[data-grow="${t}"]`).forEach(g => g.animate([{transform:g.tagName === 'rect' ? 'scaleX(0)' : 'scaleY(0)'},{transform:'none'}], E));
+  if(t === 12) f.querySelectorAll('[data-zm]').forEach(g => { const [x,y,z] = g.dataset.zm.split(','); g.animate([{transform:`translate(${x}px,${y}px) scale(${z})`},{transform:'none'}], {duration:750, easing:'cubic-bezier(.4,0,.2,1)', fill:'backwards'}); });
   const m = {3:['d',0,1], 4:['d',1,2], 5:['d',2,10], 9:['q',0,2], 10:['q',2,10]}[t]; if(!m) return;
   for(let i=m[1];i<m[2];i++){ const a = f.querySelector(`[data-lb="${m[0]}${i}"]`), c = el.querySelector(`[data-c="${m[0]}${i}"]`), A = a.getBoundingClientRect(), C = c.getBoundingClientRect(), dl = 380+(i-m[1])*45;
     a.animate([{opacity:0},{opacity:1}], {duration:200, delay:180, fill:'backwards'});
