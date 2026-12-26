@@ -204,9 +204,12 @@ const mvDraw = el => { const P = el._mv, k = el._mi, c = mvR(P), O = k < 0 ? nul
 const mvSet = (el, p) => { el._mv = MVX.map((x,i) => [x, MVY[i]]); el._mi = -1; if(p){ el._mi = p[0]-1; el._mv[p[0]-1] = [p[1], p[2]]; } mvDraw(el); };
 const mvRun = L => (el, t, go) => { cancelAnimationFrame(el._ma); const p = L[t], from = el._mv && el._mi === (p ? p[0]-1 : -2) ? [...el._mv[el._mi]] : p ? [MVX[p[0]-1], MVY[p[0]-1]] : null;
   if(!el._mon){ el._mon = 1; el.querySelector('.mvz').addEventListener('click', e => { e.stopPropagation(); cancelAnimationFrame(el._ma); mvSet(el, null); });
-    el.querySelectorAll('svg.mvs').forEach(v => { const g = MVG[v.classList.contains('l') ? 'l' : 'v']; let id = -1, sw = 0;
-      v.addEventListener('pointerdown', e => { sw = 0; const d = e.target.closest('.drg'); if(!d) return; cancelAnimationFrame(el._ma); id = +d.dataset.i; sw = 1; if(el._mi !== id) mvSet(el, [id+1, MVX[id], MVY[id]]); v.setPointerCapture(e.pointerId); });
-      v.addEventListener('pointermove', e => { if(id < 0) return; const m = v.getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m), lim = (a,z) => Math.max(0, Math.min(z, a)); el._mv[id] = [lim((q.x-g.L)/(g.R-g.L)*9, 9), lim((g.B-q.y)/(g.B-g.T)*100, 100)]; mvDraw(el); });
-      ['pointerup','pointercancel'].forEach(n => v.addEventListener(n, () => { id = -1; })); v.addEventListener('click', e => { if(sw || e.target.closest('.drg')) e.stopPropagation(); sw = 0; }); }); }
+    el.querySelectorAll('svg.mvs').forEach(v => { const g = MVG[v.classList.contains('l') ? 'l' : 'v']; let id = -1, sw = 0, x0 = 0, y0 = 0;
+      const pos = e => { const b = v.getBoundingClientRect(), w = v.viewBox.baseVal; return [(e.clientX-b.left)/b.width*w.width, (e.clientY-b.top)/b.height*w.height]; };   /* 画面の 拡大・縮小が あっても ずれない */
+      const near = e => { const [x,y] = pos(e), D = el._mv.map(p => Math.hypot(g.X(p[0])-x, g.Y(p[1])-y)), i = D.indexOf(Math.min(...D)); return D[i] < 46 ? i : -1; };   /* 点が 近くに 2つ あれば、近い ほう */
+      for(const t of ['touchstart','touchmove']) v.addEventListener(t, e => { if(id >= 0) e.preventDefault(); }, {passive:false});   /* touch-action は SVG の 中の 部品には 効かない */
+      v.addEventListener('pointerdown', e => { if(id >= 0) return; sw = 0; x0 = e.clientX; y0 = e.clientY; const i = near(e); if(i < 0) return; cancelAnimationFrame(el._ma); id = i; sw = 1; el._mi = i; mvDraw(el); v.setPointerCapture(e.pointerId); });
+      v.addEventListener('pointermove', e => { if(id < 0) return; const [qx,qy] = pos(e), lim = (a,z) => Math.max(0, Math.min(z, a)); el._mv[id] = [lim((qx-g.L)/(g.R-g.L)*9, 9), lim((g.B-qy)/(g.B-g.T)*100, 100)]; mvDraw(el); });
+      ['pointerup','pointercancel'].forEach(n => v.addEventListener(n, () => { id = -1; })); v.addEventListener('click', e => { if(sw || Math.hypot(e.clientX-x0, e.clientY-y0) > 8) e.stopPropagation(); sw = 0; }); }); }
   if(!p || !go || still() || (from[0] === p[1] && from[1] === p[2])) return mvSet(el, p);
   mvSet(el, [p[0], ...from]); let t0; const f = n => { t0 = t0 ?? n; const u = Math.min(1, (n-t0)/1400), w = u*u*(3-2*u); el._mv[p[0]-1] = [from[0]+(p[1]-from[0])*w, from[1]+(p[2]-from[1])*w]; mvDraw(el); if(u < 1) el._ma = requestAnimationFrame(f); }; el._ma = requestAnimationFrame(f); };

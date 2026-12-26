@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>2つの量の関係</title>
-<!-- ver 2.3 2026-12-26（点を動かす：例題4の 10人、動かす前との 差・偏差の積の 四角。2.2：豆を 1班・2班 に。2.1：例の名前を プリントに 合わせる。2.0：「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ②。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
+<!-- ver 2.4 2026-12-26（指で 動かすと 途中で 切れて いたのを 直した。2.3：点を動かす：例題4の 10人、動かす前との 差・偏差の積の 四角。2.2：豆を 1班・2班 に。2.1：例の名前を プリントに 合わせる。2.0：「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ②。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
 <style>
 :root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
 *{box-sizing:border-box;min-width:0}
@@ -70,7 +70,7 @@ footer{font-size:14px;color:var(--sub);border-top:1px solid var(--line);padding-
 .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.r2 label{font-size:14px}.r2 .in{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:6px}
 .big{font-size:40px;line-height:1.1;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
 .panel{background:var(--light);padding:14px;border-radius:6px}.panel p{margin:4px 0}
-#mv-fig{touch-action:pan-y;cursor:crosshair}.pt{cursor:grab;touch-action:none;fill:transparent}.pt:focus{outline:none;stroke:var(--acc);stroke-width:2}
+#mv-fig{max-width:620px;margin:0 auto;touch-action:pan-y;cursor:crosshair}.pt{cursor:grab;touch-action:none;fill:transparent}.pt:focus{outline:none;stroke:var(--acc);stroke-width:2}
 input[type=range]{width:100%;padding:0;accent-color:var(--acc);border:0}
 .ctl .on{border:2px solid var(--acc);color:var(--acc);font-weight:700}
 #p-r .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -107,7 +107,7 @@ details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;disp
   <h2>散布図をかく</h2><div class="guide" id="g-plot"></div>
   <p id="pl-msg" aria-live="polite"></p>
   <div id="pl-q" hidden><h3>どんな相関があるか</h3><div class="ctl"><button data-a="1">正の相関</button><button data-a="-1">負の相関</button><button data-a="0">相関がない</button></div><p id="pl-a" aria-live="polite"></p></div>
-  <div class="cols"><svg id="pl-fig" role="img" aria-label="散布図"></svg><div class="tb"><table id="pl-tab"></table></div></div>
+  <div class="cols"><div><svg id="pl-fig" role="img" aria-label="散布図"></svg></div><div class="tb"><table id="pl-tab"></table></div></div>
   <details class="free"><summary>点を1つずつとる</summary>
 <div class="ctl"><button id="pl-next">次の点をとる</button><button id="pl-all">全部の点をとる</button><button id="pl-0">最初から</button></div>
 </details>
@@ -120,7 +120,7 @@ details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;disp
 </section>
 <section id="p-move" hidden>
   <h2>点を動かす</h2><div class="guide" id="g-move"></div>
-  <div class="cols"><svg id="mv-fig" role="group" aria-label="動かせる散布図"></svg>
+  <div class="cols"><div><svg id="mv-fig" role="group" aria-label="動かせる散布図"></svg></div>
   <div class="panel"><p>相関係数 r</p><div class="big" id="mv-r"></div><svg id="mv-bar" role="img" aria-label="−1から1の目もり"></svg><p id="mv-df"></p><p id="mv-msg"></p><div class="ctl"><button id="mv-back">もとにもどす</button></div></div></div>
   <details class="free"><summary>点の並びを選ぶ・点を足す</summary>
 <div class="ctl" id="mv-pre"></div><p class="note">ここを開いている間は、図の中を押すと点が増える。</p><div class="ctl"><button id="mv-undo">最後の点を消す</button><button id="mv-clear">全部消す</button></div>
@@ -128,7 +128,7 @@ details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;disp
 </section>
 <section id="p-quiz" hidden>
   <h2>相関係数を当てる</h2><div class="guide" id="g-quiz"></div>
-  <div class="cols"><svg id="qz-fig" role="img" aria-label="問題の散布図"></svg>
+  <div class="cols"><div><svg id="qz-fig" role="img" aria-label="問題の散布図"></svg></div>
   <div class="panel"><label for="qz-x">予想</label><div class="big" id="qz-v">0</div><input type="range" id="qz-x" min="-1" max="1" step="0.1" value="0"><p class="note" style="display:flex;justify-content:space-between"><span>−1</span><span>0</span><span>1</span></p>
   <div class="ctl"><button class="go" id="qz-go">答えを見る</button></div><p id="qz-a" aria-live="polite"></p><p class="note" id="qz-s"></p></div></div>
 </section>
@@ -250,8 +250,10 @@ $('mv-back').onclick=()=>{setMv(ml);move()};
 $('mv-undo').onclick=()=>{mv.pop();m0=mv.map(p=>[...p]);mi=-1;mk='';move()};$('mv-clear').onclick=()=>{mv=[];m0=[];mi=-1;mk='';move()};
 {const f=$('mv-fig');let di=-1;const lx=v=>Math.round(Math.max(0,Math.min(10,v))*10)/10,ly=v=>ten?Math.round(lx(v/10)*10):lx(v);
  const at=e=>{const q=f.getBoundingClientRect(),k=MB.W/q.width,x=(e.clientX-q.left)*k,y=(e.clientY-q.top)*k;return[lx((x-MB.L)/(MB.W-12-MB.L)*10),ly((MB.B-y)/(MB.B-MB.tp)*(ten?100:10))]};
- const pick=i=>{if(mi!==i&&mi>=0&&m0[mi])mv[mi]=[...m0[mi]];mi=i};   // 比べるのは いつも 1つの点だけ
- f.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('pt'))return;di=+e.target.dataset.i;pick(di);e.target.setPointerCapture(e.pointerId);info()});
+ const pick=i=>{mi=i};
+ const near=e=>{const q=f.getBoundingClientRect(),k=MB.W/q.width,x=(e.clientX-q.left)*k,y=(e.clientY-q.top)*k,D=mv.map(p=>Math.hypot(MB.X(p[0])-x,MB.Y(p[1])-y));return D.indexOf(Math.min(...D))};   // 近くに 2つ あれば 近い ほう
+ for(const t of['touchstart','touchmove'])f.addEventListener(t,e=>{if(di>=0)e.preventDefault()},{passive:false});   // touch-action は SVG の 中の 点には 効かない
+ f.addEventListener('pointerdown',e=>{if(di>=0||!e.target.classList.contains('pt'))return;di=near(e);pick(di);e.target.setPointerCapture(e.pointerId);info()});
  f.addEventListener('pointermove',e=>{if(di<0)return;mv[di]=at(e);info()});
  for(const t of['pointerup','pointercancel'])f.addEventListener(t,()=>{di=-1});
  f.addEventListener('click',e=>{if(e.target.classList.contains('pt')||mv.length>=60||!$('mv-pre').closest('details').open)return;mv.push(at(e));m0=mv.map(p=>[...p]);mi=-1;mk='';move()});
