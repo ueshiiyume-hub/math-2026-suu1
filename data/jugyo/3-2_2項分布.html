@@ -469,6 +469,12 @@ body.portrait .bkj{left:24px;right:24px;top:350px;grid-template-columns:1fr} bod
 body.portrait .k3r{left:24px;top:470px;gap:34px} body.portrait .k3r .tk{font-size:36px} body.portrait .k3r .tk.t{font-size:32px}
 .k3r.b7{top:210px;gap:34px} .k3r.b7>div{height:128px} .k3r.b7 .tk.t{font-size:40px} .k3r.b7 .ans{height:104px;font-size:52px} .k3r .ans .num .fqr{font-size:.72em}
 body.portrait .k3r.b7{top:300px} body.portrait .k3r.b7 .tk.t{font-size:36px}
+.drw{position:absolute;left:36px;right:36px;top:290px;display:grid;grid-template-columns:repeat(10,1fr);justify-items:center} .drw .die{width:104px;height:104px;padding:11px;border-radius:18px;gap:4px;border-width:3px} .drw .hl .die{background:var(--acc);border-color:var(--acc)} .drw .hl .die i.on{background:var(--paper)} .bcp{position:absolute;left:36px;right:36px;top:450px;margin:0;text-align:center;font-size:44px;font-weight:700} .bcp b{color:var(--acc)}
+.shr{position:absolute;left:36px;right:36px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px} .shr>div{background:var(--paper);border:2px solid var(--line);border-radius:14px;text-align:center;height:160px} .shr h4{margin:18px 0 0;font-size:28px} .shr b{font-size:60px;color:var(--acc);font-family:serif}
+.bil.q4{gap:12px} .bil.q4>div{height:130px;padding:8px 26px} .bil.q4 span{font-size:30px} .bil.q4 em{margin-top:4px}
+body.portrait .drw{left:24px;right:24px;top:460px;grid-template-columns:repeat(5,1fr);gap:22px 0} body.portrait .bcp{top:740px;font-size:36px} body.portrait .shr{left:24px;right:24px;top:460px;grid-template-columns:1fr 1fr} body.portrait .shr~.bcp{top:830px} body.portrait .bil.q4>div{height:206px}
+.ans.jp.yn7 .num{font-weight:900} .ans.jp.yn7 .num{font-size:44px} .rows .ans.yn7~.mt .fqr{font-size:.72em} body.portrait .rows .ans.yn7~.tk u{display:none}
+:is(.drw,.shr)~.aq{position:absolute;left:0;right:0;top:570px;display:flex;justify-content:center} :is(.drw,.shr)~.aq .ask{position:relative;inset:auto;width:auto;display:flex;align-items:center;gap:18px;padding:10px 36px 10px 12px;border-radius:50px} :is(.drw,.shr)~.aq .ask>i{position:static;margin:0;flex:none;width:58px;height:58px;font-size:40px;line-height:58px} body.portrait :is(.drw,.shr)~.aq{top:940px;left:20px;right:20px}
 
 </style>
 </head>
@@ -477,7 +483,7 @@ body.portrait .k3r.b7{top:300px} body.portrait .k3r.b7 .tk.t{font-size:36px}
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.1　2026-12-26", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.2_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "1.1_2026-12-26"}], ME = "3-2_2項分布";
+const VER = "ver 2.0　2026-12-26", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.2_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.0_2026-12-26"}], ME = "3-2_2項分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -1109,13 +1115,16 @@ const BI1K = (s) => [['l',1180,460,50,20],['v',660,700,25,40]].map(([c,W,H,a,b])
 const BIK = () => { const t = (a, b, n) => `<div class="bkt">${'<s class="h">当たり</s>'.repeat(a)}${'<s>はずれ</s>'.repeat(b)}<b>当たる確率 ${FQ(a, n)}</b></div>`;
   return `<div class="bkj"><div><h4>1本目</h4>${t(2,3,5)}</div><div data-s="1"><h4>1本目が<b>当たり</b>だったら、2本目は</h4>${t(1,3,4)}</div><div data-s="2"><h4>1本目が<b>はずれ</b>だったら、2本目は</h4>${t(2,2,4)}</div></div>`; };
 
-/* ③-2 2項分布（プリント No.19〜21）。説明 → 条件 → 例題7（コイン 10枚を 記号で 表す）→ 山の形 → 20回。問は 答え合わせだけ。答えは 非公開の 解答ページと 同じ
+/* ③-2 2項分布（プリント No.19〜21）。説明 → 例題7 ⑴（コイン 10枚を 記号で）→ 条件 → 例題7 ⑵（2項分布か、ちがうか・理由）→ 山の形 → 20回。問は 答え合わせだけ。答えは 非公開の 解答ページと 同じ
    BINOM.DIST（No.20 の 下）は 図の いらない 話 なので 画面に 出さず、先生用メモに 書く */
 const Q = (no, n, o) => ({tag:'問'+n, nv:o.nv || '問'+n, q:true, pre:no, nodoor:true, ...o});
 const Pq = ex => `<span class="mt"><i>P</i>(${ex.replace('X','<i>X</i>')})</span>`, Xi = '<i class="mt">X</i>', L_ = (t, s) => TK(t, s, 't'), R1 = (...a) => `<div class="rows">${RW(...a)}</div>`;
 const Bn = (n, p) => `<span class="mt"><i>B</i>(${n}, ${p})</span>`, XB = (n, p) => `<span class="mt"><i>X</i> ∼ <i>B</i>(${n}, ${p})</span>`, HF = FQ('1','2'), SX = FQ('1','6');
 const COINQ = 'コインを10枚投げて、表が出た枚数を '+Xi+' とする', C20 = 'コインを20回投げて、表が出た回数を '+Xi+' とする';
 const B3 = (n, p, s, cap) => `<div${s ? ` data-s="${s}"` : ''}><h4>${Bn(n, p)}</h4>${BIB({n, p, lo:0, hi:20, tk:5, ym:.31, top:34, sz:[[384,370],[696,206]], cls:'', m:[0,'']})}<p>${cap}</p></div>`;
+/* 例題7 ⑵：答えの 行（○か×・式か 理由）、サイコロ 10個（h＝6を 赤く する 番）、絵の 下の ことば */
+const OXR = (ox, w, k=2) => R1(L_('2項分布か'), AN(ox, k, 0, '答え', 'jp yn7'), BR, TK('<u></u>'), w.startsWith('<span class="mt">') ? TK(w, k+1) : w);
+const DROW = h => `<div class="drw">${[2,5,6,1,6,3,4,2,6,5].map(n => `<div${h && n === 6 ? ` data-hl="${h}-"` : ''}>${DIE(n)}</div>`).join('')}</div>`, BCP = (s, t) => `<p class="bcp" data-s="${s}">${t}</p>`;
 const S19 = [
   {tag:'説明1', name:'2項分布とは', nodoor:true, pre:'プリント No.19', cd:'③-1 のコイン10枚', t:'この確率分布に、<b>名前</b>をつけよう',
     body:`<div class="dvp">${GOL([['0','③-1 と同じ、コイン10枚。表の枚数を数える'],['1-2','10枚を1回投げる　＝　1枚を<b>10回くり返す</b>'],['3-4','くり返しと考えると、決まる数は<b>2つ</b>だけ'],['5','起こった回数の確率分布を <b>2項分布</b> という']])}${BIC('1011001010')}
@@ -1127,13 +1136,21 @@ const S19 = [
       {memo:'n は number（回数）の頭文字。コイン10枚でいくつになるかは、このあとの例題7で書く。'},
       {memo:'p は probability（確率）の頭文字。'},
       {memo:'B は binomial（2項）の頭文字。∼ は「したがう」。範囲の「〜」とは意味がちがう。書く順は、回数・確率。'}]},
-  {tag:'説明2', name:'2項分布になる条件', nodoor:true, pre:'プリント No.19', cd:'', t:'2項分布と言えるのは、<b>どんなとき</b>？',
-    body:`<div class="dvp">${GOL([['0-','コインを10回投げるときで、<b>3つの条件</b>をたしかめる']])}<div class="bil k">${[['① 結果は「起こる・起こらない」の2つだけ','コインでは','表か、裏か',1,1],['② 1回で起こる確率 <i class="mt">p</i> は、毎回同じ','コインでは','いつも '+HF,2,2],['③ 前の結果が、次の結果に影響しない（独立）','コインでは','次も '+HF,4,4]].map(([a,,b,s,u],i) => `<div data-s="${i === 2 ? 3 : s}"><span>${a}</span><em>${i === 2 ? '表が3回続いたあとに、表が出る確率は…' : i ? '1回目も、10回目も' : 'ほかの結果はない'}</em><b data-s="${u}">${b}</b></div>`).join('')}</div></div>`, steps:[
-      {memo:'2項分布なら、回数と確率だけで分布が決まる。どんなときに使えるかを確かめておく。'},{memo:'サイコロなら「6が出る・出ない」のように、2つに分ければよい。'},{memo:'同じコインを投げ続ける。'},{ask:'表が3回続いた。次は、裏が出やすい？', memo:'ねらい：「そろそろ裏」という思いこみに気づかせる。コインは前の結果を覚えていない。'},{memo:'次も1/2。これを独立という。3つのうち1つでもくずれると、2項分布ではない（問③-2A ⑷）。'}]},
-  Q('プリント No.19　例題7 ', '', {nv:'例題7', cd:COINQ, name:'記号で表す', t:'<b>2項分布の記号</b>で表そう',
+  Q('プリント No.19　例題7 ⑴', '⑴', {nv:'例題7 ⑴', cd:COINQ, name:'記号で表す', t:'<b>2項分布の記号</b>で表そう',
     body:`<div class="dvp">${GOL([['0','10枚を1回　＝　1枚を<b>10回くり返す</b>'],['1','10枚なので、くり返す回数は <b>10</b>'],['2','1枚のコインで表が出る確率は <b>2分の1</b>'],['3','<b>回数、確率</b>の順に書く']])}<div class="k3r b7">
       <div>${L_('回数 <i class="mt">n</i> ＝')}${AN('<u class="biN" style="text-decoration:none">10</u>', 1, 0)}</div><div>${L_('1回で表が出る確率 <i class="mt">p</i> ＝')}${AN(`<u class="biP" style="text-decoration:none">${HF}</u>`, 2, 0)}</div><div>${L_('だから')}${AN(`<i>X</i> ∼ <i>B</i>(<span data-s="3" data-fly=".biN">10</span>, <span data-s="3" data-fly=".biP">${HF}</span>)`, 3, 0)}</div></div></div>`, steps:[
       {memo:'プリントに書く時間をとる。何を何回くり返しているかを考えさせる。'},{memo:'10枚を順番に投げても同じ、と確かめたばかり。'},{memo:'1/2 は 0.5 と書いてもよい。'},{memo:'「X は、回数10、確率1/2の2項分布にしたがう」と声に出して読む。'}]}),
+  {tag:'説明2', name:'2項分布になる条件', nodoor:true, pre:'プリント No.19', cd:'', t:'2項分布と言えるのは、<b>どんなとき</b>？',
+    body:`<div class="dvp">${GOL([['0-','コインを10回投げるときで、<b>3つの条件</b>をたしかめる']])}<div class="bil k">${[['① 結果は「起こる・起こらない」の2つだけ','コインでは','表か、裏か',1,1],['② 1回で起こる確率 <i class="mt">p</i> は、毎回同じ','コインでは','いつも '+HF,2,2],['③ 前の結果が、次の結果に影響しない（独立）','コインでは','次も '+HF,4,4]].map(([a,,b,s,u],i) => `<div data-s="${i === 2 ? 3 : s}"><span>${a}</span><em>${i === 2 ? '表が3回続いたあとに、表が出る確率は…' : i ? '1回目も、10回目も' : 'ほかの結果はない'}</em><b data-s="${u}">${b}</b></div>`).join('')}</div></div>`, steps:[
+      {memo:'2項分布なら、回数と確率だけで分布が決まる。どんなときに使えるかを確かめておく。'},{memo:'サイコロなら「6が出る・出ない」のように、2つに分ければよい。'},{memo:'同じコインを投げ続ける。'},{ask:'表が3回続いた。次は、裏が出やすい？', memo:'ねらい：「そろそろ裏」という思いこみに気づかせる。コインは前の結果を覚えていない。'},{memo:'次も1/2。これを独立という。3つのうち1つでもくずれると、2項分布ではない（例題7 ⑵で考える）。'}]},
+  Q('プリント No.19　例題7 ⑵ ア', '⑵ア', {nv:'⑵ ア', cd:'', name:'6の目が出た回数', t:'サイコロを10回投げて、<b>6の目が出た回数</b>', body:OXR('○', XB(10, SX)) + DROW(1)+BCP(1, '6が出たのは <b>3回</b>'), steps:[
+      {memo:'まず○か×かを予想させて、手をあげさせる。'},{ask:'目は6通り。それでも「2つだけ」と言える？', memo:'ねらい：「6が出る・出ない」と分ければ2つになる、と気づかせる。'},{memo:'確率はいつも1/6で、前の目も影響しない。3つともそろう。'},{memo:'回数10、確率1/6。'}]}),
+  Q('プリント No.19　例題7 ⑵ イ', '⑵イ', {nv:'⑵ イ', cd:'', name:'出た目の合計', t:'サイコロを10回投げて、<b>出た目の合計</b>', body:OXR('×', L_('① 回数ではなく、目の数をたしている', 3)) + DROW(0)+BCP(1, '2＋5＋6＋1＋6＋3＋4＋2＋6＋5 ＝ <b>40</b>'), steps:[
+      {memo:'アと同じ10回の結果。数えているものがちがう。'},{memo:'出た目を全部たす。'},{memo:'×。理由をプリントに書かせる。'},{memo:'1回ごとの結果が、起こる・起こらないの2つではなく、1〜6の6通りある。'}]}),
+  Q('プリント No.19　例題7 ⑵ ウ', '⑵ウ', {nv:'⑵ ウ', cd:'つかれて、だんだん入りにくくなる', name:'入った本数', t:'シュートを10本うって、<b>入った本数</b>', body:OXR('×', L_('② 入る確率が、毎回同じではない', 3)) + `<div class="shr">${[['1本目','0.6'],['4本目','0.5'],['7本目','0.4'],['10本目','0.3']].map(([a,b],i) => `<div${i ? ' data-s="1"' : ''}><h4>${a}</h4><b>${b}</b></div>`).join('')}</div>`+BCP(1, '入る確率が、だんだん<b>下がる</b>'), steps:[
+      {memo:'入る・入らないの2つなので、①はあてはまる。'},{memo:'後半になるほど入りにくい。'},{memo:'×。理由をプリントに書かせる。'},{ask:'どう変えたら、2項分布になる？', memo:'ねらい：条件②の意味を確かめる。最後まで0.6のままなら B(10, 0.6)。'}]}),
+  Q('プリント No.19　例題7 ⑵ エ', '⑵エ', {nv:'⑵ エ', cd:'当たり2本・はずれ3本のくじ', name:'もどさずに引くくじ', t:'くじをもどさずに3本引いて、<b>当たりの数</b>', body:OXR('×', L_('③ 前の結果で、次の確率が変わる', 4), 3) + BIK(), steps:[
+      {memo:'引いたくじはもどさない。'},{memo:'当たりが1本へって、4本のうち1本。'},{memo:'はずれが1本へって、4本のうち2本。'},{memo:'×。理由をプリントに書かせる。'},{memo:'引くたびにもどすなら、いつも2/5なので B(3, 2/5) になる。'}]}),
   {tag:'説明3', name:'山の形', nodoor:true, pre:'プリント No.19', cd:'横軸：起こった回数　縦軸：確率（計算した値）', t:'<i class="mt">n</i> と <i class="mt">p</i> で、<b>山の形</b>が変わる',
     body:`<div class="dvp">${GOL([['0-1','コイン10枚の分布。赤い線は平均'],['2','確率を小さくすると、山は<b>左</b>へ'],['3','回数を多くすると、山は<b>右</b>へ動き、横に広がる']])}<div class="bi3">${B3(10,.5,0,'平均 10×0.5 ＝ <b>5</b>')}${B3(10,.2,2,'平均 10×0.2 ＝ <b>2</b>')}${B3(20,.5,3,'平均 20×0.5 ＝ <b>10</b>')}</div></div>`, steps:[
       {memo:'例題7の分布。③-1で見た形と同じ。10回の半分で、平均は5回。'},{ask:'確率を 0.2 に下げると、山はどちらへ動く？', memo:'ねらい：p が小さいと起こる回数が減ることを、山の動きと結びつける。'},{memo:'10回のうち2割で、平均は2回。左右対称ではなくなる。'},{memo:'20回の半分で、平均は10回。p が0.5でなくても、n が大きいほど左右対称の山に近づく（右上のQRのページで動かして見せられる）。'}]},
@@ -1141,14 +1158,10 @@ const S19 = [
     body:R1(TK(XB(20,.5), 0), TK('<u></u>'), BR, TK('8〜12回になる確率は、約', 3, 't'), AN('74％', 3, 3, '', 'nl')) + BIB({n:20, p:.5, lo:0, hi:20, tk:1, lab:'表が出た回数 X　（高さ：計算した確率）', m:[1,'平均 10'], sd:[2,2.236,'7.8','12.2','2.24'], hit:[8,12,3]}), steps:[
       {memo:'コインを20回にふやす。山の形がなめらかになる。'},{memo:'E(X)＝10。'},{ask:'7.8 〜 12.2 に入る回数は？', memo:'ねらい：m±σ の範囲から整数をさがすことを思い出させる（③-1の例題6 ⑶と同じ）。σ(X)≒2.24 は計算した値で、10−2.24 と 10＋2.24。'},{memo:'8・9・10・11・12回。③-1の「約3分の2」より少し多いのは、棒が1回ごとにとびとびだから。この山の形が、④の正規分布に近い。確率はパソコンなら =BINOM.DIST(k, n, p, FALSE) で出る（プリントNo.20の下。⑥で使う）。'}]},
 ];
-const LA = 'X が2項分布なら '+Bn('<i>n</i>','<i>p</i>')+'、ちがえば ×';
 const S20 = [
-  Q('プリント No.20　問③-2A ', '', {nv:'⑴ 〜 ⑶', cd:LA, name:'2項分布か ⑴〜⑶', t:'<b>2項分布</b>の記号で書ける？',
-    body:`<div class="bil">${[['⑴ サイコロを10回投げて、6の目が出た回数','6の目が、出る・出ない',Bn(10,SX)],['⑵ ○×の問題10問に、でたらめに答えたときの正解の数','○か×かの2つなので、正解の確率は 0.5',Bn(10,'0.5')],['⑶ 0.6 の確率で入るシュートを50本うって、入った本数','シュートが、入る・入らない',Bn(50,'0.6')]].map(([a,b,c],i) => `<div><span>${a}</span><em data-s="${i+1}">${b}</em><b data-s="${i+1}">${c}</b></div>`).join('')}</div>`, steps:[
-      {memo:'書く時間をとる。くり返す回数と、1回で起こる確率をさがす。'},{memo:'目は6つあるが、「6が出る・出ない」の2つに分けて考える。'},{memo:'0.5 は 1/2 と書いてもよい。'},{memo:'何本うっても、入る確率は0.6のままと考える。'}]}),
-  Q('プリント No.20　問③-2A ⑷', '⑷', {cd:'当たり2本・はずれ3本のくじ　'+LA, name:'もどさずに引くくじ', t:'もどさずに3本引いた、<b>当たりの数</b>',
-    body:R1(L_('引くたびに、当たる確率が変わる', 3), AN('×', 3, 0)) + BIK(), steps:[
-      {memo:'当たり2本・はずれ3本。引いたくじはもどさない。書く時間をとる。'},{memo:'当たりが1本へって、4本のうち1本。'},{memo:'はずれが1本へって、4本のうち2本。'},{memo:'条件②③がくずれるので、2項分布ではない。引いたくじを毎回もどすなら、B(3, 2/5) になる。'}]}),
+  Q('プリント No.20　問③-2A ', '', {nv:'⑴ 〜 ⑷', cd:'2項分布なら '+Bn('<i>n</i>','<i>p</i>')+'、ちがえば × と理由', name:'2項分布か ⑴〜⑷', t:'これは<b>2項分布</b>？',
+    body:`<div class="bil q4">${[['⑴ ○×の問題10問に、でたらめに答えたときの正解の数','正解の確率は、いつも 0.5',Bn(10,'0.5')],['⑵ 10人の身長の合計','① 起こった回数ではなく、身長をたした数','×'],['⑶ 当たる確率が0.2のくじを、もどして20回引いた当たりの数','もどすので、確率はいつも 0.2',Bn(20,'0.2')],['⑷ 赤玉3個・白玉7個から、もどさずに4個取り出した赤玉の数','③ 前に取り出した玉で、次の確率が変わる','×']].map(([a,b,c],i) => `<div><span>${a}</span><em data-s="${i+1}">${b}</em><b data-s="${i+1}">${c}</b></div>`).join('')}</div>`, steps:[
+      {memo:'書く時間をとる。例題7 ⑵と同じように、3つの条件で確かめる。'},{memo:'○か×かの2つなので、正解の確率は 0.5。1/2 と書いてもよい。'},{memo:'例題7 ⑵イと同じ。合計は、回数ではない。'},{memo:'もどすので、何回目でも条件は同じ。'},{memo:'例題7 ⑵エと同じ。取り出した玉をもどせば B(4, 0.3) になる。'}]}),
 ];
 const RB = (n, p, lo, hi) => R1(TK('<i>X</i> ∼',0), AN(`<i>B</i>(${n}, ${p})`,1,0), BR, TK('<u></u><i>m</i> − σ 〜 <i>m</i> ＋ σ は',0), AN(`${lo} 〜 ${hi} 回`,3,0,'答え','jp'));
 const S21B = [
