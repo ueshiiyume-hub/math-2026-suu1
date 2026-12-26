@@ -113,7 +113,7 @@ details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;disp
   <div id="dev-step"></div>
   <svg id="dev-fig" role="img" aria-label="偏差値の目もり"></svg>
   <details class="free"><summary>得点・平均・標準偏差を入れて試す</summary>
-<div class="in3"><label>得点<input id="dv-x" inputmode="decimal" value="70"></label><label>平均<input id="dv-m" inputmode="decimal" value="55"></label><label>標準偏差<input id="dv-s" inputmode="decimal" value="10"></label></div>
+<div class="in3"><label>得点<input id="dv-x" inputmode="decimal" value="70"></label><label>平均<input id="dv-m" inputmode="decimal" value="60"></label><label>標準偏差<input id="dv-s" inputmode="decimal" value="10"></label></div>
 <div class="ctl"><button id="dv-math">Kさんの数学</button><button id="dv-eng">Kさんの英語</button><button id="dv-use">「標準偏差」の画面のデータを使う</button></div>
 <p class="err" id="dv-err" hidden>数を入れてください。標準偏差は0より大きい数です。</p>
 </details>
@@ -160,7 +160,7 @@ const par=v=>v<0?`(${T(v)})`:T(v);
 const st={sd:0,box:0,dev:0}, steps={};
 // 最後まで 進んだ ときの「次は」（A組 → B組、数学 → 英語）
 const toB=()=>S.slot[0].k==='A'?['次は、B組でやってみる',()=>{S.slot[0].k='B';save();st.sd=st.box=0;slots();show();guide(S.tab)}]:null;
-const NEXT={sd:toB,box:toB,dev:()=>['dv-x','dv-m','dv-s'].map(i=>$(i).value).join()==='70,55,10'?['次は、英語でやってみる',()=>{setDev(80,70,20);guide('dev')}]:null};
+const NEXT={sd:toB,box:toB,dev:()=>['dv-x','dv-m','dv-s'].map(i=>$(i).value).join()==='70,60,10'?['次は、英語でやってみる',()=>{setDev(80,70,20);guide('dev')}]:null};
 function stepper(id,list,redraw){steps[id]={list,redraw};const k=Math.min(st[id],list.length-1),c=list[k],nx=list[k+1];
  $(id+'-step').innerHTML=`<div class="track">${list.slice(1,k+1).map((q,i)=>`<button data-s="${i+1}" class="${i+1===k?'now':i+1<k?'done':''}" ${i+1>k?'disabled':''}>${q.t}${q.r&&i+1<=k?`<b>${q.r}</b>`:''}</button>`).join('')}</div>
  <div class="step" aria-live="polite"><h3><span>${k?'手順'+k:'はじめ'}</span><em>${c.h}</em></h3><div class="b"><p>${c.p}</p>${c.f?`<div class="f">${c.f}</div>`:''}</div></div>
@@ -258,7 +258,7 @@ function show(){const ok=msg();for(const[k]of TAB)$('p-'+k).hidden=k!==S.tab||(!
 function tab(k){S.tab=k;$('nav').innerHTML=TAB.map(([t,l])=>`<button role="tab" id="t-${t}" aria-controls="p-${t}" aria-selected="${t===k}">${l}</button>`).join('');$('fdata').hidden=k==='dev';slots();show();guide(k)}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(2);try{history.replaceState(null,'','#'+k)}catch(_){}tab(k);$('t-'+k).focus()};
 const setDev=(x,m,s)=>{$('dv-x').value=x;$('dv-m').value=m;$('dv-s').value=s;st.dev=0;dev()};
-$('dv-math').onclick=()=>setDev(70,55,10);$('dv-eng').onclick=()=>setDev(80,70,20);
+$('dv-math').onclick=()=>setDev(70,60,10);$('dv-eng').onclick=()=>setDev(80,70,20);
 $('dv-use').onclick=()=>{const D=get(0);if(D.d.length<3)return;const c=calc(D.d);setDev(D.d[0],R(c.m),R(c.s))};
 for(const i of['dv-x','dv-m','dv-s'])$(i).oninput=()=>{st.dev=0;dev()};
 const nmD=i=>esc(get(i).s), AS='<b>赤いボタン</b>を順に押す。';
@@ -266,7 +266,7 @@ const GUIDE={
  sd:{g:()=>`${nmD(0)}の標準偏差を、1つずつ求める。プリントの答えとくらべよう。${AS}`},
  box:{g:()=>`${nmD(0)}の箱ひげ図を、1つずつ作る。プリントの答えとくらべよう。${AS}`},
  cmp:{g:()=>`${nmD(0)}と${nmD(1)}を、同じ目もりでくらべる。`,z(){},s:[{t:'図を見て、散らばりが大きいのはどちらか考える',b:'数で確かめる',r:()=>{const[a,b]=[0,1].map(i=>calc(get(i).d).s);return Math.abs(a-b)<1e-9?'標準偏差は、どちらも同じ。':`標準偏差は、${nmD(a>b?0:1)}の方が大きい。散らばりが大きいのは${nmD(a>b?0:1)}。`}}]},
- dev:{g:()=>`${{'70,55,10':'Kさんの数学（70点）の','80,70,20':'Kさんの英語（80点）の'}[['dv-x','dv-m','dv-s'].map(i=>$(i).value).join()]||''}偏差値を、1つずつ求める。${AS}`}};
+ dev:{g:()=>`${{'70,60,10':'Kさんの数学（70点）の','80,70,20':'Kさんの英語（80点）の'}[['dv-x','dv-m','dv-s'].map(i=>$(i).value).join()]||''}偏差値を、1つずつ求める。${AS}`}};
 // ---- やること：いま 押す ボタンは 1つだけ（data/1〜6 で 同じ しくみ。中身は 上の GUIDE）
 const gn={},val=v=>typeof v==='function'?v():v,frees=k=>[...$('p-'+k).querySelectorAll('details.free')];
 function guide(k,quiet){const g=GUIDE[k],e=$('g-'+k),L=g.s||[],n=Math.min(gn[k]||0,L.length),st=L.every(q=>!q.b);
