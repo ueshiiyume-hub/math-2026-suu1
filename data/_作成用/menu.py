@@ -18,6 +18,9 @@ def bars(hs, hot):
     return ''.join(f'<rect x="{36+i*24}" y="{102-h}" width="17" height="{h}" fill="{R if i in hot else P}"/>' for i, h in enumerate(hs)) + f'<path d="M28 102H212" stroke="{D}" stroke-width="2"/>'
 def dots(ps):
     return f'<path d="M44 14V102H208" stroke="{D}" stroke-width="2" fill="none"/><path d="M54 92L198 26" stroke="{R}" stroke-width="2.5" stroke-dasharray="6 5"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="{D}"/>' for x, y in ps)
+def rpair():               # 強い 相関・弱い 相関
+    q = lambda x, c, ps: f'<path d="M{x} 18V100H{x+84}" stroke="{D}" stroke-width="2"/>' + ''.join(f'<circle cx="{x+a}" cy="{y}" r="4.5" fill="{c}"/>' for a, y in ps)
+    return q(26, R, [(12, 86), (24, 78), (34, 68), (46, 60), (56, 48), (70, 38), (78, 28)]) + q(132, P, [(12, 62), (20, 88), (34, 50), (44, 76), (54, 38), (64, 68), (78, 34)])
 def cis(rows):
     return f'<path d="M120 10V108" stroke="{D}" stroke-width="2" stroke-dasharray="5 4"/>' + ''.join(f'<path d="M{x-w} {16+i*17}H{x+w}" stroke="{c}" stroke-width="3.5"/><circle cx="{x}" cy="{16+i*17}" r="4.5" fill="{c}"/>' for i, (x, w) in enumerate(rows) for c in [D if x-w <= 120 <= x+w else R])
 def hills():
@@ -34,6 +37,7 @@ SLIDES = {
     '①-2': ('No.3・4', '散らばりを、1つの数で表す。偏差 → 分散 → 標準偏差', devs()),
     '①-3': ('No.5', '平均も散らばりもちがうテストの成績を、同じ基準でくらべる', scales()),
     '②-1': ('No.6・7', '勉強時間が長い人ほど、点数は高いか。2つの量の関係を、点の並び方で見る', dots([(60, 84), (78, 90), (92, 68), (110, 76), (124, 54), (142, 60), (156, 38), (174, 46), (190, 24)])),
+    '②-2': ('No.8〜11', '相関の強さを、−1 から 1 の数で表す。共分散 → 相関係数', rpair()),
     '③-1': ('No.12〜18', 'コインやサイコロを投げて「出やすさ」を見る。P(X＝k)・E(X)・σ(X) の意味', coins()),
 }
 # フォルダ, 題, プリント, ひとこと, 絵, [(#, 画面の 名前)]
