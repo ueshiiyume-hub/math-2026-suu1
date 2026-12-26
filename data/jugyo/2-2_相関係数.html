@@ -474,7 +474,8 @@ body.portrait .k3r.b7{top:300px} body.portrait .k3r.b7 .tk.t{font-size:36px}
 .bil.q4{gap:12px} .bil.q4>div{height:130px;padding:8px 26px} .bil.q4 span{font-size:30px} .bil.q4 em{margin-top:4px}
 body.portrait .drw{left:24px;right:24px;top:460px;grid-template-columns:repeat(5,1fr);gap:22px 0} body.portrait .bcp{top:740px;font-size:36px} body.portrait .shr{left:24px;right:24px;top:460px;grid-template-columns:1fr 1fr} body.portrait .shr~.bcp{top:830px} body.portrait .bil.q4>div{height:206px}
 .ans.jp.yn7 .num{font-weight:900} .ans.jp.yn7 .num{font-size:44px} .rows .ans.yn7~.mt .fqr{font-size:.72em} body.portrait .rows .ans.yn7~.tk u{display:none}
-:is(.drw,.shr)~.aq{position:absolute;left:0;right:0;top:570px;display:flex;justify-content:center} :is(.drw,.shr)~.aq .ask{position:relative;inset:auto;width:auto;display:flex;align-items:center;gap:18px;padding:10px 36px 10px 12px;border-radius:50px} :is(.drw,.shr)~.aq .ask>i{position:static;margin:0;flex:none;width:58px;height:58px;font-size:40px;line-height:58px} body.portrait :is(.drw,.shr)~.aq{top:940px;left:20px;right:20px}
+:is(.drw,.shr,.wb)~.aq{position:absolute;left:0;right:0;top:570px;display:flex;justify-content:center} :is(.drw,.shr,.wb)~.aq .ask{position:relative;inset:auto;width:auto;display:flex;align-items:center;gap:18px;padding:10px 36px 10px 12px;border-radius:50px} :is(.drw,.shr,.wb)~.aq .ask>i{position:static;margin:0;flex:none;width:58px;height:58px;font-size:40px;line-height:58px} body.portrait :is(.drw,.shr,.wb)~.aq{top:940px;left:20px;right:20px}
+.bic.wb{top:280px} .bic.wb s{width:100px;height:100px;line-height:94px;font-size:42px;border-radius:44% 56% 34% 66%/62% 40% 60% 38%} body.portrait .bic.wb{top:440px}
 
 </style>
 </head>
@@ -483,7 +484,7 @@ body.portrait .drw{left:24px;right:24px;top:460px;grid-template-columns:repeat(5
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.2　2026-12-26", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.2_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.0_2026-12-26"}], ME = "2-2_相関係数";
+const VER = "ver 1.2　2026-12-26", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.2_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.1_2026-12-26"}], ME = "2-2_相関係数";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
