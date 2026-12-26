@@ -104,7 +104,7 @@ const FR = o => { const D = o.d || D10, one = o.bars.length === 1, at = one ? o.
   <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
 const BTN = (p, me, t) => `<button class="${p.q ? 'q' : p.lab ? 'l' : 'e'}${p===me ? ' me' : ''}" data-go="${DECK.pages.indexOf(p)}">${t || p.nv || p.tag}</button>`;
 /* 上の ボタン：ふつうは その 部の ページ。問題演習では 問 A・B・C… の 一覧＋いまの 問の 小問 */
-const NAV = me => { if(me.sec.prac) return me.sec.prac.map(g => `<span class="g${g===me.sec.g ? ' on' : ''}">${BTN(g.intro, me, g.q.slice(-1))}${g===me.sec.g ? g.all.map(p => BTN(p, me)).join('') : ''}</span>`).join('');
+const NAV = me => { if(me.sec.prac) return me.sec.prac.map(g => `<span class="g${g===me.sec.g ? ' on' : ''}">${BTN(g.solo ? g.all[0] : g.intro, me, g.q.slice(-1))}${g===me.sec.g && g.all.length > 1 ? g.all.map(p => BTN(p, me)).join('') : ''}</span>`).join('');
   let g = ''; return DECK.pages.map(p => { if(p.cover || p.sec !== me.sec) return ''; const c = p.q ? 'q' : p.lab ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c; return b + BTN(p, me); }).join(''); };
 /* スマホの 扉：いちばん 長い 行が 1行に 入る 大きさ */
 const doorFz = h => Math.min(58, Math.floor(680/Math.max(...h.split(/<br>/).map(l => [...l.replace(/<[^>]+>/g,'').replace(/ /g,'')].reduce((s,c) => s + (c.charCodeAt(0) < 256 ? .62 : 1), .6)))));
@@ -164,12 +164,13 @@ const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q &
   else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
 const PTB = R => `<table class="ptb">${R.map((r,i) => `<tr>${r.map((c,j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
 /* 問題演習：PRAC([{no:'No.16', q:'③-1A', t:'題', st:'問題文', tb:表など, lab:[問題文の あとに 見せる 実験], pages:[小問]}, …])
+   solo:true＝問題文の ページを 省く（小問が 1画面に 収まる とき。n＝見出しに 出す 問の 数）
    見出し（問の 一覧）→ 問ごとに「問題文と 小問の 一覧」→ 実験 → 小問。小問の li＝一覧に 出す 文（なければ big。前の 問の 答えが 入って いる ときは かならず 書く） */
 const PRAC = G => { G.forEach(g => { g.all = names_([...(g.lab || []), ...g.pages]); const flat = h => h.replace(/<br>/g,'').replace(/○・×・△？$/,'');
     g.intro = {tag:'問'+g.q, name:g.t, q:true, head:true, nodoor:true, cd:'', t:g.t, body:() => `<div class="pst">${g.st}</div>${g.tb || ''}<div class="pls">${g.pages.map(p => `<button data-go="${DECK.pages.indexOf(p)}"><b>${p.nv}</b><span>${flat(p.li || p.big || p.t)}</span></button>`).join('')}</div>`, steps:[{memo:'問題文を読む。下は小問の一覧で、押すとその問に進む。'}]};
     [g.intro, ...g.all].forEach(p => p.sec = {no:g.no, t:'問題演習', prac:G, g}); });
-  const top = {tag:'問題演習', name:'ここから問題演習', cover:true, head:true, sec:{}, body:() => `<div class="cv pr"><div class="ct"><h1>問題演習</h1><p>ここからは、<br>プリントの問を解く</p></div><div class="prl">${G.map(g => `<button data-go="${DECK.pages.indexOf(g.intro)}"><b>問${g.q}</b><span>${g.t}</span><em>${g.no}　${g.pages.length}問</em></button>`).join('')}</div></div>`, steps:[{memo:'ここから問題演習。押すと、その問に進む。'}]};
-  return [top, ...G.flatMap(g => [g.intro, ...g.all])]; };
+  const top = {tag:'問題演習', name:'ここから問題演習', cover:true, head:true, sec:{}, body:() => `<div class="cv pr"><div class="ct"><h1>問題演習</h1><p>ここからは、<br>プリントの問を解く</p></div><div class="prl">${G.map(g => `<button data-go="${DECK.pages.indexOf(g.solo ? g.all[0] : g.intro)}"><b>問${g.q}</b><span>${g.t}</span><em>${g.no}　${g.n || g.pages.length}問</em></button>`).join('')}</div></div>`, steps:[{memo:'ここから問題演習。押すと、その問に進む。'}]};
+  return [top, ...G.flatMap(g => g.solo ? g.all : [g.intro, ...g.all])]; };
 /* 「表が4枚になる 確率」→ 2つに 分けて、確率を 前へ */
 function swap(el, t, go){ const r = el.querySelector('.r1'), cs = [...r.children], A = go && t===2 && !still(), k = sc();
   const at = c => { const q = c.querySelector(':scope > span').getBoundingClientRect(); return [q.left+q.width/2, q.top]; };   // 箱ではなく 文字の 場所で 合わせる

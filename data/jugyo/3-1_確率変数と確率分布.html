@@ -430,6 +430,12 @@ body.portrait .flw{left:24px;right:24px;top:210px;grid-template-columns:1fr;gap:
 body.portrait .kst{left:12px;width:696px;top:240px} body.portrait .kst td,body.portrait .kst th{height:54px;font-size:26px} body.portrait .kst th{font-size:23px} body.portrait .kst tr:first-child th{height:52px;font-size:17px} body.portrait .dvp svg.ch.kfg{left:12px;top:412px;width:696px;height:410px} body.portrait .kst~.dvq .f1{top:840px}
 .zm0.offd{display:none}
 .kpt{fill:var(--muted)} .kgh{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:8 6}
+.kdot{fill:var(--main);stroke:var(--paper);stroke-width:1.5} .kdot.h{fill:var(--acc)} .sar{fill:none;stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round} .xx{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round} .cbx{fill:var(--paper);stroke:var(--main);stroke-width:3} .cbx.k{fill:var(--acc);stroke:var(--acc)} .ch .dn{fill:var(--paper);font-weight:700} .bnd{fill:var(--acc);opacity:.14}
+.dvp svg.ch.sct{position:absolute;left:36px;top:308px;width:1208px;height:400px} .dvt td[data-hl].hl,.dvt th[data-hl].hl{background:var(--accp);color:var(--acc)} .sca{position:absolute;left:176px;top:326px;display:flex;align-items:center;white-space:nowrap} .sca .tk{font-size:32px} .sca .ans{height:58px} .sca .ans .num{font-size:36px;padding:0 14px}
+body.portrait .dvp svg.ch.sct{left:12px;top:424px;width:696px;height:570px} body.portrait .sca{left:24px;top:1010px} body.portrait .sca .tk{font-size:30px}
+.crl{position:absolute;left:36px;right:36px;top:124px;display:grid;gap:16px} .crl>div{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:0 24px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 26px;height:126px} .crl span{font-size:35px;font-weight:700} .crl em{font-style:normal;font-size:27px;font-weight:700;color:var(--muted)} .crl b{grid-column:2;grid-row:1/span 2;font-size:50px;text-align:center;color:var(--acc)}
+body.portrait .crl{left:24px;right:24px;top:230px;gap:20px} body.portrait .crl>div{height:176px;grid-template-columns:1fr 110px;padding:12px 18px} body.portrait .crl span{font-size:30px} body.portrait .crl em{font-size:25px} body.portrait .crl b{font-size:42px}
+.dvt.h2 :is(td,th):is(:nth-last-child(2),:last-child){border-left-width:1.5px;border-right-width:1.5px}
 
 </style>
 </head>
@@ -438,7 +444,7 @@ body.portrait .kst{left:12px;width:696px;top:240px} body.portrait .kst td,body.p
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 2.1　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "2.0_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}], ME = "3-1_確率変数と確率分布";
+const VER = "ver 2.1　2026-12-25", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "2.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}], ME = "3-1_確率変数と確率分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -545,7 +551,7 @@ const FR = o => { const D = o.d || D10, one = o.bars.length === 1, at = one ? o.
   <span class="eq" data-s="${one ? (o.q ? o.s : o.a) : (o.q ? o.v : o.a)}">＝</span><span class="ans mt" data-s="${o.q ? (one ? o.s : o.v) : o.a}"><em>答え${ab ? '　約' : ''}</em><span class="num" data-s="${o.a}"${one ? ` data-fly="${o.bars[0]}"` : ''}>${o.ans}</span></span></div>`; };
 const BTN = (p, me, t) => `<button class="${p.q ? 'q' : p.lab ? 'l' : 'e'}${p===me ? ' me' : ''}" data-go="${DECK.pages.indexOf(p)}">${t || p.nv || p.tag}</button>`;
 /* 上の ボタン：ふつうは その 部の ページ。問題演習では 問 A・B・C… の 一覧＋いまの 問の 小問 */
-const NAV = me => { if(me.sec.prac) return me.sec.prac.map(g => `<span class="g${g===me.sec.g ? ' on' : ''}">${BTN(g.intro, me, g.q.slice(-1))}${g===me.sec.g ? g.all.map(p => BTN(p, me)).join('') : ''}</span>`).join('');
+const NAV = me => { if(me.sec.prac) return me.sec.prac.map(g => `<span class="g${g===me.sec.g ? ' on' : ''}">${BTN(g.solo ? g.all[0] : g.intro, me, g.q.slice(-1))}${g===me.sec.g && g.all.length > 1 ? g.all.map(p => BTN(p, me)).join('') : ''}</span>`).join('');
   let g = ''; return DECK.pages.map(p => { if(p.cover || p.sec !== me.sec) return ''; const c = p.q ? 'q' : p.lab ? 'l' : 'e', b = g && g !== c ? '<i></i>' : ''; g = c; return b + BTN(p, me); }).join(''); };
 /* スマホの 扉：いちばん 長い 行が 1行に 入る 大きさ */
 const doorFz = h => Math.min(58, Math.floor(680/Math.max(...h.split(/<br>/).map(l => [...l.replace(/<[^>]+>/g,'').replace(/ /g,'')].reduce((s,c) => s + (c.charCodeAt(0) < 256 ? .62 : 1), .6)))));
@@ -605,12 +611,13 @@ const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q &
   else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
 const PTB = R => `<table class="ptb">${R.map((r,i) => `<tr>${r.map((c,j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
 /* 問題演習：PRAC([{no:'No.16', q:'③-1A', t:'題', st:'問題文', tb:表など, lab:[問題文の あとに 見せる 実験], pages:[小問]}, …])
+   solo:true＝問題文の ページを 省く（小問が 1画面に 収まる とき。n＝見出しに 出す 問の 数）
    見出し（問の 一覧）→ 問ごとに「問題文と 小問の 一覧」→ 実験 → 小問。小問の li＝一覧に 出す 文（なければ big。前の 問の 答えが 入って いる ときは かならず 書く） */
 const PRAC = G => { G.forEach(g => { g.all = names_([...(g.lab || []), ...g.pages]); const flat = h => h.replace(/<br>/g,'').replace(/○・×・△？$/,'');
     g.intro = {tag:'問'+g.q, name:g.t, q:true, head:true, nodoor:true, cd:'', t:g.t, body:() => `<div class="pst">${g.st}</div>${g.tb || ''}<div class="pls">${g.pages.map(p => `<button data-go="${DECK.pages.indexOf(p)}"><b>${p.nv}</b><span>${flat(p.li || p.big || p.t)}</span></button>`).join('')}</div>`, steps:[{memo:'問題文を読む。下は小問の一覧で、押すとその問に進む。'}]};
     [g.intro, ...g.all].forEach(p => p.sec = {no:g.no, t:'問題演習', prac:G, g}); });
-  const top = {tag:'問題演習', name:'ここから問題演習', cover:true, head:true, sec:{}, body:() => `<div class="cv pr"><div class="ct"><h1>問題演習</h1><p>ここからは、<br>プリントの問を解く</p></div><div class="prl">${G.map(g => `<button data-go="${DECK.pages.indexOf(g.intro)}"><b>問${g.q}</b><span>${g.t}</span><em>${g.no}　${g.pages.length}問</em></button>`).join('')}</div></div>`, steps:[{memo:'ここから問題演習。押すと、その問に進む。'}]};
-  return [top, ...G.flatMap(g => [g.intro, ...g.all])]; };
+  const top = {tag:'問題演習', name:'ここから問題演習', cover:true, head:true, sec:{}, body:() => `<div class="cv pr"><div class="ct"><h1>問題演習</h1><p>ここからは、<br>プリントの問を解く</p></div><div class="prl">${G.map(g => `<button data-go="${DECK.pages.indexOf(g.solo ? g.all[0] : g.intro)}"><b>問${g.q}</b><span>${g.t}</span><em>${g.no}　${g.n || g.pages.length}問</em></button>`).join('')}</div></div>`, steps:[{memo:'ここから問題演習。押すと、その問に進む。'}]};
+  return [top, ...G.flatMap(g => g.solo ? g.all : [g.intro, ...g.all])]; };
 /* 「表が4枚になる 確率」→ 2つに 分けて、確率を 前へ */
 function swap(el, t, go){ const r = el.querySelector('.r1'), cs = [...r.children], A = go && t===2 && !still(), k = sc();
   const at = c => { const q = c.querySelector(':scope > span').getBoundingClientRect(); return [q.left+q.width/2, q.top]; };   // 箱ではなく 文字の 場所で 合わせる
@@ -994,6 +1001,23 @@ const KR2 = () => KSV((c,W,H,f) => { const l = c==='l', L = l ? 150 : 96, u = l 
 const K50 = () => KSV((c,W,H,f) => { const l = c==='l', L = l ? 190 : 124, R = W-14, X = k => L+(R-L)*(k+2.3)/4.6, d = l ? 96 : 140, y0 = l ? 46 : 50, Y = i => y0+d*i, M = [k => k, k => k*10, k => 50+10*k];
   return ['何個分','10倍する','50をたす'].map((t,i) => `<g data-on="${i}-">${TXT(L-14, Y(i)+f*.35, t, f*.98, i ? 'rd' : 'nm', 'end')}${i === 2 ? TXT(L-14, Y(i)+f*1.55, '＝偏差値', f*.98, 'rd', 'end') : ''}${KAX(L, R, Y(i))}${[-2,-1,0,1,2].map(k => `<path class="ax" d="M${X(k)} ${Y(i)-9}v18"/>${TXT(X(k), Y(i)+f*1.75, String(M[i](k)).replace('-','−'), f, k ? '' : 'rd')}`).join('')}${[1.9,.7].map((z,j) => KDT(X(z), Y(i), Math.round(M[i](z)*10)/10, l ? 22 : 20, j ? '' : 'hot', i ? `0,${-d}` : '')).join('')}</g>`).join('')
     + TXT(X(1.9), y0-28, 'A組', f*.9, 'rd') + TXT(X(.7), y0-28, 'B組', f*.9, 'nm') + TXT(X(0), y0-18, '平均の人', f*.85, 'rd'); });
+/* ---- 散布図（②）。SCT(o)：o＝{x:[下, 上, 刻み, 名前], y:[…], pts, sz:[横用 [W,H], 縦用 [W,H]], cls, on:i → 点が 出る 番, hot:i → 赤く する 番, bg・ex:g → 足す 図}。g＝{X, Y, f, l, L, R, T, B} */
+const SCT = o => [['l',...o.sz[0],25],['v',...o.sz[1],23]].map(([c,W,H,f]) => { const l = c==='l', L = l ? 118 : 84, R = W-26, T = 20, B = H-f*2.9, [x0,x1,xs,xn] = o.x, [y0,y1,ys,yn] = o.y, X = v => L+(R-L)*(v-x0)/(x1-x0), Y = v => B-(B-T)*(v-y0)/(y1-y0), g = {X,Y,f,l,L,R,T,B}, up = (a,b,s) => Array.from({length:Math.round((b-a)/s)+1}, (_,i) => a+i*s), yl = yn.replace(/（.*/,'');
+  return `<svg class="ch ${o.cls} ${c}" viewBox="0 0 ${W} ${H}"><g${o.ax ? ` data-on="${o.ax}-"` : ''}>${up(x0,x1,xs).map(v => `<line class="gd" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${B}"/>${TXT(X(v), B+f*1.15, v, f*.9)}`).join('')}${up(y0,y1,ys).map(v => `<line class="gd" x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}"/>${TXT(L-9, Y(v)+f*.32, v, f*.9, '', 'end')}`).join('')}${KAX(L,R,B)}<line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${B}"/>${TXT((L+R)/2, B+f*2.45, xn, f, 'nm')}${[...yl].map((k,i) => TXT(l ? 26 : 16, (T+B)/2+(i-(yl.length-1)/2)*f*1.15+f*.35, k, f, 'nm')).join('')}</g>${o.bg ? o.bg(g) : ''}
+    ${o.pts.map(([x,y],i) => { const n = o.on ? o.on(i) : 0, h = o.hot && o.hot(i); return `<g class="spt"${n ? ` data-on="${n}-"` : ''}><circle class="kdot" cx="${X(x)}" cy="${Y(y)}" r="${l ? 9.5 : 9}"/>${h ? `<circle class="kdot h" data-on="${h}" cx="${X(x)}" cy="${Y(y)}" r="${l ? 11 : 10}"/>` : ''}</g>`; }).join('')}${o.ex ? o.ex(g) : ''}</svg>`; }).join('');
+const ARS = (x1,y1,x2,y2,c='sar') => { const a = Math.atan2(y2-y1,x2-x1), p = d => `${x2-22*Math.cos(a+d)} ${y2-22*Math.sin(a+d)}`; return `<path class="${c}" d="M${x1} ${y1}L${x2} ${y2}M${p(.45)}L${x2} ${y2}L${p(-.45)}"/>`; };
+/* 点が 1つずつ 出る（.pop の 番 t） */
+const popRun = n => (el, t, go) => { if(t !== n || !go || still()) return; el.querySelectorAll('svg').forEach(v => v.querySelectorAll(`.spt[data-on="${n}-"]`).forEach((g,i) => g.animate([{opacity:0,transform:'translateY(-46px)'},{opacity:1,transform:'none'}], {duration:300, delay:i*130, easing:'ease-out', fill:'backwards'}))); };
+/* 正・負・なし の 3つの 図（プリント No.6 の 枠と 同じ 点）。k 番目の 名前は 番 k+2 */
+const C3D = [[[77,76],[18,37],[56,52],[43,42],[45,53],[48,41],[24,26],[48,54],[39,45],[94,86],[54,57],[46,24],[47,55],[42,35],[37,25],[46,48],[57,60],[48,44],[63,52],[48,48],[51,50],[71,77],[58,61],[44,46],[48,56]],[[77,30],[18,93],[56,42],[43,53],[45,62],[48,44],[24,69],[48,58],[39,63],[94,12],[54,51],[46,31],[47,60],[42,49],[37,48],[46,55],[57,49],[48,48],[63,30],[48,51],[51,48],[71,42],[58,48],[44,56],[48,59]],[[77,56],[18,78],[56,44],[43,45],[45,64],[48,36],[24,45],[48,62],[39,57],[94,48],[54,58],[46,7],[47,64],[42,35],[37,24],[46,53],[57,59],[48,42],[63,32],[48,49],[51,48],[71,69],[58,59],[44,52],[48,65]]];
+const COR3 = () => { const N = [['正の相関','一方が大きいほど、','もう一方も大きい',1],['負の相関','一方が大きいほど、','もう一方は小さい',-1],['相関がない','どちらとも','言えない',0]];
+  return [['l',1240,532,27],['v',700,770,25]].map(([c,W,H,f]) => { const l = c==='l', w = l ? 372 : 330, h = l ? 300 : 222; return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${C3D.map((P,k) => { const x0 = l ? 26+k*418 : 14, y0 = l ? 24 : 12+k*256, X = v => x0+w*v/100, Y = v => y0+h-h*v/100, [n,a,b,s] = N[k], tx = l ? x0+w/2 : x0+w+26, ty = l ? y0+h+56 : y0+78, an = l ? 'middle' : 'start';
+    return `<path class="ax" fill="none" d="M${x0} ${y0}V${y0+h}H${x0+w}"/>${P.map(([x,y]) => `<circle class="kdot" cx="${X(x)}" cy="${Y(y)}" r="${l ? 7.5 : 6.5}"/>`).join('')}<g data-on="${k+2}-">${s ? ARS(X(12), Y(50-38*s), X(88), Y(50+38*s)) : ''}${TXT(tx, ty, n, f*1.45, s ? 'rd' : 'nm', an)}${TXT(tx, ty+f*1.75, a, f, '', an)}${TXT(tx, ty+f*3.1, b, f, '', an)}</g>`; }).join('')}</svg>`; }).join(''); };
+/* アイスと 水の事故（問②-1C）。o＝{x:「原因では ない」の 番, h:[気温, → アイス, → 事故] の 番} */
+const ICE = o => [['l',1240,532,29],['v',700,770,25]].map(([c,W,H,f]) => { const l = c==='l', bw = l ? 300 : 236, bh = 92, A = [l ? 250 : 142, l ? 390 : 520], C = [l ? 990 : 558, A[1]], K = [W/2, l ? 90 : 130], bx = ([x,y],t,k='') => `<rect class="cbx ${k}" x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="14"/>${TXT(x, y+f*.38, t, f*1.1, k ? 'dn' : 'nm')}`, lb = (x,y,t,a) => TXT(x, y, t, f, 'rd', a);
+  return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}"><line class="kln" x1="${A[0]+bw/2}" x2="${C[0]-bw/2}" y1="${A[1]}" y2="${A[1]}"/>${TXT(W/2, A[1]+(l ? 70 : 84), '正の相関', f, 'nm')}${bx(A,'アイスの売上')}${bx(C,'水の事故')}
+    ${o.x ? `<g data-on="${o.x}-">${ARS(A[0]+bw/2+6, A[1], C[0]-bw/2-8, A[1])}<path class="xx" d="M${W/2-26} ${A[1]-26}l52 52m0 -52l-52 52"/>${lb(W/2, A[1]-(l ? 62 : 84), l ? 'アイスが事故を起こすわけではない' : 'アイスは原因ではない')}</g>` : ''}
+    ${o.h ? `<g data-on="${o.h[0]}-">${bx(K,'暑い日','k')}</g><g data-on="${o.h[1]}-">${ARS(K[0]-bw/2+20, K[1]+bh/2+6, A[0]+30, A[1]-bh/2-10)}${lb((K[0]+A[0])/2-(l ? 60 : 40), (K[1]+A[1])/2-6, 'よく売れる', 'end')}</g><g data-on="${o.h[2]}-">${ARS(K[0]+bw/2-20, K[1]+bh/2+6, C[0]-30, C[1]-bh/2-10)}${lb((K[0]+C[0])/2+(l ? 60 : 40), (K[1]+C[1])/2-6, '水遊びが増える', 'start')}</g>` : ''}</svg>`; }).join('');
 
 /* ③-1 確率変数と確率分布（プリント No.12〜18、ver 1.0 2026-12-25）。部（SEC）＝プリントの No.。
    場面は プリントと 同じ：コイン 3枚（X と 確率分布の 説明）→ 例題6 の コイン 10枚で 最後まで。問は 答え合わせだけ。答えは 非公開の 解答ページと 同じ */

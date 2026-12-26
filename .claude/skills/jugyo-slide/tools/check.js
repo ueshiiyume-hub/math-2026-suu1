@@ -16,7 +16,7 @@ const [,, html, out, range] = process.argv, U = 'file://' + path.resolve(html), 
     return [...bad]; };
   const still = async (m, i0) => { const p = await open(m, '?final'), n = await p.evaluate(() => els.length); if(i0 === 0 && m === 'L') console.log('ページ数', n);
     for(let i = 0; i < n; i++){ if(i%3 !== i0 || i < A || i > (B ?? A)) continue; const mx = await p.evaluate(i => maxStep[i], i);
-      for(let t = 0; t <= mx; t++){ await p.evaluate(([i,t]) => { si = i; st = t; render(); }, [i,t]); await p.waitForTimeout(70); const o = await p.evaluate(look); if(o.length) msg.push(`${m} ${i}-${t} ${o.slice(0,5).join(' / ')}`);
+      for(let t = 0; t <= mx; t++){ await p.evaluate(([i,t]) => { si = i; st = t; render(); }, [i,t]); await p.waitForTimeout(70); let o = await p.evaluate(look); if(o.length){ await p.waitForTimeout(600); o = await p.evaluate(look); } /* 切りかわる 途中を 拾わない */ if(o.length) msg.push(`${m} ${i}-${t} ${o.slice(0,5).join(' / ')}`);
         if(t === mx || t === 0) await p.screenshot({path:`${out}/${m}${String(i).padStart(3,'0')}-${String(t).padStart(2,'0')}.png`}); } } };
   const flow = async m => { const p = await open(m), hit = [];
     for(let i = 0; i < 900; i++){ const o = await p.evaluate(() => { if(endOpen()) return null; const on = document.querySelector('.active .door.on');
