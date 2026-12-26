@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>2つの量の関係</title>
-<!-- ver 2.2 2026-12-24（豆を 1班・2班 に。2.1：例の名前を プリントに 合わせる。2.0：「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ②。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
+<!-- ver 2.3 2026-12-26（点を動かす：例題4の 10人、動かす前との 差・偏差の積の 四角。2.2：豆を 1班・2班 に。2.1：例の名前を プリントに 合わせる。2.0：「やること」の 形に 作り直し） 冬休み特別講習 データ分析 ②。外部ファイルなしの 1枚。計算は すべて この ページの 中だけ。見た目と 共通の 部品は data/1 と 同じ（写し） -->
 <style>
 :root{color-scheme:light;--ink:#2b2f36;--char:#3a3f47;--acc:#b8323f;--pink:#f8edee;--light:#efeeec;--line:#cfcbc5;--sub:#66635e;--dot:#3a3f47}
 *{box-sizing:border-box;min-width:0}
@@ -96,6 +96,7 @@ details.free[open],details.oth[open]{padding-bottom:12px}summary::-webkit-detail
 .free .data{background:none;padding:0}.free .data .w{padding:0}
 details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sub);font-size:15px;text-decoration:underline}
 .top{display:inline-block;padding:8px 0;margin:-12px 0 0;font-size:14px;color:#fff;text-underline-offset:4px}
+@media(max-width:760px){#p-move .panel{order:-1;padding:8px 14px}#p-move .panel p{margin:0}#p-move .big{font-size:38px;line-height:1.15}#p-move .panel .ctl{margin:6px 0 0}}   /* スマホ：動かして いる 間も r が 見える ように、図の 上に */
 </style>
 </head>
 <body>
@@ -120,9 +121,9 @@ details.chk{margin:4px 0}details.chk>summary{cursor:pointer;min-height:44px;disp
 <section id="p-move" hidden>
   <h2>点を動かす</h2><div class="guide" id="g-move"></div>
   <div class="cols"><svg id="mv-fig" role="group" aria-label="動かせる散布図"></svg>
-  <div class="panel"><p>相関係数 r</p><div class="big" id="mv-r"></div><svg id="mv-bar" role="img" aria-label="−1から1の目もり"></svg><p id="mv-msg"></p><div class="ctl"><button id="mv-undo">最後の点を消す</button><button id="mv-clear">全部消す</button></div></div></div>
-  <details class="free"><summary>点の並びを選ぶ</summary>
-<div class="ctl" id="mv-pre"></div>
+  <div class="panel"><p>相関係数 r</p><div class="big" id="mv-r"></div><svg id="mv-bar" role="img" aria-label="−1から1の目もり"></svg><p id="mv-df"></p><p id="mv-msg"></p><div class="ctl"><button id="mv-back">もとにもどす</button></div></div></div>
+  <details class="free"><summary>点の並びを選ぶ・点を足す</summary>
+<div class="ctl" id="mv-pre"></div><p class="note">ここを開いている間は、図の中を押すと点が増える。</p><div class="ctl"><button id="mv-undo">最後の点を消す</button><button id="mv-clear">全部消す</button></div>
 </details>
 </section>
 <section id="p-quiz" hidden>
@@ -231,26 +232,31 @@ function rr(){const D=get(),c=calc(D.x,D.y),n=c.n,xn=esc(D.xn),yn=esc(D.yn);$('r
   $('r-tab').innerHTML=`<thead><tr>${h.map(q=>`<th>${q[0]}</th>`).join('')}</tr></thead><tbody>${D.x.map((_,i)=>`<tr>${col(i).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}<tr class="sum">${sum.map(v=>`<td>${v}</td>`).join('')}</tr></tbody>`};
  stepper('r',L,draw);draw()}
 // ---- 点を動かす
-const MV={up:['右上がり',[[1,2],[2,2.6],[3,4.4],[4,3.8],[5,5.6],[6,5.4],[7,7.4],[8,7],[9,8.6]],''],down:['右下がり',[[1,8.4],[2,8.6],[3,6.4],[4,7],[5,5],[6,4.8],[7,2.8],[8,3.4],[9,1.6]],''],
+const MV={ten:['例題4の10人',[[1,35],[2,40],[2,52],[3,48],[4,55],[4,63],[5,60],[6,72],[7,70],[8,85]],''],up:['右上がり',[[1,2],[2,2.6],[3,4.4],[4,3.8],[5,5.6],[6,5.4],[7,7.4],[8,7],[9,8.6]],''],down:['右下がり',[[1,8.4],[2,8.6],[3,6.4],[4,7],[5,5],[6,4.8],[7,2.8],[8,3.4],[9,1.6]],''],
  u:['U字の形',[[1,8.6],[2,5.9],[3,3.8],[4,2.6],[5,2.2],[6,2.6],[7,3.8],[8,5.9],[9,8.6]],'関係はあるのに、直線ではないので r は0に近い。数だけでなく、散布図も見よう。'],out:['1つだけ離れた点',[[1.5,2.6],[2,1.6],[2.4,3],[3,2],[1.8,2.1],[2.8,2.7],[2.2,2.4],[3.1,3.1],[9,9]],'右上の1つの点が、r を大きくしている。その点を下や左に動かしてみよう。']};
-let mv=[],mk='up';const setMv=k=>{mk=k;mv=MV[k][1].map(p=>[...p])};setMv('up');
-const AX={lo:0,hi:10,t:[0,2,4,6,8,10]};
-function move(){const b=board('mv-fig',{},AX,AX);MB=b;b.out(mv.map(([x,y],i)=>dot(b.X(x),b.Y(y),'var(--dot)',7)+`<circle class="pt" data-i="${i}" tabindex="0" role="button" aria-label="点${i+1}（矢印キーで動く）" cx="${b.X(x)}" cy="${b.Y(y)}" r="17"/>`).join(''));info()}
-let MB;
-function info(){const n=mv.length,r=n>1?calc(mv.map(p=>p[0]),mv.map(p=>p[1])).r:NaN,bad=n<3||isNaN(r);$('mv-r').textContent=bad?'—':T(r);$('mv-undo').disabled=$('mv-clear').disabled=!n;
- $('mv-msg').textContent=n<3?'点を3個以上おくと、相関係数が出る。':isNaN(r)?'縦か横の値がすべて同じなので、相関係数は求められない。':say(r)+'。'+(mk?MV[mk][2]:'');
- const W=Math.max(200,$('mv-bar').parentNode.clientWidth-28),X=v=>14+(v+1)/2*(W-28);svg('mv-bar',W,48,line(X(-1),18,X(1),18)+[-1,-.5,0,.5,1].map(v=>line(X(v),12,X(v),24)+txt(X(v),42,T(v))).join('')+(bad?'':`<circle cx="${X(r)}" cy="18" r="8" fill="var(--acc)"/>`));
+let mv=[],m0=[],mi=-1,mk='';const setMv=k=>{mk=k;mv=MV[k][1].map(p=>[...p]);m0=MV[k][1];mi=-1};setMv('ten');
+const AX={lo:0,hi:10,t:[0,2,4,6,8,10]},AY={lo:0,hi:100,t:[0,20,40,60,80,100]};let ten=true,MB;
+const mvr=a=>a.length>2?calc(a.map(p=>p[0]),a.map(p=>p[1])).r:NaN;
+function move(){if(mk)ten=mk==='ten';const b=board('mv-fig',ten?{xn:'勉強時間',xu:'時間',yn:'点数',yu:'点'}:{},AX,ten?AY:AX);MB=b;b.out('<g id="mv-bg" pointer-events="none"></g>'+mv.map((p,i)=>dot(0,0,'var(--dot)',7)+`<circle class="pt" data-i="${i}" tabindex="0" role="button" aria-label="点${i+1}（矢印キーで動く）" r="17"/>`).join(''));info()}
+function info(){const n=mv.length,r=mvr(mv),bad=isNaN(r),r0=mvr(m0),q=mv[mi],o=m0[mi],red=mi<0&&mk==='ten'?4:mi;$('mv-r').textContent=bad?'—':T(r);$('mv-undo').disabled=$('mv-clear').disabled=!n;$('mv-back').disabled=mi<0&&!!mk;
+ for(const h of $('mv-fig').querySelectorAll('.pt')){const i=+h.dataset.i;for(const c of[h,h.previousSibling]){c.setAttribute('cx',MB.X(mv[i][0]));c.setAttribute('cy',MB.Y(mv[i][1]))}h.previousSibling.setAttribute('fill',i===red?'var(--acc)':'var(--dot)')}
+ let g='';if(n>2){const c=calc(mv.map(p=>p[0]),mv.map(p=>p[1])),mx=MB.X(c.mx),my=MB.Y(c.my),ds='stroke-dasharray="5 4"';if(q){const x=MB.X(q[0]),y=MB.Y(q[1]),p=c.pr[mi]>0;g+=`<rect x="${Math.min(x,mx)}" y="${Math.min(y,my)}" width="${Math.abs(x-mx)}" height="${Math.abs(y-my)}" fill="${p?'#b8323f':'#3a3f47'}" fill-opacity=".2"/>`;if(o)g+=line(MB.X(o[0]),MB.Y(o[1]),x,y,'var(--sub)',1.5,ds)+`<circle cx="${MB.X(o[0])}" cy="${MB.Y(o[1])}" r="7" fill="none" stroke="var(--sub)" stroke-width="1.5" ${ds}/>`}g+=line(mx,MB.tp,mx,MB.B,'var(--acc)',1.5,ds)+line(MB.L,my,MB.W-12,my,'var(--acc)',1.5,ds)}$('mv-bg').innerHTML=g;
+ const d=R(R(r)-R(r0));$('mv-df').innerHTML=q&&o&&!bad?`動かす前 ${T(r0)} → <b>変化 ${d>0?'＋':''}${T(d)}</b>`:'点を動かすと、ここに変化が出る。';
+ $('mv-msg').textContent=n<3?'点を3個以上おくと、相関係数が出る。':bad?'縦か横の値がすべて同じなので、相関係数は求められない。':say(r)+'。'+(mk&&mi<0?MV[mk][2]:'');
+ const W=Math.max(200,$('mv-bar').parentNode.clientWidth-28),X=v=>14+(v+1)/2*(W-28);svg('mv-bar',W,48,line(X(-1),18,X(1),18)+[-1,-.5,0,.5,1].map(v=>line(X(v),12,X(v),24)+txt(X(v),42,T(v))).join('')+(bad||isNaN(r0)?'':`<circle cx="${X(r0)}" cy="18" r="6" fill="var(--dot)" fill-opacity=".35"/>`)+(bad?'':`<circle cx="${X(r)}" cy="18" r="8" fill="var(--acc)"/>`));
  $('mv-pre').innerHTML=Object.entries(MV).map(([k,v])=>`<button data-k="${k}" class="${k===mk?'on':''}">${v[0]}</button>`).join('')}
-$('mv-pre').onclick=e=>{const b=e.target.closest('button');if(b){setMv(b.dataset.k);move()}};
-$('mv-undo').onclick=()=>{mv.pop();mk='';move()};$('mv-clear').onclick=()=>{mv=[];mk='';move()};
-{const f=$('mv-fig');let di=-1;const lim=v=>Math.round(Math.max(0,Math.min(10,v))*10)/10;
- const at=e=>{const q=f.getBoundingClientRect(),k=MB.W/q.width,x=(e.clientX-q.left)*k,y=(e.clientY-q.top)*k;return[lim((x-MB.L)/(MB.W-12-MB.L)*10),lim((MB.B-y)/(MB.B-MB.tp)*10)]};
- const put=()=>{const h=f.querySelector(`.pt[data-i="${di}"]`),d=h.previousSibling;for(const c of[h,d]){c.setAttribute('cx',MB.X(mv[di][0]));c.setAttribute('cy',MB.Y(mv[di][1]))}info()};
- f.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('pt'))return;di=+e.target.dataset.i;e.target.setPointerCapture(e.pointerId)});
- f.addEventListener('pointermove',e=>{if(di<0)return;mv[di]=at(e);put()});
+let ml='ten';$('mv-pre').onclick=e=>{const b=e.target.closest('button');if(b){setMv(ml=b.dataset.k);move()}};
+$('mv-back').onclick=()=>{setMv(ml);move()};
+$('mv-undo').onclick=()=>{mv.pop();m0=mv.map(p=>[...p]);mi=-1;mk='';move()};$('mv-clear').onclick=()=>{mv=[];m0=[];mi=-1;mk='';move()};
+{const f=$('mv-fig');let di=-1;const lx=v=>Math.round(Math.max(0,Math.min(10,v))*10)/10,ly=v=>ten?Math.round(lx(v/10)*10):lx(v);
+ const at=e=>{const q=f.getBoundingClientRect(),k=MB.W/q.width,x=(e.clientX-q.left)*k,y=(e.clientY-q.top)*k;return[lx((x-MB.L)/(MB.W-12-MB.L)*10),ly((MB.B-y)/(MB.B-MB.tp)*(ten?100:10))]};
+ const pick=i=>{if(mi!==i&&mi>=0&&m0[mi])mv[mi]=[...m0[mi]];mi=i};   // 比べるのは いつも 1つの点だけ
+ f.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('pt'))return;di=+e.target.dataset.i;pick(di);e.target.setPointerCapture(e.pointerId);info()});
+ f.addEventListener('pointermove',e=>{if(di<0)return;mv[di]=at(e);info()});
  for(const t of['pointerup','pointercancel'])f.addEventListener(t,()=>{di=-1});
- f.addEventListener('click',e=>{if(e.target.classList.contains('pt')||mv.length>=60)return;mv.push(at(e));mk='';move()});
- f.addEventListener('keydown',e=>{const m={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!m||!e.target.classList.contains('pt'))return;e.preventDefault();di=+e.target.dataset.i;mv[di]=[lim(mv[di][0]+m[0]),lim(mv[di][1]+m[1])];put();di=-1})}
+ f.addEventListener('click',e=>{if(e.target.classList.contains('pt')||mv.length>=60||!$('mv-pre').closest('details').open)return;mv.push(at(e));m0=mv.map(p=>[...p]);mi=-1;mk='';move()});
+ f.addEventListener('keydown',e=>{const m={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(!m||!e.target.classList.contains('pt'))return;e.preventDefault();const i=+e.target.dataset.i;pick(i);mv[i]=[lx(mv[i][0]+m[0]),ly(mv[i][1]+m[1]*(ten?10:1))];info()})}
+const mvTo=(x,y)=>{if(mk!=='ten'){setMv(ml='ten')}mv=m0.map(p=>[...p]);mi=4;mv[4]=[x,y]};
 // ---- 当てる
 let qz=null,sc={n:0,ok:0};
 const nrm=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
@@ -278,7 +284,7 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.i
 const GUIDE={
  plot:{g:()=>{const D=get();return`${esc(D.xn)}と${esc(D.yn)}の散布図をかく。1組を1つの点で表す。`},z(){pk=0},s:[{t:'表の番号1の点をとる',b:'番号1の点を見る',f(){pk=1}},{t:'残りの点を、プリントに自分でとる',b:'全部の点を見て確かめる',f(){pk=1e9}},{t:'どんな相関があるか、下のボタンで答える'}]},
  r:{g:'相関係数を、プリントのSTEP 1〜5と同じ順に求める。<b>赤いボタン</b>を順に押す。'},
- move:{g:'点の並びが変わると、相関係数 r がどう変わるかを見る。点は指で動かせる。',z(){setMv('up')},s:[{t:'点が右下がりのとき、r はどうなるか',b:'右下がりにする',f(){setMv('down')},r:'右下がりなので、r は − になった。'},{t:'点がU字の形のとき、r はどうなるか',b:'U字の形にする',f(){setMv('u')},r:'はっきりした関係があるのに、r は0に近い。'},{t:'1つだけ離れた点があるとき、r はどうなるか',b:'離れた点を入れる',f(){setMv('out')},r:'右上の1つの点のせいで、r が大きくなった。その点を、指で左下へ動かしてみよう。'}]},
+ move:{g:'例題4の10人。点を指で動かすと、相関係数 r がその場で変わる。赤い点線は平均、四角は動かした点の偏差の積。',z(){setMv(ml='ten')},s:[{t:'赤い点を、平均の線が交わる所の近くで動かす。r はどれだけ変わるか',b:'たしかめる',f(){mvTo(5,50)},r:'5時間・50点に動かした。中心の近くでは、r はあまり変わらない。'},{t:'同じ点を、右下のすみまで動かす。r はどれだけ変わるか',b:'たしかめる',f(){mvTo(8,10)},r:'8時間・10点に動かした。10人のうち1人だけでも、中心から離れると、偏差の積が大きくなり、r が大きく変わる。'},{t:'1つだけ離れた点があるとき、r はどうなるか',b:'離れた点を入れる',f(){setMv(ml='out')},r:'右上の1つの点のせいで、r が大きい。その点を、左下へ動かしてみよう。'}]},
  quiz:{g:'散布図を見て、相関係数を予想する。つまみを動かしてから「答えを見る」を押す。'}};
 // ---- やること：いま 押す ボタンは 1つだけ（data/1〜6 で 同じ しくみ。中身は 上の GUIDE）
 const gn={},val=v=>typeof v==='function'?v():v,frees=k=>[...$('p-'+k).querySelectorAll('details.free')];

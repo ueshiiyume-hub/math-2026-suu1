@@ -93,7 +93,7 @@ var INK = {on:false, color:'#e0465e', tool:'pen', w:3.5, strokes:{}, cur:null};
   let skipClick = 0;
   document.addEventListener('pointerdown', e=>{
     skipClick = 0;
-    if(INK.on || e.pointerType!=='pen' || e.target.closest('#inkbar,#jump,#inkback,a,button')) return;
+    if(INK.on || e.pointerType!=='pen' || e.target.closest('#inkbar,#jump,#inkback,a,button,.drg')) return;
     setOn(true); if(INK.tool!=='er') setTool('pen'); skipClick = performance.now(); start(e);
   }, true);
   document.addEventListener('click', e=>{
