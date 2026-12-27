@@ -476,6 +476,7 @@ body.portrait .drw{left:24px;right:24px;top:460px;grid-template-columns:repeat(5
 .ans.jp.yn7 .num{font-weight:900} .ans.jp.yn7 .num{font-size:44px} .rows .ans.yn7~.mt .fqr{font-size:.72em} body.portrait .rows .ans.yn7~.tk u{display:none}
 :is(.drw,.shr,.wb)~.aq{position:absolute;left:0;right:0;top:570px;display:flex;justify-content:center} :is(.drw,.shr,.wb)~.aq .ask{position:relative;inset:auto;width:auto;display:flex;align-items:center;gap:18px;padding:10px 36px 10px 12px;border-radius:50px} :is(.drw,.shr,.wb)~.aq .ask>i{position:static;margin:0;flex:none;width:58px;height:58px;font-size:40px;line-height:58px} body.portrait :is(.drw,.shr,.wb)~.aq{top:940px;left:20px;right:20px}
 .bic.wb{top:280px} .bic.wb s{width:100px;height:100px;line-height:94px;font-size:42px;border-radius:44% 56% 34% 66%/62% 40% 60% 38%} body.portrait .bic.wb{top:440px}
+.ttl .fqr{font-size:.7em;line-height:1.05} .ttl .fqr i+i{border-top-width:2px} .bcp .fqr{font-size:.8em;line-height:1.08} body.portrait .ttl:has(.fqr){font-size:21px;gap:8px} body.portrait .ttl .fqr{font-size:.8em}
 
 </style>
 </head>
@@ -484,7 +485,7 @@ body.portrait .drw{left:24px;right:24px;top:460px;grid-template-columns:repeat(5
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 2.1　2026-12-26", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.2_2026-12-25"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.1_2026-12-26"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.0_2026-12-26"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.0_2026-12-26"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.2_2026-12-26"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.1_2026-12-25"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.1_2026-12-26"}], ME = "3-2_2項分布";
+const VER = "ver 2.2　2026-12-27", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.3_2026-12-27"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.2_2026-12-27"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.1_2026-12-27"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.1_2026-12-27"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.3_2026-12-27"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.2_2026-12-27"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.2_2026-12-27"}], ME = "3-2_2項分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -525,7 +526,10 @@ function call(svg, c){
   /* 低い となりの 棒に かからない ように：左の 棒は 右はしを、右の 棒は 左はしを 列に そろえる */
   const l = Math.max(2, Math.min(W-w-2, i <= n*.3 ? x1+cw-3-w : i >= n*.63 ? x1+3 : x-w/2)), u = y-h-12;
   if(u < 2){   // 高い 棒で 上に 入らない：値の 右よこに 出す
-    const x0 = x1+cw+14, cy = Math.max(h/2+2, y+f*.7), v = cy-h/2;
+    const x0 = x1+cw+14, cy0 = Math.max(h/2+2, y+f*.7);
+    /* 右の 棒の 数（実験の 結果で 高さが 変わる）に かからない 高さまで 上げる。矢印の 先は もとの 高さの まま（箱から はみ出さない 所まで） */
+    const low = Math.min(...[...svg.querySelectorAll('g[data-k]')].filter(q => +q.dataset.k > k && xAt(svg, +q.dataset.k)-cw/2 < x0+w && q.querySelector('.vl').textContent).map(q => +q.querySelector('.vl').getAttribute('y') - f*1.2));
+    const v = Math.max(2, Math.min(cy0-h/2, low-h)), cy = Math.min(cy0, v+h-r-12);
     g.innerHTML = `<g class="call"><path d="M${x0+r} ${v}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${-(w-2*r)}q${-r} 0 ${-r} ${-r}V${cy+10}L${x0-14} ${cy}L${x0} ${cy-10}V${v+r}q0 ${-r} ${r} ${-r}z"/><text x="${x0+w/2}" y="${v+h*.68}" font-size="${f}">${t}</text></g>`;
     return;
   }
@@ -568,7 +572,8 @@ function drawStep(el, p, t){
   });
   if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
-function clearStep(el){ halt(el); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
+/* .on は 扉 だけ 外す（サイコロの 目・上の ボタンの .on は はじめから 付いて いる もの なので 残す） */
+function clearStep(el){ halt(el); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.door.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
 /* 動きは 説明の 中身なので、パソコンの「アニメーション効果」が オフでも 動かす（止めるのは 撮影用の ?final だけ） */
 const still = () => document.body.classList.contains('final');
 const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);
@@ -1144,10 +1149,10 @@ const S19 = [
   {tag:'説明2', name:'2項分布になる条件', nodoor:true, pre:'プリント No.19', cd:'', t:'2項分布と言えるのは、<b>どんなとき</b>？',
     body:`<div class="dvp">${GOL([['0-','コインを10回投げるときで、<b>3つの条件</b>をたしかめる']])}<div class="bil k">${[['① 結果は「起こる・起こらない」の2つだけ','コインでは','表か、裏か',1,1],['② 1回で起こる確率 <i class="mt">p</i> は、毎回同じ','コインでは','いつも '+HF,2,2],['③ 前の結果が、次の結果に影響しない（独立）','コインでは','次も '+HF,4,4]].map(([a,,b,s,u],i) => `<div data-s="${i === 2 ? 3 : s}"><span>${a}</span><em>${i === 2 ? '表が3回続いたあとに、表が出る確率は…' : i ? '1回目も、10回目も' : 'ほかの結果はない'}</em><b data-s="${u}">${b}</b></div>`).join('')}</div></div>`, steps:[
       {memo:'2項分布なら、回数と確率だけで分布が決まる。どんなときに使えるかを確かめておく。'},{memo:'サイコロなら「6が出る・出ない」のように、2つに分ければよい。'},{memo:'同じコインを投げ続ける。'},{ask:'表が3回続いた。次は、裏が出やすい？', memo:'ねらい：「そろそろ裏」という思いこみに気づかせる。コインは前の結果を覚えていない。'},{memo:'次も1/2。これを独立という。3つのうち1つでもくずれると、2項分布ではない（例題7 ⑵で考える）。'}]},
-  Q('プリント No.19　例題7 ⑵ ア', '⑵ア', {nv:'ア ', cd:'', name:'いびつなコイン', t:'いびつなコインを10回投げて、<b>表が出た回数</b>', body:OXR('○', XB(10, '0.7')) + BIC('1101111011').replace('"bic"', '"bic wb"').replaceAll('data-s="2"', 'data-s="0"')+BCP(1, '表が出る確率は、いつも <b>0.7</b>'), steps:[
-      {memo:'形がゆがんでいて、表と裏が同様に確からしくないコイン。まず○か×かを予想させて、手をあげさせる。'},{ask:'表と裏が半々でなくても、2項分布？', memo:'ねらい：条件②は「確率が0.5」ではなく「確率がいつも同じ」だと気づかせる。'},{memo:'結果は表か裏の2つ。同じコインなので確率はいつも0.7。前の結果も影響しない。3つともそろう。'},{memo:'回数10、確率0.7。p は 0.5 でなくてもよい。'}]}),
+  Q('プリント No.19　例題7 ⑵ ア', '⑵ア', {nv:'ア ', cd:'', name:'7/10の確率で表が出るコイン', t:FQ('7','10')+'の確率で表が出るコインを10回投げて、<b>表が出た回数</b>', body:OXR('○', XB(10, FQ('7','10'))) + BIC('1101111011').replace('"bic"', '"bic wb"').replaceAll('data-s="2"', 'data-s="0"')+BCP(1, '表が出る確率は、いつも <b>'+FQ('7','10')+'</b>'), steps:[
+      {memo:'形がゆがんでいて、表と裏が同様に確からしくないコイン。まず○か×かを予想させて、手をあげさせる。'},{ask:'表と裏が半々でなくても、2項分布？', memo:'ねらい：条件②は「確率が1/2」ではなく「確率がいつも同じ」だと気づかせる。'},{memo:'結果は表か裏の2つ。同じコインなので確率はいつも7/10。前の結果も影響しない。3つともそろう。'},{memo:'回数10、確率7/10。p は 1/2 でなくてもよい。'}]}),
   Q('プリント No.19　例題7 ⑵ イ', '⑵イ', {nv:'イ ', cd:'', name:'6の目が出た回数', t:'サイコロを10回投げて、<b>6の目が出た回数</b>', body:OXR('○', XB(10, SX)) + DROW(1)+BCP(1, '6が出たのは <b>3回</b>'), steps:[
-      {memo:'アのいびつなコインと同じように考える。まず○か×かを予想させる。'},{ask:'目は6通り。それでも「2つだけ」と言える？', memo:'ねらい：「6が出る・出ない」と分ければ2つになる、と気づかせる。'},{memo:'確率はいつも1/6で、前の目も影響しない。3つともそろう。'},{memo:'回数10、確率1/6。'}]}),
+      {memo:'アのコインと同じように考える。まず○か×かを予想させる。'},{ask:'目は6通り。それでも「2つだけ」と言える？', memo:'ねらい：「6が出る・出ない」と分ければ2つになる、と気づかせる。'},{memo:'確率はいつも1/6で、前の目も影響しない。3つともそろう。'},{memo:'回数10、確率1/6。'}]}),
   Q('プリント No.19　例題7 ⑵ ウ', '⑵ウ', {nv:'ウ ', cd:'', name:'出た目の合計', t:'サイコロを10回投げて、<b>出た目の合計</b>', body:OXR('×', L_('① 回数ではなく、目の数をたしている', 3)) + DROW(0)+BCP(1, '2＋5＋6＋1＋6＋3＋4＋2＋6＋5 ＝ <b>40</b>'), steps:[
       {memo:'イと同じ10回の結果。数えているものがちがう。'},{memo:'出た目を全部たす。'},{memo:'×。理由をプリントに書かせる。'},{memo:'1回ごとの結果が、起こる・起こらないの2つではなく、1〜6の6通りある。'}]}),
   Q('プリント No.19　例題7 ⑵ エ', '⑵エ', {nv:'エ ', cd:'つかれて、だんだん入りにくくなる', name:'入った本数', t:'シュートを10本うって、<b>入った本数</b>', body:OXR('×', L_('② 入る確率が、毎回同じではない', 3)) + `<div class="shr">${[['1本目','0.6'],['4本目','0.5'],['7本目','0.4'],['10本目','0.3']].map(([a,b],i) => `<div${i ? ' data-s="1"' : ''}><h4>${a}</h4><b>${b}</b></div>`).join('')}</div>`+BCP(1, '入る確率が、だんだん<b>下がる</b>'), steps:[

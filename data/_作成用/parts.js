@@ -38,7 +38,10 @@ function call(svg, c){
   /* 低い となりの 棒に かからない ように：左の 棒は 右はしを、右の 棒は 左はしを 列に そろえる */
   const l = Math.max(2, Math.min(W-w-2, i <= n*.3 ? x1+cw-3-w : i >= n*.63 ? x1+3 : x-w/2)), u = y-h-12;
   if(u < 2){   // 高い 棒で 上に 入らない：値の 右よこに 出す
-    const x0 = x1+cw+14, cy = Math.max(h/2+2, y+f*.7), v = cy-h/2;
+    const x0 = x1+cw+14, cy0 = Math.max(h/2+2, y+f*.7);
+    /* 右の 棒の 数（実験の 結果で 高さが 変わる）に かからない 高さまで 上げる。矢印の 先は もとの 高さの まま（箱から はみ出さない 所まで） */
+    const low = Math.min(...[...svg.querySelectorAll('g[data-k]')].filter(q => +q.dataset.k > k && xAt(svg, +q.dataset.k)-cw/2 < x0+w && q.querySelector('.vl').textContent).map(q => +q.querySelector('.vl').getAttribute('y') - f*1.2));
+    const v = Math.max(2, Math.min(cy0-h/2, low-h)), cy = Math.min(cy0, v+h-r-12);
     g.innerHTML = `<g class="call"><path d="M${x0+r} ${v}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r} ${-r} ${r}h${-(w-2*r)}q${-r} 0 ${-r} ${-r}V${cy+10}L${x0-14} ${cy}L${x0} ${cy-10}V${v+r}q0 ${-r} ${r} ${-r}z"/><text x="${x0+w/2}" y="${v+h*.68}" font-size="${f}">${t}</text></g>`;
     return;
   }
@@ -81,7 +84,8 @@ function drawStep(el, p, t){
   });
   if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
-function clearStep(el){ halt(el); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
+/* .on は 扉 だけ 外す（サイコロの 目・上の ボタンの .on は はじめから 付いて いる もの なので 残す） */
+function clearStep(el){ halt(el); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.door.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
 /* 動きは 説明の 中身なので、パソコンの「アニメーション効果」が オフでも 動かす（止めるのは 撮影用の ?final だけ） */
 const still = () => document.body.classList.contains('final');
 const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);

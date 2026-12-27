@@ -1,6 +1,7 @@
 // 解説スライドの確認。使い方：node check.js <スライド.html> <画像を出すフォルダ> [ページ 例 0-12]
 // ①全ページ・全部の番を、パソコンとスマホ縦で開き、はみ出し・重なり・エラーを調べる（各ページの扉と最後の番を撮る）
 // ②→ キーで最初から最後まで進み、扉の下や、ほかのページが透けて見えていないか調べる
+// ④ほかのページへ行って戻ったとき、同じ画面になるか（目印が消えていないか）調べる
 // ③「もう一度」のあるページで、続けて押す・動いている途中で進む・戻る を試す
 const {chromium} = require('playwright'), path = require('path');
 const [,, html, out, range] = process.argv, U = 'file://' + path.resolve(html), [A, B] = (range || '0-999').split('-').map(Number), SZ = {L:[1280,720], P:[390,844]};
@@ -28,6 +29,10 @@ const [,, html, out, range] = process.argv, U = 'file://' + path.resolve(html), 
       for(let t = 0; t <= mx; t++){ if(await p.evaluate(() => { const g = document.querySelector('.active .again'); return g && getComputedStyle(g).visibility === 'visible'; })) for(let k = 0; k < 2; k++){ await p.click('.active .again'); await p.waitForTimeout(80); } if(t < mx) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(60); }
       await p.keyboard.press('ArrowLeft'); await p.keyboard.press('ArrowLeft'); }
     console.log('「もう一度」を試したページ', L.join(' ') || 'なし'); };
-  await Promise.all([...['L','P'].flatMap(m => [0,1,2].map(i => still(m, i))), flow('L'), flow('P'), again()]);
+  const back = async () => { const p = await open('L', '?final'), bad = await p.evaluate(() => { const sig = el => [...el.querySelectorAll('*')].map(e => [...e.classList].filter(c => c !== 'fd' && !(c === 't' && e.classList.contains('cn')) /* コインの 表裏は 毎回 ちがう */).sort().join('.')), r = [];
+      els.forEach((el,i) => { const o = i ? i-1 : 1; if(!els[o]) return; si = i; for(st = 0; st < maxStep[i]; st++) render(); render(); const a = sig(el); si = o; st = 0; render(); si = i; st = maxStep[i]; render(); const b = sig(el);
+        const d = a.findIndex((c,k) => c !== b[k]); if(d >= 0 || a.length !== b.length) r.push(`${i}（${a[d]} → ${b[d]}）`); }); return r; });
+    bad.forEach(x => msg.push('L 戻ると画面が変わる '+x)); };
+  await Promise.all([back(), ...['L','P'].flatMap(m => [0,1,2].map(i => still(m, i))), flow('L'), flow('P'), again()]);
   console.log(msg.length ? msg.sort((a,b) => a.localeCompare(b, 'en', {numeric:true})).join('\n') : '気になる所：なし'); await b.close();
 })();
