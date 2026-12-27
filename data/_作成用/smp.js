@@ -21,7 +21,7 @@ const SMA = () => { const T = (x,y,t,c='nm',a='middle',f=27) => TXT(x,y,t,f,c,a)
 const SMB = () => { const W = 28, H = 15, r = smRnd(31), red = Array.from({length:W*H}, (_,i) => r() < (i%W < 10 && i >= W*5 ? .78 : .28)), cl = (w,h) => Array.from({length:w*h}, (_,i) => (H-1-Math.floor(i/w))*W+i%w), A = cl(6,5), B = cl(9,9).filter(i => !A.includes(i)), C = smShuf(W*H, smRnd(8)).slice(0,30);
   const g = L => [['l',586,336],['v',696,360]].map(([c,w,h]) => { const d = Math.min((w-20)/W, (h-20)/H), x = (w-d*W)/2, y = 10; return `<svg class="ch ${c}" viewBox="0 0 ${w} ${h}"><rect class="spb" x="${x-8}" y="${y-8}" width="${d*W+16}" height="${d*H+16}" rx="10"/>${red.map((q,i) => `<circle class="spd${q ? ' h' : ''}" cx="${x+(i%W+.5)*d}" cy="${y+(Math.floor(i/W)+.5)*d}" r="${d*.3}"/>`).join('')}${L.map(([a,on]) => `<g class="spk" data-on="${on}">${a.map(i => `<circle cx="${x+(i%W+.5)*d}" cy="${y+(Math.floor(i/W)+.5)*d}" r="${d*.46}"/>`).join('')}</g>`).join('')}</svg>`; }).join('');
   return [g([[A,'0-'],[B,'1-']]), g([[C,'2-']])]; };
-/* 実験：本当の 割合 40％の 母集団から 100人を 選ぶ。番 0＝例題の 1回（赤は 出さない）、1＝40％と わかっている、2＝1回 選ぶ、3＝20回 */
+/* 実験：本当の 割合 40％の 母集団から 100人を 選ぶ。番 0＝例題の 1回（赤は 出さない）、1＝40％と わかっている、2＝1回 選ぶ、3＝20回（点）、4＝1000回（棒。20個では 山に 見えない ので、同じ 実験を 続けて 見せる） */
 const SMLX = {l:{x0:60,x1:1180,y:500,r:10}, v:{x0:30,x1:670,y:850,r:9}}, SMR = [25,55], smX = (g, R) => g.x0+(R-SMR[0])/(SMR[1]-SMR[0])*(g.x1-g.x0);
 const smAx = g => `<path class="ax" d="M${g.x0-20} ${g.y}H${g.x1+20}"/>${[25,30,35,40,45,50,55].map(k => `<path class="ax" d="M${smX(g,k)} ${g.y}v7"/>${TXT(smX(g,k), g.y+34, k+'％', 24)}`).join('')}<path class="ml smt" d="M${smX(g,40)} ${g.y-150}V${g.y}"/><g class="sdt"></g>`;
 const SMC = () => `<button class="again">↻ もう一度</button>`+smSvg('smp smx', smPop(20, 14, 580, SM1)+smBox(690, 14, 260, 41)+`<path class="sar" d="M620 140H666M650 128L666 140L650 152"/>`+TXT(980, 60, '', 28, 'nm sm1', 'start')+TXT(980, 130, '', 50, 'rd sm2', 'start')+`<g class="smlg">${smLg(20, 336, '選んだ100人', 26)}</g>`+smAx(SMLX.l),
@@ -31,11 +31,15 @@ const smPaint = (el, o) => el.querySelectorAll('svg.smx').forEach(v => { const c
   if(o.pick) [...$('.spk').children].forEach((e,i) => { e.setAttribute('cx', P[o.pick[i]].getAttribute('cx')); e.setAttribute('cy', P[o.pick[i]].getAttribute('cy')); });
   [...$('.sms').children].forEach((e,i) => { e.classList.toggle('h', o.R != null && i < o.R); e.style.opacity = o.R == null ? .35 : ''; });
   $('.sm1').textContent = o.lab || ''; $('.sm2').innerHTML = o.R == null ? '' : `<tspan class="mt" font-style="italic">R</tspan> ＝ ${o.R}％`; $('.smt').style.visibility = o.known ? '' : 'hidden';
+  if(o.bar){ const n = Array(31).fill(0); o.D.forEach(R => { if(R >= SMR[0] && R <= SMR[1]) n[R-SMR[0]]++; }); const u = Math.min(g.r*2, (c === 'l' ? 140 : 200)/Math.max(...n)), w = smX(g,1)-smX(g,0); $('.sdt').innerHTML = n.map((k,i) => k ? `<rect class="bir" x="${smX(g,SMR[0]+i)-w/2}" y="${g.y-k*u}" width="${w}" height="${k*u}"/>` : '').join(''); return; }
   const n = {}; $('.sdt').innerHTML = o.D.map((R,i) => { n[R] = (n[R]||0)+1; return `<circle class="kdot${i === o.D.length-1 ? ' h' : ''}" cx="${smX(g,Math.max(SMR[0],Math.min(SMR[1],R)))}" cy="${g.y-(n[R]*2-1)*g.r-2}" r="${g.r}"/>`; }).join(''); });
 const smOne = () => Array.from({length:100}, () => Math.random() < .4).filter(q => q).length;
 async function smRun(el, t, go, again){ const my = RUN, ok = () => my === RUN; el.querySelector('.again').style.visibility = t >= 2 ? '' : 'hidden';
   if(t < 2) return smPaint(el, t ? {known:true, D:[], pick:null, R:null, lab:''} : {D:[], pick:SM1, R:41, lab:'例題の調査'});
-  let D = el._sm || []; if(again || !D.length) D = el._sm = Array.from({length:20}, smOne); const L = i => ({known:true, D:D.slice(0,i), pick:smPick(D[i-1], Math.random), R:D[i-1], lab:`${i}回目の調査`}), n = t === 2 ? 1 : 20;
+  let D = el._sm || []; if(again || !D.length) D = el._sm = Array.from({length:1000}, smOne); const L = i => ({known:true, D:D.slice(0,i), pick:smPick(D[i-1], Math.random), R:D[i-1], lab:`${i}回目の調査`}), n = t === 2 ? 1 : 20;
+  if(t === 4){ const M = i => ({...L(i), bar:true, lab:`${i}回目の調査`});
+    if(go && !still()){ const a = again ? 1 : 20, T0 = performance.now(), T = again ? 3500 : 5000; for(let s = 0; s < 1; s = (performance.now()-T0)/T){ smPaint(el, M(Math.max(a, Math.round(a*Math.pow(1000/a, Math.min(1,s)))))); await wait(70); if(!ok()) return; } }
+    return smPaint(el, M(1000)); }
   if(go && !still()) for(let i = t === 2 || again ? 1 : 2; i < n; i++){ smPaint(el, L(i)); await wait(again ? 90 : i < 5 ? 520 : 170); if(!ok()) return; }
   smPaint(el, L(n)); }
 /* 1000回の 結果（プリント No.29 と 同じ データ）。o＝{h 21％からの 棒, lo, hi, s:[中心の 番, 95％の 番, 幅の 番], sz} */
