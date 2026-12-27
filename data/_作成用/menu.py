@@ -12,6 +12,10 @@ def devs():                # 平均からの ずれ
 def scales():              # 点の 目もり → 偏差値の 目もり
     t = lambda y: f'<path d="M32 {y}H208" stroke="{D}" stroke-width="2"/>' + ''.join(f'<path d="M{x} {y-6}v12" stroke="{D}" stroke-width="2"/>' for x in (48, 84, 120, 156, 192))
     return t(34) + t(88) + f'<path d="M174 34V88" stroke="{R}" stroke-width="4"/><circle cx="174" cy="34" r="8" fill="{D}"/><circle cx="174" cy="88" r="8" fill="{R}"/>'
+def hill():                # 正規分布の 曲線（真ん中に 色）
+    from math import exp
+    p = lambda a, b: ' '.join(f'{x} {100-80*exp(-((x-120)/30)**2/2):.1f}' for x in range(a, b+1, 3))
+    return f'<path d="M90 100L{p(90, 150)}L150 100z" fill="{R}"/><path d="M{p(33, 207)}" fill="none" stroke="{D}" stroke-width="4"/><path d="M28 101H212" stroke="{D}" stroke-width="2"/>'
 def coins():               # コインの 山
     return ''.join(f'<circle cx="{120+(i-3)*20}" cy="{96-k*17}" r="7.5" fill="{R if i == 3 else P}" stroke="#fff" stroke-width="1.2"/>' for i, n in enumerate([1, 2, 4, 5, 4, 2, 1]) for k in range(n)) + f'<path d="M40 106H200" stroke="{P}" stroke-width="2"/>'
 def bars(hs, hot):
@@ -40,6 +44,7 @@ SLIDES = {
     '②-2': ('No.8〜11', '相関の強さを、−1 から 1 の数で表す。共分散 → 相関係数', rpair()),
     '③-1': ('No.12〜18', 'コインやサイコロを投げて「出やすさ」を見る。P(X＝k)・E(X)・σ(X) の意味', coins()),
     '③-2': ('No.19〜21', '同じことをくり返したときの、起こる回数の分布。記号 B(n, p) と山の形', bars([10, 28, 56, 80, 56, 28, 10], [2])),
+    '④-1': ('No.22〜27', '身長にもお菓子の重さにも出てくる、山の形の分布。記号 N(μ, σ²) と、68％・95％の割合', hill()),
 }
 # フォルダ, 題, プリント, ひとこと, 絵, [(#, 画面の 名前)]
 APPS = [
