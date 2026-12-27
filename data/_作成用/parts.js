@@ -176,10 +176,11 @@ const names_ = pages => { let last = ''; return pages.map(p => { const m = p.q &
   else p.tag = p.tag.replace(/^(実験|説明)\d$/, '$1'); return p; }); };
 const PTB = R => `<table class="ptb">${R.map((r,i) => `<tr>${r.map((c,j) => i && j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
 /* 問題演習：PRAC([{no:'No.16', q:'③-1A', t:'題', st:'問題文', tb:表など, lab:[問題文の あとに 見せる 実験], pages:[小問]}, …])
+   li:[[番, 小問の 文, pages の 何番目か]]＝1ページに 小問が いくつか ある ときの 一覧
    solo:true＝問題文の ページを 省く（小問が 1画面に 収まる とき。n＝見出しに 出す 問の 数）
    見出し（問の 一覧）→ 問ごとに「問題文と 小問の 一覧」→ 実験 → 小問。小問の li＝一覧に 出す 文（なければ big。前の 問の 答えが 入って いる ときは かならず 書く） */
 const PRAC = G => { G.forEach(g => { g.all = names_([...(g.lab || []), ...g.pages]); const flat = h => h.replace(/<br>/g,'').replace(/○・×・△？$/,'');
-    g.intro = {tag:'問'+g.q, name:g.t, q:true, head:true, nodoor:true, cd:'', t:g.t, body:() => `<div class="pst">${g.st}</div>${g.tb || ''}<div class="pls">${g.pages.map(p => `<button data-go="${DECK.pages.indexOf(p)}"><b>${p.nv}</b><span>${flat(p.li || p.big || p.t)}</span></button>`).join('')}</div>`, steps:[{memo:'問題文を読む。下は小問の一覧で、押すとその問に進む。'}]};
+    g.intro = {tag:'問'+g.q, name:g.t, q:true, head:true, nodoor:true, cd:'', t:g.t, body:() => `<div class="pst">${g.st}</div>${g.tb || ''}<div class="pls${g.li ? ' exl n'+g.li.length : ''}">${(g.li ? g.li.map(([k,q,i]) => [k,q,g.pages[i]]) : g.pages.map(p => [p.nv, flat(p.li || p.big || p.t), p])).map(([k,q,p]) => `<button data-go="${DECK.pages.indexOf(p)}"><b>${k}</b><span>${q}</span></button>`).join('')}</div>`, steps:[{memo:'問題文を読む。下は小問の一覧で、押すとその問に進む。'}]};
     [g.intro, ...g.all].forEach(p => p.sec = {no:g.no, t:'問題演習', prac:G, g}); });
   const top = {tag:'問題演習', name:'ここから問題演習', cover:true, head:true, sec:{}, body:() => `<div class="cv pr"><div class="ct"><h1>問題演習</h1><p>ここからは、<br>プリントの問を解く</p></div><div class="prl">${G.map(g => `<button data-go="${DECK.pages.indexOf(g.solo ? g.all[0] : g.intro)}"><b>問${g.q}</b><span>${g.t}</span><em>${g.no}　${g.n || g.pages.length}問</em></button>`).join('')}</div></div>`, steps:[{memo:'ここから問題演習。押すと、その問に進む。'}]};
   return [top, ...G.flatMap(g => g.solo ? g.all : [g.intro, ...g.all])]; };
