@@ -90,7 +90,7 @@ function render(){
   jump.querySelector('.pgno').textContent = `${si+1} / ${els.length}`;
   memo.textContent = DECK.pages[si].steps[st].memo || '';
 }
-function next(){ if(endOpen()) return; if(st<maxStep[si]) st++; else if(si<els.length-1){ si++; st=0; } else { stopAuto(); return endShow(true); } render(); }
+function next(){ if(endOpen()) return; if(openKW(els[si])) return; if(st<maxStep[si]) st++; else if(si<els.length-1){ si++; st=0; } else { stopAuto(); return endShow(true); } render(); }
 function prev(){ if(endOpen()) return endShow(false); if(st>0) st--; else if(si>0){ si--; st=maxStep[si]; } render(); }
 
 /* 終わりの パネル：最後の ページの 先で 出す。次の プリント・もう一度・一覧 を 選ぶ */

@@ -490,6 +490,10 @@ body.portrait .nsd svg.ch.nsf{left:10px;top:200px;width:700px;height:480px} body
 .dvp:has(.nmc)~.aq{position:absolute;left:auto;right:28px;top:172px;bottom:auto} body.portrait .dvp:has(.nmc)~.aq{left:auto;right:20px;top:244px} body.portrait .dvp:has(.bi3,.uni)~.aq{top:1130px;bottom:auto} body.portrait .nwy{position:absolute;left:0;top:560px;margin:0}
 .bi3.nw3 svg.ch{height:320px} .bi3.nw3 p{font-size:25px;margin:0} body.portrait .bi3.nw3 svg.ch{height:206px} .k3r.b7~.aq{position:absolute;left:690px;right:auto;top:400px;bottom:auto} body.portrait .k3r.b7~.aq{left:24px;right:24px;top:880px}
 .k3r.b7~.aq .ask{position:relative;inset:auto} body:not(.portrait) .k3r.b7~.aq{top:290px}
+/* ことばの 穴うめ（parts.js の KW・KWT）：.op が 付くまで 空の 枠 */
+.kw{display:inline-block;padding:0 .22em;line-height:1.3;border-radius:6px;box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)} .kw:not(.op){color:transparent!important;background:var(--paper);cursor:pointer}
+g.kw rect{fill:none;stroke:var(--acc);stroke-width:2} g.kw:not(.op) rect{fill:var(--pale)} g.kw:not(.op) text{opacity:0}
+.dvq .kw,.kst .kw{padding:0 .08em}
 
 </style>
 </head>
@@ -498,7 +502,7 @@ body.portrait .nsd svg.ch.nsf{left:10px;top:200px;width:700px;height:480px} body
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.0　2026-12-27", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.3_2026-12-27"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.2_2026-12-27"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.1_2026-12-27"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.1_2026-12-27"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.3_2026-12-27"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.2_2026-12-27"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.2_2026-12-27"}, {"f": "4-1_正規分布", "no": "④-1", "t": "正規分布", "v": "1.0_2026-12-27"}], ME = "4-1_正規分布";
+const VER = "ver 1.1　2026-12-27", SERIES = [{"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.4_2026-12-27"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.3_2026-12-27"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.2_2026-12-27"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.2_2026-12-27"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.4_2026-12-27"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.3_2026-12-27"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.3_2026-12-27"}, {"f": "4-1_正規分布", "no": "④-1", "t": "正規分布", "v": "1.1_2026-12-27"}], ME = "4-1_正規分布";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -567,11 +571,12 @@ let LAST = [-1,-1];
 /* 番の はんい：'2-4,6'・'3-'（3番から 後）。data-on＝見える、data-hl＝色、data-off＝うすく */
 const inR = (s, t) => s.split(',').some(q => { const [a,b] = q.split('-'); return a !== '' && t >= +a && t <= (b === undefined ? +a : b === '' ? 1e9 : +b); });
 function drawStep(el, p, t){
-  const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
+  const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1, came = LAST[0]!==i; LAST = [i,t];
   el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd); link(el); fitCond(el);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   for(const [a,c] of [['on','show'],['hl','hl'],['off','offd']]) el.querySelectorAll(`[data-${a}]`).forEach(e => e.classList.toggle(c, inR(e.dataset[a], t)));
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
+  setKW(el, t, fwd, came);
   const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door){ door.classList.toggle('on', t<=dn); el.classList.toggle('dr', t<=dn); }
   setAsk(el, s.late && fwd && !still() ? null : s.ask);
   if(t===dn+1 && fwd && door) grow(el.querySelector('.ttl'));
@@ -586,7 +591,7 @@ function drawStep(el, p, t){
   if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
 /* .on は 扉 だけ 外す（サイコロの 目・上の ボタンの .on は はじめから 付いて いる もの なので 残す） */
-function clearStep(el){ halt(el); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.door.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
+function clearStep(el){ halt(el); el.querySelectorAll('.kw').forEach(e => { e.kwv = false; e.classList.remove('op'); }); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.door.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
 /* 動きは 説明の 中身なので、パソコンの「アニメーション効果」が オフでも 動かす（止めるのは 撮影用の ?final だけ） */
 const still = () => document.body.classList.contains('final');
 const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);
@@ -656,6 +661,13 @@ const TWO = o => `<div class="two2"><div class="vv0" data-s="1"><small>${o.cap}<
   <svg viewBox="0 0 700 90"><path data-s="2" d="M150 84L292 12M274 12L292 12L283 27"/><path data-s="3" d="M550 84L408 12M426 12L408 12L417 27"/></svg>
   <div class="nn"><div data-s="2"><b class="mt">${o.a}</b><small>${o.an}</small></div><div data-s="3"><b class="mt">${o.b}</b><small>${o.bn}</small></div></div><div class="eq2" data-s="4">${o.end}</div></div>`;
 /* 式の 1行を 自由に：RW(部品…)。TK＝文字、AN＝答えの 枠（box＝枠の 番、s＝答えの 番）、BR＝スマホで 改行 */
+/* 大事な ことばの 穴うめ（プリントの 書きこみの 欄と 同じ ことば）：KW('正規分布')。出た ときは 空の 枠、次の → か 枠を 押すと ことばが 出る（番号は ふえない）。戻った とき・?final では はじめから 出す。図（svg）の 中は KWT(TXT と 同じ) */
+const KW = w => `<b class="kw">${w}</b>`;
+const KWT = (x, y, t, f, c='', a='middle') => { const w = [...t].length*f, x0 = a === 'middle' ? x-w/2 : a === 'end' ? x-w : x; return `<g class="kw"><rect x="${x0-f*.3}" y="${y-f*1.02}" width="${w+f*.6}" height="${f*1.36}" rx="6"/>${TXT(x, y, t, f, c, a)}</g>`; };
+const kwVis = e => getComputedStyle(e).visibility === 'visible';
+function setKW(el, t, fwd, came){ el.querySelectorAll('.kw').forEach(e => { const v = kwVis(e), was = e.kwv; e.kwv = v; if(!v) e.classList.remove('op'); else if(still() || (was ? !fwd : !(fwd || came && !t))) e.classList.add('op'); }); }
+const openKW = el => { const k = [...el.querySelectorAll('.kw:not(.op)')].filter(kwVis); k.forEach(e => e.classList.add('op')); return k.length > 0; };
+document.addEventListener('click', e => { if(!e.target.closest('.kw:not(.op)')) return; e.stopPropagation(); stopAuto(); openKW(e.target.closest('.slide')); }, true);
 const RW = (...a) => `<div class="fr">${a.join('')}</div>`, BR = '<span class="sbr"></span>', at_ = s => s == null ? '' : ` data-s="${s}"`;
 const TK = (h, s, c='mt') => `<span class="tk ${c}"${at_(s)}>${h}</span>`, AN = (v, s, box, lab='答え', c='') => `<span class="ans mt ${c}"${at_(box ?? s)}><em>${lab}</em><span class="num" data-s="${s}">${v}</span></span>`;
 const ms = q => `<i>m</i> ${q} σ`;
@@ -977,7 +989,7 @@ const DEVP = o => { const m = 12, D = o.v.map(v => v-m), w = i => i < 2 ? 3+i : 
   const F = (c, h, a) => `<div class="${c}"${a}>${h}</div>`;
   return `<div class="dvp">${GOL(o.go)}${DEVT({n:o.n, v:o.v, sum:2, d:[3,4,5,7], q:[9,9,10,11]})}${fig}<div class="dvq">
     ${F('f1', TK(`平均値 ＝ ${FRC('120', 10)} ＝`) + AN(m, 2, 1) + '<span class="un">点</span>', ' data-s="1"')}${F('f2', TK(`偏差の平均 ＝ ${FRC('0', 10)} ＝ <b class="z0">0</b>`), ' data-on="7-8"')}
-    ${F('f2', TK(`分散 ＝ ${FRC('44', 10)} ＝`) + AN(o.avg, 11) + '<span class="un" data-s="13">点²</span>', ' data-s="11"')}${F('f3', TK(`標準偏差 ＝ ${RT(o.avg)} ≒`) + AN(o.sd, 15) + '<span class="un">点</span>', ' data-s="15"')}</div></div>`; };
+    ${F('f2', TK(`${KW('分散')} ＝ ${FRC('44', 10)} ＝`) + AN(o.avg, 11) + '<span class="un" data-s="13">点²</span>', ' data-s="11"')}${F('f3', TK(`${KW('標準偏差')} ＝ ${RT(o.avg)} ≒`) + AN(o.sd, 15) + '<span class="un">点</span>', ' data-s="15"')}</div></div>`; };
 /* 2番の人の 正方形（一辺 4点 → 16点²）と 平均の 正方形（4.4点² → 一辺 2.1点）。x1・x2・M・u＝もとの 図の 場所（そこから 大きく なる） */
 const UNT = (c, W, H, x1, x2, M, u) => { const l = c==='l', U = l ? 40 : 38, f = l ? 27 : 23, B = l ? 206 : 240, g = (sd, t, cx, z0, area, un, side, w, c2) => { const a = sd*U, x = cx-a/2;
     return `<g data-on="12-15"><g data-zm="${z0-cx},${M-B},${u/U}" style="transform-origin:${cx}px ${B}px"><rect class="sqr ${c2}" x="${x}" y="${B-a}" width="${a}" height="${a}"/></g>${TXT(cx, B-a-14, t, f*.95, 'nm')}</g>
@@ -1012,7 +1024,7 @@ const growRun = (el, t, go) => { const on = !still() && t === 1 && go; el.queryS
 const KD = [['数学',70,60,10,'＋10','1','60'],['英語',80,70,20,'＋10','0.5','55']];
 /* 表：w＝科目ごとに [得点, 平均, 標準偏差, 差, 何個分, 偏差値] の 見える 番（null＝空らん） */
 const KAB = [['A組',16,12,'2.1','＋4','1.9','69'],['B組',16,12,'5.8','＋4','0.7','57']];
-const KTB = (w, T=KD) => `<table class="kst"><tr>${['','得点','平均','標準偏差','平均との差','標準偏差<br>何個分','偏差値'].map(t => `<th>${t}</th>`).join('')}</tr>${T.map((R,i) => `<tr><th>${R[0]}</th>${R.slice(1).map((v,j) => `<td class="${j > 2 ? 'wb' : ''}">${w[i][j] == null ? '' : `<span data-s="${w[i][j]}">${v}</span>`}</td>`).join('')}</tr>`).join('')}</table>`;
+const KTB = (w, T=KD, kw) => `<table class="kst"><tr>${['','得点','平均','標準偏差','平均との差','標準偏差<br>何個分',kw ? `<span data-s="${kw}">${KW('偏差値')}</span>` : '偏差値'].map(t => `<th>${t}</th>`).join('')}</tr>${T.map((R,i) => `<tr><th>${R[0]}</th>${R.slice(1).map((v,j) => `<td class="${j > 2 ? 'wb' : ''}">${w[i][j] == null ? '' : `<span data-s="${w[i][j]}">${v}</span>`}</td>`).join('')}</tr>`).join('')}</table>`;
 const KSV = f => [['l',1208,290,25],['v',696,410,23]].map(([c,W,H,z]) => `<svg class="ch kfg ${c}" viewBox="0 0 ${W} ${H}">${f(c,W,H,z)}</svg>`).join('');
 const ARH = (a, b, y) => { const s = Math.sign(b-a); return `<path class="ar" d="M${a} ${y}H${b}M${b-s*11} ${y-8}L${b} ${y}L${b-s*11} ${y+8}"/>`; };
 const KDT = (x, y, v, r=20, c='', mv) => `<g class="dts ${c}"${mv ? ` data-mv="${mv}"` : ''}><circle cx="${x}" cy="${y}" r="${r}"/>${TXT(x, y+r*.38, v, r*1.05, 'dn')}</g>`;
@@ -1057,7 +1069,7 @@ const KR2 = () => KSV((c,W,H,f) => { const l = c==='l', L = l ? 150 : 96, u = l 
     return TXT(L-24, y+42, n, f*1.15, 'nm', 'end') + `<line class="ml" x1="${L}" x2="${L}" y1="${y-16}" y2="${y+92}"/>${ARH(L, X(z)-22, y)}${TXT((L+X(z))/2, y-10, '＋4点', f, 'rd')}${KDT(X(z), y, x, 20, 'hot')}<g data-on="${i+1}-">${i ? `<rect class="kgh" x="${L}" y="${y+28}" width="${X(1)-L}" height="42"/>${TXT((X(z)+X(1))/2, y+57, 'あと0.3個', f*.85)}` : ''}${KRL(X, z, y+28, 42, f)}${TXT(L+6, y+70+f, `1個 ＝ ${n}の標準偏差 ${sd}点`, f*.88, '', 'start')}</g>`; }).join(''); });
 /* 何個分 → 10倍 → 50を たす（＝偏差値）。目もりが 1段ずつ ふえ、点が 下りる */
 const K50 = () => KSV((c,W,H,f) => { const l = c==='l', L = l ? 190 : 124, R = W-14, X = k => L+(R-L)*(k+2.3)/4.6, d = l ? 96 : 140, y0 = l ? 46 : 50, Y = i => y0+d*i, M = [k => k, k => k*10, k => 50+10*k];
-  return ['何個分','10倍する','50をたす'].map((t,i) => `<g data-on="${i}-">${TXT(L-14, Y(i)+f*.35, t, f*.98, i ? 'rd' : 'nm', 'end')}${i === 2 ? TXT(L-14, Y(i)+f*1.55, '＝偏差値', f*.98, 'rd', 'end') : ''}${KAX(L, R, Y(i))}${[-2,-1,0,1,2].map(k => `<path class="ax" d="M${X(k)} ${Y(i)-9}v18"/>${TXT(X(k), Y(i)+f*1.75, String(M[i](k)).replace('-','−'), f, k ? '' : 'rd')}`).join('')}${[1.9,.7].map((z,j) => KDT(X(z), Y(i), Math.round(M[i](z)*10)/10, l ? 22 : 20, j ? '' : 'hot', i ? `0,${-d}` : '')).join('')}</g>`).join('')
+  return ['何個分','10倍する','50をたす'].map((t,i) => `<g data-on="${i}-">${TXT(L-14, Y(i)+f*.35, t, f*.98, i ? 'rd' : 'nm', 'end')}${i === 2 ? KWT(L-14, Y(i)+f*1.65, '偏差値', f*.98, 'rd', 'end') : ''}${KAX(L, R, Y(i))}${[-2,-1,0,1,2].map(k => `<path class="ax" d="M${X(k)} ${Y(i)-9}v18"/>${TXT(X(k), Y(i)+f*1.75, String(M[i](k)).replace('-','−'), f, k ? '' : 'rd')}`).join('')}${[1.9,.7].map((z,j) => KDT(X(z), Y(i), Math.round(M[i](z)*10)/10, l ? 22 : 20, j ? '' : 'hot', i ? `0,${-d}` : '')).join('')}</g>`).join('')
     + TXT(X(1.9), y0-28, 'A組', f*.9, 'rd') + TXT(X(.7), y0-28, 'B組', f*.9, 'nm') + TXT(X(0), y0-18, '平均の人', f*.85, 'rd'); });
 /* ---- 散布図（②）。SCT(o)：o＝{x:[下, 上, 刻み, 名前], y:[…], pts, sz:[横用 [W,H], 縦用 [W,H]], cls, on:i → 点が 出る 番, hot:i → 赤く する 番, bg・ex:g → 足す 図}。g＝{X, Y, f, l, L, R, T, B} */
 const SCT = o => [['l',...o.sz[0],25],['v',...o.sz[1],23]].map(([c,W,H,f]) => { const l = c==='l', L = l ? 118 : 84, R = W-26, T = 20, B = H-f*2.9, [x0,x1,xs,xn] = o.x, [y0,y1,ys,yn] = o.y, X = v => L+(R-L)*(v-x0)/(x1-x0), Y = v => B-(B-T)*(v-y0)/(y1-y0), g = {X,Y,f,l,L,R,T,B}, up = (a,b,s) => Array.from({length:Math.round((b-a)/s)+1}, (_,i) => +(a+i*s).toFixed(6)), yl = yn.replace(/（.*/,'');
@@ -1072,7 +1084,7 @@ const QUAD = (x, y, w, h, mx, my) => `<path class="qdp" d="M${mx} ${y}H${x+w}V${
 const C3D = [[[77,76],[18,37],[56,52],[43,42],[45,53],[48,41],[24,26],[48,54],[39,45],[94,86],[54,57],[46,24],[47,55],[42,35],[37,25],[46,48],[57,60],[48,44],[63,52],[48,48],[51,50],[71,77],[58,61],[44,46],[48,56]],[[77,30],[18,93],[56,42],[43,53],[45,62],[48,44],[24,69],[48,58],[39,63],[94,12],[54,51],[46,31],[47,60],[42,49],[37,48],[46,55],[57,49],[48,48],[63,30],[48,51],[51,48],[71,42],[58,48],[44,56],[48,59]],[[77,56],[18,78],[56,44],[43,45],[45,64],[48,36],[24,45],[48,62],[39,57],[94,48],[54,58],[46,7],[47,64],[42,35],[37,24],[46,53],[57,59],[48,42],[63,32],[48,49],[51,48],[71,69],[58,59],[44,52],[48,65]]];
 const COR3 = (N0, qd) => { const N = N0 || [['正の相関','一方が大きいほど、','もう一方も大きい',1],['負の相関','一方が大きいほど、','もう一方は小さい',-1],['相関がない','どちらとも','言えない',0]];
   return [['l',1240,532,27],['v',700,770,25]].map(([c,W,H,f]) => { const l = c==='l', w = l ? 372 : 330, h = l ? 300 : 222; return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}">${C3D.map((P,k) => { const x0 = l ? 26+k*418 : 14, y0 = l ? 24 : 12+k*256, X = v => x0+w*v/100, Y = v => y0+h-h*v/100, [n,a,b,s] = N[k], tx = l ? x0+w/2 : x0+w+26, ty = l ? y0+h+56 : y0+78, an = l ? 'middle' : 'start';
-    return `${qd ? QUAD(x0, y0, w, h, X(50), Y(50)) : ''}<path class="ax" fill="none" d="M${x0} ${y0}V${y0+h}H${x0+w}"/>${P.map(([x,y]) => `<circle class="kdot" cx="${X(x)}" cy="${Y(y)}" r="${l ? 7.5 : 6.5}"/>`).join('')}<g data-on="${k+2}-">${s ? ARS(X(12), Y(50-38*s), X(88), Y(50+38*s)) : ''}${TXT(tx, ty, n, f*1.45, s ? 'rd' : 'nm', an)}${TXT(tx, ty+f*1.75, a, f, '', an)}${TXT(tx, ty+f*3.1, b, f, '', an)}</g>`; }).join('')}</svg>`; }).join(''); };
+    return `${qd ? QUAD(x0, y0, w, h, X(50), Y(50)) : ''}<path class="ax" fill="none" d="M${x0} ${y0}V${y0+h}H${x0+w}"/>${P.map(([x,y]) => `<circle class="kdot" cx="${X(x)}" cy="${Y(y)}" r="${l ? 7.5 : 6.5}"/>`).join('')}<g data-on="${k+2}-">${s ? ARS(X(12), Y(50-38*s), X(88), Y(50+38*s)) : ''}${(s && !N0 ? KWT : TXT)(tx, ty, n, f*1.45, s ? 'rd' : 'nm', an)}${TXT(tx, ty+f*1.75, a, f, '', an)}${TXT(tx, ty+f*3.1, b, f, '', an)}</g>`; }).join('')}</svg>`; }).join(''); };
 /* アイスと 水の事故（問②-1C）。o＝{x:「原因では ない」の 番, h:[気温, → アイス, → 事故] の 番} */
 const ICE = o => [['l',1240,532,29],['v',700,770,25]].map(([c,W,H,f]) => { const l = c==='l', bw = l ? 300 : 236, bh = 92, A = [l ? 250 : 142, l ? 390 : 520], C = [l ? 990 : 558, A[1]], K = [W/2, l ? 90 : 130], bx = ([x,y],t,k='') => `<rect class="cbx ${k}" x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="14"/>${TXT(x, y+f*.38, t, f*1.1, k ? 'dn' : 'nm')}`, lb = (x,y,t,a) => TXT(x, y, t, f, 'rd', a);
   return `<svg class="ch bxs ${c}" viewBox="0 0 ${W} ${H}"><line class="kln" x1="${A[0]+bw/2}" x2="${C[0]-bw/2}" y1="${A[1]}" y2="${A[1]}"/>${TXT(W/2, A[1]+(l ? 70 : 84), '正の相関', f, 'nm')}${bx(A,'アイスの売上')}${bx(C,'水の事故')}
@@ -1174,7 +1186,7 @@ const HW = (g, w, on, hl) => { let r = ''; for(let a = 146; a < 194-1e-9; a += w
 const MSX = (g, m, s) => `<g data-on="1-"><path class="ml" d="M${g.X(m)} ${g.Y(m)}V${g.B}"/>${TXT(g.X(m), g.B+g.f*1.3, '<tspan class="mt" font-style="italic">μ</tspan>', g.f*1.5, 'rd')}</g><g data-on="2-">${ARS(g.X(m), g.B-g.f*1.1, g.X(m+s)-3, g.B-g.f*1.1, 'ar')}${TXT(g.X(m+s/2), g.B-g.f*1.7, '<tspan class="mt">σ</tspan>', g.f*1.4, 'rd')}</g>`;
 const S22 = [
   {tag:'説明1', name:'山の形が多い', nodoor:true, pre:'プリント No.22', cd:'', t:'まったくちがうデータなのに、<b>形が似ている</b>',
-    body:`<div class="dvp">${GOL([['0-1','身長、お菓子の重さ、コインの表の回数'],['2','どれも、同じ<b>赤い曲線</b>に近い'],['3','この曲線の分布を <b>正規分布</b> という']])}<div class="bi3 nw3">${W3.map(([t,u,o]) => `<div><h4 class="nh">${t}</h4>${HB({...o, sz:[[384,320],[696,206]]})}<p>${u}</p></div>`).join('')}</div></div>`, steps:[
+    body:`<div class="dvp">${GOL([['0-1','身長、お菓子の重さ、コインの表の回数'],['2','どれも、同じ<b>赤い曲線</b>に近い'],['3','この曲線の分布を '+KW('正規分布')+' という']])}<div class="bi3 nw3">${W3.map(([t,u,o]) => `<div><h4 class="nh">${t}</h4>${HB({...o, sz:[[384,320],[696,206]]})}<p>${u}</p></div>`).join('')}</div></div>`, steps:[
       {memo:'データはコンピュータで作ったイメージ。1つずつ、何のグラフかを確かめる。'},{ask:'3つの山に、共通することは？', memo:'ねらい：真ん中が高く、左右対称で、はしほど少ない、という形に気づかせる。'},{memo:'平均と標準偏差をそれぞれのデータに合わせてかいた曲線。'},{memo:'③-2の最後に見た、コイン20回の山もこの形に近かった。左右対称の山なら必ず正規分布、というわけではない。'}]},
   {tag:'説明2', name:'なぜ、この形になるのか', nodoor:true, pre:'プリント No.22', cd:'グラフの高さ：確率（計算した値）', t:'なぜ、<b>山の形</b>になる？　サイコロで見る',
     body:`<div class="dvp">${GOL([['0-1','1個なら、どの目も同じ確率。山にならない'],['2','2個の和は、<b>真ん中の7</b>がいちばん出やすい'],['3','個数をふやすと、真ん中がもっと多くなる'],['4','10個の和は、<b>正規分布</b>の曲線とほとんど重なる'],['5','<b>小さな偶然がたくさん足し合わさる</b>と、山になる']])}<div class="bi3 nd4">${DS4.map(([n,t,s]) => { const m = 3.5*n, sd = Math.sqrt(35/12*n), h = dsum(n); return `<div${s ? ` data-s="${s}"` : ''}><h4 class="nh">${t}</h4>${HB({x0:n-.5, st:1, h, mx:n === 1 ? .28 : 0, lo:n === 10 ? 14 : n-1, hi:n === 10 ? 56 : 6*n+1, tk:n === 1 ? [1,2,3,4,5,6] : n === 2 ? [2,7,12] : n === 3 ? [3,18] : [20,35,50], cv:n === 10 ? [m,sd,1/sd/Math.sqrt(2*Math.PI),4] : null, sz:[[284,360],[330,330]]})}</div>`; }).join('')}</div></div>`, steps:[
@@ -1188,7 +1200,7 @@ const S22 = [
 ];
 const S23 = [
   {tag:'説明4', name:'棒の高さから面積へ', nodoor:true, pre:'プリント No.23', cd:'ある学年の男子の身長', t:'棒を細くすると、<b>なめらかな曲線</b>になる',
-    body:`<div class="dvp">${GOL([['0','身長を 6cm ごとに区切った、人の割合の棒'],['1','176cm以上の割合は、<b>色の棒を合わせた</b>大きさ'],['2-3','区切りを細かくしても、色の棒を合わせるのは同じ'],['4','もっと細かくすると曲線。割合は、<b>色の面積</b>'],['5','1人を選ぶとき、176cm以上の<b>確率</b>も、この面積']])}${NM({lo:145, hi:195, cs:[{...N170, on:4}], cls:'nmc', sz:[[1240,540],[700,760]], tk:[152,158,164,170,176,182,188], lab:'身長（cm）', sg:[[176,195,'d',4]], ex:g => HW(g,6,'0-1',1)+HW(g,2,'2',1)+HW(g,.5,'3',1)+[['0-1','6cmごと'],['2','2cmごと'],['3','0.5cmごと'],['4-','曲線（正規分布）']].map(([n,t]) => `<g data-on="${n}">${TXT(12, g.f*2.2, t, g.f*1.25, 'nm', 'start')}</g>`).join('')+`<g data-on="1-4">${TXT(g.W-8, g.B-g.f*(g.l ? 8 : 20), '176cm以上の人の割合', g.f*1.1, 'rd', 'end')}</g><g data-on="4-">${TXT(g.W-8, g.B-g.f*(g.l ? 6.3 : 18.3), '＝ 色の部分の面積', g.f*1.1, 'rd', 'end')}</g><g data-on="5">${TXT(g.W-8, g.B-g.f*(g.l ? 8 : 20), '<tspan class="mt"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">X</tspan> ≧ 176)</tspan>', g.f*1.35, 'rd', 'end')}</g>`})}</div>`, steps:[
+    body:`<div class="dvp">${GOL([['0','身長を 6cm ごとに区切った、人の割合の棒'],['1','176cm以上の割合は、<b>色の棒を合わせた</b>大きさ'],['2-3','区切りを細かくしても、色の棒を合わせるのは同じ'],['4','もっと細かくすると曲線。割合は、色の'+KW('面積')],['5','1人を選ぶとき、176cm以上の<b>確率</b>も、この面積']])}${NM({lo:145, hi:195, cs:[{...N170, on:4}], cls:'nmc', sz:[[1240,540],[700,760]], tk:[152,158,164,170,176,182,188], lab:'身長（cm）', sg:[[176,195,'d',4]], ex:g => HW(g,6,'0-1',1)+HW(g,2,'2',1)+HW(g,.5,'3',1)+[['0-1','6cmごと'],['2','2cmごと'],['3','0.5cmごと'],['4-','曲線（正規分布）']].map(([n,t]) => `<g data-on="${n}">${TXT(12, g.f*2.2, t, g.f*1.25, 'nm', 'start')}</g>`).join('')+`<g data-on="1-4">${TXT(g.W-8, g.B-g.f*(g.l ? 8 : 20), '176cm以上の人の割合', g.f*1.1, 'rd', 'end')}</g><g data-on="4-">${TXT(g.W-8, g.B-g.f*(g.l ? 6.3 : 18.3), '＝ 色の部分', g.f*1.1, 'rd', 'end')}</g><g data-on="5">${TXT(g.W-8, g.B-g.f*(g.l ? 8 : 20), '<tspan class="mt"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">X</tspan> ≧ 176)</tspan>', g.f*1.35, 'rd', 'end')}</g>`})}</div>`, steps:[
       {memo:'さっきの身長の話の続き。棒1本が、6cmの間に入る人の割合。'},{ask:'176cm以上は、どの棒？', memo:'ねらい：③の P(X ≧ 8) で「8・9・10 の棒を合わせる」としたのと同じ見方だと気づかせる。'},{memo:'2cmごとに区切った。棒は細くなるが、見る所は同じ。'},{memo:'0.5cmごと。上がほとんどなめらかになる。'},{memo:'棒の高さではなく、面積で見る。全体の面積は1（全員で100％）。'},{memo:'「176cm以上の人が何％いるか」と「1人を選んだとき、176cm以上である確率」は同じ数になる。このあとは、割合と確率を同じものとして使う。'}]},
   {tag:'説明5', name:'記号 N(μ, σ²)', nodoor:true, pre:'プリント No.23', cd:'', t:'正規分布を、<b>記号</b>で書く',
     body:`<div class="dvp">${GOL([['0','正規分布の形は、<b>2つの数</b>だけで決まる'],['1','1つ目は平均（③ の <i class="mt">m</i> と同じもの）'],['2','2つ目は標準偏差'],['3','平均、<b>分散（標準偏差の2乗）</b>の順に書く']])}${NM({...H0, cls:'nmt', sz:[[620,170],[640,300]], tk:[], ex:g => MSX(g,170,6)})}<div class="bin2"><div data-s="1"><span>平均</span><b class="mt"><i>μ</i></b><span>（ミュー）</span></div><div data-s="2"><span>標準偏差</span><b class="mt">σ</b><span>（シグマ）</span></div></div>
@@ -1354,7 +1366,7 @@ function render(){
   jump.querySelector('.pgno').textContent = `${si+1} / ${els.length}`;
   memo.textContent = DECK.pages[si].steps[st].memo || '';
 }
-function next(){ if(endOpen()) return; if(st<maxStep[si]) st++; else if(si<els.length-1){ si++; st=0; } else { stopAuto(); return endShow(true); } render(); }
+function next(){ if(endOpen()) return; if(openKW(els[si])) return; if(st<maxStep[si]) st++; else if(si<els.length-1){ si++; st=0; } else { stopAuto(); return endShow(true); } render(); }
 function prev(){ if(endOpen()) return endShow(false); if(st>0) st--; else if(si>0){ si--; st=maxStep[si]; } render(); }
 
 /* 終わりの パネル：最後の ページの 先で 出す。次の プリント・もう一度・一覧 を 選ぶ */

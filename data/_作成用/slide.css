@@ -392,3 +392,7 @@ body.portrait .nsd svg.ch.nsf{left:10px;top:200px;width:700px;height:480px} body
 .dvp:has(.nmc)~.aq{position:absolute;left:auto;right:28px;top:172px;bottom:auto} body.portrait .dvp:has(.nmc)~.aq{left:auto;right:20px;top:244px} body.portrait .dvp:has(.bi3,.uni)~.aq{top:1130px;bottom:auto} body.portrait .nwy{position:absolute;left:0;top:560px;margin:0}
 .bi3.nw3 svg.ch{height:320px} .bi3.nw3 p{font-size:25px;margin:0} body.portrait .bi3.nw3 svg.ch{height:206px} .k3r.b7~.aq{position:absolute;left:690px;right:auto;top:400px;bottom:auto} body.portrait .k3r.b7~.aq{left:24px;right:24px;top:880px}
 .k3r.b7~.aq .ask{position:relative;inset:auto} body:not(.portrait) .k3r.b7~.aq{top:290px}
+/* ことばの 穴うめ（parts.js の KW・KWT）：.op が 付くまで 空の 枠 */
+.kw{display:inline-block;padding:0 .22em;line-height:1.3;border-radius:6px;box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc)} .kw:not(.op){color:transparent!important;background:var(--paper);cursor:pointer}
+g.kw rect{fill:none;stroke:var(--acc);stroke-width:2} g.kw:not(.op) rect{fill:var(--pale)} g.kw:not(.op) text{opacity:0}
+.dvq .kw,.kst .kw{padding:0 .08em}

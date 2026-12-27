@@ -66,11 +66,12 @@ let LAST = [-1,-1];
 /* 番の はんい：'2-4,6'・'3-'（3番から 後）。data-on＝見える、data-hl＝色、data-off＝うすく */
 const inR = (s, t) => s.split(',').some(q => { const [a,b] = q.split('-'); return a !== '' && t >= +a && t <= (b === undefined ? +a : b === '' ? 1e9 : +b); });
 function drawStep(el, p, t){
-  const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1; LAST = [i,t];
+  const s = p.steps[t], i = DECK.pages.indexOf(p), fwd = LAST[0]===i && t===LAST[1]+1, came = LAST[0]!==i; LAST = [i,t];
   el.dataset.t = t; el.dataset.h = s.h || ''; halt(el); if(p.run) p.run(el, t, fwd); link(el); fitCond(el);
   el.querySelectorAll('[data-s]').forEach(e => { const on = +e.dataset.s <= t, was = e.classList.contains('show'); e.classList.toggle('show', on); e.classList.toggle('fd', on && !was && fwd && !e.dataset.fly); });
   for(const [a,c] of [['on','show'],['hl','hl'],['off','offd']]) el.querySelectorAll(`[data-${a}]`).forEach(e => e.classList.toggle(c, inR(e.dataset[a], t)));
   el.querySelectorAll('[data-dim]').forEach(e => e.classList.toggle('dim', +e.dataset.dim <= t));
+  setKW(el, t, fwd, came);
   const door = el.querySelector('.door'); const dn = p.doorN || 0; if(door){ door.classList.toggle('on', t<=dn); el.classList.toggle('dr', t<=dn); }
   setAsk(el, s.late && fwd && !still() ? null : s.ask);
   if(t===dn+1 && fwd && door) grow(el.querySelector('.ttl'));
@@ -85,7 +86,7 @@ function drawStep(el, p, t){
   if(fwd) el.querySelectorAll(`[data-fly][data-s="${t}"]`).forEach((e,n) => fly(el, e, n));
 }
 /* .on は 扉 だけ 外す（サイコロの 目・上の ボタンの .on は はじめから 付いて いる もの なので 残す） */
-function clearStep(el){ halt(el); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.door.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
+function clearStep(el){ halt(el); el.querySelectorAll('.kw').forEach(e => { e.kwv = false; e.classList.remove('op'); }); el.querySelectorAll('g[data-k] rect,g[data-k] text').forEach(q => q.style.transitionDelay = '0s'); delete el.dataset.t; el.querySelectorAll('.lit,.off,.show,.door.on').forEach(g => g.classList.remove('lit','off','show','on')); el.querySelectorAll('.cg,.mk').forEach(g => { g.innerHTML = ''; g.dataset.c = ''; }); }
 /* 動きは 説明の 中身なので、パソコンの「アニメーション効果」が オフでも 動かす（止めるのは 撮影用の ?final だけ） */
 const still = () => document.body.classList.contains('final');
 const sc = () => stage.getBoundingClientRect().width / (document.body.classList.contains('portrait') ? 720 : 1280);
@@ -155,6 +156,13 @@ const TWO = o => `<div class="two2"><div class="vv0" data-s="1"><small>${o.cap}<
   <svg viewBox="0 0 700 90"><path data-s="2" d="M150 84L292 12M274 12L292 12L283 27"/><path data-s="3" d="M550 84L408 12M426 12L408 12L417 27"/></svg>
   <div class="nn"><div data-s="2"><b class="mt">${o.a}</b><small>${o.an}</small></div><div data-s="3"><b class="mt">${o.b}</b><small>${o.bn}</small></div></div><div class="eq2" data-s="4">${o.end}</div></div>`;
 /* 式の 1行を 自由に：RW(部品…)。TK＝文字、AN＝答えの 枠（box＝枠の 番、s＝答えの 番）、BR＝スマホで 改行 */
+/* 大事な ことばの 穴うめ（プリントの 書きこみの 欄と 同じ ことば）：KW('正規分布')。出た ときは 空の 枠、次の → か 枠を 押すと ことばが 出る（番号は ふえない）。戻った とき・?final では はじめから 出す。図（svg）の 中は KWT(TXT と 同じ) */
+const KW = w => `<b class="kw">${w}</b>`;
+const KWT = (x, y, t, f, c='', a='middle') => { const w = [...t].length*f, x0 = a === 'middle' ? x-w/2 : a === 'end' ? x-w : x; return `<g class="kw"><rect x="${x0-f*.3}" y="${y-f*1.02}" width="${w+f*.6}" height="${f*1.36}" rx="6"/>${TXT(x, y, t, f, c, a)}</g>`; };
+const kwVis = e => getComputedStyle(e).visibility === 'visible';
+function setKW(el, t, fwd, came){ el.querySelectorAll('.kw').forEach(e => { const v = kwVis(e), was = e.kwv; e.kwv = v; if(!v) e.classList.remove('op'); else if(still() || (was ? !fwd : !(fwd || came && !t))) e.classList.add('op'); }); }
+const openKW = el => { const k = [...el.querySelectorAll('.kw:not(.op)')].filter(kwVis); k.forEach(e => e.classList.add('op')); return k.length > 0; };
+document.addEventListener('click', e => { if(!e.target.closest('.kw:not(.op)')) return; e.stopPropagation(); stopAuto(); openKW(e.target.closest('.slide')); }, true);
 const RW = (...a) => `<div class="fr">${a.join('')}</div>`, BR = '<span class="sbr"></span>', at_ = s => s == null ? '' : ` data-s="${s}"`;
 const TK = (h, s, c='mt') => `<span class="tk ${c}"${at_(s)}>${h}</span>`, AN = (v, s, box, lab='答え', c='') => `<span class="ans mt ${c}"${at_(box ?? s)}><em>${lab}</em><span class="num" data-s="${s}">${v}</span></span>`;
 const ms = q => `<i>m</i> ${q} σ`;
