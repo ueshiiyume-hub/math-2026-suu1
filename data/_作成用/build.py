@@ -16,6 +16,7 @@ DECKS = [  # ファイル名, 番号, 題, デッキ, 版, 日付
     ('4-1_正規分布', '④-1', '正規分布', 'deck_4-1.js', '1.2', '2026-12-27'),
     ('5-1_標本調査', '⑤-1', '標本調査', 'deck_5-1.js', '1.3', '2026-12-27'),
     ('5-2_推定', '⑤-2', '推定', 'deck_5-2.js', '1.3', '2026-12-27'),
+    ('6-1_検定の考え方', '⑥-1', '検定の考え方', 'deck_6-1.js', '1.0', '2026-12-27'),
 ]
 head = rd('head.html').replace('{{CSS}}', rd('ui.css') + rd('slide.css'))
 ser = [dict(f=f, no=n, t=t, v=v[:3] + '_' + d) for f, n, t, _, v, d in DECKS]
@@ -24,6 +25,6 @@ for f, n, t, js, v, d in DECKS:
     open(os.path.join(OUT, f + '.html'), 'w', encoding='utf-8').write(
         head.replace('{{TITLE}}', f'{n} {t}') + '<body>\n<div id="stage"></div>\n<div id="bar"></div>\n<div id="jump"></div><div id="ui"></div>\n<script>\n'
         + f'const VER = {json.dumps(f"ver {v}　{d}", ensure_ascii=False)}, SERIES = {json.dumps(ser, ensure_ascii=False)}, ME = {json.dumps(f, ensure_ascii=False)};\n'
-        + '\n'.join(rd(x) for x in ('parts.js', 'coin.js', 'figs.js', 'box.js', 'norm.js', 'smp.js', 'est.js', js, 'engine.js', 'ink.js', 'autoupdate.js')) + '\n</script>\n</body>\n</html>\n')
+        + '\n'.join(rd(x) for x in ('parts.js', 'coin.js', 'figs.js', 'box.js', 'norm.js', 'smp.js', 'est.js', 'tst.js', js, 'engine.js', 'ink.js', 'autoupdate.js')) + '\n</script>\n</body>\n</html>\n')
     print('ok', f)
 import menu; menu.write(ser, os.path.join(B, '..'))   # 入口の ページ（トップ・スライドの 一覧）

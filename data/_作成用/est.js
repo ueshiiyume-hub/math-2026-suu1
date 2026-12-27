@@ -20,3 +20,8 @@ async function esRun(el, t, go, again){ const my = RUN; el.querySelector('.again
   let D = el._es || []; if(again || !D.length) D = el._es = Array.from({length:1000}, esOne); const N = [0,1,40,1000][t], a = again ? 1 : [0,1,2,40][t];
   if(go && !still() && t > 1){ const T0 = performance.now(), T = t === 2 ? again ? 1800 : 3600 : 3500; for(let s = 0; s < 1; s = (performance.now()-T0)/T){ esPaint(el, D.slice(0, Math.round(t === 2 ? a+(N-a)*s : a*Math.pow(N/a, s)))); await wait(60); if(my !== RUN) return; } }
   esPaint(el, D.slice(0, N)); }
+/* 図の 下に 並べる 答えの 行 SLQ_([[問, 答え, 番, 理由], …], cls)、図＋答えの 行の ページ pg(いま, 図, 行)、言葉 U_ */
+const SLQ_ = (L, c='') => `<div class="slq ${c}">${L.map(([q,a,s,w]) => `<div><p>${q}</p><div>${a}</div>${w ? `<em data-s="${s}">${w}</em>` : ''}</div>`).join('')}</div>`, U_ = t => `<span class="tk t">${t}</span>`;
+const pg = (gol, fig, list) => `<div class="dvp">${GOL(gol)}</div>${fig}${SLQ_(list, 'e3')}`, OK_ = '<span class="nb">（ 言ってよい ・ 言い切れない ）</span>';
+/* 例題の 問題文の ページ：プリントの 文を そのまま 全部 出して、みんなで 考える。no＝pre、n＝小問の 番号（ボタンの 字）、L＝[[番号, 小問, () => ページ]]（押すと その ページへ） */
+const EXQ = (no, n, t, cd, st, fig, L, memo) => ({q:true, pre:no, nodoor:true, nv:(n === '⑴' ? no.match(/例題\d+/)[0]+' ' : '')+n+' 問題文', cd, t, name:'問題文', body:() => `<div class="pst exq">${st}</div>${fig}<div class="pls exl">${L.map(([k,q,p]) => `<button data-go="${DECK.pages.indexOf(p())}"><b>${k}</b><span>${q}</span></button>`).join('')}</div>`, steps:[{memo}]});
