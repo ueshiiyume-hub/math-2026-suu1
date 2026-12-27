@@ -1,0 +1,48 @@
+/* ---- 標本調査（⑤-1）。母集団＝点の 集まり（1点＝おおぜいの うちの 一部）、標本＝100人。どの 図も 横長・縦長の 2つを かく */
+const SMW = 34, SMH = 16, SMN = SMW*SMH, smRnd = s => () => (s = (s*16807)%2147483647)/2147483647;
+const smShuf = (n, r) => { const a = Array.from({length:n}, (_,i) => i); for(let i=n-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const SMK = (() => { const s = new Set(smShuf(SMN, smRnd(77)).slice(0, Math.round(SMN*.4))); return Array.from({length:SMN}, (_,i) => s.has(i)); })();   /* 本当の 割合 40％の 母集団 */
+const smPick = (R, r) => { const o = smShuf(SMN, r), a = o.filter(i => SMK[i]).slice(0, R), b = o.filter(i => !SMK[i]).slice(0, 100-R); return [...a, ...b]; }, SM1 = smPick(41, smRnd(5));   /* 赤 R人・灰 100−R人を くじ引き */
+const smPop = (x, y, w, L, o={}) => { const d = w/SMW; return `<rect class="spb" x="${x-8}" y="${y-8}" width="${w+16}" height="${d*SMH+16}" rx="10"/>${Array.from({length:SMN}, (_,i) => `<circle class="spd${o.k && SMK[i] ? ' h' : ''}" cx="${x+(i%SMW+.5)*d}" cy="${y+(Math.floor(i/SMW)+.5)*d}" r="${d*.3}"/>`).join('')}<g class="spk"${o.on ? ` data-on="${o.on}"` : ''}>${L.map(i => `<circle cx="${x+(i%SMW+.5)*d}" cy="${y+(Math.floor(i/SMW)+.5)*d}" r="${d*.46}"/>`).join('')}</g>`; };
+const smBox = (x, y, w, R, hl) => { const d = w/10; return `<rect class="spb h" x="${x-8}" y="${y-8}" width="${w+16}" height="${w+16}" rx="10"/><g class="sms">${Array.from({length:100}, (_,i) => `<circle class="spd${!hl && i < R ? ' h' : ''}"${hl && i < R ? ` data-hl="${hl}"` : ''} cx="${x+(i%10+.5)*d}" cy="${y+(Math.floor(i/10)+.5)*d}" r="${d*.34}"/>`).join('')}</g>`; };
+const smSvg = (cls, l, v, hl=540, hv=900) => [['l',1240,hl,l],['v',700,hv,v]].map(([c,W,H,f]) => `<svg class="ch ${cls} ${c}" viewBox="0 0 ${W} ${H}">${f}</svg>`).join('');
+/* 説明1：母集団 → 標本、記号 p・n・R */
+const SMA = () => { const T = (x,y,t,c='nm',a='middle',f=27) => TXT(x,y,t,f,c,a), m = (t, s=44) => `<tspan class="mt" font-style="italic" font-size="${s}">${t}</tspan>`;
+  const lab = (x, y, w, sub, f) => `<g data-on="2-">${KWT(x, y, w, f, 'rd')}${T(x, y+f*1.35, sub, 'nm', 'middle', 24)}</g>`;
+  return smSvg('smp', smPop(20, 110, 700, SM1, {on:'1-'})+lab(370, 38, '母集団', '調べたい全体', 34)+`<g data-on="1-"><path class="sar" d="M744 274H842M822 258L842 274L822 290"/>${smBox(876, 110, 330, 41, '5-')}</g>`+lab(1041, 38, '標本', '実際に調べた一部', 34)
+      +`<g data-on="3-">${T(370, 500, m('p')+' … 全体での本当の割合。<tspan class="rd">わからない</tspan>')}</g><g data-on="4-">${T(1041, 486, m('n',36)+' … 調べた人数')}</g><g data-on="5-">${T(1041, 531, m('R',36)+' … 標本での<tspan class="rd">赤の割合</tspan>')}</g>`,
+    smPop(20, 102, 660, SM1, {on:'1-'})+lab(350, 32, '母集団', '調べたい全体', 32)+`<g data-on="1-"><path class="sar" d="M190 480V538M174 520L190 538L206 520"/>${smBox(40, 566, 300, 41, '5-')}</g><g data-on="2-">${KWT(400, 610, '標本', 32, 'rd', 'start')}${T(390, 652, '実際に調べた一部', 'nm', 'start', 24)}</g>`
+      +`<g data-on="3-">${T(230, 468, m('p')+' … 全体での本当の割合。<tspan class="rd">わからない</tspan>', 'nm', 'start', 23)}</g><g data-on="4-">${T(390, 740, m('n')+' … 調べた人数', 'nm', 'start', 25)}</g><g data-on="5-">${T(390, 810, m('R')+' … 標本での', 'nm', 'start', 25)}${T(450, 846, '赤の割合', 'rd', 'start', 25)}</g>`); };
+/* 説明2：選び方。左＝かたまった 所（赤が 多い 所）、右＝くじ引き。赤の ある 場所に かたよりの ある 母集団 */
+const SMB = () => { const W = 28, H = 15, r = smRnd(31), red = Array.from({length:W*H}, (_,i) => r() < (i%W < 10 && i >= W*5 ? .78 : .28)), cl = (w,h) => Array.from({length:w*h}, (_,i) => (H-1-Math.floor(i/w))*W+i%w), A = cl(6,5), B = cl(9,9).filter(i => !A.includes(i)), C = smShuf(W*H, smRnd(8)).slice(0,30);
+  const g = L => [['l',586,336],['v',696,360]].map(([c,w,h]) => { const d = Math.min((w-20)/W, (h-20)/H), x = (w-d*W)/2, y = 10; return `<svg class="ch ${c}" viewBox="0 0 ${w} ${h}"><rect class="spb" x="${x-8}" y="${y-8}" width="${d*W+16}" height="${d*H+16}" rx="10"/>${red.map((q,i) => `<circle class="spd${q ? ' h' : ''}" cx="${x+(i%W+.5)*d}" cy="${y+(Math.floor(i/W)+.5)*d}" r="${d*.3}"/>`).join('')}${L.map(([a,on]) => `<g class="spk" data-on="${on}">${a.map(i => `<circle cx="${x+(i%W+.5)*d}" cy="${y+(Math.floor(i/W)+.5)*d}" r="${d*.46}"/>`).join('')}</g>`).join('')}</svg>`; }).join('');
+  return [g([[A,'0-'],[B,'1-']]), g([[C,'2-']])]; };
+/* 実験：本当の 割合 40％の 母集団から 100人を 選ぶ。番 0＝例題の 1回（赤は 出さない）、1＝40％と わかっている、2＝1回 選ぶ、3＝20回 */
+const SMLX = {l:{x0:60,x1:1180,y:500,r:10}, v:{x0:30,x1:670,y:850,r:9}}, SMR = [25,55], smX = (g, R) => g.x0+(R-SMR[0])/(SMR[1]-SMR[0])*(g.x1-g.x0);
+const smAx = g => `<path class="ax" d="M${g.x0-20} ${g.y}H${g.x1+20}"/>${[25,30,35,40,45,50,55].map(k => `<path class="ax" d="M${smX(g,k)} ${g.y}v7"/>${TXT(smX(g,k), g.y+34, k+'％', 24)}`).join('')}<path class="ml smt" d="M${smX(g,40)} ${g.y-150}V${g.y}"/><g class="sdt"></g>`;
+const SMC = () => `<button class="again">↻ もう一度</button>`+smSvg('smp smx', smPop(20, 14, 580, SM1)+smBox(690, 14, 260, 41)+`<path class="sar" d="M620 140H666M650 128L666 140L650 152"/>`+TXT(980, 60, '', 28, 'nm sm1', 'start')+TXT(980, 130, '', 50, 'rd sm2', 'start')+smAx(SMLX.l),
+  smPop(20, 14, 660, SM1)+smBox(30, 372, 250, 41)+TXT(320, 430, '', 30, 'nm sm1', 'start')+TXT(320, 510, '', 62, 'rd sm2', 'start')+smAx(SMLX.v));
+const smPaint = (el, o) => el.querySelectorAll('svg.smx').forEach(v => { const c = v.classList.contains('l') ? 'l' : 'v', g = SMLX[c], $ = q => v.querySelector(q), P = [...v.querySelectorAll(':scope > .spd')];
+  P.forEach((e,i) => e.classList.toggle('h', !!o.known && SMK[i])); $('.spk').style.display = o.pick ? '' : 'none';
+  if(o.pick) [...$('.spk').children].forEach((e,i) => { e.setAttribute('cx', P[o.pick[i]].getAttribute('cx')); e.setAttribute('cy', P[o.pick[i]].getAttribute('cy')); });
+  [...$('.sms').children].forEach((e,i) => { e.classList.toggle('h', o.R != null && i < o.R); e.style.opacity = o.R == null ? .35 : ''; });
+  $('.sm1').textContent = o.lab || ''; $('.sm2').innerHTML = o.R == null ? '' : `<tspan class="mt" font-style="italic">R</tspan> ＝ ${o.R}％`; $('.smt').style.visibility = o.known ? '' : 'hidden';
+  const n = {}; $('.sdt').innerHTML = o.D.map((R,i) => { n[R] = (n[R]||0)+1; return `<circle class="kdot${i === o.D.length-1 ? ' h' : ''}" cx="${smX(g,Math.max(SMR[0],Math.min(SMR[1],R)))}" cy="${g.y-(n[R]*2-1)*g.r-2}" r="${g.r}"/>`; }).join(''); });
+const smOne = () => Array.from({length:100}, () => Math.random() < .4).filter(q => q).length;
+async function smRun(el, t, go, again){ const my = RUN, ok = () => my === RUN; el.querySelector('.again').style.visibility = t >= 2 ? '' : 'hidden';
+  if(t < 2) return smPaint(el, t ? {known:true, D:[], pick:null, R:null, lab:''} : {D:[], pick:SM1, R:41, lab:'例題の調査'});
+  let D = el._sm || []; if(again || !D.length) D = el._sm = Array.from({length:20}, smOne); const L = i => ({known:true, D:D.slice(0,i), pick:smPick(D[i-1], Math.random), R:D[i-1], lab:`${i}回目の調査`}), n = t === 2 ? 1 : 20;
+  if(go && !still()) for(let i = t === 2 || again ? 1 : 2; i < n; i++){ smPaint(el, L(i)); await wait(again ? 90 : i < 5 ? 520 : 170); if(!ok()) return; }
+  smPaint(el, L(n)); }
+/* 1000回の 結果（プリント No.29 と 同じ データ）。o＝{h 21％からの 棒, lo, hi, s:[中心の 番, 95％の 番, 幅の 番], sz} */
+const SMH1 = [0,0,0,0,0,3,4,3,4,9,9,30,26,56,46,56,68,66,96,72,89,71,56,67,55,31,27,18,18,12,5,1,0,1,1,0,0,0,0], SMH2 = [0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,6,43,112,209,239,223,104,43,18,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+const SMD = o => szs(o.sz, 26, 24).map(([c,W,H,f]) => { const X = x => 8+(W-16)*(x-22)/36, B = H-f*(o.lab ? 2.8 : 1.6), top = f*(o.w ? 4.6 : 2.6), mx = Math.max(...o.h), y = top-f*.6, [a,b,w] = o.s;
+  return `<svg class="ch ${o.cls || ''} ${c}" viewBox="0 0 ${W} ${H}">${o.h.map((v,i) => v ? `<rect class="bir"${21+i >= o.lo && 21+i <= o.hi ? ` data-hl="${b}-"` : ''} x="${X(20.5+i)}" y="${B-(B-top)*v/mx}" width="${X(1)-X(0)}" height="${(B-top)*v/mx}"/>` : '').join('')}<path class="ax" d="M0 ${B}H${W}"/>${[25,30,35,40,45,50,55].map(k => TXT(X(k), B+f*1.2, k, f)).join('')}${o.lab ? TXT(W/2, H-8, o.lab, f*.95) : ''}
+    <g data-on="${a}-"><path class="smc" d="M${X(40)} ${top-f*.1}V${B}"/></g><g data-on="${b}-">${ARS(X(40), y, X(o.lo-.4), y, 'ar')}${ARS(X(40), y, X(o.hi+.4), y, 'ar')}${o.w ? '' : TXT(X(40), y-f*.6, `約95％が ${o.lo}〜${o.hi}％`, f*1.1, 'rd')}</g>
+    ${o.w ? `<g data-on="${b}-">${TXT(X(40), y-f*(2.1), `約95％が ${o.lo}〜${o.hi}％`, f*1.2, 'rd')}</g><g data-on="${w}-">${[-1,1].map(d => TXT(X(40+d*(o.hi-40)/2), y-f*.55, `${d < 0 ? '−' : '＋'}${o.hi-40}％`, f*1.15, 'rd')).join('')}</g>` : ''}</svg>`; }).join('');
+/* ずれの 目安：人数ごとの 幅。q＝人数が 4倍 → ずれが 半分 */
+const SMT = () => { const T = [[100,10],[400,5],[1000,3],[2500,2],[10000,1]]; return smSvg('smp', ...[[1240,236,20,27,15.5],[700,430,6,22,20]].map(([W,c,x0,f,k]) => { const w = (W-2*x0)/5, X = i => x0+w*(i+.5), yt = c-10*k-f*.8, yb = c+10*k+f*1.7;
+    const q = (i, j, on) => { const r = f*(W > 1000 ? 2.6 : 1.9); return `<g data-on="${on}">${ARS(X(i)+r, yt-f*.35, X(j)-r, yt-f*.35, 'ar')}${TXT((X(i)+X(j))/2, yt-f*.95, '4倍', f*1.25, 'rd')}${ARS(X(i)+r, yb-f*.4, X(j)-r, yb-f*.4, 'ar')}${TXT((X(i)+X(j))/2, yb+f*1.2, '半分', f*1.25, 'rd')}</g>`; };
+    return `<path class="kln" d="M${x0} ${c}H${W-x0}"/>${T.map(([n,e],i) => `<path class="smb" d="M${X(i)} ${c-e*k}V${c+e*k}M${X(i)-16} ${c-e*k}h32M${X(i)-16} ${c+e*k}h32"/>${TXT(X(i), yt, n+'人', f*1.05, 'nm')}${TXT(X(i), yb, '±'+e+'％', f*1.3, 'rd')}`).join('')}${q(0,1,'2-')}`; })); };
+/* 例題10 ⑵ の 数直線（％）。o＝{ex:g => 足す 絵} */
+const SML = o => smSvg('smp '+(o.cls || ''), ...[[1240,o.y || 330,60,30],[700,o.yv || 420,34,25]].map(([W,y,p,f]) => { const X = k => p+(W-2*p)*(k-25)/31, g = {X, y, f, W, l:W > 1000}; return `${o.bg ? o.bg(g) : ''}<path class="ax" d="M${p-20} ${y}H${W-p+20}"/>${[30,40,50].map(k => `<path class="ax" d="M${X(k)} ${y-8}v16"/>${TXT(X(k), y+f*1.6, k+'％', f)}`).join('')}${o.ex(g)}`; }), o.hl, o.hv);

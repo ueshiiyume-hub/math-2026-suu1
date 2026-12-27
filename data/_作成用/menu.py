@@ -27,6 +27,9 @@ def rpair():               # 強い 相関・弱い 相関
     return q(26, R, [(12, 86), (24, 78), (34, 68), (46, 60), (56, 48), (70, 38), (78, 28)]) + q(132, P, [(12, 62), (20, 88), (34, 50), (44, 76), (54, 38), (64, 68), (78, 34)])
 def cis(rows):
     return f'<path d="M120 10V108" stroke="{D}" stroke-width="2" stroke-dasharray="5 4"/>' + ''.join(f'<path d="M{x-w} {16+i*17}H{x+w}" stroke="{c}" stroke-width="3.5"/><circle cx="{x}" cy="{16+i*17}" r="4.5" fill="{c}"/>' for i, (x, w) in enumerate(rows) for c in [D if x-w <= 120 <= x+w else R])
+def pop():                 # 母集団から 選んだ 人
+    S = {3, 9, 17, 22, 30, 36, 41, 47, 54}
+    return ''.join(f'<circle cx="{39+(i%10)*18}" cy="{20+i//10*17}" r="{7 if i in S else 4.5}" fill="{R if i in S else P}"/>' for i in range(60))
 def hills():
     h = lambda m, c: f'<path d="M{m-62} 100C{m-28} 100 {m-24} 24 {m} 24S{m+28} 100 {m+62} 100Z" fill="{c}" fill-opacity=".22" stroke="{c}" stroke-width="2.5"/>'
     return h(92, D) + h(148, R) + f'<path d="M24 100H216" stroke="{D}" stroke-width="2"/>'
@@ -45,6 +48,7 @@ SLIDES = {
     '③-1': ('No.12〜18', 'コインやサイコロを投げて「出やすさ」を見る。P(X＝k)・E(X)・σ(X) の意味', coins()),
     '③-2': ('No.19〜21', '同じことをくり返したときの、起こる回数の分布。記号 B(n, p) と山の形', bars([10, 28, 56, 80, 56, 28, 10], [2])),
     '④-1': ('No.22〜27', '身長にもお菓子の重さにも出てくる、山の形の分布。記号 N(μ, σ²) と、68％・95％の割合', hill()),
+    '⑤-1': ('No.28〜30', '100人に聞いた結果から、10万人のことがどこまでわかるか。母集団と標本、ずれの目安', pop()),
 }
 # フォルダ, 題, プリント, ひとこと, 絵, [(#, 画面の 名前)]
 APPS = [
