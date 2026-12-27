@@ -40,6 +40,7 @@ BOXES = [(26, (52, 82, 112, 146, 190)), (60, (88, 110, 120, 130, 160)), (94, (62
 
 # 番号: (プリント, ひとこと, 絵)
 SLIDES = {
+    'はじめに': ('', 'この講座で培う力、数学の授業の統計とのちがい、学ぶことの全体を1枚ずつ見わたす', ''.join(f'<rect x="{24+i*68}" y="16" width="56" height="88" rx="7" fill="{R if i == 0 else P}"/>' + ''.join(f'<path d="M{34+i*68} {y}h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' for y in (36, 60, 84)) for i in range(3))),
     '①-1': ('No.1・2', '平均だけではわからない「散らばり」を、箱ひげ図で見る', box(BOXES, P)),
     '①-2': ('No.3・4', '散らばりを、1つの数で表す。偏差 → 分散 → 標準偏差', devs()),
     '①-3': ('No.5', '平均も散らばりもちがうテストの成績を、同じ基準でくらべる', scales()),
@@ -97,6 +98,7 @@ def page(title, sub, body, back=''):
 </html>
 '''
 def card(href, no, t, d, pic, chips=(), dark=False):
+    if dark: pic = pic.replace(D, '#f3f1ee')   # 背景が 濃い カードは、濃い 線を 明るく
     ch = '<div class="ch">' + ''.join(f'<a href="{h}">{n}</a>' for h, n in chips) + '</div>' if chips else ''
     return f'<div class="c"><div class="pic{" d" if dark else ""}">{svg(pic)}</div><div class="b"><span class="no">{no}</span><h3><a href="{href}">{t}</a></h3><p>{d}</p>{ch}</div></div>'
 
@@ -105,7 +107,7 @@ def write(ser, data):
     cs = []
     for d in ser:
         no, txt, pic = SLIDES[d['no']]
-        cs.append(card(f"{d['f']}.html?v={d['v']}", f"<b>{d['no']}</b>プリント {no}", d['t'], txt, pic, [(f"../kaitou/index.html#{ord(d['no'][0])-0x245F}{d['no'][1:]}", 'プリントの解答')], True))
+        cs.append(card(f"{d['f']}.html?v={d['v']}", f"<b>{d['no']}</b>" + (f'プリント {no}' if no else ''), d['t'], txt, pic, [(f"../kaitou/index.html#{ord(d['no'][0])-0x245F}{d['no'][1:]}", 'プリントの解答')] if no else (), True))
     wr('jugyo/index.html', page('解説スライド', '大学で使うデータ分析', '<div class="g" style="margin-top:24px">' + '\n'.join(cs) + '</div>', '<a class="back" href="../index.html">← データ分析トップ</a>'))
     wr('index.html', page('大学で使うデータ分析', '冬休み特別講習', '<h2>授業とプリント</h2>\n<div class="g two">'
         + card('jugyo/index.html', '授業で使うスライド', '解説スライド', '図と動きで、プリントの内容を見る', box(BOXES, P), dark=True)

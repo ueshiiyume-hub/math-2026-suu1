@@ -6,6 +6,7 @@ import os, json
 B = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(B, '..', 'jugyo')
 rd = lambda f: open(os.path.join(B, f), encoding='utf-8').read()
 DECKS = [  # ファイル名, 番号, 題, デッキ, 版, 日付
+    ('0_ガイダンス', 'はじめに', 'ガイダンス', 'deck_0.js', '1.0', '2026-12-27'),
     ('1-1_箱ひげ図', '①-1', '箱ひげ図', 'deck_1-1.js', '2.4', '2026-12-27'),
     ('1-2_分散と標準偏差', '①-2', '分散と標準偏差', 'deck_1-2.js', '2.3', '2026-12-27'),
     ('1-3_偏差値', '①-3', '偏差値', 'deck_1-3.js', '3.2', '2026-12-27'),
