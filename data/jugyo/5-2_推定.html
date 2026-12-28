@@ -559,6 +559,9 @@ body.portrait .gx>div{height:172px} body.portrait .gt td{height:154px} body.port
 .rpn{position:absolute;left:36px;right:36px;top:352px;display:flex;gap:12px 60px;font-size:27px;font-weight:700;color:var(--muted)} .rpn .mt{font-size:1.2em} body.portrait .rpn{left:24px;right:24px;top:540px;flex-direction:column;font-size:25px}
 /* 上の ボタン：見た目は そのままで、押せる 所だけ 上下に 広げる */
 .nav button{position:relative} .nav button::after{content:"";position:absolute;inset:-11px -3px} .nav.many button::after,body.portrait .nav button::after{inset:-3px}
+/* ⑥-1 片側・両側：コインごとの 疑い */
+.sus{font-size:25px;margin:4px 0;text-align:center}
+body.portrait .uni.t6.w2s>div{height:auto} body.portrait .uni.t6.w2s svg.ch.ech.v{height:250px} body.portrait .uni.t6.w2s{gap:14px} body.portrait .uni.t6.w2s p{height:50px;margin:0}
 
 </style>
 </head>
@@ -567,7 +570,7 @@ body.portrait .gx>div{height:172px} body.portrait .gt td{height:154px} body.port
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.5　2026-12-28", SERIES = [{"f": "0_ガイダンス", "no": "はじめに", "t": "ガイダンス", "v": "1.2_2026-12-28"}, {"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.5_2026-12-28"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.4_2026-12-28"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.3_2026-12-28"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.3_2026-12-28"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.5_2026-12-28"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.4_2026-12-28"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.4_2026-12-28"}, {"f": "4-1_正規分布", "no": "④-1", "t": "正規分布", "v": "1.3_2026-12-28"}, {"f": "5-1_標本調査", "no": "⑤-1", "t": "標本調査", "v": "1.4_2026-12-28"}, {"f": "5-2_推定", "no": "⑤-2", "t": "推定", "v": "1.5_2026-12-28"}, {"f": "6-1_検定の考え方", "no": "⑥-1", "t": "検定の考え方", "v": "1.1_2026-12-28"}], ME = "5-2_推定";
+const VER = "ver 1.5　2026-12-28", SERIES = [{"f": "0_ガイダンス", "no": "はじめに", "t": "ガイダンス", "v": "1.2_2026-12-28"}, {"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.5_2026-12-28"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.4_2026-12-28"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.3_2026-12-28"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.3_2026-12-28"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.5_2026-12-28"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.4_2026-12-28"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.4_2026-12-28"}, {"f": "4-1_正規分布", "no": "④-1", "t": "正規分布", "v": "1.3_2026-12-28"}, {"f": "5-1_標本調査", "no": "⑤-1", "t": "標本調査", "v": "1.4_2026-12-28"}, {"f": "5-2_推定", "no": "⑤-2", "t": "推定", "v": "1.5_2026-12-28"}, {"f": "6-1_検定の考え方", "no": "⑥-1", "t": "検定の考え方", "v": "1.2_2026-12-28"}], ME = "5-2_推定";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／

@@ -461,3 +461,6 @@ body.portrait .gx>div{height:172px} body.portrait .gt td{height:154px} body.port
 .rpn{position:absolute;left:36px;right:36px;top:352px;display:flex;gap:12px 60px;font-size:27px;font-weight:700;color:var(--muted)} .rpn .mt{font-size:1.2em} body.portrait .rpn{left:24px;right:24px;top:540px;flex-direction:column;font-size:25px}
 /* 上の ボタン：見た目は そのままで、押せる 所だけ 上下に 広げる */
 .nav button{position:relative} .nav button::after{content:"";position:absolute;inset:-11px -3px} .nav.many button::after,body.portrait .nav button::after{inset:-3px}
+/* ⑥-1 片側・両側：コインごとの 疑い */
+.sus{font-size:25px;margin:4px 0;text-align:center}
+body.portrait .uni.t6.w2s>div{height:auto} body.portrait .uni.t6.w2s svg.ch.ech.v{height:250px} body.portrait .uni.t6.w2s{gap:14px} body.portrait .uni.t6.w2s p{height:50px;margin:0}
