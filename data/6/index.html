@@ -210,7 +210,7 @@ function boxes(k,draw){$(k+'-g').innerHTML=S[k].cur.g.map((q,i)=>`<div><label>�
  $(k+'-g').oninput=e=>{const{i,f}=e.target.dataset;S[k].cur.g[i][f]=e.target.value;done(k);draw()}}
 const msg=(k,L)=>L.forEach((q,i)=>{const e=$(k+'-m'+i);e.className=q.ng.length||q.over?'err':'note';e.textContent=q.ng.length?`数として読めない：${q.ng.slice(0,3).join('、')}`:q.over?`${MAX}個までで計算`:q.d.length?`${q.d.length}個${k==='c'?'':'　平均 '+T(mean(q.d))}`:'まだデータがない'});
 const pv=p=>p<5e-7?'は ほぼ0':p>1-1e-9?'＝ 1':'≒ '+pr(p);
-function judge(id,o){$(id).innerHTML=o.wait?`<b>結果</b><div><p>${o.wait}</p></div>`:`<b>p値 ${o.p<.05?'＜ 0.05　仮説を捨てる':'≧ 0.05　仮説を捨てられない'}</b><div><p>仮説：${esc(o.h)}</p><div class="big">p値 ${pv(o.p)}</div><p>${esc(o.p<.05?o.y:o.n)}</p>${o.m?`<p class="note">${esc(o.m)}</p>`:''}</div>`}
+function judge(id,o){$(id).innerHTML=o.wait?`<b>結果</b><div><p>${o.wait}</p></div>`:`<b>p値 ${o.p<.05?'＜ 0.05　帰無仮説を棄却する':'≧ 0.05　帰無仮説を棄却できない'}</b><div><p>仮説：${esc(o.h)}</p><div class="big">p値 ${pv(o.p)}</div><p>${esc(o.p<.05?o.y:o.n)}</p>${o.m?`<p class="note">${esc(o.m)}</p>`:''}</div>`}
 const det=(k,s)=>{$(k+'-d').hidden=!s;$(k+'-d').querySelector('div').innerHTML=s||''};
 const ticks=(a,b,n=6)=>{const r=(b-a)/n||1,p=10**Math.floor(Math.log10(r)),u=[1,2,5,10].map(q=>q*p).find(q=>q>=r*.999),o=[];for(let i=Math.ceil(a/u-1e-9);i<=Math.floor(b/u+1e-9);i++)o.push(+(i*u).toPrecision(12));return o};
 // 点を ならべた 図（1段 ＝ 1グループ、赤い 線が 平均）

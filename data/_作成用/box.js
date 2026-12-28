@@ -70,8 +70,8 @@ const DEVP = o => { const m = 12, D = o.v.map(v => v-m), w = i => i < 2 ? 3+i : 
       <g data-on="15-"><line class="ml dva" x1="${zx-a/2}" x2="${zx+a/2}" y1="${M}" y2="${M}"/>${TXT(zx, M+f*1.35, '一辺', f*.9, 'rd')}${TXT(zx, M+f*2.4, o.sd+'点', f, 'rd')}</g></g>${UNT(c, W, H, L+cw*1.5, zx, M, u)}</svg>`; }).join('');
   const F = (c, h, a) => `<div class="${c}"${a}>${h}</div>`;
   return `<div class="dvp">${GOL(o.go)}${DEVT({n:o.n, v:o.v, sum:2, d:[3,4,5,7], q:[9,9,10,11]})}${fig}<div class="dvq">
-    ${F('f1', TK(`平均値 ＝ ${FRC('120', 10)} ＝`) + AN(m, 2, 1) + '<span class="un">点</span>', ' data-s="1"')}${F('f2', TK(`偏差の平均 ＝ ${FRC('0', 10)} ＝ <b class="z0">0</b>`), ' data-on="7-8"')}
-    ${F('f2', TK(`${KW('分散')} ＝ ${FRC('44', 10)} ＝`) + AN(o.avg, 11) + '<span class="un" data-s="13">点²</span>', ' data-s="11"')}${F('f3', TK(`${KW('標準偏差')} ＝ ${RT(o.avg)} ≒`) + AN(o.sd, 15) + '<span class="un">点</span>', ' data-s="15"')}</div></div>`; };
+    ${F('f1', TK(`平均値 ＝ ${FRC('120', 10)} ＝`) + `<b class="z0" data-s="2">${m}</b><span class="un">点</span>`, ' data-s="1"')}${F('f2', TK(`偏差の平均 ＝ ${FRC('0', 10)} ＝ <b class="z0">0</b>`), ' data-on="7-8"')}
+    ${F('f2', TK(`分散 ＝ ${FRC('44', 10)} ＝`) + `<b class="z0">${o.avg}</b>` + '<span class="un" data-s="13">点²</span>', ' data-s="11"')}${F('f3', TK(`標準偏差 ＝ ${RT(o.avg)} ≒`) + `<b class="z0">${o.sd}</b><span class="un">点</span>`, ' data-s="15"')}</div></div>`; };
 /* 2番の人の 正方形（一辺 4点 → 16点²）と 平均の 正方形（4.4点² → 一辺 2.1点）。x1・x2・M・u＝もとの 図の 場所（そこから 大きく なる） */
 const UNT = (c, W, H, x1, x2, M, u) => { const l = c==='l', U = l ? 40 : 38, f = l ? 27 : 23, B = l ? 206 : 240, g = (sd, t, cx, z0, area, un, side, w, c2) => { const a = sd*U, x = cx-a/2;
     return `<g data-on="12-15"><g data-zm="${z0-cx},${M-B},${u/U}" style="transform-origin:${cx}px ${B}px"><rect class="sqr ${c2}" x="${x}" y="${B-a}" width="${a}" height="${a}"/></g>${TXT(cx, B-a-14, t, f*.95, 'nm')}</g>

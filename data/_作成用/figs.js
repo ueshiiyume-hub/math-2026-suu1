@@ -52,7 +52,7 @@ const spread = plan => (el, t, go) => { const my = RUN, [f, ar] = plan[Math.min(
 
 /* ---- 標準偏差 ⇄ 分散：2乗する・√ を とる。o＝{sd, v 値, sq 「2乗する」, rt 「√ を とる」 の 番（ない ときは 出さない）}、値は [数, 番]、box＝答えの 枠の ある 側 */
 const REL = o => { const c = (k, n, y, q) => `<div class="rc ${k}"><small>${n}</small><span class="mt">${y}(<i>X</i>) ${o.eq || '＝'} </span>${o.box===k ? AN(q[0], q[1], 1) : `<b class="mt" data-s="${q[1]}">${q[0]}</b>`}</div>`, r = (k, t, s) => s ? `<div class="rr ${k}" data-s="${s}"><span>${t}</span><svg viewBox="0 0 300 30"><path d="${k==='sq' ? 'M4 15H294M276 4L294 15L276 26' : 'M296 15H6M24 4L6 15L24 26'}"/></svg></div>` : '';
-  return `<div class="rel">${c('sd','標準偏差','σ',o.sd)}${c('v','分散','<i>V</i>',o.v)}${r('sq','2乗する',o.sq)}${r('rt','<span class="mt">√</span> をとる',o.rt)}</div>`; };
+  return `<div class="rel">${c('sd',o.kw ? KW('標準偏差') : '標準偏差','σ',o.sd)}${c('v',o.kw ? `<span data-s="${o.kw}">${KW('分散')}</span>` : '分散','<i>V</i>',o.v)}${r('sq','2乗する',o.sq)}${r('rt','<span class="mt">√</span> をとる',o.rt)}</div>`; };
 
 /* ---- サイコロ 2つ */
 const PIP = [0,[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];

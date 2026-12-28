@@ -232,7 +232,7 @@ function pvf(){const{n,k,w,t,N,c,th}=pv,P=binom(n,.5),inn=t==='one'?x=>x>=k:x=>M
  $('pv-t').className=th?'on':'';$('pv-t').setAttribute('aria-pressed',th);$('pv-t').textContent=th?'計算した確率をかくす':'計算した確率も見る';
  $('pv-v').innerHTML=(N?`<p>${N.toLocaleString()}回のうち、${far}だったのは${hit.toLocaleString()}回。実験で求めたp値は <b class="big">${T(hit/N,3)}</b></p>`:'<p>実験をくり返すと、ここにp値が出る。</p>')+(th?`<p>計算したp値は <b class="big">${val>1-1e-9?'1':pr(val)}</b></p>`:'');
  const ready=th||N>=1000,use=th?val:N?hit/N:1,sg=use<.05,cl=t==='one'?w.one:w.two,up=t==='two'||k*2>n;
- $('pv-j').innerHTML=!ready?`<b>判断</b><div><p>実験を1000回以上くり返してから判断しよう。${N?`あと${1000-N}回。`:''}</p></div>`:`<b>p値 ${sg?'＜':'≧'} 5％　${sg?'仮説を捨てる':'仮説を捨てられない'}</b><div><p>${sg?`仮説が正しいとしたら、めったに起こらない結果。「${cl}」と言ってよい（有意）。`:`仮説が正しくても、起こりうる結果。「${cl}」とは言い切れない。`}</p>${sg?'':`<p>ただし、「${w.no}」と決まったわけでもない。</p>`}${!th&&Math.abs(use-.05)<.02?'<p class="note">5％に近いので、実験のたびに判断が変わることがある。計算した確率も見てみよう。</p>':''}</div>`}
+ $('pv-j').innerHTML=!ready?`<b>判断</b><div><p>実験を1000回以上くり返してから判断しよう。${N?`あと${1000-N}回。`:''}</p></div>`:`<b>p値 ${sg?'＜':'≧'} 5％　${sg?'帰無仮説を棄却する':'帰無仮説を棄却できない'}</b><div><p>${sg?`仮説が正しいとしたら、めったに起こらない結果。「${cl}」と言ってよい（有意）。`:`仮説が正しくても、起こりうる結果。「${cl}」とは言い切れない。`}</p>${sg?'':`<p>ただし、「${w.no}」と決まったわけでもない。</p>`}${!th&&Math.abs(use-.05)<.02?'<p class="note">5％に近いので、実験のたびに判断が変わることがある。計算した確率も見てみよう。</p>':''}</div>`}
 const trial=c=>{pv.add=c;for(let i=0;i<pv.add;i++){let x=0;for(let j=0;j<pv.n;j++)if(Math.random()<.5)x++;pv.c[x]=(pv.c[x]||0)+1;pv.N++;pv.last=x}pvf()};
 for(const b of document.querySelectorAll('[data-e]'))b.onclick=()=>{trial(+b.dataset.e);gn.pv=Math.max(gn.pv||0,pv.N>=1000?2:1)};
 const setN=v=>{pv.n=clampv(v,5,100);pv.k=Math.min(pv.k,pv.n);pvReset();pvf()};
