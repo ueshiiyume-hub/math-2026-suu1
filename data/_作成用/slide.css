@@ -457,3 +457,5 @@ body.portrait .gm{top:180px;grid-template-columns:minmax(0,1fr);gap:12px} body.p
 .gw p b{color:var(--acc)} .gt td{height:92px} .gm .gc svg{height:78px} .gm .gc{height:170px} .gm .gc .gf{display:block;color:var(--acc);font-size:25px;font-weight:700;line-height:1.35} .gm .gc .gf i{color:inherit;margin:0;font-style:italic} .gm .ge{height:88px}
 body.portrait .gx>div{height:172px} body.portrait .gt td{height:154px} body.portrait .gm .gc{height:176px} body.portrait .gm .gc .gf{font-size:23px}
 .gx~.aq{top:596px} .gg:not(.lo){top:606px} body.portrait .gx~.aq{top:980px} body.portrait .gg:not(.lo){top:1000px}
+/* ⑤-2 例題11⑴：文字の 意味の メモ */
+.rpn{position:absolute;left:36px;right:36px;top:352px;display:flex;gap:12px 60px;font-size:27px;font-weight:700;color:var(--muted)} .rpn .mt{font-size:1.2em} body.portrait .rpn{left:24px;right:24px;top:540px;flex-direction:column;font-size:25px}
