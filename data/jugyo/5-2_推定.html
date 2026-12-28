@@ -557,6 +557,8 @@ body.portrait .gx>div{height:172px} body.portrait .gt td{height:154px} body.port
 .gx~.aq{top:596px} .gg:not(.lo){top:606px} body.portrait .gx~.aq{top:980px} body.portrait .gg:not(.lo){top:1000px}
 /* ⑤-2 例題11⑴：文字の 意味の メモ */
 .rpn{position:absolute;left:36px;right:36px;top:352px;display:flex;gap:12px 60px;font-size:27px;font-weight:700;color:var(--muted)} .rpn .mt{font-size:1.2em} body.portrait .rpn{left:24px;right:24px;top:540px;flex-direction:column;font-size:25px}
+/* 上の ボタン：見た目は そのままで、押せる 所だけ 上下に 広げる */
+.nav button{position:relative} .nav button::after{content:"";position:absolute;inset:-11px -3px} .nav.many button::after,body.portrait .nav button::after{inset:-3px}
 
 </style>
 </head>
@@ -565,7 +567,7 @@ body.portrait .gx>div{height:172px} body.portrait .gt td{height:154px} body.port
 <div id="bar"></div>
 <div id="jump"></div><div id="ui"></div>
 <script>
-const VER = "ver 1.4　2026-12-28", SERIES = [{"f": "0_ガイダンス", "no": "はじめに", "t": "ガイダンス", "v": "1.1_2026-12-27"}, {"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.4_2026-12-27"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.3_2026-12-27"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.2_2026-12-27"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.2_2026-12-27"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.4_2026-12-27"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.3_2026-12-27"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.3_2026-12-27"}, {"f": "4-1_正規分布", "no": "④-1", "t": "正規分布", "v": "1.2_2026-12-27"}, {"f": "5-1_標本調査", "no": "⑤-1", "t": "標本調査", "v": "1.3_2026-12-27"}, {"f": "5-2_推定", "no": "⑤-2", "t": "推定", "v": "1.4_2026-12-28"}, {"f": "6-1_検定の考え方", "no": "⑥-1", "t": "検定の考え方", "v": "1.0_2026-12-27"}], ME = "5-2_推定";
+const VER = "ver 1.5　2026-12-28", SERIES = [{"f": "0_ガイダンス", "no": "はじめに", "t": "ガイダンス", "v": "1.2_2026-12-28"}, {"f": "1-1_箱ひげ図", "no": "①-1", "t": "箱ひげ図", "v": "2.5_2026-12-28"}, {"f": "1-2_分散と標準偏差", "no": "①-2", "t": "分散と標準偏差", "v": "2.4_2026-12-28"}, {"f": "1-3_偏差値", "no": "①-3", "t": "偏差値", "v": "3.3_2026-12-28"}, {"f": "2-1_散布図と相関", "no": "②-1", "t": "散布図と相関", "v": "1.3_2026-12-28"}, {"f": "2-2_相関係数", "no": "②-2", "t": "相関係数", "v": "1.5_2026-12-28"}, {"f": "3-1_確率変数と確率分布", "no": "③-1", "t": "確率変数と確率分布", "v": "2.4_2026-12-28"}, {"f": "3-2_2項分布", "no": "③-2", "t": "2項分布", "v": "2.4_2026-12-28"}, {"f": "4-1_正規分布", "no": "④-1", "t": "正規分布", "v": "1.3_2026-12-28"}, {"f": "5-1_標本調査", "no": "⑤-1", "t": "標本調査", "v": "1.4_2026-12-28"}, {"f": "5-2_推定", "no": "⑤-2", "t": "推定", "v": "1.5_2026-12-28"}, {"f": "6-1_検定の考え方", "no": "⑥-1", "t": "検定の考え方", "v": "1.1_2026-12-28"}], ME = "5-2_推定";
 /* ====== データ分析の 部品 ======
    ページ＝1つの 例・問（1ページに 2つ 入れない）＝{tag:'例2', name（目次）, t（題）, big（扉の 題）, pre（扉の 小さい 前置き）, pic, q:true（問）, rows（式）か body, steps}
    steps の 0番は 扉（グラフも 式も ない）。{lit, off, call, memo}：lit＝色を つける 棒（左から 順に）／off＝点線で かこむ 棒／
@@ -687,7 +689,7 @@ const pageHtml = p => p.cover ? (p.body.call ? p.body() : p.body) : `<header cla
   <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>${condOf(p) ? `<div class="cond"><span>${condOf(p).replace(/<br>/g,'　')}</span></div>` : ''}
   ${p.body ? (p.body.call ? p.body() : p.body) : `${p.tbl ? TBL(p.d) : ''}<div class="rows">${p.rows}</div>` + charts(p.d)}
   ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.q ? 'プリント ' : ''}${p.tag}</span>${p.pre || (p.q && p.cd) ? `<div class="pre">${[...(p.pre || '').split('　').filter(q => q).map(q => `<span>${q}</span>`), ...(p.q && p.cd ? [`${p.pre ? '<br>' : ''}<span>${p.cd}</span>`] : [])].join('　')}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
-document.addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
+document.addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if(!b) return; jumpTo(+b.dataset.go); b.blur(); });
 
 /* 発問：説明の 吹き出し（黒）・答えの 枠（赤）と ちがう 形＝黄色の 箱に 大きな「？」 */
 const ASK = (a, at) => { const q = a.q || a; return `<div class="ask${a.side ? ' '+a.side : ''}"${at || ''}><i>？</i><p>${q}${a.a ? `<b>→ ${a.a}</b>` : ''}</p></div>`; };
@@ -1514,7 +1516,7 @@ jump.addEventListener('click', e=>{
   if(e.target.closest('.tocbtn')) return tocOpen(!jump.classList.contains('open'));
   if(e.target.closest('.tocx,.tocbg')) return tocOpen(false);
   const b = e.target.closest('.ti'); if(!b) return;
-  stopAuto(); si = +b.dataset.i; st = 0; render(); tocOpen(false);
+  jumpTo(+b.dataset.i); tocOpen(false);
 });
 
 /* 先生用メモ：話す 内容。ふだんは 出さない（N か「メモ」の ボタン） */
@@ -1535,6 +1537,10 @@ function render(){
   jump.querySelector('.pgno').textContent = `${si+1} / ${els.length}`;
   memo.textContent = DECK.pages[si].steps[st].memo || '';
 }
+/* ボタンで 飛ぶ：同じ ページでも はじめの 状態から。飛んだ 直後の 2度押しは 捨てる（飛んだ先の ボタンや「戻る・進む」に 当たり、ちがう ページに 動いて いた。2026-12-28） */
+let jumpAt = -1e9;
+function jumpTo(i){ stopAuto(); clearStep(els[si]); LAST = [-1,-1]; si = i; st = 0; render(); jumpAt = performance.now(); }
+addEventListener('click', e=>{ if(e.isTrusted && performance.now()-jumpAt < 450 && !e.target.closest('#jump,#inkbar,#inkback')){ e.stopPropagation(); e.preventDefault(); } }, true);
 function next(){ if(endOpen()) return; if(openKW(els[si])) return; if(st<maxStep[si]) st++; else if(si<els.length-1){ si++; st=0; } else { stopAuto(); return endShow(true); } render(); }
 function prev(){ if(endOpen()) return endShow(false); if(st>0) st--; else if(si>0){ si--; st=maxStep[si]; } render(); }
 
@@ -1572,9 +1578,9 @@ document.addEventListener('keydown', e=>{
   else if(k==='n'||k==='N') toggleMemo();
   else if(k==='Escape'){ tocOpen(false); if(endOpen()) endShow(false); }
 });
-/* 画面の 左 1/3 を 押すと 戻る、それ以外は 進む */
+/* 画面の 左 1/3 を 押すと 戻る、それ以外は 進む。いちばん 上の 帯（.hd）は ボタンの 押しそこないが 多いので 何も しない */
 document.addEventListener('click', e=>{
-  if(e.target.closest('a,button,#jump,#inkbar,#endp,#memo')) return;
+  if(e.target.closest('a,button,.hd,#jump,#inkbar,#endp,#memo')) return;
   stopAuto(); if(e.clientX < document.documentElement.clientWidth/3) prev(); else next();
 });
 /* 画面に 合わせる：縦長（スマホ）なら 720×1280、横長なら 1280×720 */

@@ -119,7 +119,7 @@ const pageHtml = p => p.cover ? (p.body.call ? p.body() : p.body) : `<header cla
   <div class="ttl${[...p.t.replace(/<[^>]+>/g,'')].length > 17 ? ' s' : ''}"><span class="tg">${p.tag}</span><span>${p.t}</span></div>${condOf(p) ? `<div class="cond"><span>${condOf(p).replace(/<br>/g,'　')}</span></div>` : ''}
   ${p.body ? (p.body.call ? p.body() : p.body) : `${p.tbl ? TBL(p.d) : ''}<div class="rows">${p.rows}</div>` + charts(p.d)}
   ${p.nodoor ? '' : `<div class="door"><span class="tg">${p.q ? 'プリント ' : ''}${p.tag}</span>${p.pre || (p.q && p.cd) ? `<div class="pre">${[...(p.pre || '').split('　').filter(q => q).map(q => `<span>${q}</span>`), ...(p.q && p.cd ? [`${p.pre ? '<br>' : ''}<span>${p.cd}</span>`] : [])].join('　')}</div>` : ''}<div class="qq" style="--fz:${doorFz(p.big || p.t)}px">${p.big || p.t}</div>${p.dask ? ASK(p.dask, ' data-s="1"') : ''}${p.pic ? `<div class="pic" data-s="${p.picS || 0}">${p.pic}</div>` : ''}</div>`}<div class="aq"></div>`;
-document.addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if(!b) return; stopAuto(); si = +b.dataset.go; st = 0; render(); b.blur(); });
+document.addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if(!b) return; jumpTo(+b.dataset.go); b.blur(); });
 
 /* 発問：説明の 吹き出し（黒）・答えの 枠（赤）と ちがう 形＝黄色の 箱に 大きな「？」 */
 const ASK = (a, at) => { const q = a.q || a; return `<div class="ask${a.side ? ' '+a.side : ''}"${at || ''}><i>？</i><p>${q}${a.a ? `<b>→ ${a.a}</b>` : ''}</p></div>`; };

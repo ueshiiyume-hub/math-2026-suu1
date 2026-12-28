@@ -459,3 +459,5 @@ body.portrait .gx>div{height:172px} body.portrait .gt td{height:154px} body.port
 .gx~.aq{top:596px} .gg:not(.lo){top:606px} body.portrait .gx~.aq{top:980px} body.portrait .gg:not(.lo){top:1000px}
 /* ⑤-2 例題11⑴：文字の 意味の メモ */
 .rpn{position:absolute;left:36px;right:36px;top:352px;display:flex;gap:12px 60px;font-size:27px;font-weight:700;color:var(--muted)} .rpn .mt{font-size:1.2em} body.portrait .rpn{left:24px;right:24px;top:540px;flex-direction:column;font-size:25px}
+/* 上の ボタン：見た目は そのままで、押せる 所だけ 上下に 広げる */
+.nav button{position:relative} .nav button::after{content:"";position:absolute;inset:-11px -3px} .nav.many button::after,body.portrait .nav button::after{inset:-3px}

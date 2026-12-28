@@ -69,7 +69,7 @@ jump.addEventListener('click', e=>{
   if(e.target.closest('.tocbtn')) return tocOpen(!jump.classList.contains('open'));
   if(e.target.closest('.tocx,.tocbg')) return tocOpen(false);
   const b = e.target.closest('.ti'); if(!b) return;
-  stopAuto(); si = +b.dataset.i; st = 0; render(); tocOpen(false);
+  jumpTo(+b.dataset.i); tocOpen(false);
 });
 
 /* 先生用メモ：話す 内容。ふだんは 出さない（N か「メモ」の ボタン） */
@@ -90,6 +90,10 @@ function render(){
   jump.querySelector('.pgno').textContent = `${si+1} / ${els.length}`;
   memo.textContent = DECK.pages[si].steps[st].memo || '';
 }
+/* ボタンで 飛ぶ：同じ ページでも はじめの 状態から。飛んだ 直後の 2度押しは 捨てる（飛んだ先の ボタンや「戻る・進む」に 当たり、ちがう ページに 動いて いた。2026-12-28） */
+let jumpAt = -1e9;
+function jumpTo(i){ stopAuto(); clearStep(els[si]); LAST = [-1,-1]; si = i; st = 0; render(); jumpAt = performance.now(); }
+addEventListener('click', e=>{ if(e.isTrusted && performance.now()-jumpAt < 450 && !e.target.closest('#jump,#inkbar,#inkback')){ e.stopPropagation(); e.preventDefault(); } }, true);
 function next(){ if(endOpen()) return; if(openKW(els[si])) return; if(st<maxStep[si]) st++; else if(si<els.length-1){ si++; st=0; } else { stopAuto(); return endShow(true); } render(); }
 function prev(){ if(endOpen()) return endShow(false); if(st>0) st--; else if(si>0){ si--; st=maxStep[si]; } render(); }
 
@@ -127,9 +131,9 @@ document.addEventListener('keydown', e=>{
   else if(k==='n'||k==='N') toggleMemo();
   else if(k==='Escape'){ tocOpen(false); if(endOpen()) endShow(false); }
 });
-/* 画面の 左 1/3 を 押すと 戻る、それ以外は 進む */
+/* 画面の 左 1/3 を 押すと 戻る、それ以外は 進む。いちばん 上の 帯（.hd）は ボタンの 押しそこないが 多いので 何も しない */
 document.addEventListener('click', e=>{
-  if(e.target.closest('a,button,#jump,#inkbar,#endp,#memo')) return;
+  if(e.target.closest('a,button,.hd,#jump,#inkbar,#endp,#memo')) return;
   stopAuto(); if(e.clientX < document.documentElement.clientWidth/3) prev(); else next();
 });
 /* 画面に 合わせる：縦長（スマホ）なら 720×1280、横長なら 1280×720 */
