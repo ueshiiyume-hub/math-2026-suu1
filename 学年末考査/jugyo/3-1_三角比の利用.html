@@ -2538,8 +2538,8 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.6_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.7_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.5_2026-12-30"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.4_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "1.1_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.1_2026-12-31"}], ME = "3-1_三角比の利用";
-const VER = '<i class="nv">ver</i> 1.1　2026-12-31';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.6_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.7_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.5_2026-12-30"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.4_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "1.2_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.1_2026-12-31"}], ME = "3-1_三角比の利用";
+const VER = '<i class="nv">ver</i> 1.2　2026-12-31';
 
 var DECK;
 {
@@ -2605,8 +2605,6 @@ const PFIG = (n, x, deg, side, o={}) => `<div class="upf" style="--x:${x}px"><b>
 
 const KK = GK + '　③-1';
 const S = (f,a) => `${FN(f)}${a}°`;
-const intro = PG(GHD('例'), RT(20.5, {sha:'10'}, {fit:[560,300], lab:'20°', px:70, x:60, y:40, ld:104, cls:'big'})
-  + `<div class="uone">角度と <b>1つの 辺</b> から<br>ほかの 辺の 長さを 求める</div>`);
 const e1 = FEX({hd:`例 ⑴　${UP('AC')} の 長さ`, u:'yok', f:'cos', ub:[136.4,327.3,158.9,349.9], v:'0.9397', ans:'9.397', nt:true, s:{k:1,u:2,a:3,w:4,e:[5,6,7,8,9]}});
 const e2 = FEX({hd:`例 ⑵　${UP('BC')} の 長さ`, u:'tat', f:'sin', ub:[215.4,279.3,237.9,301.9], v:'0.3420', ans:'3.42', s:{k:1,u:1,a:1,w:2,e:[3,4,4,5,5]}});
 const PA = `プリント問題③-1${UP('A')}`, PBH = `プリント問題③-1${UP('B')}`, PCH = `プリント問題③-1${UP('C')}`;
@@ -2628,12 +2626,12 @@ const BLD = P => { const x=P.C[0]-30, y=P.B[1], h=P.C[1]-y, n=Math.floor(h/26); 
 const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54, td2:64};
 const pC = PG('', LEAD(PCH, '図の ような ビルを、40 m 離れた 地点 '+UP('A')+' から 見上げたら、<br>見上げる 角度は 52° でした。ビルの 高さ '+UP('BC')+' は 何 m ですか。<br>小数第1位を 四捨五入して 答えなさい。').replace(/ m /g,` ${UP('m')} `)
   + PFIG('', 330, 52, bl.side, {lab:'52°', extra:BLD, fit:[330,260], tdt:80, td2:64}), 'uprob bl');
-const c1 = US(Object.assign({tag:PCH, hd:`ビルの 高さ ${UP('BC')}`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
-  eq:[[S('tan',52), CF('tan',UP('BC'),'40'), 3], [UP('BC'), `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.<span class="rk on">1</span>96`+UN('1 は 切り捨て'), 5]],
-  more:`<div class="ufin lh" data-s="6">約 <b>51 ${UP('m')}</b></div>`}, bl)).replace('class="gln q" ','class="gln q bm" ');
+const c1 = US(Object.assign({tag:PCH, hd:`${UP('BC')} を x ${UP('m')} と する`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
+  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.<span class="rk on">1</span>96`+UN('1 は 切り捨て'), 5]],
+  more:`<div class="ufin lh" data-s="6">約 <b>51 ${UP('m')}</b></div>`}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ');
 DECK = {title:'③-1 三角比の利用', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">利用</span>', '辺の 長さを 求める', 'sin・cos・tan の どれを 使う？'.replace('sin・cos・tan',`${FN('sin')}・${FN('cos')}・${FN('tan')}`), fpol(`${CH('sha')} と ${CH('yok')}`, FN('cos'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
-  {name:'今回の ポイント', html:POINT()}, {name:'例', html:intro}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2},
+  {name:'今回の ポイント', html:POINT()}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2},
   {name:'プリント問題③-1A', html:pA}, {name:'③-1A ⑴ x', html:a1}, {name:'③-1A ⑴ y', html:a2}, {name:'③-1A ⑵', html:a3},
   {name:'四捨五入の しかた', html:rd}, {name:'③-1B 答え合わせ', html:rb}, {name:'プリント問題③-1C', html:pC}, {name:'③-1C 答え合わせ', html:c1}
 ]};
