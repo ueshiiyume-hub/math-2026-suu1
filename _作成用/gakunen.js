@@ -85,5 +85,14 @@ function SVL(x, y, t, cls=''){
     const top=y-fs*0.46, bot=y+fs*0.38, x1=x0+fs*0.62+r.length*dw+2;
     s+=`<path class="grad" d="M${(x0+1).toFixed(1)} ${(y+3).toFixed(1)} L${(x0+fs*0.15).toFixed(1)} ${(y-1).toFixed(1)} L${(x0+fs*0.31).toFixed(1)} ${bot.toFixed(1)} L${(x0+fs*0.53).toFixed(1)} ${top.toFixed(1)} L${x1.toFixed(1)} ${top.toFixed(1)}"/>`;
     return s + `<text class="gln st" x="${(x0+fs*0.62).toFixed(1)}" y="${y.toFixed(1)}">${r}</text></g>`; }
-  return `<text class="gln${t==='x'?' it':''} ${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${t}</text>`;
+  return `<text class="gln${/^[xy]$/.test(t)?' it':''} ${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${t}</text>`;
 }
+
+/* ====== ② 以降の 共通（下の 説明欄なし。PG＝1枚の 型、BUB＝吹き出し、AT＝出す 番、VALT＝三角比の 表の 値） ====== */
+const FNN = ['sin','cos','tan'];
+const VALT = (f,d) => (f==='tan'&&d===90) ? '―' : (Math.round(Math[f](d*Math.PI/180)*1e4)/1e4).toFixed(4);   // 教科書の 表と 同じ（四捨五入 4けた）
+/* 出す 番：a だけ＝その 番から ずっと、a,b＝a 番〜b 番の 前、a が 0 で b なし＝はじめから */
+const AT = (a,b) => b!=null ? {c:' gwv', t:` data-wa="${a}" data-wb="${b}"`} : a ? {c:' sv', t:` data-s="${a}"`} : {c:'', t:''};
+/* 吹き出し：一度に 1つ。[文, a, b]、q＝問いかけ */
+const BUB = l => l.map(([t,a,b,q])=>{ const v=AT(a,b); return `<div class="tbub${q?' q':''}${v.c}"${v.t}>${t}</div>`; }).join('');
+const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}">${hd}${body}</div>`;

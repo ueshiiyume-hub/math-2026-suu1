@@ -6,10 +6,6 @@ def add(decks):
 
 D21 = r'''
 const KK = GK + '　②-1';
-const FNN = ['sin','cos','tan'];
-const VALT = (f,d) => (f==='tan'&&d===90) ? '―' : (Math.round(Math[f](d*Math.PI/180)*1e4)/1e4).toFixed(4);   // 教科書の 表と 同じ（四捨五入 4けた）
-/* 出す 番：a だけ＝その 番から ずっと、a,b＝a 番〜b 番の 前、a が 0 で b なし＝はじめから */
-const AT = (a,b) => b!=null ? {c:' gwv', t:` data-wa="${a}" data-wb="${b}"`} : a ? {c:' sv', t:` data-s="${a}"`} : {c:'', t:''};
 /* 表の 一部を 大きく：rows＝角度（null は「⋮」）、row／col＝帯、ring＝丸で 囲む、x＝× */
 const TX = 474, TY = 24, CW = [120,188,188,188];
 function TB(o){
@@ -56,9 +52,6 @@ const QL = (rows, cur=[]) => `<div class="tql">${rows.map((r,i)=>`<div class="tq
 const Q1 = (n,f,d,s) => [n, `${FN(f)}${d}° ＝ ${QBX(VALT(f,d),s)}`];             // 角度 → 値
 const Q2 = (n,f,d,s) => [n, `${FN(f)}${QBX(d+'°',s)} ＝ ${VALT(f,d)}`];           // 値 → 角度
 const Q3 = (n,f,d,s) => [n, `${FN(f)}A ＝ ${VALT(f,d)}<span class="tqa">A ＝ ${QBX(d+'°',s)}</span>`];
-/* 吹き出し：一度に 1つ。[文, a, b]、q＝問いかけ */
-const BUB = l => l.map(([t,a,b,q])=>{ const v=AT(a,b); return `<div class="tbub${q?' q':''}${v.c}"${v.t}>${t}</div>`; }).join('');
-const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}">${hd}${body}</div>`;
 const EX = GHD('例2');
 const RO = '<b class="c-row">', CO = '<b class="c-col">';
 
