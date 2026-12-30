@@ -27,6 +27,13 @@ class Strike:
     """斜線で 消す（ルートの中が 0 の とき の「± 0」。板書と 同じ、2026-10-30）"""
     def __init__(s, a): s.a = a
 ORANGE = (0.94, 0.48, 0.07)
+YAKU = [(0.05, 0.36, 0.80), (0.05, 0.52, 0.20), (0.55, 0.20, 0.70)]   # 約分の 組の 色（青・緑・紫）
+class K:
+    """約分：a を 斜めの 線で 消して、約分した あとの 数 n を 小さく 添える（up＝True は 分子で 上に、False は 分母で 下に）。
+    約分する 相手と 同じ 番号 c に すると、数・線・小さい 数が 同じ 色に なる。n を K に すると もう一度 約分（右に 並べる）。先生の 指示 2026-12-30"""
+    def __init__(s, a, n, c, up): s.a, s.n, s.c, s.up = a, n, c, up
+def KU(a, n, c=0): return K(a, n, c, True)
+def KD(a, n, c=0): return K(a, n, c, False)
 
 class Rm(str):
     """立体の 文字（sin・cos・tan など。ふつうの 文字列の 英字は 斜体）2026-12-10"""
@@ -73,6 +80,14 @@ def measure(e, s):
         elif isinstance(it, Strike):
             sw, sa, sd = measure(it.a, s)
             w += sw; a, d = max(a, sa), max(d, sd)
+        elif isinstance(it, K):
+            sw, sa, sd = measure(it.a, s)
+            two = isinstance(it.n, K)
+            nw, na, nd = measure(it.n.a if two else it.n, s * 0.66)
+            if two: nw += 0.18 * s + measure(it.n.n, s * 0.66)[0]
+            w += max(sw, nw) + 0.12 * s
+            h = 0.08 * s + na
+            a, d = max(a, sa + (h if it.up else 0)), max(d, sd + (0 if it.up else h))
         elif isinstance(it, Sup):
             sw, sa, sd = measure(it.a, s * 0.62)
             w += sw + 0.05 * s
@@ -111,6 +126,26 @@ def draw(pg, e, x, y, s):
             x1 = draw(pg, it.a, x, y, s)
             pg.draw_line((x - 0.1 * s, y + 0.12 * s), (x1 + 0.1 * s, y - 0.62 * s), color=ORANGE, width=0.09 * s)
             x = x1
+        elif isinstance(it, K):
+            W = measure(it, s)[0]; sw, sa, sd = measure(it.a, s)
+            q, keep = s * 0.66, COL[0]
+            def cut(e, x_, y_, z, c):          # 数と 斜めの 線
+                COL[0] = c; ww, aa, dd = measure(e, z); draw(pg, e, x_, y_, z)
+                pg.draw_line((x_ - 0.10 * z, y_ + 0.12 * z), (x_ + ww + 0.10 * z, y_ - aa - 0.06 * z), color=c, width=0.065 * z)
+                return x_ + ww
+            c1 = YAKU[it.c]
+            cut(it.a, x + (W - sw) / 2, y, s, c1)
+            two = isinstance(it.n, K); e = it.n.a if two else it.n
+            nw, na, nd = measure(e, q)
+            yy = y - sa - 0.1 * s if it.up else y + sd + 0.08 * s + na
+            if two:
+                x2 = x + 0.06 * s + nw; COL[0] = c1; draw(pg, e, x + 0.06 * s, yy, q)
+                c2 = YAKU[it.n.c]
+                pg.draw_line((x + 0.06 * s - 0.1 * q, yy + 0.12 * q), (x2 + 0.1 * q, yy - 0.78 * q), color=c2, width=0.1 * q)
+                COL[0] = c2; draw(pg, it.n.n, x2 + 0.18 * s, yy, q)
+            else:
+                COL[0] = c1; draw(pg, e, x + (W - nw) / 2, yy, q)
+            COL[0] = keep; x += W
         elif isinstance(it, Sup):
             x = draw(pg, it.a, x + 0.03 * s, y - 0.42 * s, s * 0.62) + 0.02 * s
     return x
