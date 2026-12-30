@@ -68,9 +68,6 @@ h1 .mk{background:linear-gradient(transparent 62%,var(--r-bg) 62%);padding:0 4px
 .card.info::before{content:"📌";position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(12deg);font-size:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 .card.info .date{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:1px 12px;font-weight:900}
 .card.info .title::before{content:"📅 ";font-size:.85em}
-.card.old{outline:3px solid #d9302c;outline-offset:3px}
-.card .oldmk{position:absolute;top:-16px;right:-10px;z-index:3;background:#d9302c;color:#fff;font-weight:900;font-size:16px;line-height:1;padding:9px 14px;border-radius:999px;transform:rotate(4deg);box-shadow:0 3px 8px rgba(0,0,0,.25)}
-.card .oldtx{margin-top:10px;color:#b3211d;font-size:14px;font-weight:700;line-height:1.5}
 </style>
 <script>window.THEME_BTN_SIDE="r";</script>
 <!-- 明るい／暗い の 切りかえ（スマホでも 押せる ボタン）。選んだ ものは この サイト 全体で 覚える -->
@@ -131,12 +128,10 @@ const ITEMS = [
   "desc": "④-1　1つの 三角比から 残りの 2つを 求める"
  },
  {
-  "href": "学年末考査まで%20No.10〜14%20解答.html?v=1.0_2026-12-30",
+  "href": "学年末考査まで%20No.10〜14%20解答.html?v=1.1_2026-12-30",
   "no": "No.10〜14",
   "title": "⑤ 三角比の拡張 の 解答",
-  "desc": "⑤-1〜⑤-4　90°を 超える 角、＋・−、三角比の 値、相互関係",
-  "cls": "old",
-  "old": "12/30 に プリントが 変わりました。この 解答は 前の プリントの ものです"
+  "desc": "⑤-1〜⑤-4　90°を 超える 角、＋・−、三角比の 値、相互関係"
  },
  {
   "href": "学年末考査まで%20No.15〜19%20解答.html?v=1.1_2026-12-30",
@@ -149,9 +144,9 @@ const tapes = ['pink','mint','yellow','lav','blue'];
 document.getElementById('list').innerHTML = ITEMS.length ? ITEMS.map((it,i)=>`
   <a class="card ${it.cls||''}" href="${it.href}" style="transform:rotate(${i%2?1.2:-1.2}deg)">
     <span class="tape t-${tapes[i%tapes.length]}"></span>
-    ${it.old?'<span class="oldmk">🔄 要更新</span>':''}<div class="date">${it.no}</div>
+    <div class="date">${it.no}</div>
     <div class="title">${it.title}</div>
-    <p class="desc">${it.desc}</p>${it.old?`<div class="oldtx">${it.old}</div>`:''}
+    <p class="desc">${it.desc}</p>
     
   </a>`).join('') : '<div class="empty">これから 追加していくよ。お楽しみに！</div>';
 </script>
