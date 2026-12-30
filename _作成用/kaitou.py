@@ -245,6 +245,7 @@ M = '−'
 # 答えは 問題ごとに 白紙の ページへ 書く（あとで 1問ずつ SVG に する）
 src = fz.open(SRC)
 ans = fz.open()
+NO0 = 0              # pdf の 1ページ目の 前に ある No. の 数（丸番号ごとの pdf の とき。kaitou_no◯.py で 上書き）
 GROUPS = []          # [ページ番号, 見出し, 白紙ページの 番号]
 
 
@@ -284,6 +285,42 @@ def G(label):
     pen.pieces = []
     GROUPS.append([pen.no, label, pen.cur.number, pen.pieces])
 
+# ---------- 三角比（学年末）の 部品。kaitou_nogk◯.py で 使う ----------
+S2 = P('2')
+def T(f, ang='A'):
+    return [Rm(f + ' '), ang]
+def col3(x, ys, vals, s=12):
+    """「sin A ＝」「cos A ＝」「tan A ＝」の 右に 3つ"""
+    for y, v in zip(ys, vals):
+        put(pg, v, x, y, s)
+def trio(x, y, ang, vals, s=12, gap=36):
+    """sin・cos・tan の 行を まるごと 書く（書く 欄が ない ところ）"""
+    for k, (f, v) in enumerate(zip(('sin', 'cos', 'tan'), vals)):
+        put(pg, T(f, ang) + [' = '] + (v if isinstance(v, list) else [v]), x, y + k * gap, s)
+
+
+import math
+def rtri(x0, y0, w, h, sha, tat, yok, s=8.5, cap='向きを そろえる'):
+    """向きを そろえた 図（着目する 角 A を 左下・直角 C を 右下）を 答えの 横に 小さく。x0,y0＝B の 上の 高さ の 左上、w＝横、h＝縦（pt）"""
+    A, C, B = (x0, y0 + h), (x0 + w, y0 + h), (x0 + w, y0)
+    lw = 0.8
+    for p, q in ((A, B), (B, C), (C, A)):
+        pg.draw_line(p, q, color=COL[0], width=lw)
+    k = 5                                                    # 直角の 印
+    pg.draw_polyline([(C[0] - k, C[1]), (C[0] - k, C[1] - k), (C[0], C[1] - k)], color=COL[0], width=0.6)
+    th = math.atan2(h, w); r = 9                             # 角 A の 印
+    pg.draw_polyline([(A[0] + r * math.cos(-th * i / 8), A[1] + r * math.sin(-th * i / 8)) for i in range(9)], color=COL[0], width=0.6)
+    for t, (x, y) in ((Rm('A'), (A[0] - 9, A[1] + 3)), (Rm('B'), (B[0] + 2, B[1] - 2)), (Rm('C'), (C[0] + 2, C[1] + 7))):
+        draw(pg, t, x, y, s)
+    def lab(e, cx, cy):
+        ww, a, d = measure(e, s); draw(pg, e, cx - ww / 2, cy + (a - d) / 2, s)
+    n = (-h, -w); L = math.hypot(*n); n = (n[0] / L, n[1] / L)   # 斜辺の 外向き
+    lab(sha, (A[0] + B[0]) / 2 + n[0] * 9, (A[1] + B[1]) / 2 + n[1] * 9)
+    lab(tat, C[0] + 9, (B[1] + C[1]) / 2)
+    lab(yok, (A[0] + C[0]) / 2, C[1] + 8)
+    piece([x0 - 12, y0 - 18, x0 + w + 16, y0 + h + 14])
+    if cap: memo(pg, cap, x0 + w / 2, y0 - 7, 7)
+
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f'kaitou_no{PART}.py'), encoding='utf-8').read())
 
 
@@ -296,11 +333,11 @@ USED = sorted({g[0] for g in GROUPS})
 pages = {}
 for i in USED:
     p = src[i]
-    open(os.path.join(OUT, 'svg', f'p{i + 1}.svg'), 'w', encoding='utf-8').write(p.get_svg_image())
-    pages[i] = {'no': i + 1, 'w': p.rect.width, 'h': p.rect.height, 'g': []}
+    open(os.path.join(OUT, 'svg', f'p{i + 1 + NO0}.svg'), 'w', encoding='utf-8').write(p.get_svg_image())
+    pages[i] = {'no': i + 1 + NO0, 'w': p.rect.width, 'h': p.rect.height, 'g': []}
 for n, (i, label, k, pcs) in enumerate(GROUPS):
     a = ans[k]
-    name = f'p{i + 1}_{n + 1:02d}.svg'
+    name = f'p{i + 1 + NO0}_{n + 1:02d}.svg'
     open(os.path.join(OUT, 'svg', name), 'w', encoding='utf-8').write(a.get_svg_image())
     pages[i]['g'].append({'f': name, 'label': label, 'p': pcs})
     src[i].show_pdf_page(src[i].rect, ans, k)        # 答えを 書きこんだ pdf も 作る

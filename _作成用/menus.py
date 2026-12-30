@@ -13,6 +13,21 @@ INFO_CSS = ('.card.info{background:repeating-linear-gradient(var(--paper) 0 29px
   '.card.info::before{content:"📌";position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(12deg);font-size:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}\n'
   '.card.info .date{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:1px 12px;font-weight:900}\n'
   '.card.info .title::before{content:"📅 ";font-size:.85em}\n</style>')
+# 解答の カードの「要更新」マーク（2026-12-30、先生の 指示）：カードに 'src':['①'] と 書くと、解答を 作った あとに その プリントが 変わった とき だけ マークが 出る
+# 状態は kaitou_state.json（非公開の 数学Ⅰ/学年末考査まで/check_kaitou.py が 書く。手で 直さない）
+OLD_CSS = ('.card.old{outline:3px solid #d9302c;outline-offset:3px}\n'
+  '.card .oldmk{position:absolute;top:-16px;right:-10px;z-index:3;background:#d9302c;color:#fff;font-weight:900;font-size:16px;line-height:1;padding:9px 14px;border-radius:999px;transform:rotate(4deg);box-shadow:0 3px 8px rgba(0,0,0,.25)}\n'
+  '.card .oldtx{margin-top:10px;color:#b3211d;font-size:14px;font-weight:700;line-height:1.5}\n</style>')
+try: KSTATE = json.load(open(os.path.join(B, 'kaitou_state.json'), encoding='utf-8'))
+except FileNotFoundError: KSTATE = {}
+def oldmark(it):
+    it = dict(it); src = it.pop('src', [])
+    old = [k for k in src if KSTATE.get(k, {}).get('st') == 'old']
+    if old:
+        d = max(KSTATE[k]['changed'] for k in old).split('-')
+        it['cls'] = (it.get('cls', '') + ' old').strip()
+        it['old'] = f"{int(d[1])}/{int(d[2])} に プリントが 変わりました。この 解答は 前の プリントの ものです"
+    return it
 EMPTY_JS = "document.getElementById('list').innerHTML = ITEMS.length ? ITEMS.map("
 
 def make(path, title, back_href, back_label, kicker, h1, lead, items):
@@ -26,6 +41,7 @@ def make(path, title, back_href, back_label, kicker, h1, lead, items):
     # スマホが 古い スライドを 覚えて いても、新しい 版が 出るように リンクに ?v=バージョン を つける
     try: VERS = json.load(open(os.path.join(B, 'versions.json'), encoding='utf-8'))
     except Exception: VERS = {}
+    items = [oldmark(it) for it in items]
     items = [dict(it, href=it['href'] + ('?v=' + VERS[it['href'][:-5]]['v'] + '_' + VERS[it['href'][:-5]]['date'] if it['href'].endswith('.html') and it['href'][:-5] in VERS else '')) for it in items]
     h = h.replace('{{ITEMS}}', json.dumps(items, ensure_ascii=False, indent=1))
     # カードが まだ無いときは「準備中」を出す
@@ -33,6 +49,10 @@ def make(path, title, back_href, back_label, kicker, h1, lead, items):
     # cls の ある カード（お知らせ＝info）は 教材の カードと ちがう デザイン：テープの かわりに ピン、点線の ふち、罫線の 紙、塗った ラベル
     h = h.replace('<a class="card" href="${it.href}"', '<a class="card ${it.cls||\'\'}" href="${it.href}"')
     h = h.replace('</style>', INFO_CSS, 1)
+    if any('old' in it for it in items):   # マークが いる ページ だけ
+        h = h.replace('</style>', OLD_CSS, 1)
+        h = h.replace('<div class="date">${it.no}</div>', '${it.old?\'<span class="oldmk">🔄 要更新</span>\':\'\'}<div class="date">${it.no}</div>')
+        h = h.replace('<p class="desc">${it.desc}</p>', '<p class="desc">${it.desc}</p>${it.old?`<div class="oldtx">${it.old}</div>`:\'\'}'); assert 'oldmk">' in h and 'class="oldtx"' in h
     h = h.replace("document.getElementById('list').innerHTML = ITEMS.map(", EMPTY_JS)
     h = h.replace("</a>`).join('');", "</a>`).join('') : '<div class=\"empty\">これから 追加していくよ。お楽しみに！</div>';")
     p = os.path.join(ROOT, path)
@@ -60,7 +80,7 @@ make('学年末考査/目次.html', '学年末考査 目次', '../index.html', '
      '数学Ⅰ　学年末考査', '<span class="mk">学年末考査</span>まで',
      '見たい 教材の カードを クリックしてね', [
   {'href':'kaitou/目次.html', 'no':'解答', 'title':'授業プリントの 解答',
-   'desc':'三角比。プリントと 同じ 場所に 答え。かくして 答え合わせも できる'},
+   'desc':'①〜⑤。プリントと 同じ 場所に 答え。かくして 答え合わせも できる'},
   {'href':'jugyo/目次.html', 'no':'授業プリント', 'title':'授業プリントの 解説スライド',
    'desc':'三角比、三平方の定理、特別角の 三角比'},
   {'href':'renshu/enshu_kaitou.html?v=2026-12-30e', 'no':'演習', 'title':'演習プリント の 解答',
@@ -75,7 +95,16 @@ make('学年末考査/kaitou/目次.html', '授業プリント 解答 目次', '
      '数学Ⅰ　学年末考査まで　授業プリント', '<span class="mk">解答</span>',
      '答え合わせを したい プリントの カードを クリックしてね', [
   {'href':'学年末考査まで%20No.1〜4%20解答.html?v=1.2_2026-12-12', 'no':'No.1〜4', 'title':'① 三角比 の 解答',
-   'desc':'①-1〜①-4　三角比の 定義、三平方の定理、特別角の 三角比'},   # 2026-12-10（kaitou.py gk1、答えは kaitou_nogk1.py）
+   'desc':'①-1〜①-4　三角比の 定義、三平方の定理、特別角の 三角比', 'src':['①']},   # 2026-12-10（kaitou.py gk1、答えは kaitou_nogk1.py）
+  {'href':'学年末考査まで%20No.5%20解答.html?v=1.0_2026-12-30', 'no':'No.5', 'title':'② 三角比の表 の 解答',
+   'desc':'②-1　表から 三角比の 値・角を 読む', 'src':['②']},   # 2026-12-30（kaitou_nogk2.py）
+  {'href':'学年末考査まで%20No.6〜8%20解答.html?v=1.0_2026-12-30', 'no':'No.6〜8', 'title':'③ 三角比の利用 の 解答',
+   'desc':'③-1・③-2　辺の 長さ・角度を 求める、四捨五入', 'src':['③']},   # kaitou_nogk3.py
+  {'href':'学年末考査まで%20No.9%20解答.html?v=1.0_2026-12-30', 'no':'No.9', 'title':'④ 三角比の相互関係 の 解答',
+   'desc':'④-1　1つの 三角比から 残りの 2つを 求める', 'src':['④']},   # kaitou_nogk4.py
+  {'href':'学年末考査まで%20No.10〜14%20解答.html?v=1.0_2026-12-30', 'no':'No.10〜14', 'title':'⑤ 三角比の拡張 の 解答',
+   'desc':'⑤-1〜⑤-4　90°を 超える 角、＋・−、三角比の 値、相互関係', 'src':['⑤']},   # kaitou_nogk5.py
+  # ⑥（No.15〜19）の 答えは kaitou_nogk6.py に できて いる。左辺を 空らんに した 版の pdf を もらったら 作って カードを 足す
 ])
 # 学年末の 授業プリントの 解説スライド（できたら ここに足す）
 make('学年末考査/jugyo/目次.html', '授業プリント 解説 目次', '../目次.html', '学年末考査へ',

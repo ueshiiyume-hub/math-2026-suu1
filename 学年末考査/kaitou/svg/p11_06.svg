@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="595.32" height="841.92" viewBox="0 0 595.32 841.92">
+<defs>
+<path id="font_1_14" d="M.3071289 .3076172V.099609378H.25683595V.3076172H.049804689V.35742188H.25683595V.5654297H.3071289V.35742188H.5151367V.3076172H.3071289Z"/>
+<path id="font_1_2128" d="M.5151367 .35742188V.3076172H.049804689V.35742188H.5151367Z"/>
+</defs>
+<use data-text="+" xlink:href="#font_1_14" transform="matrix(16,0,0,-16,195.88828,570.3)" fill="#a11c1c"/>
+<use data-text="&#x2212;" xlink:href="#font_1_2128" transform="matrix(16,0,0,-16,232.88828,570.3)" fill="#a11c1c"/>
+<use data-text="&#x2212;" xlink:href="#font_1_2128" transform="matrix(16,0,0,-16,269.88829,570.3)" fill="#a11c1c"/>
+</svg>

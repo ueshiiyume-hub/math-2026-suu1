@@ -1,41 +1,6 @@
 # 学年末考査まで ①（No.1〜4：①-1 三角比〜①-4 特別角の三角比）の 答え（kaitou.py が 読みこむ。2026-12-10）
 # プリントの pdf は 非公開の 数学Ⅰ/学年末考査まで/学年末考査まで①_三角比.pdf（先生が Word で 書き出した もの）
 # 座標は プリントの pt。sin・cos・tan は Rm（立体）、A・B・x は 斜体（ふつうの 文字列）
-S2 = P('2')
-def T(f, ang='A'):
-    return [Rm(f + ' '), ang]
-def col3(x, ys, vals, s=12):
-    """「sin A ＝」「cos A ＝」「tan A ＝」の 右に 3つ"""
-    for y, v in zip(ys, vals):
-        put(pg, v, x, y, s)
-def trio(x, y, ang, vals, s=12, gap=36):
-    """sin・cos・tan の 行を まるごと 書く（書く 欄が ない ところ）"""
-    for k, (f, v) in enumerate(zip(('sin', 'cos', 'tan'), vals)):
-        put(pg, T(f, ang) + [' = '] + (v if isinstance(v, list) else [v]), x, y + k * gap, s)
-
-
-import math
-def rtri(x0, y0, w, h, sha, tat, yok, s=8.5):
-    """向きを そろえた 図（着目する 角 A を 左下・直角 C を 右下）を 答えの 横に 小さく。x0,y0＝B の 上の 高さ の 左上、w＝横、h＝縦（pt）"""
-    A, C, B = (x0, y0 + h), (x0 + w, y0 + h), (x0 + w, y0)
-    lw = 0.8
-    for p, q in ((A, B), (B, C), (C, A)):
-        pg.draw_line(p, q, color=COL[0], width=lw)
-    k = 5                                                    # 直角の 印
-    pg.draw_polyline([(C[0] - k, C[1]), (C[0] - k, C[1] - k), (C[0], C[1] - k)], color=COL[0], width=0.6)
-    th = math.atan2(h, w); r = 9                             # 角 A の 印
-    pg.draw_polyline([(A[0] + r * math.cos(-th * i / 8), A[1] + r * math.sin(-th * i / 8)) for i in range(9)], color=COL[0], width=0.6)
-    for t, (x, y) in ((Rm('A'), (A[0] - 9, A[1] + 3)), (Rm('B'), (B[0] + 2, B[1] - 2)), (Rm('C'), (C[0] + 2, C[1] + 7))):
-        draw(pg, t, x, y, s)
-    def lab(e, cx, cy):
-        ww, a, d = measure(e, s); draw(pg, e, cx - ww / 2, cy + (a - d) / 2, s)
-    n = (-h, -w); L = math.hypot(*n); n = (n[0] / L, n[1] / L)   # 斜辺の 外向き
-    lab(sha, (A[0] + B[0]) / 2 + n[0] * 9, (A[1] + B[1]) / 2 + n[1] * 9)
-    lab(tat, C[0] + 9, (B[1] + C[1]) / 2)
-    lab(yok, (A[0] + C[0]) / 2, C[1] + 8)
-    piece([x0 - 12, y0 - 18, x0 + w + 16, y0 + h + 14])
-    memo(pg, '向きを そろえる', x0 + w / 2, y0 - 7, 7)
-
 # ===== No.1 ①-1 三角比 =====
 pen.page(0)
 G('①-1 三角比の定義')
