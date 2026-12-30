@@ -38,6 +38,32 @@ function US(o){
     + CARDS(o.k,o.u,o.f,s)
     + `<div class="ueq${o.both?" both":""}">${o.eq.map(r=>`<div class="ur lh" data-s="${r[2]}"><span class="ul">${r[0]}</span><span>＝</span><span class="uv">${r[1]}</span></div>`).join('')}</div>` + (o.more||''));
 }
+/* 例：プリントの 書きこみ枠を そのまま（先生の 指示 12/31）。座標は プリントの pdf の pt。枠は はじめから 全部 出し、いま 書く 枠だけ 赤い ふち（.now）
+   FB([x0,y0,x1,y1], 色, 番, 中身) … 1つの 枠。中身が [左,右] なら E（＝の 左の x）の 左と 右に 分けて 中央に */
+const FRM = (cls, ox, oy, k, body) => { const px=v=>(v*k).toFixed(1);
+  const R=(r)=>`left:${px(r[0]-ox)}px;top:${px(r[1]-oy)}px;width:${px(r[2]-r[0])}px;height:${px(r[3]-r[1])}px`;
+  const FB=(r,c,n,t,E)=>{ const at=`class="lh" data-s="${n}"`, now=`<i class="now gwv" data-wa="${n}" data-wb="${n+1}"></i>`;
+    if(E==null) return `<div class="fb ${c}" style="${R(r)}"><span ${at}>${t}</span>${now}</div>`;
+    return `<div class="fb ${c}" style="${R(r)}">${now}<span class="ql" style="right:${px(r[2]-E-1)}px"><span ${at}>${t[0]}</span></span><span class="qe" style="left:${px(E-r[0])}px;width:${px(11)}px">＝</span><span class="qr" style="left:${px(E+11-r[0])}px"><span ${at}>${t[1]}</span></span></div>`; };
+  const T=(x,y,t,c='')=>`<div class="ft0 ${c}" style="left:${px(x-ox)}px;top:${px(y-oy)}px">${t}</div>`;
+  const AR=(x,y)=>`<svg class="fa" style="left:${px(x-ox)}px;top:${px(y-oy)}px" width="${px(20)}" height="${px(14)}" viewBox="0 0 20 14"><path d="M5 0H15V7H20L10 14L0 7H5Z"/></svg>`;
+  return `<div class="ufm ${cls}">${body({FB,T,AR,px,k,p:(x,y)=>[(x-ox)*k,(y-oy)*k]})}</div>`; };
+/* 図：A(x0,y1) B(x1,y0) C(x1,y1) */
+const FTRI = (f, A, B, side, on, o={}) => { const a=f.p(A[0],A[1]), b=f.p(B[0],B[1]); return TRI({P:{A:a,B:b,C:[b[0],a[1]]}, w:430, h:200, x:0, y:0, vd:20, sides:[['A','B',side.sha||'','sha',26],['B','C',side.tat||'','tat',22],['C','A',side.yok||'','yok',26]], angs:[{v:'A',lab:o.lab||'',ld:86}], on}); };
+/* 問いかけ → 「斜 と 横 が 入っている」（カードの 左） */
+const ASK = (k,u,a,b) => `<div class="uask fq gwv" data-wa="${a}" data-wb="${b}">2つとも 入っているのは？</div><div class="ufit sv" data-s="${b}">${CH(k)} と ${CH(u)} が 入っている</div>`;
+/* 辺の 長さの 例（③-1）。s＝{k,u,a（問いかけ）,w,e:[式の 番 5つ]}、sb・ub＝図の 中の 色の 枠 */
+const FEX = o => { const s=o.s, u=o.u, on={sha:s.k,[u]:s.u};
+  const L=FRM('fmL',62.8,240,1.97,f=>FTRI(f,[78.5,322.6],[210.8,259.7],{},on,{lab:'20°'})
+    + `<div class="fb c-sha pr" style="left:${f.px(55.5)}px;top:${f.px(27.3)}px;width:${f.px(22.6)}px;height:${f.px(22.6)}px"><span>10</span></div>` + f.FB(o.ub,'c-'+u,s.u,'x')
+    + `<div class="fpn" style="left:0;top:${f.px(137.3)}px;width:${f.px(218)}px;height:${f.px(93)}px"></div>`
+    + f.T(74,389,'わかっている値は') + f.FB([152.8,386.3,175.4,408.9],'c-sha',s.k,'斜') + f.T(178,389,'、求めたい値は') + f.FB([247.8,386.3,270.4,408.9],'c-'+u,s.u,ROLE[u])
+    + f.AR(143.4,418.8) + f.FB([117.3,437.3,195.8,459.8],'c-bl',s.w,FN(o.f)) + f.T(199,440,'を使う。'));
+  const E=363.5, fn=`${FN(o.f)}20°`, e=s.e, N=(x,y,t,n)=>t?`<div class="fn2 sv" data-s="${n}" style="left:${x}px;top:${y}px">${t}</div>`:'';
+  const Rr=FRM('fmR',293.9,272.6,2.33,f=>f.FB([293.9,272.6,418.9,318],'c-bl bd',e[0],[fn,FRC('x','10')],E)+f.FB([328.9,321.8,453.9,363.3],'c-bl',e[1],[FRC('x','10'),fn],E)
+    + f.FB([328.9,364.8,483.4,396],'c-bl',e[2],['x',`10 × ${fn}`],E)+f.FB([356.5,397.3,483.4,428.5],'c-bl',e[3],['',`10 × ${o.v}`],E)+f.FB([356.5,429.8,452.8,461],'c-an',e[4],['',o.ans],E)
+    + (o.nt?N(386,146,'左右を 入れかえる',e[1])+N(454,232,'両辺を 10倍',e[2])+N(454,308,'三角比の 表から',e[3]):''));
+  return PG(`<div class="uh">${o.hd}</div>`, ASK('sha',u,s.a,s.w)+CARDS('sha',u,o.f,s)+L+Rr, 'uform'); };
 /* 今回の ポイント（表紙の すぐ 次、先生の 指示）：2つの 辺を 見て 三角比を 選ぶ。st＝true なら はじめから 全部 */
 const POINT = st => PG('', `<div class="ukey pt"><small>今回の ポイント</small><b>2つの 辺</b> を 見て、どの 三角比か <b>選ぶ</b></div>`
   + RT(33, {}, {fit:[330,215], lab:'A', cls:'rt', x:20, y:200, tags:{sha:0,tat:0,yok:0}, tdt:30, tdy:32, hl:st?[]:[['tat',1,2],['sha',1,2],['yok',2,3],['sha',2,3],['tat',3,4],['yok',3,4]], on:st?{sha:0,tat:0,yok:0}:{}}).replace(/<text class="gvx"[^>]*>.<\/text>/g,'')
@@ -51,10 +77,8 @@ const KK = GK + '　③-1';
 const S = (f,a) => `${FN(f)}${a}°`;
 const intro = PG(GHD('例'), RT(20.5, {sha:'10'}, {fit:[560,300], lab:'20°', px:70, x:60, y:40, ld:104, cls:'big'})
   + `<div class="uone">角度と <b>1つの 辺</b> から<br>ほかの 辺の 長さを 求める</div>`);
-const e1 = US({hd:`例 ⑴　${UP('AC')} の 長さ`, deg:23, lab:'20°', side:{sha:'10',yok:'x'}, k:'sha', u:'yok', f:'cos', s:{k:1,u:2,q:[3,4],w:4},
-  eq:[[S('cos',20), CF('cos','x','10'), 5], [FRC('x','10'), S('cos',20)+UN('左右を 入れかえる'), 6], ['x', `10 × ${S('cos',20)}`+UN('両辺を 10倍'), 7], ['', '10 × 0.9397'+UN('三角比の 表から'), 8], ['', UANS('9.397'), 9]]});
-const e2 = US({hd:`例 ⑵　${UP('BC')} の 長さ`, deg:23, lab:'20°', side:{sha:'10',tat:'x'}, k:'sha', u:'tat', f:'sin', s:{k:0,u:0,q:[0,1],w:1},
-  eq:[[S('sin',20), CF('sin','x','10'), 2], [FRC('x','10'), S('sin',20), 3], ['x', `10 × ${S('sin',20)}`, 3], ['', '10 × 0.3420', 4], ['', UANS('3.42'), 4]]});
+const e1 = FEX({hd:`例 ⑴　${UP('AC')} の 長さ`, u:'yok', f:'cos', ub:[136.4,327.3,158.9,349.9], v:'0.9397', ans:'9.397', nt:true, s:{k:1,u:2,a:3,w:4,e:[5,6,7,8,9]}});
+const e2 = FEX({hd:`例 ⑵　${UP('BC')} の 長さ`, u:'tat', f:'sin', ub:[215.4,279.3,237.9,301.9], v:'0.3420', ans:'3.42', s:{k:1,u:1,a:1,w:2,e:[3,4,4,5,5]}});
 const PA = `プリント問題③-1${UP('A')}`, PBH = `プリント問題③-1${UP('B')}`, PCH = `プリント問題③-1${UP('C')}`;
 const LEAD = (t, m) => `<div class="uph">◎${t}</div><div class="upl">${m}</div>`;
 const pA = PG('', LEAD(PA, '図の 直角三角形 '+UP('ABC')+' に おいて、x, y の 値を 求めよ。')
@@ -91,9 +115,15 @@ const FA = f => `${FN(f)}A`;
 /* 表の 近い 3行と「差」。a＝出る 番、b＝差、c＝選ぶ */
 const NEAR = (f, d, v, a, b, c) => `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span><span class="sv" data-s="${b}">${v} との 差</span></div>${[d-1,d,d+1].map(k=>`<div class="${k===d?'win':'lose'}" data-o="${c}"><span>${k}°</span><span>${VALT(f,k)}</span><span class="sv" data-s="${b}">${Math.abs(VALT(f,k)-v).toFixed(4)}</span></div>`).join('')}</div>`;
 const FIN = (d, s) => `<div class="ufin an lh" data-s="${s}">∠${UP('A')} は 約 <b>${d}°</b></div>`;
-const ex = US({hd:`例　∠${UP('A')} の 大きさ`, deg:24, side:{tat:'3',yok:'10'}, k:'tat', u:'yok', f:'tan', both:true, s:{k:1,u:2,q:[3,4],w:4},
-  eq:[[FA('tan'), CF('tan','3','10'), 5], ['', '0.3', 6]],
-  more: NEAR('tan',17,0.3,7,8,9) + `<div class="uask nr gwv" data-wa="7" data-wb="9">0.3 に 一番 近いのは？</div>` + FIN(17,9)});
+const exS = {k:1,u:2,w:4};
+const ex = PG(`<div class="uh">例　∠${UP('A')} の 大きさ</div>`, ASK('tat','yok',3,4) + CARDS('tat','yok','tan',exS)
+  + FRM('fmL',62.8,102,1.97,f=>FTRI(f,[92,177.1],[214,120.6],{tat:'3',yok:'10'},{tat:1,yok:2})
+    + `<div class="fpn" style="left:0;top:${f.px(109.7)}px;width:${f.px(208)}px;height:${f.px(93)}px"></div>`
+    + f.FB([89.3,221.6,179,244.2],'c-bl',2,'縦と横') + f.T(182,224.5,'がわかっている') + f.AR(152.3,253.2) + f.FB([117.3,271.6,195.8,294.2],'c-bl',4,FN('tan')) + f.T(199,274.5,'を使う。'))
+  + FRM('fmR b2',293.8,107,1.9,f=>f.FB([293.8,107,418.8,152.3],'c-bl bd',5,[FA('tan'),FRC('3','10')],363.5) + f.FB([356.5,156.1,483.3,187.2],'c-bl',6,['','0.3'],363.5)
+    + f.T(398,191,`一番近い ${FN('tan')}の値は・・・`,'sm') + f.FB([346.4,206.9,505.3,238.1],'c-bl',9,[`${FN('tan')}17°`,'0.3057'],415.5) + f.AR(345.8,245.2)
+    + f.FB([307.6,266.7,403.9,297.8],'c-an an2',10,'17°') + f.T(312,273.5,`∠<i class="v">A</i>は、約`,'mid'))
+  + NEAR('tan',17,0.3,7,8,9).replace('unear','unear nf') + `<div class="uask nr nf gwv" data-wa="7" data-wb="9">0.3 に 一番 近いのは？</div>`, 'uform');
 const PN = 'プリント問題③-2';
 const prob = PG('', `<div class="uph">◎${PN}</div><div class="upl">図の 直角三角形 ${UP('ABC')} に おいて、∠${UP('A')} の 大きさは 約何度か 求めよ。</div>`
   + PFIG('⑴', 30, 24, {tat:'2',yok:'5'}) + PFIG('⑵', 420, 50, {sha:'5',tat:'4'}) + PFIG('⑶', 790, 26, {sha:'10',yok:'9'})
