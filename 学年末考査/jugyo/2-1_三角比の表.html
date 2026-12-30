@@ -1452,6 +1452,8 @@ body.dark .gpan.gbg .grw,[data-theme="dark"] .gpan.gbg .grw{background:#2a3a4e}
 .gsw9.on{color:#e07b00;font-weight:700}.gswx.on{color:#2a8bd0;font-weight:700}
 /* ====== ② 三角比の 表（decks_gk2.py、2026-12-30） ====== */
 .dcard.tcard{height:640px}
+/* 表の ページ（tcard）は すぐ 切りかえる（ふわっと 重ねると ちらつく） */
+.slide:has(.tcard),.slide:has(+ .slide .tcard){transition:none!important;transform:none!important}
 .tcard .gh{left:40px}
 .tb{position:absolute;border:3px solid var(--ink);box-sizing:content-box;background:var(--paper);font-family:"Times New Roman","Noto Serif",serif;color:var(--ink);overflow:hidden}
 .tb>div>span{display:flex;align-items:center;justify-content:center}
@@ -2447,8 +2449,8 @@ function SVL(x, y, t, cls=''){
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.6_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.7_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.5_2026-12-30"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.1_2026-12-30"}], ME = "2-1_三角比の表";
-const VER = '<i class="nv">ver</i> 1.1　2026-12-30';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.6_2026-12-12"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.7_2026-12-12"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.5_2026-12-30"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.2_2026-12-31"}], ME = "2-1_三角比の表";
+const VER = '<i class="nv">ver</i> 1.2　2026-12-31';
 
 const KK = GK + '　②-1';
 const FNN = ['sin','cos','tan'];
@@ -2521,12 +2523,10 @@ const how = PG(GHD('三角比の 表'),
   `<div class="thow">この 表を 使って<br><b>${FN('sin')}・${FN('cos')}・${FN('tan')}</b><br>を 求める</div>` + FT({x:474,y:24,w:684,rh:12.1}));
 
 const R59 = [56,57,58,59,60,61,62], H59 = HERE([[1,11,17]]);
-const e1 = PG(EX, QL([Q1('⑴','sin',59,3),Q1('⑵','cos',59,99),Q1('⑶','tan',59,99)], [[0,0]])
-  + BUB([[`${RO}59°</b> の 行を 見る`,1,2],[`${CO}${FN('sin')}</b> の 列を 見る`,2,3],['交わった 所が 答え',3]]) + H59
-  + TB({rows:R59, row:[[59,1]], col:[['sin',2]], ring:[[59,'sin',3]]}));
-const e2 = PG(EX, QL([Q1('⑴','sin',59,0),Q1('⑵','cos',59,2),Q1('⑶','tan',59,4)], [[1,0,3],[2,3]])
-  + BUB([['行は 同じ 59°',0,1],[`${CO}${FN('cos')}</b> の 列へ`,1,3],[`${CO}${FN('tan')}</b> の 列へ`,3]]) + H59
-  + TB({rows:R59, row:[[59,0]], col:[['cos',1,3],['tan',3]], ring:[[59,'cos',2,3],[59,'tan',4]]}));
+/* ⑴⑵⑶ は 1ページ（ページを 分けると 切りかえで ちらつく）。⑵⑶ は はじめから 行と 列が 交わった 形 → 次で 丸と 答え（先生の 指示 12/31） */
+const e1 = PG(EX, QL([Q1('⑴','sin',59,3),Q1('⑵','cos',59,5),Q1('⑶','tan',59,7)], [[0,0,4],[1,4,6],[2,6]])
+  + BUB([[`${RO}59°</b> の 行を 見る`,1,2],[`${CO}${FN('sin')}</b> の 列を 見る`,2,3],['交わった 所が 答え',3,4],[`${CO}${FN('cos')}</b> の 列`,4,6],[`${CO}${FN('tan')}</b> の 列`,6]]) + H59
+  + TB({rows:R59, row:[[59,1]], col:[['sin',2,4],['cos',4,6],['tan',6]], ring:[[59,'sin',3,4],[59,'cos',5,6],[59,'tan',7]]}));
 const e4 = PG(EX, QL([Q2('⑷','sin',12,3),Q2('⑸','cos',65,99),Q2('⑹','tan',51,99)], [[0,0]])
   + BUB([['こんどは 値 → 角度',0,1],[`${CO}${FN('sin')}</b> の 列を 下へ`,1,2],['0.2079 が あった！',2,3],['左へ もどって 角度',3]]) + HERE([[0,9,15]])
   + TB({rows:[9,10,11,12,13,14,15], row:[[12,3]], col:[['sin',1]], ring:[[12,'sin',2],[12,'A',3]]}));
@@ -2557,7 +2557,7 @@ const pb = PG(ptag(PBH), QL([Q3('⑴','sin',71,2),Q3('⑵','cos',52,4),Q3('⑶',
 const DECK = {title:'②-1 三角比の表', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">表</span>', '角度 → 三角比の 値', '三角比の 値 → 角度', fpol(SIN('59°'), '0.8572', '表を 使う'), '行と 列で 読み取る')},
   {name:'表を 使う わけ', html:why}, {name:'三角比の 表', html:how},
-  {name:'例2 ⑴', html:e1}, {name:'例2 ⑵⑶', html:e2}, {name:'例2 ⑷', html:e4}, {name:'例2 ⑸', html:e5}, {name:'例2 ⑹', html:e6},
+  {name:'例2 ⑴⑵⑶', html:e1}, {name:'例2 ⑷', html:e4}, {name:'例2 ⑸', html:e5}, {name:'例2 ⑹', html:e6},
   {name:'注意：特別角', html:cau}, {name:'プリント問題②-1', html:prob}, {name:'②-1A 答え合わせ', html:pa}, {name:'②-1B 答え合わせ', html:pb}
 ]};
 

@@ -112,6 +112,8 @@ body.dark .gpan.gbg .grw,[data-theme="dark"] .gpan.gbg .grw{background:#2a3a4e}
 .gsw9.on{color:#e07b00;font-weight:700}.gswx.on{color:#2a8bd0;font-weight:700}
 /* ====== ② 三角比の 表（decks_gk2.py、2026-12-30） ====== */
 .dcard.tcard{height:640px}
+/* 表の ページ（tcard）は すぐ 切りかえる（ふわっと 重ねると ちらつく） */
+.slide:has(.tcard),.slide:has(+ .slide .tcard){transition:none!important;transform:none!important}
 .tcard .gh{left:40px}
 .tb{position:absolute;border:3px solid var(--ink);box-sizing:content-box;background:var(--paper);font-family:"Times New Roman","Noto Serif",serif;color:var(--ink);overflow:hidden}
 .tb>div>span{display:flex;align-items:center;justify-content:center}
