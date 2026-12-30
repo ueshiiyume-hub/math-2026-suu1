@@ -71,10 +71,9 @@ const why = PG(GHD(`${SIN('59°')} の 値は？`),
   + `<div class="tbub free gwv" data-wa="2" data-wb="3" style="left:438px;top:110px">きれいな 長さに ならない</div>`
   + `<div class="twhyb lh" data-s="3">そこで <b>三角比の 表</b> を 使う</div>`, 'twhyc');
 
-/* 表の 見方 */
-const how = PG(GHD('表の 見方'),
-  `<div class="thow"><div class="lh" data-s="1">左の 列 … <b>角度</b></div><div class="lh" data-s="2">右へ … <b>${FN('sin')}・${FN('cos')}・${FN('tan')}</b></div><div class="lh" data-s="3">表の 左半分 … <b>0°〜45°</b></div><div class="lh" data-s="4">表の 右半分 … <b>45°〜90°</b></div></div>`
-  + FT({x:474,y:24,w:684,rh:12.1,band:[['A',1,2],['F',2,3],['L',3,4],['R',4]]}));
+/* この 表を 使う（言うのは これだけ。細かい 見方は 言わない、先生の 指示 12/30） */
+const how = PG(GHD('三角比の 表'),
+  `<div class="thow">この 表を 使って<br><b>${FN('sin')}・${FN('cos')}・${FN('tan')}</b><br>を 求める</div>` + FT({x:474,y:24,w:684,rh:12.1}));
 
 const R59 = [56,57,58,59,60,61,62], H59 = HERE([[1,11,17]]);
 const e1 = PG(EX, QL([Q1('⑴','sin',59,3),Q1('⑵','cos',59,99),Q1('⑶','tan',59,99)], [[0,0]])
@@ -112,7 +111,7 @@ const pb = PG(ptag(PBH), QL([Q3('⑴','sin',71,2),Q3('⑵','cos',52,4),Q3('⑶',
 
 const DECK = {title:'②-1 三角比の表', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">表</span>', '角度 → 三角比の 値', '三角比の 値 → 角度', fpol(SIN('59°'), '0.8572', '表を 使う'), '行と 列で 読み取る')},
-  {name:'表を 使う わけ', html:why}, {name:'表の 見方', html:how},
+  {name:'表を 使う わけ', html:why}, {name:'三角比の 表', html:how},
   {name:'例2 ⑴', html:e1}, {name:'例2 ⑵⑶', html:e2}, {name:'例2 ⑷', html:e4}, {name:'例2 ⑸', html:e5}, {name:'例2 ⑹', html:e6},
   {name:'注意：特別角', html:cau}, {name:'プリント問題②-1', html:prob}, {name:'②-1A 答え合わせ', html:pa}, {name:'②-1B 答え合わせ', html:pb}
 ]};
