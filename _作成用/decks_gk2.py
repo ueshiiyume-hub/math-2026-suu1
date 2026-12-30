@@ -93,8 +93,12 @@ const e6 = PG(EX, QL([Q2('⑷','sin',12,0),Q2('⑸','cos',65,0),Q2('⑹','tan',5
 /* 注意：特別角 */
 const cau = PG('', `<div class="tcau"><div class="tcauh">注意</div><div class="tcaub"><b>特別角では、<br>三角比の 表を 使わない！</b><p>特別角は 5個</p><div class="tcaur">${[0,30,45,60,90].map(d=>`<span class="tqb s"><span class="sv" data-s="2">${d}°</span></span>`).join('')}</div></div></div>`
   + `<div class="tbub cb gwv" style="top:476px;white-space:normal" data-wa="1" data-wb="2">プリントの 表で 線が ある 所</div>`
-  + `<div class="tbub cb sv" style="top:476px" data-s="3">30°・45°・60° は<br>①-4 の 三角形の 比で！</div>`
-  + FT({x:474,y:24,w:684,rh:12.1,lines:1}));
+  + `<div class="tbub cb sv" style="top:476px" data-s="3">30°・45°・60° は<br>三角形の 比で！</div>`
+  + FT({x:462,y:24,w:430,rh:12.1,lines:1,cls:'nar'})
+  // 特別角の 直角三角形（はじめから 出して おく、先生の 指示 12/31）
+  + TRI({cls:'k1', P:{A:[36,130],B:[192,40],C:[192,130]}, w:250, h:180, x:918, y:26, vx:false, sides:[['A','B','2','sha'],['B','C','1','tat'],['C','A','√3','yok']], angs:[{v:'A',lab:'30°',ld:56}]})
+  + TRI({cls:'k2', P:{A:[56,150],B:[166,40],C:[166,150]}, w:250, h:196, x:918, y:210, vx:false, sides:[['A','B','√2','sha'],['B','C','1','tat'],['C','A','1','yok']], angs:[{v:'A',lab:'45°',ld:50}]})
+  + TRI({cls:'k3', P:{A:[70,176],B:[160,20],C:[160,176]}, w:250, h:216, x:918, y:414, vx:false, sides:[['A','B','2','sha'],['B','C','√3','tat'],['C','A','1','yok']], angs:[{v:'A',lab:'60°',ld:46}]}));
 
 /* プリント問題 */
 const PA = `プリント問題②-1${UP('A')}`, PBH = `プリント問題②-1${UP('B')}`;
