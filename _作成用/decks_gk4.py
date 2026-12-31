@@ -15,7 +15,7 @@ const N4 = (a,b,t,x,y,c='') => W1(a,b,t,`left:${x}px;top:${y}px`,'n4 '+c), B4 = 
 const EX4 = p => { const K=2.08, ox=56, oy=150, q=n=>p===2?0:n, r=n=>p===2?n:99;
   const L=FRM('fm4',ox,oy,K,f=>{ const R=(x0,y0,x1,y1)=>`left:${f.px(x0-ox)}px;top:${f.px(y0-oy)}px;width:${f.px(x1-x0)}px;height:${f.px(y1-y0)}px`;
     const FBx=(...a)=>f.FB(...a).replace('<i class="now gwv" data-wa="0" data-wb="1"></i>',''), AW=(y,c,n)=>`<svg class="aw4" style="left:${f.px(143-ox)}px;top:${f.px(y-oy)}px" width="38" height="16" viewBox="0 0 42 16"><path d="M42 8H12" stroke="${c}" stroke-width="3"/><path d="M14 1L0 8L14 15Z" fill="${c}"/></svg>`;
-    const num=(x,y,t,n,dx,dy)=>`<div class="nm4 lh" data-s="${n}" style="left:${f.px(x-ox)}px;top:${f.px(y-oy)}px">${MV(t,dx,dy,.2)}</div>`;
+    const num=(x,y,t,n,dx,dy)=>`<div class="nm4 lh" data-s="${n}" style="left:${f.px(x-ox)}px;top:${f.px(y-oy)}px">${n?MV(t,dx,dy,.2):t}</div>`;   // 後半（n＝0）は はじめから 止めて 置く
     return `<div class="bg4" style="${R(64.8,152.8,202.7,203.2)}"></div><div class="fr4" style="${R(237.4,183.8,518.8,395.5)}"></div>`
     + `<div class="gv4" style="left:${f.px(77-ox)}px;top:${f.px(155-oy)}px">${FA('sin')} ＝ <span class="ufr n"><span class="uw">4</span><i></i><span class="uw">5</span></span></div>` + AW(167.7,'#9bbb59') + AW(181.5,'#c00000')
     + FBx([164.3,154.8,185.8,176.3],'c-tat',q(2),'縦') + FBx([164.3,179.8,185.8,201.3],'c-sha',q(2),'斜') + f.AR(134.4,207)
