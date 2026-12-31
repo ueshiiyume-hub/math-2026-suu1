@@ -1685,6 +1685,11 @@ body.dark .hsn :is(.kt,.kp),[data-theme="dark"] .hsn :is(.kt,.kp){color:#7cc0f5}
 body.dark .fn3.n4:not(.box),[data-theme="dark"] .fn3.n4:not(.box){background:#4a4763}body.dark :is(.fn3.n4 .uw,.fn3.n4 .uc),[data-theme="dark"] :is(.fn3.n4 .uw,.fn3.n4 .uc){color:#2b2f3a}body.dark .uh.h4 small,[data-theme="dark"] .uh.h4 small{color:#7cc0f5}body.dark .c-an3,[data-theme="dark"] .c-an3{color:#b3263f!important}body.dark .fn3.n4.box,[data-theme="dark"] .fn3.n4.box{color:#443a10}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .fn3.n4:not(.box){background:#4a4763}html:not([data-theme="light"]) :is(.fn3.n4 .uw,.fn3.n4 .uc){color:#2b2f3a}html:not([data-theme="light"]) .uh.h4 small{color:#7cc0f5}html:not([data-theme="light"]) .c-an3{color:#b3263f!important}html:not([data-theme="light"]) .fn3.n4.box{color:#443a10}}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .fn3.goal{color:#7cc0f5}}
+/* ④-1 もう1つの 解き方（付録の 案内） */
+.ff4{position:absolute;left:50px;right:50px;top:112px;height:138px;display:flex;align-items:center;justify-content:space-around;border:4px solid #f79646;border-radius:18px;background:#fde9d9;color:#2b2f3a;font-size:36px;white-space:nowrap}.ff4>div{display:flex;align-items:center;gap:8px}
+.fw4{position:absolute;left:50px;right:50px;top:278px;display:flex;flex-direction:column;gap:14px;font-size:33px;font-weight:700;color:var(--ink);white-space:nowrap}.fw4>div{display:flex;align-items:center;height:84px;padding:0 28px;border-radius:16px;background:rgba(120,170,215,.16)}.fw4 span{width:560px}.fw4 b{font-size:1.15em}.fw4 i{font-style:normal;color:var(--muted);width:80px}.fw4 em{font-style:normal;color:var(--accent);font-size:38px}.fw4 em.b{font-size:33px;color:#d9731a}
+.fk4{position:absolute;left:50px;right:50px;top:486px;height:118px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:24px;border:4px solid var(--accent);border-radius:16px;font-size:36px;font-weight:700;color:var(--ink);white-space:nowrap}.fk4 .hr{border:3px solid #c00000;color:#c00000;background:#fff;padding:2px 16px;font-size:32px}.fk4 b{font-size:46px;color:var(--accent)}.fk4 small{font-size:28px;color:var(--muted)}
+.ff4 b{font-size:28px;color:#c9660c}.ff4 i.fn{margin:0}.fk4 b i{font:inherit}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2631,7 +2636,7 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.2_2026-12-31"}], ME = "1-1_三角比";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.3_2026-12-31"}], ME = "1-1_三角比";
 const VER = '<i class="nv">ver</i> 1.7　2026-12-31';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};
