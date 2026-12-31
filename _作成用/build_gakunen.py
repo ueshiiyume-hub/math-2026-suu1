@@ -42,3 +42,10 @@ for fn, (title, js) in decks.items():
     js = f"const SERIES = {json.dumps(SER, ensure_ascii=False)}, ME = {json.dumps(fn, ensure_ascii=False)};\n" + js
     open(os.path.join(OUT, fn + '.html'), 'w', encoding='utf-8').write(page(title, js))
 print('ok', len(decks), 'files')
+# 録音の 画面で「何が 変わったか」を 見せる 記録。台本の ある スライドの 版を 上げたら narration/changes.json にも 書く（v と log。page＝台本の「== 番号 題 ==」の 題）
+CH = json.load(open(os.path.join(B, 'narration/changes.json'), encoding='utf-8'))
+for x in json.load(open(os.path.join(B, 'narration/studio.json'), encoding='utf-8')):
+    n = x['name']; c = CH.get(n, {'v': None, 'log': []}); T = [l.strip('= \n').split(' ', 1)[1] for l in open(os.path.join(B, 'narration', n + '.txt'), encoding='utf-8') if l.startswith('==')]
+    if c['v'] != VERS[n]['v']: print('★ changes.json に', n, VERS[n]['v'], 'の 変更を 書く（今は', c['v'], '）')
+    for l in c['log']:
+        if l['v'] == c['v'] and l['page'] not in T: print('★ changes.json の 題が 台本に ない：', n, l['page'])
