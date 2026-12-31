@@ -274,3 +274,8 @@ body.dark .fb.c-sha,[data-theme="dark"] .fb.c-sha{background:#5a3838}body.dark .
 .dmp{position:absolute;left:-7px;bottom:7px;width:9px;height:9px;border-radius:50%;background:#e07b00}.dmp.wv-on{transform:translateX(22px);animation:dmp .9s ease-in-out}
 @keyframes dmp{from{transform:none}50%{transform:translate(11px,16px)}to{transform:translateX(22px)}}
 body.dark .fn3.goal,[data-theme="dark"] .fn3.goal{color:#7cc0f5}
+/* 短い 形（STEPS2）：1クリックの 中で 順に。hid＝動き出すまで 見せない、late＝おくれて 出る 斜線、out＝動き出したら 消える */
+.lh.show>.mvi.hid{animation-name:mvih}
+@keyframes mvih{from{opacity:0;transform:translate(var(--dx),var(--dy));color:var(--c,inherit)}1%{opacity:1}60%{color:var(--c,inherit)}}
+.cxl.late.wv-on{animation:lateon .2s .9s backwards}@keyframes lateon{from{opacity:0}}
+.fn3.x10.out.wv-on{animation:outoff .05s 2.3s forwards}@keyframes outoff{to{opacity:0}}

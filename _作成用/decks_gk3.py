@@ -57,7 +57,7 @@ const ASK = (k,u,a,b) => `<div class="uask fq gwv" data-wa="${a}" data-wb="${b}"
    MV(html, dx, dy, 待ち秒, 色)＝その 場所に (dx,dy) から 飛んで くる */
 const MV = (h,dx,dy,w=0,c='') => `<span class="mvi" style="--dx:${dx}px;--dy:${dy}px;--w:${w}s${c?`;--c:${c}`:''}">${h}</span>`;
 const W1 = (a,b,html,st,c='') => `<div class="fn3 gwv ${c}" data-wa="${a}" data-wb="${b}" style="${st}">${html}</div>`;
-const CXL = (a,b) => `<i class="cxl gwv" data-wa="${a}" data-wb="${b}"></i>`;                       // 約分の 斜線
+const CXL = (a,b,c='') => `<i class="cxl gwv ${c}" data-wa="${a}" data-wb="${b}"></i>`;                       // 約分の 斜線
 const DPT = (a,b) => `<svg class="dmv gwv" data-wa="${a}" data-wb="${b}" viewBox="0 0 30 22"><path d="M2 3 C6 19, 22 19, 27 7" fill="none" stroke="#e07b00" stroke-width="3.5" stroke-linecap="round"/><path d="M29 1 L30 11 L21 7 Z" fill="#e07b00"/></svg><i class="dmp gwv" data-wa="${a}" data-wb="${b}"></i>`;   // 小数点を 右に 1つ
 const T3 = (f,d,a,b) => `<div class="t3 gwv" data-wa="${a}" data-wb="${b}"><div class="hd"><span>A</span>${['sin','cos','tan'].map(g=>`<span class="${g===f?'co':''}">${FN(g)}A</span>`).join('')}</div>${[d-1,d,d+1].map(k=>`<div class="${k===d?'ro':''}"><span>${k}°</span>${['sin','cos','tan'].map(g=>`<span class="${g===f?'co':''}${g===f&&k===d?' hit':''}">${VALT(g,k)}</span>`).join('')}</div>`).join('')}</div>`;
 const STEPS = (e,f) => W1(e.q,e.q+1,`<b>式を 書いたら 部分点！</b><br>ここからの 計算は 手順が 特殊<br>→ <b>手順を ぼんやり 覚える</b>`,'left:310px;top:-28px','box')
@@ -68,6 +68,10 @@ const STEPS = (e,f) => W1(e.q,e.q+1,`<b>式を 書いたら 部分点！</b><br>
   + W1(e.c,e.x,`左は 約分で 消える<br>右には <b>× 10</b> が 残る`,'left:462px;top:126px')
   + W1(e.tg,e.v+1,`${FN(f)}20° の 値は？`,'left:456px;top:246px','goal') + W1(e.t,e.v+1,`→ <b>三角比の 表</b>`,'left:456px;top:308px') + T3(f,20,e.t,e.v+1)
   + W1(e.pg,e.a+1,`10倍したい`,'left:456px;top:284px','goal') + W1(e.p,e.a+1,`→ <b>小数点を 右に 1つ</b>`,'left:456px;top:348px');
+/* 短い 形（例 ⑵、先生の 指示 12/31）：目標は 書かず、1クリック ＝ 式 1行。同じ 動きを その 1クリックの 中で つづけて 見せる。e＝{sh:1, sw, x, v, a} */
+const STEPS2 = (e,f) => W1(e.sw,e.sw+1,`<b>左右を 入れかえる</b>`,'left:392px;top:144px') + STEPS({sw:e.sw,q:99,sg:99,mg:99,m:99,c:99,x:99,tg:99,t:99,v:99,pg:99,p:99,a:99},f).match(/<svg class="gwv gsw3"[\s\S]*?<\/svg>/)[0]
+  + W1(e.x,e.x+1,`10 ×${CXL(e.x,e.x+1,'late')}`,'left:6px;top:137px','x10') + W1(e.x,e.x+1,'× 10','left:380px;top:137px','x10 out') + W1(e.x,e.x+1,'<b>両辺に × 10</b>','left:462px;top:144px')
+  + T3(f,20,e.v,e.v+1) + W1(e.v,e.v+1,`<b>三角比の 表</b>`,'left:456px;top:284px') + W1(e.a,e.a+1,`<b>小数点を 右に 1つ</b>`,'left:456px;top:348px');
 /* 辺の 長さの 例（③-1）。s＝{k,u,a（問いかけ）,w,e:[式の 番 5つ]}、sb・ub＝図の 中の 色の 枠 */
 const FEX = o => { const s=o.s, u=o.u, on={sha:s.k,[u]:s.u};
   const L=FRM('fmL',62.8,240,1.97,f=>FTRI(f,[78.5,322.6],[210.8,259.7],{},on,{lab:'20°'})
@@ -75,10 +79,10 @@ const FEX = o => { const s=o.s, u=o.u, on={sha:s.k,[u]:s.u};
     + `<div class="fpn" style="left:0;top:${f.px(137.3)}px;width:${f.px(218)}px;height:${f.px(93)}px"></div>`
     + f.T(74,389,'わかっている値は') + f.FB([152.8,386.3,175.4,408.9],'c-sha',s.k,'斜') + f.T(178,389,'、求めたい値は') + f.FB([247.8,386.3,270.4,408.9],'c-'+u,s.u,ROLE[u])
     + f.AR(143.4,418.8) + f.FB([117.3,437.3,195.8,459.8],'c-bl',s.w,FN(o.f)) + f.T(199,440,'を使う。'));
-  const E=363.5, fn=`${FN(o.f)}20°`, e=s.e, g=o.st, D10=g?`<span class="cxw">10<i class="rg gwv" data-wa="${g.mg}" data-wb="${g.m}"></i>${CXL(g.c,g.x+1)}</span>`:'10', pv=o.v.replace(/^0\.(\d)/,(_,a)=>`0.<span class="cxw">${a}${g?DPT(g.p,g.a+1):DPT(e[3],e[3]+1)}</span>`);
+  const E=363.5, fn=`${FN(o.f)}20°`, h=o.st&&o.st.sh, V=(t,x,y,w,w2,c)=>h?MV(t,x,y,w2,c).replace('mvi','mvi hid'):MV(t,x,y,w,c), e=s.e, g=o.st, D10=g&&g.sh?`<span class="cxw">10${CXL(g.x,g.x+1,'late')}</span>`:g?`<span class="cxw">10<i class="rg gwv" data-wa="${g.mg}" data-wb="${g.m}"></i>${CXL(g.c,g.x+1)}</span>`:'10', pv=o.v.replace(/^0\.(\d)/,(_,a)=>`0.<span class="cxw">${a}${g?DPT(g.p||g.a,g.a+1):DPT(e[3],e[3]+1)}</span>`);
   const Rr=FRM('fmR',293.9,272.6,2.33,f=>f.FB([293.9,272.6,418.9,318],'c-bl bd',e[0],[fn,FRC('x','10')],E)+f.FB([328.9,321.8,453.9,363.3],'c-bl',e[1],g?[MV(FRC('x',D10),117,-110,1.3),MV(fn,-200,-110,.5)]:[FRC('x',D10),fn],E)
-    + f.FB([328.9,364.8,483.4,396],'c-bl',e[2],g?[MV('x',0,-106),MV('10 × ',177,-88,.5,'#e07b00')+MV(fn,-79,-88)]:['x',`10 × ${fn}`],E)+f.FB([356.5,397.3,483.4,428.5],'c-bl',e[3],['',g?MV('10 × ',-27,-76)+MV(pv,142,-285,.2):`10 × ${pv}`],E)+f.FB([356.5,429.8,452.8,461],'c-an',e[4],['',g?MV(o.ans,95,-76):o.ans],E)
-    + (g?STEPS(g,o.f):''));
+    + f.FB([328.9,364.8,483.4,396],'c-bl',e[2],g?[V('x',0,-106,0,1.7),V('10 × ',177,-88,.5,2.3,'#e07b00')+V(fn,-79,-88,0,1.7)]:['x',`10 × ${fn}`],E)+f.FB([356.5,397.3,483.4,428.5],'c-bl',e[3],['',g?V('10 × ',-27,-76,0,1)+V(pv,142,-285,.2,1):`10 × ${pv}`],E)+f.FB([356.5,429.8,452.8,461],'c-an',e[4],['',g?V(o.ans,95,-76,0,1.1):o.ans],E)
+    + (h?STEPS2(g,o.f):g?STEPS(g,o.f):''));
   return PG(`<div class="uh">${o.hd}</div>`, ASK('sha',u,s.a,s.w)+CARDS('sha',u,o.f,s)+L+Rr, 'uform'); };
 /* 今回の ポイント（表紙の すぐ 次、先生の 指示）：2つの 辺を 見て 三角比を 選ぶ。st＝true なら はじめから 全部 */
 const POINT = st => PG('', `<div class="ukey pt"><small>今回の ポイント</small><b>2つの 辺</b> を 見て、どの 三角比か <b>選ぶ</b></div>`
@@ -92,7 +96,7 @@ D31 = r'''
 const KK = GK + '　③-1';
 const S = (f,a) => `${FN(f)}${a}°`;
 const e1 = FEX({hd:`例 ⑴　${UP('AC')} の 長さ`, u:'yok', f:'cos', ub:[136.4,327.3,158.9,349.9], v:'0.9397', ans:'9.397', st:{q:6,sg:7,sw:8,mg:9,m:10,c:11,x:12,tg:13,t:14,v:15,pg:16,p:17,a:18}, s:{k:1,u:2,a:3,w:4,e:[5,8,12,15,18]}});
-const e2 = FEX({hd:`例 ⑵　${UP('BC')} の 長さ`, u:'tat', f:'sin', ub:[215.4,279.3,237.9,301.9], v:'0.3420', ans:'3.42', s:{k:1,u:1,a:1,w:2,e:[3,4,4,5,5]}});
+const e2 = FEX({hd:`例 ⑵　${UP('BC')} の 長さ`, u:'tat', f:'sin', ub:[215.4,279.3,237.9,301.9], v:'0.3420', ans:'3.42', st:{sh:1,sw:4,x:5,v:6,a:7}, s:{k:1,u:1,a:1,w:2,e:[3,4,5,6,7]}});
 const PA = `プリント問題③-1${UP('A')}`, PBH = `プリント問題③-1${UP('B')}`, PCH = `プリント問題③-1${UP('C')}`;
 const LEAD = (t, m) => `<div class="uph">◎${t}</div><div class="upl">${m}</div>`;
 const pA = PG('', LEAD(PA, '図の 直角三角形 '+UP('ABC')+' に おいて、x, y の 値を 求めよ。')
