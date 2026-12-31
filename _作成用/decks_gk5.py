@@ -29,10 +29,22 @@ const ucSet = (s,d) => { const [cx,cy,R,la,ln]=s.dataset.g.split(',').map((v,i)=
   A(q('u-tt'),{x:X+sx*8,y:(Y+cy)/2,style:`text-anchor:${sx>0?'start':'end'}`}); A(q('u-ty'),{x:(X+cx)/2,y:cy+sy*(big?24:22)});
   A(q('u-t1'),{x:(cx+X)/2-sx*20*Math.abs(n),y:(cy+Y)/2-sy*20*Math.abs(c)-4}); };
 /* 今の 番の 角度へ。同じ ページで 進んだ ときだけ 動かす（もどる・ページを ひらく ときは すぐ 置く） */
-const ucRun = r => r.querySelectorAll('.uc5').forEach(s=>{ const sl=s.closest('.slide'), cur=sl===els[si]?st:0, L=s.dataset.uc.split(',').map(a=>a.split(':').map(Number)), to=L.filter(a=>a[0]<=cur).pop()[1];
-  if(s._to===to&&s._d!=null){ s._st=cur; return; } const go=sl.classList.contains('active')&&s._d!=null&&cur===s._st+1; s._to=to; s._st=cur; s._an&&s._an.cancel(); if(!go) return ucSet(s,to);
-  const a=s._d, T=Math.min(3000,500+Math.abs(to-a)*8), an=s._an=s.animate([{opacity:1},{opacity:1}],{duration:T}); let live=true; an.oncancel=()=>live=false;
-  const f=()=>{ if(!live) return; const p=Math.min(1,(an.currentTime??0)/T), e=p<.5?2*p*p:1-(2-2*p)**2/2; if(an.playState==='finished'){ return ucSet(s,to); } ucSet(s,a+(to-a)*e); requestAnimationFrame(f); }; f(); });
+/* 坂：長さ 1・角度 d の 坂を 人が 登る（ang＝[[番, 登った わりあい 0〜1], …]）。登った ぶん だけ 縦・横の 線が のびる */
+const HL = (d,ang) => { const L=420, ox=592, oy=372, t=d*Math.PI/180, X=ox+L*Math.cos(t), Y=oy-L*Math.sin(t), a=64, m=(ox+X)/2, n=(oy+Y)/2, sx=d>90?-1:1;
+  return `<svg class="hl5" data-uc="${ang.map(a=>a.join(':')).join(',')}" data-d="${d}" width="1184" height="440" viewBox="0 0 1184 440">
+  <g class="h-go"><path d="M430 34H716V14L770 52L716 90V70H430Z"/><text x="585" y="53">進みたい 方向</text></g>
+  <path class="h-hill" d="M${ox} ${oy}L${X} ${Y}V${oy}Z"/><line class="u-ax" x1="60" y1="${oy}" x2="1124" y2="${oy}"/>
+  <path class="u-arc" d="M${ox} ${oy}h${a}A${a} ${a} 0 0 0 ${ox+a*Math.cos(t)} ${oy-a*Math.sin(t)}Z"/><text class="h-dg" x="${ox+(d>90?66:112)}" y="${oy-(d>90?66:26)}">${d}°</text>
+  <line class="u-yok"/><line class="u-tat"/><line class="u-r" x1="${ox}" y1="${oy}" x2="${X}" y2="${Y}"/><text class="h-1" x="${m+sx*16}" y="${n+34}">1</text>
+  <g class="lh" data-s="1"><text class="h-t" x="${X+sx*34}" y="${(Y+oy)/2}">縦</text><text class="h-y" x="${m}" y="${oy+34}">横</text></g>
+  <g class="h-man"><line class="h-l1"/><line class="h-l2"/><path class="h-bd" d="M0 -64V-38"/><path class="h-am" d="M0 -60L16 -46L28 -54"/><circle cx="2" cy="-86" r="15"/></g></svg>`; };
+const hlSet = (s,p) => { s._d=p; const L=420, ox=592, oy=372, t=s.dataset.d*Math.PI/180, X=ox+L*p*Math.cos(t), Y=oy-L*p*Math.sin(t), q=c=>s.querySelector(c), A=(e,o)=>{ for(const k in o) e.setAttribute(k,o[k]); };
+  A(q('.u-tat'),{x1:X,y1:oy,x2:X,y2:Y}); A(q('.u-yok'),{x1:ox,y1:oy,x2:X,y2:oy}); A(q('.h-man'),{transform:`translate(${X} ${Y-3}) scale(${s.dataset.d>90?-1:1} 1)`});
+  const w=.42*Math.cos(p*8*Math.PI); [[1,w],[2,-w]].forEach(([n,a])=>A(q('.h-l'+n),{x1:0,y1:-38,x2:38*Math.sin(a),y2:-38+38*Math.cos(a)})); };
+const ucRun = r => r.querySelectorAll('.uc5,.hl5').forEach(s=>{ const hl=s.classList.contains('hl5'), set=hl?hlSet:ucSet; const sl=s.closest('.slide'), cur=sl===els[si]?st:0, L=s.dataset.uc.split(',').map(a=>a.split(':').map(Number)), to=L.filter(a=>a[0]<=cur).pop()[1];
+  if(s._to===to&&s._d!=null){ s._st=cur; return; } const go=sl.classList.contains('active')&&s._d!=null&&cur===s._st+1; s._to=to; s._st=cur; s._an&&s._an.cancel(); if(!go) return set(s,to);
+  const a=s._d, T=hl?2600:Math.min(3000,500+Math.abs(to-a)*8), an=s._an=s.animate([{opacity:1},{opacity:1}],{duration:T}); let live=true; an.oncancel=()=>live=false;
+  const f=()=>{ if(!live) return; const p=Math.min(1,(an.currentTime??0)/T), e=p<.5?2*p*p:1-(2-2*p)**2/2; if(an.playState==='finished'){ return set(s,to); } set(s,a+(to-a)*e); requestAnimationFrame(f); }; f(); });
 { const old=layoutExtra; layoutExtra = r => { old(r); ucRun(r); }; }
 /* sin＝縦 などの 色の カード（プリントの 定義の 枠と 同じ 色）。n＝出す 番 */
 const DC = (f,n,sub) => `<div class="dc5 d-${f}"><div class="f">${FT(f)}</div><div class="lh" data-s="${n}"><span class="ar">→</span><span class="w"><b>${NM5[f]}</b>${sub?`<small>${sub}</small>`:''}</span></div></div>`;
@@ -40,28 +52,37 @@ const DC = (f,n,sub) => `<div class="dc5 d-${f}"><div class="f">${FT(f)}</div><d
 
 D51 = r'''
 const KK = GK + '　⑤-1', C5 = {W:580,H:570,cx:290,cy:285,R:205,x:14,y:62,one:1,lab:'θ',r1:1,sq:1};
-/* 今回の ポイント */
-const PT = PG('', `<div class="ukey pt p5">${FN('sin')} は <b class="t">縦</b>、${FN('cos')} は <b class="y">横</b>、${FN('tan')} は <b class="s">傾き</b></div><div class="pc5">${[['sin',{tat:[1]}],['cos',{yok:[2]}],['tan',{line:[3]}]].map(([f,o],i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div>${UC({W:300,H:270,cx:150,cy:135,R:92,x:20,y:66,ang:[[0,48]],...o})}<b class="lh" data-s="${i+1}">${NM5[f]}</b></div>`).join('')}</div>`);
 /* これまでの 三角比（プリントの 上の 枠） */
 const T0 = (h,y1) => TRI({cls:'t5',P:{A:[40,290],B:[440,76],C:[440,290]},w:540,h:360,x:20,y:90,vx:false,td:38,sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],angs:[{v:'A',lab:'θ',r:56,ld:84}],on:{sha:0,tat:0,yok:0},tags:h});
 const DB = (r,n) => `<span class="gdb gc-${r}"><span class="lh" data-s="${n}">${ROLE[r]}</span></span>`;
 const DF5 = DEFS.map(([f,a,b],i)=>`<div>${FT(f)}<span>＝</span><span class="gdf">${DB(a,i+1)}<span class="gdl"></span>${DB(b,i+1)}</span></div>`).join('');
 const OLD = PG(`<div class="uh">これまでの 三角比</div>`, T0({sha:0,tat:0,yok:0}) + `<div class="old5">${DF5}</div>`
-  + N4(0,1,`角の 名前：<b>θ</b>（シータ）`,60,440,'l') + B4(4,5,'90°より 大きい 角では<br><b>直角三角形が かけない</b><br>→ <b>見方を 変える</b>',50,440,'l'));
+  + N4(0,1,`角の 名前：<b>θ</b>（シータ）`,60,440,'l'));
+/* 考えたい 角：今まで 20°・40°（かける）→ 今回 110°・150°（直角三角形が かけない） */
+const AF = d => { const t=d*Math.PI/180, ok=d<90, ax=ok?24:138, ay=214, L=ok?(d<30?222:206):150, X=ax+L*Math.cos(t), Y=ay-L*Math.sin(t), R=ok?46:32, C=ok?X:246;
+  return `<svg class="af5" width="262" height="262" viewBox="0 0 262 262">${ok?`<path class="a-f" d="M${ax} ${ay}L${X} ${Y}V${ay}Z"/>`:''}<path class="u-arc" d="M${ax} ${ay}h${R}A${R} ${R} 0 0 0 ${ax+R*Math.cos(t)} ${ay-R*Math.sin(t)}Z"/>
+  ${ok?`<path class="a-e" d="M${ax} ${ay}L${X} ${Y}V${ay}Z"/><path class="a-q" d="M${C} ${ay}h-18v-18h18Z"/>`:`<g class="lh" data-s="2"><path class="a-d" d="M${C} ${ay}V34"/><path class="a-q" d="M${C} ${ay}h-18v-18h18Z"/></g><path class="a-e" d="M${X} ${Y}L${ax} ${ay}H${C}"/>`}<text x="${ok?ax+R+(d<30?62:34):ax+48}" y="${ok?ay-(d<30?15:24):ay-42}">${d}°</text></svg>`; };
+const WHY = PG(`<div class="uh">考えたい 角</div>`, `<div class="wy5"><div><h4>今まで</h4>${AF(20)}${AF(40)}<p>直角三角形が <b>かける</b></p></div><div class="lh" data-s="1"><h4 class="n">今回</h4>${AF(110)}${AF(150)}<p class="lh" data-s="2">直角三角形が <b>かけない！</b></p></div></div>`
+  + B4(3,4,'<b>考え方を 変える</b>',430,544,'xl'));
 /* 斜辺を 1 に すると */
 const SW = `<span class="sw5"><span class="gwv" data-wa="0" data-wb="1">斜</span><b class="sv" data-s="1">1</b></span>`;
-const ONE = PG(`<div class="uh">斜辺を <span class="bx5"><b class="lh" data-s="1">1</b></span> に すると</div>`, T0({tat:0,yok:0}) + `<div class="sl5"><span class="gwv" data-wa="0" data-wb="1">斜</span><b class="sv" data-s="1">1</b></div>`
+const ONE = PG(`<div class="uh">考え方を 変える：斜辺を <span class="bx5"><b class="lh" data-s="1">1</b></span> に すると</div>`, T0({tat:0,yok:0}) + `<div class="sl5"><span class="gwv" data-wa="0" data-wb="1">斜</span><b class="sv" data-s="1">1</b></div>`
   + `<div class="on5">${[['sin','tat',SW],['cos','yok',SW],['tan','tat',null]].map(([f,a,b],i)=>`<div class="d-${f}">${FT(f)}<span>＝</span><span class="ufr n"><span class="uw uw-${a} static">${ROLE[a]}</span><i></i><span class="uw uw-${b?'sha':'yok'} static">${b||'横'}</span></span><span class="lh r" data-s="${i+2}">＝ <b>${NM5[f]}</b></span></div>`).join('')}</div>`
-  + N4(2,4,'1 で わるから、<b>そのままの 長さ</b>',60,470,'l') + N4(4,5,'1次関数の <b>傾き</b> と 同じ<br>横に 進んで、縦に 上がる',60,456,'l') + B4(5,6,`長さと 傾きなら、<b>90°を 超えても</b> 使える！`,190,540,'xl'));
+  + N4(2,4,'1 で わるから、<b>そのままの 長さ</b>',60,470,'l') + N4(4,5,'1次関数の <b>傾き</b> と 同じ<br>横に 進んで、縦に 上がる',60,456,'l'));
+/* 坂を 登る：鋭角 → 高くなる・前に 進む、鈍角 → 高くなる・逆に 進む */
+const SL = (d,rows,ex) => PG(`<div class="uh">坂を 登ると…</div>`, HL(d,[[0,0],[1,1]]) + `<div class="qa5 row">${rows.map(([f,w,v],i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${i+2}">${w}</div><div class="a"><b class="lh" data-s="${i+2}">${v}</b></div></div>`).join('')}</div>` + ex);
+const S1 = SL(30,[['sin','高く なる','＋'],['cos','前に 進む','＋']], N4(0,1,'坂を 登ると<br><b>どこへ</b> 進む？',110,170,'l'));
+const S2 = SL(150,[['sin','高く なる','＋'],['cos','<b>逆に</b> 進む','−']], N4(0,1,'<b>90°より 大きい</b> 坂だと？',770,190,'l') + B4(4,5,`高く なるけど、<b>逆向き</b><br>→ ${FN('cos')} は <b>マイナス</b>？`,730,170,'xl'));
 /* 定義（プリントの 枠） */
 const CARD3 = (n) => `<div class="dl5">${DC('sin',n[0],`点${UP('P')} の y座標`)}${DC('cos',n[1],`点${UP('P')} の x座標`)}${DC('tan',n[2],`直線${UP('OP')} の 傾き`)}</div>`;
-const DEFN = PG(`<div class="uh">拡張した 三角比の 定義</div>`, UC({...C5,ang:[[0,50]],tat:[1],yok:[2],line:[3],lt:'sin',ly:'cos'}) + CARD3([1,2,3]) + N4(0,1,'半径 <b>1</b> の 円の 中に、三角形を 置く',560,6,'l'));
+const DEFN = PG(`<div class="uh">拡張した 三角比の 定義</div>`, UC({...C5,ang:[[0,50]],tat:[1],yok:[2],line:[3],lt:'sin',ly:'cos'}) + CARD3([1,2,3]) + N4(0,1,'長さ <b>1</b> の 坂を、<b>円</b>の 中に 置く',560,6,'l'));
 /* 90°を 超えても 同じ */
-const OV = PG(`<div class="uh">90°を 超えても 同じ</div>`, UC({...C5,ang:[[0,50],[1,125],[2,215],[3,410]],tat:[0],yok:[0],line:[0],lt:'sin',ly:'cos'}) + CARD3([0,0,0]).replace(/class="lh" data-s="0"/g,'')
+const OV = PG(`<div class="uh">90°を 超えても 同じ</div>`, UC({...C5,ang:[[0,50],[1,125],[2,215],[3,410]],tat:[0],yok:[0],line:[0],lt:'sin',ly:'cos'}) + CARD3([0,0,0]).replace(/class="lh" data-s="0"/g,'') + N4(1,2,`横が <b>逆向き</b> → ${FN('cos')} は <b>マイナス</b>`,590,6,'l')
   + B4(4,5,`点${UP('P')} が どこに いても、<b>縦・横・傾き</b>`,590,6,'l'));
 DECK = {title:'⑤-1 三角比の拡張', pages:[
-  {name:'表紙', html:coverF(KK, '三角比の <span class="mk">拡張</span>', '90°を 超える 角の 三角比', '半径 1 の 円で 考える', fpol('斜辺 ＝ 1', '縦・横・傾き', '円の 中に 置く'), '新しい 見方')},
-  {name:'今回の ポイント', html:PT}, {name:'これまでの 三角比', html:OLD}, {name:'斜辺を 1 に すると', html:ONE}, {name:'拡張した 三角比の 定義', html:DEFN}, {name:'90°を 超えても 同じ', html:OV}
+  {name:'表紙', html:coverF(KK, '三角比の <span class="mk">拡張</span>', '90°を 超える 角の 三角比', '半径 1 の 円で 考える', fpol('斜辺 ＝ 1', '縦・横・傾き', '考え方を 変える'), '新しい 見方')},
+  {name:'これまでの 三角比', html:OLD}, {name:'考えたい 角', html:WHY}, {name:'斜辺を 1 に すると', html:ONE},
+  {name:'坂を 登る（30°）', html:S1}, {name:'坂を 登る（150°）', html:S2}, {name:'拡張した 三角比の 定義', html:DEFN}, {name:'90°を 超えても 同じ', html:OV}
 ]};
 '''
 

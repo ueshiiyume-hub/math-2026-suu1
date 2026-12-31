@@ -1712,6 +1712,16 @@ body.dark .gkcard,[data-theme="dark"] .gkcard{--tat:#a9cc58;--yok:#2fc884;--sha:
 .ftn .v,.tcard .n4 .v{font-family:"Times New Roman",serif;font-style:italic}
 .portrait .tcard .ukey.p5{left:60px;right:auto;width:1064px;top:40px;font-size:42px}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gkcard{--tat:#a9cc58;--yok:#2fc884;--sha:#ee8b88}html:not([data-theme="light"]) .u-r{stroke:#ff6b6b}html:not([data-theme="light"]) :is(.uc5 .u-tp,.uc5 .u-t1,.u-p){fill:#ff8080}}
+/* ⑤-1 の 導入：考えたい 角 .wy5・坂を 登る .hl5 */
+.wy5{position:absolute;left:40px;top:84px;display:flex;gap:28px}.wy5>div{width:538px;height:446px;border-radius:16px;background:rgba(127,140,170,.13);text-align:center;color:var(--ink)}.wy5 h4{margin:14px 0 0;font-size:32px}.wy5 h4.n{color:var(--accent)}.wy5 p{margin:10px 0 0;font-size:38px;line-height:60px;font-weight:700}.wy5>div+div p b{color:#c0392b;font-size:1.2em}
+.af5 text{font:30px "Times New Roman",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.a-e{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.a-f{fill:rgba(247,185,138,.25)}.a-q{fill:#f7b98a}.a-d{stroke:#e07b00;stroke-width:5;stroke-dasharray:12 9;fill:none}
+.hl5{position:absolute;left:0;top:40px;overflow:visible}.hl5 text{font:700 34px "Zen Maru Gothic",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.h-go path{fill:#cfe3f7}.hl5 .h-go text{fill:#1f5f99;font-size:28px}.h-hill{fill:rgba(214,170,110,.24)}.hl5 .h-dg{font:32px "Times New Roman",serif}.hl5 .h-1{fill:#c00000;font:700 36px "Times New Roman",serif}.hl5 .h-t{fill:var(--tat)}.hl5 .h-y{fill:var(--yok)}
+.h-man line{stroke:#41506b;stroke-width:9;stroke-linecap:round}.h-bd{stroke:#3d8fd1;stroke-width:20;stroke-linecap:round}.h-am{fill:none;stroke:#f0b98d;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.h-man circle{fill:#f0b98d;stroke:#41506b;stroke-width:3}
+.qa5.row{flex-direction:row;left:36px;top:486px;gap:24px}.qa5.row>div{width:544px;height:122px}.qa5.row .w b{color:#c0392b}
+body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .wy5>div+div p b,[data-theme="dark"] .wy5>div+div p b,body.dark .qa5.row .w b,[data-theme="dark"] .qa5.row .w b{color:#ff8f84}
+:is(body.dark,[data-theme="dark"]) .hl5 .h-1{fill:#ff8080}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .hl5 .h-1{fill:#ff8080}html:not([data-theme="light"]) .h-man line{stroke:#c3cde0}html:not([data-theme="light"]) :is(.wy5>div+div p b,.qa5.row .w b){color:#ff8f84}}
+.slide.active .hl5 .lh.show{transition-delay:2.1s;animation-delay:2.1s}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2658,7 +2668,7 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1": "10", "⑤-2": "11"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1", "t": "三角比の 拡張", "v": "1.0_2026-12-31"}, {"f": "5-2_三角比のプラスマイナス", "no": "⑤-2", "t": "三角比の ＋・−", "v": "1.0_2026-12-31"}], ME = "1-3_特別角の三角比";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1", "t": "三角比の 拡張", "v": "2.0_2026-12-31"}, {"f": "5-2_三角比のプラスマイナス", "no": "⑤-2", "t": "三角比の ＋・−", "v": "1.0_2026-12-31"}], ME = "1-3_特別角の三角比";
 const VER = '<i class="nv">ver</i> 1.6　2026-12-31';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};

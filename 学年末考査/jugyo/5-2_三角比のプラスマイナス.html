@@ -1712,6 +1712,16 @@ body.dark .gkcard,[data-theme="dark"] .gkcard{--tat:#a9cc58;--yok:#2fc884;--sha:
 .ftn .v,.tcard .n4 .v{font-family:"Times New Roman",serif;font-style:italic}
 .portrait .tcard .ukey.p5{left:60px;right:auto;width:1064px;top:40px;font-size:42px}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gkcard{--tat:#a9cc58;--yok:#2fc884;--sha:#ee8b88}html:not([data-theme="light"]) .u-r{stroke:#ff6b6b}html:not([data-theme="light"]) :is(.uc5 .u-tp,.uc5 .u-t1,.u-p){fill:#ff8080}}
+/* ⑤-1 の 導入：考えたい 角 .wy5・坂を 登る .hl5 */
+.wy5{position:absolute;left:40px;top:84px;display:flex;gap:28px}.wy5>div{width:538px;height:446px;border-radius:16px;background:rgba(127,140,170,.13);text-align:center;color:var(--ink)}.wy5 h4{margin:14px 0 0;font-size:32px}.wy5 h4.n{color:var(--accent)}.wy5 p{margin:10px 0 0;font-size:38px;line-height:60px;font-weight:700}.wy5>div+div p b{color:#c0392b;font-size:1.2em}
+.af5 text{font:30px "Times New Roman",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.a-e{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.a-f{fill:rgba(247,185,138,.25)}.a-q{fill:#f7b98a}.a-d{stroke:#e07b00;stroke-width:5;stroke-dasharray:12 9;fill:none}
+.hl5{position:absolute;left:0;top:40px;overflow:visible}.hl5 text{font:700 34px "Zen Maru Gothic",sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.h-go path{fill:#cfe3f7}.hl5 .h-go text{fill:#1f5f99;font-size:28px}.h-hill{fill:rgba(214,170,110,.24)}.hl5 .h-dg{font:32px "Times New Roman",serif}.hl5 .h-1{fill:#c00000;font:700 36px "Times New Roman",serif}.hl5 .h-t{fill:var(--tat)}.hl5 .h-y{fill:var(--yok)}
+.h-man line{stroke:#41506b;stroke-width:9;stroke-linecap:round}.h-bd{stroke:#3d8fd1;stroke-width:20;stroke-linecap:round}.h-am{fill:none;stroke:#f0b98d;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.h-man circle{fill:#f0b98d;stroke:#41506b;stroke-width:3}
+.qa5.row{flex-direction:row;left:36px;top:486px;gap:24px}.qa5.row>div{width:544px;height:122px}.qa5.row .w b{color:#c0392b}
+body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .wy5>div+div p b,[data-theme="dark"] .wy5>div+div p b,body.dark .qa5.row .w b,[data-theme="dark"] .qa5.row .w b{color:#ff8f84}
+:is(body.dark,[data-theme="dark"]) .hl5 .h-1{fill:#ff8080}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .hl5 .h-1{fill:#ff8080}html:not([data-theme="light"]) .h-man line{stroke:#c3cde0}html:not([data-theme="light"]) :is(.wy5>div+div p b,.qa5.row .w b){color:#ff8f84}}
+.slide.active .hl5 .lh.show{transition-delay:2.1s;animation-delay:2.1s}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2658,7 +2668,7 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1": "10", "⑤-2": "11"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1", "t": "三角比の 拡張", "v": "1.0_2026-12-31"}, {"f": "5-2_三角比のプラスマイナス", "no": "⑤-2", "t": "三角比の ＋・−", "v": "1.0_2026-12-31"}], ME = "5-2_三角比のプラスマイナス";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1", "t": "三角比の 拡張", "v": "2.0_2026-12-31"}, {"f": "5-2_三角比のプラスマイナス", "no": "⑤-2", "t": "三角比の ＋・−", "v": "1.0_2026-12-31"}], ME = "5-2_三角比のプラスマイナス";
 const VER = '<i class="nv">ver</i> 1.0　2026-12-31';
 
 var DECK;
@@ -2764,10 +2774,22 @@ const ucSet = (s,d) => { const [cx,cy,R,la,ln]=s.dataset.g.split(',').map((v,i)=
   A(q('u-tt'),{x:X+sx*8,y:(Y+cy)/2,style:`text-anchor:${sx>0?'start':'end'}`}); A(q('u-ty'),{x:(X+cx)/2,y:cy+sy*(big?24:22)});
   A(q('u-t1'),{x:(cx+X)/2-sx*20*Math.abs(n),y:(cy+Y)/2-sy*20*Math.abs(c)-4}); };
 /* 今の 番の 角度へ。同じ ページで 進んだ ときだけ 動かす（もどる・ページを ひらく ときは すぐ 置く） */
-const ucRun = r => r.querySelectorAll('.uc5').forEach(s=>{ const sl=s.closest('.slide'), cur=sl===els[si]?st:0, L=s.dataset.uc.split(',').map(a=>a.split(':').map(Number)), to=L.filter(a=>a[0]<=cur).pop()[1];
-  if(s._to===to&&s._d!=null){ s._st=cur; return; } const go=sl.classList.contains('active')&&s._d!=null&&cur===s._st+1; s._to=to; s._st=cur; s._an&&s._an.cancel(); if(!go) return ucSet(s,to);
-  const a=s._d, T=Math.min(3000,500+Math.abs(to-a)*8), an=s._an=s.animate([{opacity:1},{opacity:1}],{duration:T}); let live=true; an.oncancel=()=>live=false;
-  const f=()=>{ if(!live) return; const p=Math.min(1,(an.currentTime??0)/T), e=p<.5?2*p*p:1-(2-2*p)**2/2; if(an.playState==='finished'){ return ucSet(s,to); } ucSet(s,a+(to-a)*e); requestAnimationFrame(f); }; f(); });
+/* 坂：長さ 1・角度 d の 坂を 人が 登る（ang＝[[番, 登った わりあい 0〜1], …]）。登った ぶん だけ 縦・横の 線が のびる */
+const HL = (d,ang) => { const L=420, ox=592, oy=372, t=d*Math.PI/180, X=ox+L*Math.cos(t), Y=oy-L*Math.sin(t), a=64, m=(ox+X)/2, n=(oy+Y)/2, sx=d>90?-1:1;
+  return `<svg class="hl5" data-uc="${ang.map(a=>a.join(':')).join(',')}" data-d="${d}" width="1184" height="440" viewBox="0 0 1184 440">
+  <g class="h-go"><path d="M430 34H716V14L770 52L716 90V70H430Z"/><text x="585" y="53">進みたい 方向</text></g>
+  <path class="h-hill" d="M${ox} ${oy}L${X} ${Y}V${oy}Z"/><line class="u-ax" x1="60" y1="${oy}" x2="1124" y2="${oy}"/>
+  <path class="u-arc" d="M${ox} ${oy}h${a}A${a} ${a} 0 0 0 ${ox+a*Math.cos(t)} ${oy-a*Math.sin(t)}Z"/><text class="h-dg" x="${ox+(d>90?66:112)}" y="${oy-(d>90?66:26)}">${d}°</text>
+  <line class="u-yok"/><line class="u-tat"/><line class="u-r" x1="${ox}" y1="${oy}" x2="${X}" y2="${Y}"/><text class="h-1" x="${m+sx*16}" y="${n+34}">1</text>
+  <g class="lh" data-s="1"><text class="h-t" x="${X+sx*34}" y="${(Y+oy)/2}">縦</text><text class="h-y" x="${m}" y="${oy+34}">横</text></g>
+  <g class="h-man"><line class="h-l1"/><line class="h-l2"/><path class="h-bd" d="M0 -64V-38"/><path class="h-am" d="M0 -60L16 -46L28 -54"/><circle cx="2" cy="-86" r="15"/></g></svg>`; };
+const hlSet = (s,p) => { s._d=p; const L=420, ox=592, oy=372, t=s.dataset.d*Math.PI/180, X=ox+L*p*Math.cos(t), Y=oy-L*p*Math.sin(t), q=c=>s.querySelector(c), A=(e,o)=>{ for(const k in o) e.setAttribute(k,o[k]); };
+  A(q('.u-tat'),{x1:X,y1:oy,x2:X,y2:Y}); A(q('.u-yok'),{x1:ox,y1:oy,x2:X,y2:oy}); A(q('.h-man'),{transform:`translate(${X} ${Y-3}) scale(${s.dataset.d>90?-1:1} 1)`});
+  const w=.42*Math.cos(p*8*Math.PI); [[1,w],[2,-w]].forEach(([n,a])=>A(q('.h-l'+n),{x1:0,y1:-38,x2:38*Math.sin(a),y2:-38+38*Math.cos(a)})); };
+const ucRun = r => r.querySelectorAll('.uc5,.hl5').forEach(s=>{ const hl=s.classList.contains('hl5'), set=hl?hlSet:ucSet; const sl=s.closest('.slide'), cur=sl===els[si]?st:0, L=s.dataset.uc.split(',').map(a=>a.split(':').map(Number)), to=L.filter(a=>a[0]<=cur).pop()[1];
+  if(s._to===to&&s._d!=null){ s._st=cur; return; } const go=sl.classList.contains('active')&&s._d!=null&&cur===s._st+1; s._to=to; s._st=cur; s._an&&s._an.cancel(); if(!go) return set(s,to);
+  const a=s._d, T=hl?2600:Math.min(3000,500+Math.abs(to-a)*8), an=s._an=s.animate([{opacity:1},{opacity:1}],{duration:T}); let live=true; an.oncancel=()=>live=false;
+  const f=()=>{ if(!live) return; const p=Math.min(1,(an.currentTime??0)/T), e=p<.5?2*p*p:1-(2-2*p)**2/2; if(an.playState==='finished'){ return set(s,to); } set(s,a+(to-a)*e); requestAnimationFrame(f); }; f(); });
 { const old=layoutExtra; layoutExtra = r => { old(r); ucRun(r); }; }
 /* sin＝縦 などの 色の カード（プリントの 定義の 枠と 同じ 色）。n＝出す 番 */
 const DC = (f,n,sub) => `<div class="dc5 d-${f}"><div class="f">${FT(f)}</div><div class="lh" data-s="${n}"><span class="ar">→</span><span class="w"><b>${NM5[f]}</b>${sub?`<small>${sub}</small>`:''}</span></div></div>`;
