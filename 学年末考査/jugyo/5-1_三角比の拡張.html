@@ -1694,7 +1694,7 @@ body.dark .fn3.n4:not(.box),[data-theme="dark"] .fn3.n4:not(.box){background:#4a
 .gkcard{--tat:#86a83c;--yok:#00a05a;--sha:#c0504d}
 .uc5{position:absolute;overflow:visible}.u-c{fill:none;stroke:var(--muted);stroke-width:2}.u-ax{stroke:var(--ink);stroke-width:2.5}.u-ah{fill:var(--ink)}.u-arc{fill:#8fcbe0}.u-r{stroke:#c00000;stroke-width:6;stroke-linecap:round}.u-p{fill:#c00000}
 .u-tat{stroke:var(--tat);stroke-width:10}.u-yok{stroke:var(--yok);stroke-width:10}.u-line{stroke:#e8a9a7;stroke-width:12;stroke-linecap:round;opacity:.75}.u-sq{fill:none;stroke:var(--ink);stroke-width:2}
-.uc5 text{font:28px "Times New Roman",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.uc5 .rm{font-style:normal}.uc5 .it,.uc5 .u-tt,.uc5 .u-ty{font-style:italic}.uc5 .u-n{font-size:22px}.uc5 .u-tp,.uc5 .u-t1{fill:#c00000;font-weight:700}.uc5 .u-tt{fill:var(--tat);font-weight:700;text-anchor:inherit}.uc5 .u-ty{fill:var(--yok);font-weight:700}.uc5 .u-th{font-size:26px}
+.uc5 text{font:28px "Times New Roman",serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.uc5 .rm{font-style:normal}.uc5 .it,.uc5 .u-tt,.uc5 .u-ty{font-style:italic}.uc5 .u-n{font-size:23px;fill:var(--muted)}.uc5 .u-tp,.uc5 .u-t1{fill:#c00000;font-weight:700}.uc5 .u-tt{fill:var(--tat);font-weight:700;text-anchor:inherit}.uc5 .u-ty{fill:var(--yok);font-weight:700}.uc5 .u-th{font-size:26px}
 body.dark .gkcard,[data-theme="dark"] .gkcard{--tat:#a9cc58;--yok:#2fc884;--sha:#ee8b88}body.dark :is(.u-r),[data-theme="dark"] .u-r{stroke:#ff6b6b}body.dark :is(.uc5 .u-tp,.uc5 .u-t1,.u-p),[data-theme="dark"] :is(.uc5 .u-tp,.uc5 .u-t1,.u-p){fill:#ff8080}
 .ftn{white-space:nowrap;display:inline-block}.nm-sin{color:var(--tat)}.nm-cos{color:var(--yok)}.nm-tan{color:var(--sha)}
 .d-sin{--c:var(--tat);--b:rgba(155,187,89,.17)}.d-cos{--c:var(--yok);--b:rgba(0,176,80,.13)}.d-tan{--c:var(--sha);--b:rgba(192,80,77,.13)}
@@ -2673,8 +2673,8 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1・⑤-2": "10・11"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.1_2026-12-31"}], ME = "5-1_三角比の拡張";
-const VER = '<i class="nv">ver</i> 3.1　2026-12-31';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.2_2026-12-31"}], ME = "5-1_三角比の拡張";
+const VER = '<i class="nv">ver</i> 3.2　2026-12-31';
 
 var DECK;
 {
@@ -2766,14 +2766,14 @@ const UCT = {縦:'縦',横:'横'}, uTX = t => /^(sin|cos)$/.test(t) ? `<tspan cl
 const UC = o => { const {W,H,cx,cy,R}=o, G=(v,h)=>{ if(!v) return ''; const a=AT(...v); return `<g class="${a.c}"${a.t}>${h}</g>`; }, e=o.ext||R+34, L=(x1,y1,x2,y2,c)=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
   return `<svg class="uc5 ${o.cls||''}" data-uc="${o.ang.map(a=>a.join(':')).join(',')}" data-g="${[cx,cy,R,o.la??'',o.line?1:0].join(',')}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="left:${o.x||0}px;top:${o.y||0}px">
   <path class="u-arc"/><circle class="u-c" cx="${cx}" cy="${cy}" r="${R}"/>${L(cx-e,cy,cx+e-6,cy,'u-ax')}${L(cx,cy+e,cx,cy-e+6,'u-ax')}<path class="u-ah" d="M${cx+e} ${cy}l-13 -6v12ZM${cx} ${cy-e}l-6 13h12Z"/>
-  ${o.one?`<text class="u-n" x="${cx+R+10}" y="${cy+17}">1</text><text class="u-n" x="${cx-R-14}" y="${cy+17}">−1</text><text class="u-n" x="${cx+12}" y="${cy-R-12}">1</text><text class="u-n" x="${cx+16}" y="${cy+R+13}">−1</text>`:''}
+  ${o.one?`<text class="u-n" x="${cx+R+10}" y="${cy+17}">1</text><text class="u-n" x="${cx-R-18}" y="${cy+20}">−1</text><text class="u-n" x="${cx+16}" y="${cy-R-12}">1</text><text class="u-n" x="${cx+25}" y="${cy+R+15}">−1</text>`:''}
   ${G(o.line,'<line class="u-line"/>')}${o.sq?G(o.tat,'<path class="u-sq"/>'):''}${G(o.yok,'<line class="u-yok"/>'+(o.ly?`<text class="u-ty">${uTX(o.ly)}</text>`:''))}${o.dot?'<line class="u-dot"/><path class="u-sq"/>':''}${G(o.tat,'<line class="u-tat"/>'+(o.lt?`<text class="u-tt">${uTX(o.lt)}</text>`:''))}
   <line class="u-r"/>${o.r1?'<text class="u-t1">1</text>':''}<text class="u-th${o.lab==='θ'?' it':''}">${o.lab||''}</text><circle class="u-p" r="${o.pr||9}"/><text class="u-tp">P</text></svg>`; };
 const ucSet = (s,d) => { const [cx,cy,R,la,ln]=s.dataset.g.split(',').map((v,i)=>i===3&&v===''?null:+v), q=c=>s.querySelector('.'+c), A=(e,o)=>{ if(e) for(const k in o) e.setAttribute(k,o[k]); }; s._d=d;
   const m=((d%360)+360)%360, t=d*Math.PI/180, c=Math.cos(t), n=Math.sin(t), X=cx+R*c, Y=cy-R*n, sx=c<-1e-6?-1:1, sy=n<-1e-6?-1:1, big=R>150;
   const ar=R*(R>150?.2:.25), rad=v=>v*Math.PI/180; A(q('u-arc'),{d:m<.5&&d<1?'M0 0':`M${cx} ${cy}L${cx+ar} ${cy}A${ar} ${ar} 0 ${m>180?1:0} 0 ${cx+ar*Math.cos(t)} ${cy-ar*n}Z`});
   const lt=la!=null?la:Math.min(m/2,m<=90?45:62), lr=ar+(/°/.test(q('u-th').textContent)?40:big?26:30); A(q('u-th'),{x:cx+lr*Math.cos(rad(lt)),y:cy-lr*Math.sin(rad(lt))-(m<1&&la==null?28:0)});
-  A(q('u-r'),{x1:cx,y1:cy,x2:X,y2:Y}); A(q('u-p'),{cx:X,cy:Y}); A(q('u-tp'),{x:cx+(R+27)*Math.cos(t+(Math.abs(n)<.05||Math.abs(c)<.05?.2:ln?26/(R+27):0)),y:cy-(R+27)*Math.sin(t+(Math.abs(n)<.05||Math.abs(c)<.05?.2:ln?26/(R+27):0))});
+  A(q('u-r'),{x1:cx,y1:cy,x2:X,y2:Y}); A(q('u-p'),{cx:X,cy:Y}); A(q('u-tp'),{x:cx+(R+27)*Math.cos(t+(Math.abs(n)<.05?.2*sx:Math.abs(c)<.05?.2*sy:ln?26/(R+27):0)),y:cy-(R+27)*Math.sin(t+(Math.abs(n)<.05?.2*sx:Math.abs(c)<.05?.2*sy:ln?26/(R+27):0))});
   A(q('u-tat'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-dot'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-yok'),{x1:cx,y1:cy,x2:X,y2:cy}); A(q('u-line'),{x1:cx-1.24*R*c,y1:cy+1.24*R*n,x2:cx+1.24*R*c,y2:cy-1.24*R*n});
   const k=Math.min(18,Math.abs(R*c)*.5,Math.abs(R*n)*.5); A(q('u-sq'),{d:`M${X-sx*k} ${cy}v${-sy*k}h${sx*k}`});
   A(q('u-tt'),{x:X+sx*8,y:(Y+cy)/2,style:`text-anchor:${sx>0?'start':'end'}`}); A(q('u-ty'),{x:(X+cx)/2,y:cy+sy*(big?24:22)});
@@ -2844,7 +2844,7 @@ const P1 = [
 const PP = UP('P');
 const SEC = PG('', `<div class="sec5"><i>⑤-2　プリント No.11</i><b>三角比の <em>＋・−</em></b><span>点${PP} の 場所を 見れば 決まる</span></div>`);
 /* ポイント：点P の 場所 → ＋・− */
-const PT = PG('', `<div class="ukey pt p5">点${UP('P')} の <b>場所</b> を 見れば、<b>＋・−</b> が 決まる</div><div class="pc5">${[['sin',{tat:[0],ang:[[0,50],[1,310]]},'上か 下か'],['cos',{yok:[0],dot:1,ang:[[0,50],[2,130]]},'右か 左か'],['tan',{line:[0],ang:[[0,50],[3,130]]},'右上がりか 右下がりか']].map(([f,o,t],i)=>`<div class="d-${f}"><div class="f">${FT(f)}　<b>${NM5[f]}</b></div>${UC({W:300,H:270,cx:150,cy:135,R:92,x:20,y:66,...o})}<b class="lh s" data-s="${i+1}">${t}</b></div>`).join('')}</div>`);
+const PT = PG('', `<div class="ukey pt p5">点${UP('P')} の <b>場所</b> を 見れば、<b>＋・−</b> が 決まる</div><div class="pc5">${[['sin',{tat:[0],ang:[[0,50],[1,310]]},'上か 下か'],['cos',{yok:[0],dot:1,ang:[[0,50],[2,130]]},'右か 左か'],['tan',{line:[0],ang:[[0,50],[3,130]]},'右上がりか 右下がりか']].map(([f,o,t],i)=>`<div class="d-${f}"><div class="f">${FT(f)}　<b>${NM5[f]}</b></div>${UC({W:300,H:270,cx:150,cy:135,R:92,x:20,y:66,one:1,...o})}<b class="lh s" data-s="${i+1}">${t}</b></div>`).join('')}</div>`);
 /* プリントの 1段：[中心の x, 半径, 角度, 枠の 左, 名前, 答え]（pt、y は 段の 上から）。図は 印刷 済み、答えは 番ごと */
 const PM = (f,F) => { const col={sin:['#f3f7e9','#9bbb59'],cos:['#e8f7ee','#00b050'],tan:['#faeeed','#c0504d']}[f], bg={'＋':'#fbd5b5','−':'#daeef3','1':'#fbd5b5','−1':'#daeef3'};
   let h=`<rect x="64.7" y="0" width="467" height="102" fill="#fff" stroke="#bfbfbf" stroke-width=".6"/><rect x="64.7" y="0" width="67.9" height="102" fill="${col[0]}"/><rect x="64.7" y="0" width="4" height="102" fill="${col[1]}"/><text class="p1" x="101" y="38"><tspan class="rm">${f}</tspan><tspan dx="2" class="it">θ</tspan></text><text class="p2" x="101" y="66" fill="${col[1]}">${NM5[f]}</text>`;
@@ -2857,7 +2857,7 @@ const PM = (f,F) => { const col={sin:['#f3f7e9','#9bbb59'],cos:['#e8f7ee','#00b0
   return `<svg class="pm5" viewBox="63 -1.5 470.4 105" width="1128" height="252">${h}</svg>`; };
 /* 上：大きな 円で 点P が 動く ＋ ことば（1つに 2回：場所「P が 上」で 止まる → 答え「縦は ＋」。先生の 指示）。下：プリントの 段 */
 const TEACH = (f,ang,F,T) => PG(`<div class="uh">${FT(f)} ＝ <b class="nm-${f}">${NM5[f]}</b></div>`,
-  UC({W:360,H:310,cx:180,cy:155,R:112,x:130,y:46,ang:[[0,ang[0]],...ang.map((d,i)=>[2*i+1,d])],...(f==='sin'?{tat:[0]}:f==='cos'?{yok:[0],dot:1}:{line:[0]})})
+  UC({W:360,H:310,cx:180,cy:155,R:112,x:130,y:46,one:1,ang:[[0,ang[0]],...ang.map((d,i)=>[2*i+1,d])],...(f==='sin'?{tat:[0]}:f==='cos'?{yok:[0],dot:1}:{line:[0]})})
   + `<div class="say5">${T.map(([a,b,c],i)=>`<div class="gwv" data-wa="${2*i+1}" data-wb="${2*i+3}"><span>${a}</span><div class="lh" data-s="${2*i+2}"><em>${b}</em>${c?`<small>${c}</small>`:''}</div></div>`).join('')}<div class="gwv" data-wa="0" data-wb="1"><span>点${UP('P')} が 動くと、<b class="nm-${f}">${NM5[f]}</b> は？</span></div></div>` + PM(f,F), 'tp5');
 const tS = TEACH('sin',[50,310,180,90,270],[[176.1,28,50,169.9,'上','＋'],[264.1,28,-50,257.9,'下','−'],[352.1,28,180,360.1,'縦がない','0'],[433.1,21,90,432.1,'上端','1'],[495.1,21,-90,494.1,'下端','−1']],
   [[PP+' が <b>上</b>','縦は <b>＋</b>'],[PP+' が <b>下</b>','縦は <b>−</b>'],['縦が <b>ない</b>','<b>0</b>'],[PP+' が <b>上の はし</b>','<b>1</b>','半径が 1 だから'],[PP+' が <b>下の はし</b>','<b>−1</b>']]);
@@ -2869,7 +2869,7 @@ const TODO = rows => `<div class="tdh">今から <b>やること</b></div><div c
 const todo = PG('', TODO([['プリントの続き',UP('No.11'),[[`⑤-2${UP('A')}`,'＋ か − か'],[`⑤-2${UP('B')}`,'0・1・−1・なし から 選ぶ']]],['問題集','',[]]]));
 /* 問：1問 1ページ。w＝[縦の 理由, 横, 傾き]、v＝答え */
 const Q5 = (tag,n,d,w,v) => PG(ptag('プリント問題⑤-2'+tag)+`<div class="uh p">${n}　${d}°</div>`,
-  UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,ang:[[0,d]],lab:d+'°',la:d===0?null:d===60?28:d===315?160:d===210?65:32,tat:[1],yok:[2],line:[3]})
+  UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===0?null:d===60?28:d===315?160:d===210?65:32,tat:[1],yok:[2],line:[3]})
   + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${i+1}">${w[i]}</div><div class="a"><b class="lh late" data-s="${i+1}">${v[i]}</b></div></div>`).join('')}</div>`, 'tq5');
 DECK = {title:'⑤-1・⑤-2 三角比の拡張', pages:[...P1,
   {name:'⑤-2　＋・−', html:SEC}, {name:'＋・−の ポイント', html:PT}, {name:'sin θ は 縦', html:tS}, {name:'cos θ は 横', html:tC}, {name:'tan θ は 傾き', html:tT}, {name:'今から やること', html:todo},
