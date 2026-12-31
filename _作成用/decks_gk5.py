@@ -179,14 +179,25 @@ const XY = PG(`<div class="uh">線を 下ろすのは、<b class="x9">必ず x�
 /* 使う 三角形は 2つだけ */
 const T9 = (P,s,a,n) => TRI({cls:'t9 lh" data-s="'+n,P,w:520,h:390,x:0,y:0,td:54,vx:false,sides:[['A','B',s[0],'sha',34],['B','C',s[1],'tat',30],['C','A',s[2],'yok',36]],angs:a,on:{sha:0,tat:0,yok:0}});
 const TW = PG(`<div class="uh">使う 三角形は <b class="x9">2つだけ</b></div>`, `<div class="tw9"><div>${T9({A:[60,290],B:[419,83],C:[419,290]},['2','1','√3'],[{v:'A',lab:'30°',r:64,ld:98},{v:'B',lab:'60°',r:40,ld:66}],1)}<p class="lh" data-s="1">1 ： 2 ： ${R3}</p></div><div>${T9({A:[120,290],B:[345,65],C:[345,290]},['√2','1','1'],[{v:'A',lab:'45°',r:56,ld:86},{v:'B',lab:'45°',r:56,ld:86}],2)}<p class="lh" data-s="2">1 ： 1 ： ${R2}</p></div></div>`);
-/* 例1（プリントの ①〜④） */
-const ST9 = (l) => `<div class="st9">${l.map(([t,a,b],i)=>`<div><i>${'①②③④'[i]}</i>${t}<u class="gwv" data-wa="${a}" data-wb="${b}"></u></div>`).join('')}</div>`;
-const EX1 = PG(`<div class="uh"><span class="ex5">例1</span>　150° の 三角比</div>`, VF({d:150,p:0,t:1,a:2,box:1,big:1,
-    tat:[[3,6,'＋'],[6,9,'1'],[9,null,FRC('1','2')]], yok:[[4,7,'−'],[7,9,M3],[9,null,FRC(M3,'2')]], sha:[[5,9,'2'],[9,null,FRC('2','2')]]})
-  + ST9([['角を 書く',1,3],['＋・− を 書く',3,5],['比を 書く',5,8],['「2分の」を つける',8,10]])
-  + QA(150,[['縦',FRC('1','2'),10],['横','−'+FRC(R3,'2'),11],[W3('')[2],'−'+FRC('1',R3),12]],'e9')
-  + BT(1,2,'<b>x軸に 向かって 垂直な 線</b>') + NT(2,3,'180° − 150° ＝ <b>30°</b>') + NT(3,4,`${PP} が <b>上</b> → 縦は <b>＋</b>`) + NT(4,5,`${PP} が <b>左</b> → 横は <b>−</b>`)
-  + NT(5,6,'斜めは <b>2</b>') + NT(6,7,'30° の 向かい側は <b>1</b>') + NT(7,8,`残りは <b>${R3}</b>。− を 忘れない`) + NT(8,9,'斜めを <b>1</b> に したい（半径 1 の 円）') + NT(9,10,'→ 全部 <b>2 で わる</b>') + NT(12,13,`③の 比で　1 ÷ (${M3})`));
+/* 例1：プリントと 同じ 4つの 枠（① ② ／ ③ ④）を はじめから 全部 見せ、いま 書く 枠だけ 赤い ふち（先生の 指示：どこに 何を 書くか わかる ように）。座標は プリントの pt（make_kakucho.py の page3）×K4 */
+const K4 = 1.76, S4 = (i, cap, on, late, body) => { const K=K4, cx=150*K, cy=67.5*K, R=56*K, X=cx-R*.866, Y=cy-R*.5, a=(r,f,t)=>{ const q=x=>x*Math.PI/180; return `M${cx} ${cy}L${cx+r*Math.cos(q(f))} ${cy-r*Math.sin(q(f))}A${r} ${r} 0 0 0 ${cx+r*Math.cos(q(t))} ${cy-r*Math.sin(q(t))}Z`; };
+  return `<div class="s4p" style="left:${i%2*427}px;top:${(i>>1)*247}px"><svg width="417" height="238" viewBox="0 0 417 238"><circle class="u-c" cx="${cx}" cy="${cy}" r="${R}"/><path class="u-ax" d="M${cx-117} ${cy}H${cx+115}M${cx} ${cy+110}V${cy-104}"/><path class="u-ah" d="M${cx+123} ${cy}l-12 -5v10ZM${cx} ${cy-112}l-5 12h10Z"/><path class="v-in" d="${a(34,150,180)}"/><path class="u-arc" d="${a(22,0,150)}"/><path class="v-y" d="M${cx} ${cy}H${X}"/><path class="v-t" d="M${X} ${cy}V${Y}"/><path class="u-sq" d="M${X+12} ${cy}v-12h-12"/><path class="u-r" d="M${cx} ${cy}L${X} ${Y}"/><circle class="u-p" cx="${X}" cy="${Y}" r="6"/><text class="u-tp" x="${X-13}" y="${Y-15}">P</text><text x="${cx+44}" y="${cy-17}">150°</text></svg>
+    <h5><i>${'①②③④'[i]}</i>${cap}</h5>${body}${on.map(([p,q,c])=>`<u class="gwv ${c||''}" data-wa="${p}" data-wb="${q}"></u>`).join('')}<s class="gwv" data-wa="0" data-wb="${late}"></s></div>`; };
+/* 枠の 中の 欄：[色, x, y, 横, 縦（pt）, 出す 番, 中身, 赤い ふちの 番…] */
+const Z4 = (k,x,y,w,h,n,t,...hot) => `<div class="vb on b-${k}" style="left:${x*K4}px;top:${y*K4}px;width:${w*K4}px;height:${h*K4}px"><span class="lh" data-s="${n}">${t}</span>${[n,...hot].map(m=>`<i class="now gwv" data-wa="${m}" data-wb="${m+1}"></i>`).join('')}</div>`;
+const IN4 = n => `<div class="vin${n===2?'':' nb'}" style="left:${103*K4}px;top:${(67.5-15.7)*K4}px;width:${25*K4}px;height:${14.5*K4}px">${n===2?'<b></b>':''}<span class="sv" data-s="${n}">30°</span>${n===2?'<i class="now gwv" data-wa="2" data-wb="3"></i>':''}</div>`;
+const G4 = (c,x,y,w,t,...hot) => `<div class="g4 gc4-${c}" style="left:${x*K4}px;top:${y*K4}px;width:${w*K4}px"><span class="sv" data-s="8">${t}</span><em class="sv" data-s="8"></em></div>` + Z4(c,x+w/2-10.5,y+20,21,20,9,'2',...hot);
+const px4=150-56*.866, my4=67.5-14, mx4=(150+px4)/2;
+const T4 = (a,b,n,t,box) => W1(a,b,`${n?`<i class="t4n">${n}</i>`:''}${t}`,`left:882px;top:${a<5?80:330}px`,'n4 l t4x'+(box?' box':''));
+const EX1 = PG(`<div class="uh"><span class="ex5">例1</span>　150° の 三角比</div>`, `<div class="s4w">`
+  + S4(0,'角を書く',[[1,3]],1,IN4(2))
+  + S4(1,'＋・−を書く',[[3,5]],3,IN4(3)+Z4('tat',px4-27,my4-12,24,24,3,'＋')+Z4('yok',mx4-12,71.5,24,24,4,'−'))
+  + S4(2,'比を書く',[[5,8],[12,13,'src']],5,IN4(5)+Z4('tat',px4-27,my4-12,24,24,6,'1',12)+Z4('yok',mx4-19,71.5,38,25,7,M3,12)+Z4('sha',117,19,24,24,5,'2'))
+  + S4(3,'「2分の」を<br>つける',[[8,10],[10,12,'src']],8,IN4(8)+G4('tat',px4-27,my4-21,24,'1')+G4('yok',mx4-19,70,38,M3)+G4('sha',117,5,24,'2'))
+  + `</div><div class="a4w">${[['sin',FRC('1','2')],['cos','−'+FRC(R3,'2')],['tan','−'+FRC('1',R3)]].map(([f,v],i)=>`<div><span>${F9(f,150)} ＝</span><div class="a"><b class="lh" data-s="${10+i}">${v}</b><i class="now gwv" data-wa="${10+i}" data-wb="${11+i}"></i></div></div>`).join('')}</div>`
+  + T4(0,1,'','<b>4つの ステップ</b><br>で 求めよう',1) + T4(1,2,'①','<b>x軸との 間</b> の 角は？') + T4(2,3,'①','180° − 150°<br>＝ <b>30°</b>') + T4(3,4,'②',`${PP} が <b>上</b><br>→ 縦は <b>＋</b>`) + T4(4,5,'②',`${PP} が <b>左</b><br>→ 横は <b>−</b>`)
+  + T4(5,6,'③','30° の 三角形<br>→ 斜めは <b>2</b>') + T4(6,7,'③','30° の 向かい側<br>→ <b>1</b>') + T4(7,8,'③',`残りは <b>${R3}</b><br>②の <b>−</b> も つける`) + T4(8,9,'④','斜めを <b>1</b> にしたい<br><small>半径 1 の 円だから</small>') + T4(9,10,'④','全部 <b>2で わる</b>')
+  + T4(10,11,'',`${FN('sin')} は ④の <b class="nm-sin">縦</b>`) + T4(11,12,'',`${FN('cos')} は ④の <b class="nm-cos">横</b>`) + T4(12,13,'',`${FN('tan')} は ③の 比で<br>${W3('')[2]}<br>1 ÷ (${M3})`), 'uq94');
 /* 例2・問：図 → 比 → 値。m＝A（色の 欄 あり）・B（なし）・C（点P も 自分で かく） */
 const V9 = {120:['2',R3,'−1'],210:['2','−1',M3],135:[R2,'1','−1'],240:['2',M3,'−1'],315:[R2,'−1','1'],60:['2',R3,'1'],45:[R2,'1','1'],330:['2','−1',R3],225:[R2,'−1','−1']};
 const A9 = (d) => { const [s,t,y]=V9[d], sg=x=>x[0]==='−'?['−',x.slice(1)]:['',x], [a,b]=sg(t), [c,e]=sg(y), m=(a?1:0)^(c?1:0)?'−':'';
