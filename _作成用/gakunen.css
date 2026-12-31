@@ -305,8 +305,8 @@ body.dark .hsn :is(.kt,.kp),[data-theme="dark"] .hsn :is(.kt,.kp){color:#7cc0f5}
 .portrait .hsn{left:490px;top:575px}.portrait .tcard .fn3.hnt{left:476px;top:735px}
 /* ③-2：はさむ 2行の 表 */
 .unear>div>span:last-child{width:150px}.unear .hd span:last-child{font-size:inherit}.unear.nf>div>span:last-child{width:104px}.unear.nf .hd span:last-child{font-size:inherit}
-.unear .btw{position:relative;background:#fff1dc}.unear .btw span{color:#d9731a;font-weight:700}.unear .btw em{position:absolute;left:100%;margin-left:12px;font-style:normal;font-size:25px;font-weight:700;color:#d9731a;white-space:nowrap}
-body.dark .unear .btw,[data-theme="dark"] .unear .btw{background:#4a3a28}
-.unear.nf{left:962px}.unear.nf .btw em{display:none}
-.ufin.an{top:462px}.uokr{position:absolute;left:760px;top:562px;font-size:25px;font-weight:700;color:var(--ink);white-space:nowrap}.uokr.nf{left:716px;top:520px;font-size:23px}
+.unear>.btw{position:relative;height:0;border:0;z-index:2}.unear .btw em{position:absolute;left:100%;top:-17px;margin-left:9px;font-style:normal;font-size:22px;line-height:34px;font-weight:700;color:#d9731a;white-space:nowrap}.unear .btw i{font-style:normal}
+.unear.nf{left:925px}.unear.nf .btw i{display:none}
+.ufin.an{top:430px}.uokr{position:absolute;left:760px;top:530px;font-size:25px;font-weight:700;color:var(--ink);white-space:nowrap}.uokr.nf{left:716px;top:520px;font-size:23px}
 .portrait .tcard .ufin.an{top:940px}.portrait .uokr{left:300px;top:1036px}
+.portrait .tcard.uform .unear.nf{left:412px}

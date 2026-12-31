@@ -145,10 +145,10 @@ DECK = {title:'③-1 三角比の利用', pages:[
 D32 = r'''
 const KK = GK + '　③-2';
 const FA = f => `${FN(f)}A`;
-/* 表は はさむ 2行だけ（先生の 指示 12/31）：v が 間に 入る → 近い ほう。a＝表、b＝間に 入る、c＝近い ほうを 選ぶ。「差」は 書かない */
+/* 表は はさむ 2行だけ（先生の 指示 12/31）：v が 間に 入る → 近い ほう。a＝表、b＝間に 入る、c＝近い ほうを 選ぶ。「差」は 書かない。2行の 間は あけない（先生の 指示）：境目を 右から 矢印で 指す */
 const PAIR = (f, d, v) => [d-1,d+1].filter(k=>(VALT(f,k)-v)*(VALT(f,d)-v)<0).concat(d).sort((x,y)=>x-y);
 const NEAR = (f, d, v, a, b, c) => { const [p,q]=PAIR(f,d,v), R=k=>`<div class="${k===d?'win':''}" data-o="${c}"><span>${k}°</span><span>${VALT(f,k)}</span></div>`;
-  return `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span></div>${R(p)}<div class="btw"><span></span><span class="lh" data-s="${b}">${v}</span><em class="lh" data-s="${b}">← この 間</em></div>${R(q)}</div>`; };
+  return `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span></div>${R(p)}<div class="btw"><em class="lh" data-s="${b}">← ${v}<i> は この 間</i></em></div>${R(q)}</div>`; };
 const OKR = (f, d, v, s, c='') => { const [p,q]=PAIR(f,d,v); return `<div class="uokr lh ${c}" data-s="${s}">「${p}° から ${q}° の 間」でも よい</div>`; };
 const FIN = (d, s) => `<div class="ufin an lh" data-s="${s}">∠${UP('A')} は 約 <b>${d}°</b></div>`;
 const exS = {k:1,u:2,w:4};

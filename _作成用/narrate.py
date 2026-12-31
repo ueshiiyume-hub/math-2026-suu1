@@ -31,7 +31,7 @@ def parse(path):
             cur = int(m.group(1)) - 1
             slides[cur] = []
             continue
-        m = re.match(r'^(\d+)\s*[:：]\s*(.*)$', t)
+        m = re.match(r'^(\d+)録?\s*[:：]\s*(.*)$', t)
         if cur is None or not m:
             sys.exit(f'原稿の 書き方が ちがう 行：{ln}')
         slides[cur].append((int(m.group(1)), m.group(2).strip()))
