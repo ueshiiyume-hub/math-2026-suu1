@@ -1,11 +1,10 @@
-"""学年末考査まで ⑤（No.10〜14）：⑤-1 三角比の拡張・⑤-2 三角比の＋・− の デッキ（2026-12-31）
+"""学年末考査まで ⑤（No.10〜14）：⑤-1・⑤-2 三角比の拡張 の デッキ（2026-12-31。⑤-1 と ⑤-2 は 1つの スライド、間に 区切りの ページ＝先生の 指示）
 いちばん 大事な こと：⑤-1＝sin は 縦・cos は 横・tan は 傾き、⑤-2＝点P の 場所を 見れば 決まる。
 円の 図は UC（点P が 番ごとに 円の 上を 動く）、⑤-2 の 枠は PM（プリントの 1段と 同じ 形、座標は プリントの pdf の pt）。答えは 解答ページ（kaitou_nogk5.py）と 同じ"""
 from decks_gk3 import COMMON, END
 
 def add(decks):
-    decks['5-1_三角比の拡張'] = ('⑤-1 三角比の拡張', COMMON + UCJS + D51 + END)
-    decks['5-2_三角比のプラスマイナス'] = ('⑤-2 三角比の＋・−', COMMON + UCJS + D52 + END)
+    decks['5-1_三角比の拡張'] = ('⑤-1・⑤-2 三角比の拡張', COMMON + UCJS + D51 + D52 + END)
 
 UCJS = r'''
 const TH = '<i class="v">θ</i>', FT = f => `<span class="ftn">${FN(f)}&thinsp;${TH}</span>`, NM5 = {sin:'縦',cos:'横',tan:'傾き'};
@@ -56,7 +55,7 @@ const DC = (f,n,sub) => `<div class="dc5 d-${f}"><div class="f">${FT(f)}</div><d
 '''
 
 D51 = r'''
-const KK = GK + '　⑤-1', C5 = {W:580,H:570,cx:290,cy:285,R:205,x:14,y:62,one:1,lab:'θ',r1:1,sq:1};
+const KK = GK + '　⑤-1・⑤-2', C5 = {W:580,H:570,cx:290,cy:285,R:205,x:14,y:62,one:1,lab:'θ',r1:1,sq:1};
 /* これまでの 三角比（プリントの 上の 枠） */
 const T0 = (h,y1) => TRI({cls:'t5',P:{A:[40,290],B:[440,76],C:[440,290]},w:540,h:360,x:20,y:90,vx:false,td:38,sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],angs:[{v:'A',lab:'θ',r:56,ld:84}],on:{sha:0,tat:0,yok:0},tags:h});
 const DB = (r,n) => `<span class="gdb gc-${r}"><span class="lh" data-s="${n}">${ROLE[r]}</span></span>`;
@@ -75,7 +74,7 @@ const ONE = PG(`<div class="uh">考え方を 変える：斜辺を <span class="
   + `<div class="on5">${[['sin','tat',SW],['cos','yok',SW],['tan','tat',null]].map(([f,a,b],i)=>`<div class="d-${f}">${FT(f)}<span>＝</span><span class="ufr n"><span class="uw uw-${a} static">${ROLE[a]}</span><i></i><span class="uw uw-${b?'sha':'yok'} static">${b||'横'}</span></span><span class="lh r" data-s="${i+2}">＝ <b>${NM5[f]}</b></span></div>`).join('')}</div>`
   + N4(2,4,'1 で わるから、<b>そのままの 長さ</b>',60,470,'l') + N4(4,5,'1次関数の <b>傾き</b> と 同じ<br>横に 進んで、縦に 上がる',60,456,'l'));
 /* 坂を 登る：30° → 坂を 回して 60°（もっと 高く、前には 少し）→ 90°の 壁（前に 進まない＝0）→ 150°（高く、逆に） */
-const SL = (ang,cs,gh,rows,ex) => PG(`<div class="uh">坂を 登ると…</div>`, HL(ang,cs,gh) + `<div class="qa5 row">${rows.map(([f,w,v],i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${cs+i+1}">${w}</div><div class="a${v.length>1?' s':''}"><b class="lh" data-s="${cs+i+1}">${v}</b></div></div>`).join('')}</div>` + ex);
+const SL = (ang,cs,gh,rows,ex) => PG(`<div class="uh">坂を 登ると…</div>`, HL(ang,cs,gh) + `<div class="qa5 row">${rows.map(([f,w,v],i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${cs+i+1}">${w}</div><div class="a${v.length>1?' s':''}"><b class="lh late" data-s="${cs+i+1}">${v}</b></div></div>`).join('')}</div>` + ex);
 const S1 = SL([[0,30,0],[1,30,1]],1,0,[['sin','高く なる','＋'],['cos','前に 進む','＋']], N4(0,1,'坂を 登ると<br><b>どこへ</b> 進む？',110,170,'l'));
 const S2 = SL([[0,30,0],[1,60,0],[2,60,1]],2,30,[['sin','もっと 上','大きい'],['cos','前に 少し','小さい']], N4(0,2,'坂を <b>もっと 急に</b> すると？',90,190,'l'));
 const S3 = SL([[0,60,0],[1,90,0],[2,90,1]],2,60,[['sin','一番 上','1'],['cos','<b>進まない</b>','0']], N4(0,2,'まっすぐな <b>壁</b>に すると？',90,190,'l'));
@@ -86,16 +85,18 @@ const DEFN = PG(`<div class="uh">拡張した 三角比の 定義</div>`, UC({..
 /* 90°を 超えても 同じ */
 const OV = PG(`<div class="uh">90°を 超えても 同じ</div>`, UC({...C5,ang:[[0,50],[1,125],[2,215],[3,410]],tat:[0],yok:[0],line:[0],lt:'sin',ly:'cos'}) + CARD3([0,0,0]).replace(/class="lh" data-s="0"/g,'') + N4(1,2,`横が <b>逆向き</b> → ${FN('cos')} は <b>マイナス</b>`,590,6,'l')
   + B4(4,5,`点${UP('P')} が どこに いても、<b>縦・横・傾き</b>`,590,6,'l'));
-DECK = {title:'⑤-1 三角比の拡張', pages:[
+const P1 = [
   {name:'表紙', html:coverF(KK, '三角比の <span class="mk">拡張</span>', '90°を 超える 角の 三角比', '半径 1 の 円で 考える', fpol('斜辺 ＝ 1', '縦・横・傾き', '考え方を 変える'), '新しい 見方')},
   {name:'これまでの 三角比', html:OLD}, {name:'考えたい 角', html:WHY}, {name:'斜辺を 1 に すると', html:ONE},
   {name:'坂を 登る（30°）', html:S1}, {name:'坂を 登る（60°）', html:S2}, {name:'坂を 登る（90°）', html:S3}, {name:'坂を 登る（150°）', html:S4}, {name:'拡張した 三角比の 定義', html:DEFN}, {name:'90°を 超えても 同じ', html:OV}
-]};
+];
 '''
 
 D52 = r'''
-const KK = GK + '　⑤-2', PP = UP('P');
-/* 今回の ポイント：点P の 場所 → ＋・− */
+/* ⑤-2：区切りの ページから */
+const PP = UP('P');
+const SEC = PG('', `<div class="sec5"><i>⑤-2　プリント No.11</i><b>三角比の <em>＋・−</em></b><span>点${PP} の 場所を 見れば 決まる</span></div>`);
+/* ポイント：点P の 場所 → ＋・− */
 const PT = PG('', `<div class="ukey pt p5">点${UP('P')} の <b>場所</b> を 見れば、<b>＋・−</b> が 決まる</div><div class="pc5">${[['sin',{tat:[0],ang:[[0,50],[1,310]]},'上か 下か'],['cos',{yok:[0],ang:[[0,50],[2,130]]},'右か 左か'],['tan',{line:[0],ang:[[0,50],[3,130]]},'右上がりか 右下がりか']].map(([f,o,t],i)=>`<div class="d-${f}"><div class="f">${FT(f)}　<b>${NM5[f]}</b></div>${UC({W:300,H:270,cx:150,cy:135,R:92,x:20,y:66,...o})}<b class="lh s" data-s="${i+1}">${t}</b></div>`).join('')}</div>`);
 /* プリントの 1段：[中心の x, 半径, 角度, 枠の 左, 名前, 答え]（pt、y は 段の 上から）。図は 印刷 済み、答えは 番ごと */
 const PM = (f,F) => { const col={sin:['#f3f7e9','#9bbb59'],cos:['#e8f7ee','#00b050'],tan:['#faeeed','#c0504d']}[f], bg={'＋':'#fbd5b5','−':'#daeef3','1':'#fbd5b5','−1':'#daeef3'};
@@ -105,12 +106,12 @@ const PM = (f,F) => { const col={sin:['#f3f7e9','#9bbb59'],cos:['#e8f7ee','#00b0
     h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#a6a6a6" stroke-width=".7"/>`+l(cx-e,cy,cx+e,cy,'#7f7f7f',.7)+l(cx,cy-e,cx,cy+e,'#7f7f7f',.7);
     if(f==='sin') h+=l(X,cy,X,Y,'#9bbb59',4.5); if(f==='cos'){ h+=l(cx,cy,X,cy,'#00b050',4.5); if(Math.abs(Y-cy)>1&&Math.abs(X-cx)>1) h+=`<line x1="${X}" y1="${cy}" x2="${X}" y2="${Y}" stroke="#a6a6a6" stroke-width=".8" stroke-dasharray="3 2"/>`; }
     h+=l(cx,cy,X,Y,'#c00000',1.3)+`<circle cx="${X}" cy="${Y}" r="2.2" fill="#c00000"/><text class="pp" x="${X+(Math.abs(X-cx)<1?8:X>cx?6:-6)}" y="${Y+(Y>cy+1?6:-6)}">P</text>`
-      + `<text class="pn" x="${bx-3}" y="91">${nm}</text><rect x="${bx}" y="79.5" width="${w}" height="20" fill="${bg[an]||'#e5e5e5'}"/><text class="pa sv" data-s="${i+1}" x="${bx+w/2}" y="90.5">${an}</text><rect class="pw gwv" data-wa="${i+1}" data-wb="${i+2}" x="${bx-1.2}" y="78.3" width="${w+2.4}" height="22.4"/>`; });
+      + `<text class="pn" x="${bx-3}" y="91">${nm}</text><rect x="${bx}" y="79.5" width="${w}" height="20" fill="${bg[an]||'#e5e5e5'}"/><text class="pa sv" data-s="${2*i+2}" x="${bx+w/2}" y="90.5">${an}</text><rect class="pw gwv" data-wa="${2*i+1}" data-wb="${2*i+3}" x="${bx-1.2}" y="78.3" width="${w+2.4}" height="22.4"/>`; });
   return `<svg class="pm5" viewBox="63 -1.5 470.4 105" width="1128" height="252">${h}</svg>`; };
-/* 上：大きな 円で 点P が 動く ＋ ことば。下：プリントの 段 */
+/* 上：大きな 円で 点P が 動く ＋ ことば（1つに 2回：場所「P が 上」で 止まる → 答え「縦は ＋」。先生の 指示）。下：プリントの 段 */
 const TEACH = (f,ang,F,T) => PG(`<div class="uh">${FT(f)} ＝ <b class="nm-${f}">${NM5[f]}</b></div>`,
-  UC({W:360,H:310,cx:180,cy:155,R:112,x:130,y:46,ang:[[0,ang[0]],...ang.map((d,i)=>[i+1,d])],...(f==='sin'?{tat:[0]}:f==='cos'?{yok:[0]}:{line:[0]})})
-  + `<div class="say5">${T.map(([a,b,c],i)=>`<div class="gwv" data-wa="${i+1}" data-wb="${i+2}"><span>${a}</span><em>${b}</em>${c?`<small>${c}</small>`:''}</div>`).join('')}<div class="gwv" data-wa="0" data-wb="1"><span>点${UP('P')} が 動くと、<b class="nm-${f}">${NM5[f]}</b> は？</span></div></div>` + PM(f,F), 'tp5');
+  UC({W:360,H:310,cx:180,cy:155,R:112,x:130,y:46,ang:[[0,ang[0]],...ang.map((d,i)=>[2*i+1,d])],...(f==='sin'?{tat:[0]}:f==='cos'?{yok:[0]}:{line:[0]})})
+  + `<div class="say5">${T.map(([a,b,c],i)=>`<div class="gwv" data-wa="${2*i+1}" data-wb="${2*i+3}"><span>${a}</span><div class="lh" data-s="${2*i+2}"><em>${b}</em>${c?`<small>${c}</small>`:''}</div></div>`).join('')}<div class="gwv" data-wa="0" data-wb="1"><span>点${UP('P')} が 動くと、<b class="nm-${f}">${NM5[f]}</b> は？</span></div></div>` + PM(f,F), 'tp5');
 const tS = TEACH('sin',[50,310,180,90,270],[[176.1,28,50,169.9,'上','＋'],[264.1,28,-50,257.9,'下','−'],[352.1,28,180,360.1,'縦がない','0'],[433.1,21,90,432.1,'上端','1'],[495.1,21,-90,494.1,'下端','−1']],
   [[PP+' が <b>上</b>','縦は <b>＋</b>'],[PP+' が <b>下</b>','縦は <b>−</b>'],['縦が <b>ない</b>','<b>0</b>'],[PP+' が <b>上の はし</b>','<b>1</b>','半径が 1 だから'],[PP+' が <b>下の はし</b>','<b>−1</b>']]);
 const tC = TEACH('cos',[50,130,90,0,180],[[176.1,28,50,169.9,'右','＋'],[264.1,28,130,257.9,'左','−'],[352.1,28,90,360.1,'横がない','0'],[433.1,21,0,432.1,'右端','1'],[495.1,21,180,494.1,'左端','−1']],
@@ -122,10 +123,9 @@ const todo = PG('', TODO([['プリントの続き',UP('No.11'),[[`⑤-2${UP('A')
 /* 問：1問 1ページ。w＝[縦の 理由, 横, 傾き]、v＝答え */
 const Q5 = (tag,n,d,w,v) => PG(ptag('プリント問題⑤-2'+tag)+`<div class="uh p">${n}　${d}°</div>`,
   UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,ang:[[0,d]],lab:d+'°',la:d===0?null:d===60?28:d===315?160:d===210?65:32,tat:[1],yok:[2],line:[3]})
-  + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${i+1}">${w[i]}</div><div class="a"><b class="lh" data-s="${i+1}">${v[i]}</b></div></div>`).join('')}</div>`, 'tq5');
-DECK = {title:'⑤-2 三角比の＋・−', pages:[
-  {name:'表紙', html:coverF(KK, '三角比の <span class="mk">＋・−</span>', `点${UP('P')} の 場所を 見れば 決まる`, '縦・横・傾き を 見る', fpol(`点${UP('P')} の 場所`, '＋・−', '縦・横・傾き'), '＋か − か')},
-  {name:'今回の ポイント', html:PT}, {name:'sin θ は 縦', html:tS}, {name:'cos θ は 横', html:tC}, {name:'tan θ は 傾き', html:tT}, {name:'今から やること', html:todo},
+  + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${i+1}">${w[i]}</div><div class="a"><b class="lh late" data-s="${i+1}">${v[i]}</b></div></div>`).join('')}</div>`, 'tq5');
+DECK = {title:'⑤-1・⑤-2 三角比の拡張', pages:[...P1,
+  {name:'⑤-2　＋・−', html:SEC}, {name:'＋・−の ポイント', html:PT}, {name:'sin θ は 縦', html:tS}, {name:'cos θ は 横', html:tC}, {name:'tan θ は 傾き', html:tT}, {name:'今から やること', html:todo},
   {name:'⑤-2A ⑴', html:Q5(UP('A'),'⑴',60,['上','右','右上がり'],['＋','＋','＋'])}, {name:'⑤-2A ⑵', html:Q5(UP('A'),'⑵',150,['上','左','右下がり'],['＋','−','−'])},
   {name:'⑤-2A ⑶', html:Q5(UP('A'),'⑶',210,['下','左','右上がり'],['−','−','＋'])}, {name:'⑤-2A ⑷', html:Q5(UP('A'),'⑷',315,['下','右','右下がり'],['−','＋','−'])},
   {name:'⑤-2B ⑴', html:Q5(UP('B'),'⑴',0,['縦が ない','右の はし','水平'],['0','1','0'])}, {name:'⑤-2B ⑵', html:Q5(UP('B'),'⑵',90,['上の はし','横が ない','垂直'],['1','0','なし'])},
