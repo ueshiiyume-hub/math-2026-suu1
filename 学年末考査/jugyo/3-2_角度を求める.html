@@ -1643,6 +1643,13 @@ body.dark .fn3.goal,[data-theme="dark"] .fn3.goal{color:#7cc0f5}
 body.dark .hsn :is(.kt,.kp),[data-theme="dark"] .hsn :is(.kt,.kp){color:#7cc0f5}
 .hsn .gwv.wv-on{animation:lateon .25s var(--d,0s) backwards}
 .portrait .hsn{left:490px;top:575px}.portrait .tcard .fn3.hnt{left:476px;top:735px}
+/* ③-2：はさむ 2行の 表 */
+.unear>div>span:last-child{width:150px}.unear .hd span:last-child{font-size:inherit}.unear.nf>div>span:last-child{width:104px}.unear.nf .hd span:last-child{font-size:inherit}
+.unear .btw{position:relative;background:#fff1dc}.unear .btw span{color:#d9731a;font-weight:700}.unear .btw em{position:absolute;left:100%;margin-left:12px;font-style:normal;font-size:25px;font-weight:700;color:#d9731a;white-space:nowrap}
+body.dark .unear .btw,[data-theme="dark"] .unear .btw{background:#4a3a28}
+.unear.nf{left:962px}.unear.nf .btw em{display:none}
+.ufin.an{top:462px}.uokr{position:absolute;left:760px;top:562px;font-size:25px;font-weight:700;color:var(--ink);white-space:nowrap}.uokr.nf{left:716px;top:520px;font-size:23px}
+.portrait .tcard .ufin.an{top:940px}.portrait .uokr{left:300px;top:1036px}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2589,8 +2596,8 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.1_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.3_2026-12-31"}], ME = "3-2_角度を求める";
-const VER = '<i class="nv">ver</i> 1.3　2026-12-31';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.1_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.4_2026-12-31"}], ME = "3-2_角度を求める";
+const VER = '<i class="nv">ver</i> 1.4　2026-12-31';
 
 var DECK;
 {
@@ -2676,8 +2683,11 @@ const PFIG = (n, x, deg, side, o={}) => `<div class="upf" style="--x:${x}px"><b>
 
 const KK = GK + '　③-2';
 const FA = f => `${FN(f)}A`;
-/* 表の 近い 3行と「差」。a＝出る 番、b＝差、c＝選ぶ */
-const NEAR = (f, d, v, a, b, c) => `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span><span class="sv" data-s="${b}">${v} との 差</span></div>${[d-1,d,d+1].map(k=>`<div class="${k===d?'win':'lose'}" data-o="${c}"><span>${k}°</span><span>${VALT(f,k)}</span><span class="sv" data-s="${b}">${Math.abs(VALT(f,k)-v).toFixed(4)}</span></div>`).join('')}</div>`;
+/* 表は はさむ 2行だけ（先生の 指示 12/31）：v が 間に 入る → 近い ほう。a＝表、b＝間に 入る、c＝近い ほうを 選ぶ。「差」は 書かない */
+const PAIR = (f, d, v) => [d-1,d+1].filter(k=>(VALT(f,k)-v)*(VALT(f,d)-v)<0).concat(d).sort((x,y)=>x-y);
+const NEAR = (f, d, v, a, b, c) => { const [p,q]=PAIR(f,d,v), R=k=>`<div class="${k===d?'win':''}" data-o="${c}"><span>${k}°</span><span>${VALT(f,k)}</span></div>`;
+  return `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span></div>${R(p)}<div class="btw"><span></span><span class="lh" data-s="${b}">${v}</span><em class="lh" data-s="${b}">← この 間</em></div>${R(q)}</div>`; };
+const OKR = (f, d, v, s, c='') => { const [p,q]=PAIR(f,d,v); return `<div class="uokr lh ${c}" data-s="${s}">「${p}° から ${q}° の 間」でも よい</div>`; };
 const FIN = (d, s) => `<div class="ufin an lh" data-s="${s}">∠${UP('A')} は 約 <b>${d}°</b></div>`;
 const exS = {k:1,u:2,w:4};
 const ex = PG(`<div class="uh">例　∠${UP('A')} の 大きさ</div>`, ASK('tat','yok',3,4) + CARDS('tat','yok','tan',exS)
@@ -2687,18 +2697,18 @@ const ex = PG(`<div class="uh">例　∠${UP('A')} の 大きさ</div>`, ASK('ta
   + FRM('fmR b2',293.8,107,1.9,f=>f.FB([293.8,107,418.8,152.3],'c-bl bd',5,[FA('tan'),FRC('3','10')],363.5) + f.FB([356.5,156.1,483.3,187.2],'c-bl',6,['','0.3'],363.5)
     + f.T(398,191,`一番近い ${FN('tan')}の値は・・・`,'sm') + f.FB([346.4,206.9,505.3,238.1],'c-bl',9,[`${FN('tan')}17°`,'0.3057'],415.5) + f.AR(345.8,245.2)
     + f.FB([307.6,266.7,403.9,297.8],'c-an an2',10,'17°') + f.T(312,273.5,`∠<i class="v">A</i>は、約`,'mid'))
-  + NEAR('tan',17,0.3,7,8,9).replace('unear','unear nf') + `<div class="uask nr nf gwv" data-wa="7" data-wb="9">0.3 に 一番 近いのは？</div>`, 'uform');
+  + NEAR('tan',17,0.3,7,8,9).replace('unear','unear nf') + `<div class="uask nr nf gwv" data-wa="8" data-wb="9">0.3 に 近いのは？</div>` + OKR('tan',17,0.3,11,'nf'), 'uform');
 const PN = 'プリント問題③-2';
 const prob = PG('', `<div class="uph">◎${PN}</div><div class="upl">図の 直角三角形 ${UP('ABC')} に おいて、∠${UP('A')} の 大きさは 約何度か 求めよ。</div>`
   + PFIG('⑴', 30, 24, {tat:'2',yok:'5'}) + PFIG('⑵', 420, 50, {sha:'5',tat:'4'}) + PFIG('⑶', 790, 26, {sha:'10',yok:'9'})
   + `<div class="ukey low">まず <b>どの 三角比を 使うか</b> 選ぼう</div>`, 'uprob p3');
-const Q = (n, deg, side, k, u, f, a, b, v, d) => US({tag:PN, hd:`${n}　∠${UP('A')} の 大きさ`, deg, side, k, u, f, both:true, s:{k:1,u:1,w:2},
-  eq:[[FA(f), CF(f,a,b), 3], ['', String(v), 3]], more: NEAR(f,d,v,4,4,5) + FIN(d,5)});
+const Q = (n, deg, side, k, u, f, a, b, v, d, o={}) => US({tag:PN, hd:`${n}　∠${UP('A')} の 大きさ`, deg, side, k, u, f, both:true, s:{k:1,u:1,w:2},
+  eq:[[FA(f), CF(f,a,b), 3], ['', String(v), 3]], more: NEAR(f,d,v,4,5,6) + FIN(d,6) + OKR(f,d,v,7), ...o});
 DECK = {title:'③-2 角度を求める', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">角度</span>を 求める', '2つの 辺 → 角度', `${FN('sin')}・${FN('cos')}・${FN('tan')} の どれを 使う？`, fpol(`${CH('tat')} と ${CH('yok')}`, FN('tan'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
   {name:'今回の ポイント', html:POINT(true)}, {name:'例', html:ex}, {name:PN, html:prob},
   {name:'③-2 ⑴', html:Q('⑴',24,{tat:'2',yok:'5'},'tat','yok','tan','2','5',0.4,22)},
-  {name:'③-2 ⑵', html:Q('⑵',50,{sha:'5',tat:'4'},'sha','tat','sin','4','5',0.8,53)},
+  {name:'③-2 ⑵', html:Q('⑵',50,{sha:'5',tat:'4'},'sha','tat','sin','4','5',0.8,53,{top:84})},
   {name:'③-2 ⑶', html:Q('⑶',26,{sha:'10',yok:'9'},'sha','yok','cos','9','10',0.9,26)}
 ]};
 

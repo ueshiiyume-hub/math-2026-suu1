@@ -145,8 +145,11 @@ DECK = {title:'③-1 三角比の利用', pages:[
 D32 = r'''
 const KK = GK + '　③-2';
 const FA = f => `${FN(f)}A`;
-/* 表の 近い 3行と「差」。a＝出る 番、b＝差、c＝選ぶ */
-const NEAR = (f, d, v, a, b, c) => `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span><span class="sv" data-s="${b}">${v} との 差</span></div>${[d-1,d,d+1].map(k=>`<div class="${k===d?'win':'lose'}" data-o="${c}"><span>${k}°</span><span>${VALT(f,k)}</span><span class="sv" data-s="${b}">${Math.abs(VALT(f,k)-v).toFixed(4)}</span></div>`).join('')}</div>`;
+/* 表は はさむ 2行だけ（先生の 指示 12/31）：v が 間に 入る → 近い ほう。a＝表、b＝間に 入る、c＝近い ほうを 選ぶ。「差」は 書かない */
+const PAIR = (f, d, v) => [d-1,d+1].filter(k=>(VALT(f,k)-v)*(VALT(f,d)-v)<0).concat(d).sort((x,y)=>x-y);
+const NEAR = (f, d, v, a, b, c) => { const [p,q]=PAIR(f,d,v), R=k=>`<div class="${k===d?'win':''}" data-o="${c}"><span>${k}°</span><span>${VALT(f,k)}</span></div>`;
+  return `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span></div>${R(p)}<div class="btw"><span></span><span class="lh" data-s="${b}">${v}</span><em class="lh" data-s="${b}">← この 間</em></div>${R(q)}</div>`; };
+const OKR = (f, d, v, s, c='') => { const [p,q]=PAIR(f,d,v); return `<div class="uokr lh ${c}" data-s="${s}">「${p}° から ${q}° の 間」でも よい</div>`; };
 const FIN = (d, s) => `<div class="ufin an lh" data-s="${s}">∠${UP('A')} は 約 <b>${d}°</b></div>`;
 const exS = {k:1,u:2,w:4};
 const ex = PG(`<div class="uh">例　∠${UP('A')} の 大きさ</div>`, ASK('tat','yok',3,4) + CARDS('tat','yok','tan',exS)
@@ -156,18 +159,18 @@ const ex = PG(`<div class="uh">例　∠${UP('A')} の 大きさ</div>`, ASK('ta
   + FRM('fmR b2',293.8,107,1.9,f=>f.FB([293.8,107,418.8,152.3],'c-bl bd',5,[FA('tan'),FRC('3','10')],363.5) + f.FB([356.5,156.1,483.3,187.2],'c-bl',6,['','0.3'],363.5)
     + f.T(398,191,`一番近い ${FN('tan')}の値は・・・`,'sm') + f.FB([346.4,206.9,505.3,238.1],'c-bl',9,[`${FN('tan')}17°`,'0.3057'],415.5) + f.AR(345.8,245.2)
     + f.FB([307.6,266.7,403.9,297.8],'c-an an2',10,'17°') + f.T(312,273.5,`∠<i class="v">A</i>は、約`,'mid'))
-  + NEAR('tan',17,0.3,7,8,9).replace('unear','unear nf') + `<div class="uask nr nf gwv" data-wa="7" data-wb="9">0.3 に 一番 近いのは？</div>`, 'uform');
+  + NEAR('tan',17,0.3,7,8,9).replace('unear','unear nf') + `<div class="uask nr nf gwv" data-wa="8" data-wb="9">0.3 に 近いのは？</div>` + OKR('tan',17,0.3,11,'nf'), 'uform');
 const PN = 'プリント問題③-2';
 const prob = PG('', `<div class="uph">◎${PN}</div><div class="upl">図の 直角三角形 ${UP('ABC')} に おいて、∠${UP('A')} の 大きさは 約何度か 求めよ。</div>`
   + PFIG('⑴', 30, 24, {tat:'2',yok:'5'}) + PFIG('⑵', 420, 50, {sha:'5',tat:'4'}) + PFIG('⑶', 790, 26, {sha:'10',yok:'9'})
   + `<div class="ukey low">まず <b>どの 三角比を 使うか</b> 選ぼう</div>`, 'uprob p3');
-const Q = (n, deg, side, k, u, f, a, b, v, d) => US({tag:PN, hd:`${n}　∠${UP('A')} の 大きさ`, deg, side, k, u, f, both:true, s:{k:1,u:1,w:2},
-  eq:[[FA(f), CF(f,a,b), 3], ['', String(v), 3]], more: NEAR(f,d,v,4,4,5) + FIN(d,5)});
+const Q = (n, deg, side, k, u, f, a, b, v, d, o={}) => US({tag:PN, hd:`${n}　∠${UP('A')} の 大きさ`, deg, side, k, u, f, both:true, s:{k:1,u:1,w:2},
+  eq:[[FA(f), CF(f,a,b), 3], ['', String(v), 3]], more: NEAR(f,d,v,4,5,6) + FIN(d,6) + OKR(f,d,v,7), ...o});
 DECK = {title:'③-2 角度を求める', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">角度</span>を 求める', '2つの 辺 → 角度', `${FN('sin')}・${FN('cos')}・${FN('tan')} の どれを 使う？`, fpol(`${CH('tat')} と ${CH('yok')}`, FN('tan'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
   {name:'今回の ポイント', html:POINT(true)}, {name:'例', html:ex}, {name:PN, html:prob},
   {name:'③-2 ⑴', html:Q('⑴',24,{tat:'2',yok:'5'},'tat','yok','tan','2','5',0.4,22)},
-  {name:'③-2 ⑵', html:Q('⑵',50,{sha:'5',tat:'4'},'sha','tat','sin','4','5',0.8,53)},
+  {name:'③-2 ⑵', html:Q('⑵',50,{sha:'5',tat:'4'},'sha','tat','sin','4','5',0.8,53,{top:84})},
   {name:'③-2 ⑶', html:Q('⑶',26,{sha:'10',yok:'9'},'sha','yok','cos','9','10',0.9,26)}
 ]};
 '''
