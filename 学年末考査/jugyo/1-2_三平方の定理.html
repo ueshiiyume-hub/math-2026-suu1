@@ -1523,8 +1523,8 @@ body.dark .tpr>.tph,[data-theme="dark"] .tpr>.tph{background:#2c5666}
 .uask{position:absolute;left:0;top:14px;padding:12px 18px;border-radius:14px;border:2.5px solid #e0b020;background:#fff0b8;color:#4a3a10;font-size:29px;font-weight:700;white-space:nowrap}
 .ures{position:absolute;left:0;top:0;line-height:1.75}.ures em,.urule em{font-style:normal;color:var(--accent);font-size:1.35em;font-weight:700}
 .ucards{position:absolute;left:500px;top:22px;display:flex;gap:12px}
-.ucard{width:214px;height:146px;box-sizing:border-box;border:3px solid rgba(120,130,150,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:28px;color:var(--ink);white-space:nowrap;transition:opacity .4s,border-color .3s,box-shadow .3s}
-.ucard.lose.on{opacity:.22}.ucard.win.on{border:6px solid var(--accent)}
+.ucard{width:150px;height:102px;box-sizing:border-box;border:3px solid rgba(120,130,150,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:20px;color:var(--ink);white-space:nowrap;transition:opacity .4s,border-color .3s,box-shadow .3s}
+.ucard.lose.on{opacity:.22}.ucard.win.on{border:4px solid var(--accent)}
 .ufr{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-left:4px}.ufr>i{width:100%;min-width:66px;height:3px;background:var(--ink)}
 .uw{display:flex;align-items:center;justify-content:center;min-width:56px;height:50px;padding:0 6px;border-radius:7px;font-weight:700;font-size:32px;transition:background .3s}
 .ufr.n .uw{height:44px;font-size:36px;font-weight:400}
@@ -1592,6 +1592,18 @@ body.dark .fb.c-sha,[data-theme="dark"] .fb.c-sha{background:#5a3838}body.dark .
 .portrait .tcard.uform .fmL{left:150px;top:140px}.portrait .tcard.uform .ucards{top:614px}.portrait .tcard.uform .fmR{left:40px;top:782px;transform:scale(.82);transform-origin:0 0}
 .portrait .uform .uask.fq,.portrait .uform .ufit{top:80px;left:200px;font-size:27px}
 .portrait .tcard.uform .unear.nf{left:466px;top:800px}.portrait .tcard.uform .uask.nr.nf{left:420px;top:1050px;font-size:23px}
+/* カードは ヒント＝7割の 大きさ（先生の 指示 12/31） */
+.ucard .uw{min-width:36px;height:34px;font-size:23px;padding:0 4px}.ucard .ufr{gap:3px;margin-left:3px}.ucard .ufr>i{min-width:44px;height:2px}
+/* 計算の 手順の 動き（STEPS） */
+.fn3{position:absolute;font-size:23px;line-height:1.5;font-weight:700;color:var(--ink);white-space:nowrap}.fn3 b{color:var(--accent)}.fn3 .v{font-family:"Times New Roman",serif}
+.fn3.box{background:#fff4c4;border:3px solid #e0b030;border-radius:12px;padding:10px 14px;color:#443a10;font-size:22px}.fn3.box b{color:#c0392b}
+.fn3.x10{font-size:35px;color:#e07b00;transform:scale(.4)}.fn3.x10.wv-on{transform:none;transition:transform .35s,opacity .2s}
+.gsw3{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.gsw3 path{fill:none;stroke-width:4;stroke-linecap:round}
+.cxw{position:relative;display:inline-block}.cxl{position:absolute;left:-4px;right:-4px;top:50%;height:4px;border-radius:2px;background:#e07b00;transform:rotate(-28deg)}.fn3 .cxl{right:24px}
+.dmv{position:absolute;left:-5px;bottom:-14px;width:30px;height:22px;overflow:visible}
+.t3{position:absolute;left:310px;top:-58px;background:var(--paper);border:2px solid var(--ink);font-size:25px;color:var(--ink)}
+.t3>div{display:flex;border-top:1px solid rgba(120,130,150,.4)}.t3>.hd{border-top:0;font-size:22px;background:rgba(120,130,150,.2)}.t3 span{display:flex;align-items:center;justify-content:center}.t3>div>span{width:96px;height:40px}.t3>div>span:first-child{width:58px}
+.t3 .co,.t3 .ro>span{background:rgba(90,170,215,.25)}.t3 .hit{background:rgba(90,170,215,.45)!important;box-shadow:inset 0 0 0 4px var(--accent);border-radius:20px;font-weight:700}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2538,7 +2550,7 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "1.3_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.2_2026-12-31"}], ME = "1-2_三平方の定理";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "1.4_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.3_2026-12-31"}], ME = "1-2_三平方の定理";
 const VER = '<i class="nv">ver</i> 1.8　2026-12-31';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};
