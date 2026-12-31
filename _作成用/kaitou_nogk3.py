@@ -36,8 +36,30 @@ G('プリント問題③-1A ⑵'); toku(370, 182, 'tan', '15°', 'x', '10', '0.2
 G('プリント問題③-1B ⑴'); put(pg, '6', 80, 453, 13); memo(pg, '小数第1位は 4 → 切り捨て', 160, 454, 8.5)
 G('プリント問題③-1B ⑵'); put(pg, '2.7', 321, 453, 13); memo(pg, '小数第2位は 7 → 切り上げ', 412, 454, 8.5)
 G('プリント問題③-1C')
-lines(pg, [[Rm('BC'), ' を ', 'x', Rm(' m'), ' とする'], [Rm('tan '), '52° = ', F('x', '40')], ['x', ' = 40 × ', Rm('tan '), '52°'], [Rm('  '), '= 40 × 1.2799'], [Rm('  '), '= 51.196'],
+lines(pg, [[Rm('BC'), ' を ', 'x', Rm(' m'), ' とする'], [Rm('tan '), '52° = ', F('x', '40')], ['x', ' = 40 × ', Rm('tan '), '52°'], [Rm('  '), '= 40 × 1.2799'], [Rm('  '), '= 4 × 12.799'], [Rm('  '), '= 51.196'],
            '小数第1位は 1 → 切り捨て', ['約 51', Rm(' m')]], 230, 548, 12, 7)
+memo(pg, '0 をとって、小数点を右に1つ', 366, 632, 7.5)
+def hissan(x, y, s=13, w=12.5):
+    """かけ算の 筆算 12.799 × 4（スライド ③-1 と 同じ、先生の 手書き 2026-12-31）。右に 小数点より 右の けた数 ③＋⓪＝③"""
+    def row(ds, yy, size=s, col=RED, i0=1):
+        COL[0] = col
+        for i, t in enumerate(ds):
+            if t != ' ': draw(pg, t, x + (i + i0) * w + (w - measure(t, size)[0]) / 2, yy, size)
+        COL[0] = RED
+    y1, y2, y3 = y + 12, y + 30, y + 55
+    row('12799', y1); row('4', y2, i0=5); row('×', y2, i0=0); row('51196', y3)
+    for yy in (y1, y3): draw(pg, '.', x + 3 * w - 1.6, yy, s)
+    pg.draw_line((x, y + 35), (x + 6 * w + 1, y + 35), color=RED, width=0.8)
+    row('1333', y + 42, 6.5, PALE)                                       # くり上がり
+    cx = x + 6 * w + 13
+    for t, yy in (('3', y1), ('0', y2), ('3', y3)):
+        COL[0] = PALE; draw(pg, t, cx - measure(t, 8)[0] / 2, yy - 1.6, 8)
+        pg.draw_circle((cx, yy - 4.4), 5.4, color=PALE, width=0.6)
+    draw(pg, '+', cx - measure('+', 7)[0] / 2, (y1 + y2) / 2 - 2.2, 7)
+    for d in (-1.2, 1.2): pg.draw_line((cx + d, y + 36.5), (cx + d, y + 42), color=PALE, width=0.6)
+    COL[0] = RED
+    piece([x - 1, y, cx + 7, y3 + 4])
+hissan(432, 572)
 # ===== No.8 ③-2 =====
 pen.page(2)
 G('③-2 追加例')
