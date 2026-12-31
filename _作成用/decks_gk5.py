@@ -154,18 +154,17 @@ const VF = o => { const S=190/56, cx=290, cy=300, R=190, d=o.d, t=d*Math.PI/180,
    ${one?'':G(o.t,pie(44,IA[0],IA[1],'v-in'))}${G(o.p,pie(34,0,d,'u-arc'))}
    ${G(o.t,L(cx,cy,X,cy,'v-y')+L(X,cy,X,Y,'v-t')+`<path class="u-sq" d="M${X-sx*k} ${cy}v${sy*k}h${sx*k}"/>`)}
    ${G(o.p,L(cx,cy,X,Y,'u-r')+`<circle class="u-p" cx="${X}" cy="${Y}" r="9"/><text class="u-tp" x="${cx+(R+27)*c}" y="${cy-(R+27)*n}">P</text>`+(one?'':`<text x="${d>270?cx-78:cx+76}" y="${cy-30}">${d}°</text>`))}</svg>`;
-  const B=(k,x,y,w,h,list)=>`<div class="vb ${o.box?'on':''} b-${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">${list.map(([a,b,h2])=>`<span class="${b!=null?'gwv':a?'sv':''}" ${b!=null?`data-wa="${a}" data-wb="${b}"`:a?`data-s="${a}"`:''}>${h2}</span>`).join('')}${o.box?list.filter(l=>l[0]).map(l=>`<i class="now gwv" data-wa="${l[0]}" data-wb="${l[0]+1}"></i>`).join(''):''}${o.tn&&k!=='sha'?`<strong class="hi9 h-${k} gwv" data-wa="${o.tn}" data-wb="99">${list[list.length-1][2]}</strong>`:''}</div>`;
+  const B=(k,x,y,w,h,list)=>`<div class="vb ${o.box?'on':''} b-${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">${list.map(([a,b,h2])=>`<span class="${b!=null?'gwv':a?'sv':''}" ${b!=null?`data-wa="${a}" data-wb="${b}"`:a?`data-s="${a}"`:''}>${h2}</span>`).join('')}${o.box?list.filter(l=>l[0]).map(l=>`<i class="now gwv" data-wa="${l[0]}" data-wb="${l[0]+1}"></i>`).join(''):''}${(o.rg||{})[k]?`<u class="fr9 gwv" data-wa="${o.rg[k]}" data-wb="${o.rg[k]+1}"></u>`:''}</div>`;
   const my=(cy+Y)/2, mx=(cx+X)/2, big=o.big, nx=-sx*Math.abs(n), ny=sy*Math.abs(c);   // 斜辺の 外がわ（y軸の ほう）
-  const tw=big?64:o.box?84:56, th=big?86:66, yw=big?104:o.box?94:72, hw=big?58:54, hh=big?86:60, od=big?62:o.box?48:36, hx=(cx+X)/2+nx*od*(.62/.62), hy=my+ny*od;
+  const tw=big?64:o.box?84:56, th=big?86:80, yw=big?104:o.box?94:72, hw=big?58:54, hh=big?86:80, od=big?62:o.box?48:36, hx=(cx+X)/2+nx*od*(.62/.62), hy=my+ny*od;
   const ish=one?iw+8:iw;
   return `<div class="vfw"${o.st?` style="${o.st}"`:''}>${svg}`
    + `<div class="vin ${o.a==null?'':''}" style="left:${sx>0?cx+ia:cx-ia-iw}px;top:${up?cy-io-ih:cy+io}px;width:${iw}px;height:${ih}px">${o.box&&!one?'<b></b>':''}<span class="${one?AT(o.p).c:AT(o.a).c}"${one?AT(o.p).t:AT(o.a).t}>${v}°</span>${o.box&&o.a?`<i class="now gwv" data-wa="${o.a}" data-wb="${o.a+1}"></i>`:''}</div>`
-   + (o.sha?B('sha',hx-hw/2,hy-hh/2,hw,hh,o.sha):'') + (o.tat?B('tat',sx>0?X+8:X-8-tw,my-th/2+(o.box&&!big?sy*7:0),tw,th,o.tat):'')
-   + (o.yok?B('yok',mx-yw/2+(o.box&&!big?sx*(v===60?34:14):0),sy>0?cy-14-(big?86:62):cy+14,yw,big?86:62,o.yok):'') + `</div>`; };
+   + (o.sha?B('sha',hx-hw/2,hy-hh/2,hw,hh,o.sha):'') + (o.tat?B('tat',sx>0?X+8:X-8-tw,my-th/2+(o.box&&!big&&v!==30?sy*7:0),tw,th,o.tat):'')
+   + (o.yok?B('yok',mx-yw/2+(o.box&&!big?sx*(v===60?34:14):0),sy>0?cy-12-(big?86:80):cy+12,yw,big?86:80,o.yok):'') + `</div>`; };
 const F9 = (f,d) => `<span class="ftn">${FN(f)}&thinsp;<span class="rm9">${d}°</span></span>`;
 /* 右の 答え 3つ。a＝[[ことば, 答え, 番], …]（sin・cos・tan） */
 const QA = (d,a,c='') => `<div class="qa5 v9 ${c}">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${F9(f,d)}</div><div class="lh w" data-s="${a[i][2]}">${a[i][0]}</div><div class="a"><b class="lh" data-s="${a[i][2]}">${a[i][1]}</b><i class="now gwv" data-wa="${a[i][2]}" data-wb="${a[i][2]+1}"></i></div></div>`).join('')}</div>`;
-const HV = h => `<b class="nm-sin">縦</b>`, W3 = r => [`${r}分の <b class="nm-sin">縦</b>`,`${r}分の <b class="nm-cos">横</b>`,`<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b>`];
 const NT = (a,b,t,c='') => N4(a,b,t,560,4,'l '+c), BT = (a,b,t) => B4(a,b,t,560,4,'l');
 /* どうやって 求める？ */
 const HOW = PG(`<div class="uh">${F9('sin',150)} の 値は？</div>`, VF({d:150,p:0,t:1,a:2}) +
@@ -213,13 +212,17 @@ const A9 = (d) => { const [s,t,y]=V9[d], sg=x=>x[0]==='−'?['−',x.slice(1)]:[
 const IN9 = d => d<90?`そのまま <b>${d}°</b>`:d<180?`180° − ${d}° ＝ <b>${180-d}°</b>`:d<270?`${d}° − 180° ＝ <b>${d-180}°</b>`:`360° − ${d}° ＝ <b>${360-d}°</b>`;
 const SG9 = d => `${PP} は <b>${d<180?'上':'下'}・${d<90||d>270?'右':'左'}</b> → 縦 <b>${d<180?'＋':'−'}</b>、横 <b>${d<90||d>270?'＋':'−'}</b>`;
 const TN9 = (d,k) => { const [,t,y]=V9[d]; return NT(k,k+1,`<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b> ＝ ${TF(t,y)} ＝ ${A9(d)[2]}`,'tn5'); };
+/* 比 → 斜めの 辺の 長さで 分数に（f 番）→ tan（m 番）で 分子を 塗る。例1 の ④ と 同じ（先生の 指示） */
+const FQ = (c,v,s,f,m) => [[f,m,FRC(v,s)],[m,null,FRC(`<b class="nf9 h-${c}">${v}</b>`,s)]];
+const SC9 = (k,s) => NT(k,k+1,`斜めを <b>1</b> に → 全部 <b>${s}</b> で わる`) + NT(k+1,k+2,`${FN('sin')} ＝ <b class="nm-sin">縦</b>の 長さ`) + NT(k+2,k+3,`${FN('cos')} ＝ <b class="nm-cos">横</b>の 長さ`);
+const W9 = ['<b class="nm-sin">縦</b>','<b class="nm-cos">横</b>','<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b>'];
 const RM9 = (a,d) => { const v=Math.min(d%180,180-d%180); return NT(a,a+1,`<b>${v}° の 直角三角形</b> → ${v===45?`1：1：${R2}`:`1：2：${R3}`}`); };
-const EX2 = (n,d,ex) => { const [s,t,y]=V9[d], a=A9(d), w=W3(s); return PG(`<div class="uh"><span class="ex5">例2 ${n}</span>　${d}°</div>`,
-  VF({d,p:0,t:1,a:2,box:1,tn:9,sha:[[4,null,s]],tat:[[5,null,t]],yok:[[6,null,y]]}) + QA(d,a.map((v,i)=>[w[i],v,7+i]))
-  + BT(1,2,'<b>x軸に 向かって 垂直な 線</b>') + NT(2,3,IN9(d)) + RM9(3,d) + NT(4,5,ex[0]) + NT(5,6,ex[1]) + NT(6,7,ex[2]) + TN9(d,9)); };
-const Q9 = (tag,n,d) => { const [s,t,y]=V9[d], a=A9(d), w=W3(s), C=tag==='C', k=C?1:0; return PG(ptag('プリント問題⑤-3'+UP(tag))+`<div class="uh p">${n}　${d}°</div>`,
-  VF({d,p:k,t:k+1,a:k+1,tn:k+6,box:tag==='A',sha:[[k+3,null,s]],tat:[[k+3,null,t]],yok:[[k+3,null,y]]}) + QA(d,a.map((v,i)=>[w[i],v,k+4+i]))
-  + NT(k+1,k+2,IN9(d)) + RM9(k+2,d) + NT(k+3,k+4,SG9(d)) + TN9(d,k+6), 'tq9'); };
+const EX2 = (n,d,ex) => { const [s,t,y]=V9[d], a=A9(d); return PG(`<div class="uh"><span class="ex5">例2 ${n}</span>　${d}°</div>`,
+  VF({d,p:0,t:1,a:2,box:1,rg:{tat:8,yok:9},sha:[[4,7,s],[7,null,FRC(s,s)]],tat:[[5,7,t],...FQ('tat',t,s,7,10)],yok:[[6,7,y],...FQ('yok',y,s,7,10)]}) + QA(d,a.map((v,i)=>[W9[i],v,8+i]))
+  + BT(1,2,'<b>x軸に 向かって 垂直な 線</b>') + NT(2,3,IN9(d)) + RM9(3,d) + NT(4,5,ex[0]) + NT(5,6,ex[1]) + NT(6,7,ex[2]) + SC9(7,s) + TN9(d,10)); };
+const Q9 = (tag,n,d) => { const [s,t,y]=V9[d], a=A9(d), C=tag==='C', k=C?1:0; return PG(ptag('プリント問題⑤-3'+UP(tag))+`<div class="uh p">${n}　${d}°</div>`,
+  VF({d,p:k,t:k+1,a:k+1,rg:{tat:k+5,yok:k+6},box:tag==='A',sha:[[k+3,k+4,s],[k+4,null,FRC(s,s)]],tat:[[k+3,k+4,t],...FQ('tat',t,s,k+4,k+7)],yok:[[k+3,k+4,y],...FQ('yok',y,s,k+4,k+7)]}) + QA(d,a.map((v,i)=>[W9[i],v,k+5+i]))
+  + NT(k+1,k+2,IN9(d)) + RM9(k+2,d) + NT(k+3,k+4,SG9(d)) + SC9(k+4,s) + TN9(d,k+7), 'tq9'); };
 /* 付録（理系は 必ず） */
 const furo = PG('', `<div class="tdh">付録に 続きが ある</div>
   <div class="fw4 u9"><div class="lh" data-s="1"><span><b>理系</b>で 大学に 進学したい人</span><i>➜</i><em>必ず やる！</em></div><div class="lh" data-s="2"><span><b>看護・情報系</b>などに 進みたい人</span><i>➜</i><em class="b">やっておいた方が いい</em></div></div>
