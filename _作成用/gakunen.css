@@ -279,3 +279,12 @@ body.dark .fn3.goal,[data-theme="dark"] .fn3.goal{color:#7cc0f5}
 @keyframes mvih{from{opacity:0;transform:translate(var(--dx),var(--dy));color:var(--c,inherit)}1%{opacity:1}60%{color:var(--c,inherit)}}
 .cxl.late.wv-on{animation:lateon .2s .9s backwards}@keyframes lateon{from{opacity:0}}
 .fn3.x10.out.wv-on{animation:outoff .05s 2.3s forwards}@keyframes outoff{to{opacity:0}}
+/* 四捨五入の 動き（RD） */
+.rx{width:236px;font-size:52px}.rp{width:276px;font-size:26px}.rj{width:386px;font-size:30px}
+.rd{position:relative;display:inline-block}.rd .cxl{left:-3px;right:-3px;transform:rotate(-50deg)}
+.ru{border-radius:8px;transition:color .3s .5s}.ru.on{color:#c96a10}
+.rh{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:18px;line-height:1.15;font-weight:700;color:#a04c00;text-align:center;white-space:nowrap}
+.rar{position:absolute;left:50%;top:2px;overflow:visible}.rar .dr{fill:none;stroke:#e07b00;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.rar .hd{fill:#e07b00;opacity:0}.rar text{fill:#c96a10;font-size:22px;font-weight:700}
+.rar.wv-on .dr{stroke-dashoffset:0;transition:stroke-dashoffset .5s}.rar.wv-on .hd{opacity:1;transition:opacity .15s .45s}
+.rd{margin-right:3px}.rd .cxl{left:-13px;right:-13px;height:4px;background:#d0342c;transform:rotate(-58deg)}.rd.rk{padding:0 1px;margin-left:2px;margin-right:6px}
+.portrait .rh{font-size:19px;top:96%}.portrait .rh br{display:none}.portrait .rr .rj,.portrait .rr .ra{margin-top:20px}

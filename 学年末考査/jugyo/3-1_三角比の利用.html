@@ -1619,6 +1619,15 @@ body.dark .fn3.goal,[data-theme="dark"] .fn3.goal{color:#7cc0f5}
 @keyframes mvih{from{opacity:0;transform:translate(var(--dx),var(--dy));color:var(--c,inherit)}1%{opacity:1}60%{color:var(--c,inherit)}}
 .cxl.late.wv-on{animation:lateon .2s .9s backwards}@keyframes lateon{from{opacity:0}}
 .fn3.x10.out.wv-on{animation:outoff .05s 2.3s forwards}@keyframes outoff{to{opacity:0}}
+/* 四捨五入の 動き（RD） */
+.rx{width:236px;font-size:52px}.rp{width:276px;font-size:26px}.rj{width:386px;font-size:30px}
+.rd{position:relative;display:inline-block}.rd .cxl{left:-3px;right:-3px;transform:rotate(-50deg)}
+.ru{border-radius:8px;transition:color .3s .5s}.ru.on{color:#c96a10}
+.rh{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:18px;line-height:1.15;font-weight:700;color:#a04c00;text-align:center;white-space:nowrap}
+.rar{position:absolute;left:50%;top:2px;overflow:visible}.rar .dr{fill:none;stroke:#e07b00;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.rar .hd{fill:#e07b00;opacity:0}.rar text{fill:#c96a10;font-size:22px;font-weight:700}
+.rar.wv-on .dr{stroke-dashoffset:0;transition:stroke-dashoffset .5s}.rar.wv-on .hd{opacity:1;transition:opacity .15s .45s}
+.rd{margin-right:3px}.rd .cxl{left:-13px;right:-13px;height:4px;background:#d0342c;transform:rotate(-58deg)}.rd.rk{padding:0 1px;margin-left:2px;margin-right:6px}
+.portrait .rh{font-size:19px;top:96%}.portrait .rh br{display:none}.portrait .rr .rj,.portrait .rr .ra{margin-top:20px}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2565,8 +2574,8 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "1.6_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.3_2026-12-31"}], ME = "3-1_三角比の利用";
-const VER = '<i class="nv">ver</i> 1.6　2026-12-31';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "1.7_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.3_2026-12-31"}], ME = "3-1_三角比の利用";
+const VER = '<i class="nv">ver</i> 1.7　2026-12-31';
 
 var DECK;
 {
@@ -2664,10 +2673,15 @@ const Q = (o, u, v, n, k, num, ans) => US(Object.assign({tag:PA, s:{k:1,u:1,w:2}
 const a1 = Q({hd:'⑴　x の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'cos'}, 'yok', 'x', 40, '10', '0.7660', '7.66');
 const a2 = Q({hd:'⑴　y の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'sin'}, 'tat', 'y', 40, '10', '0.6428', '6.428');
 const a3 = Q({hd:'⑵　x の 値', deg:20, lab:'15°', side:{tat:'x',yok:'10'}, k:'yok', f:'tan'}, 'tat', 'x', 15, '10', '0.2679', '2.679');
-/* 四捨五入：[番号, 前, 見る 数字, 後ろ, 位, 答え（くり上がった 数字は <u>）, 見る 番, 答えの 番] */
-const RD = rows => `<div class="urd">${rows.map(r=>`<div class="rr"><b class="rn">${r[0]}</b><span class="rx">${r[1]}<span class="rk${r[6]?' ':''}" data-o="${r[6]}">${r[2]}</span>${r[3]}</span><span class="rp">${r[4]}を 四捨五入</span><span class="rj lh" data-s="${r[6]}">${r[2]} は ${+r[2]<5?'4 以下 → <b>切り捨て</b>':'5 以上 → <b>切り上げ</b>'}</span><span class="ra lh" data-s="${r[7]}">${r[5]}</span></div>`).join('')}</div>`;
-const rd = PG(GHD('四捨五入の しかた'), `<div class="ukey top">その 位の 数字だけ を 見る</div>` + RD([['⑴','123.','4','56','小数第1位','123',1,2],['⑵','234.','5','67','小数第1位','23<u>5</u>',3,4],['⑶','123.7','8','9','小数第2位','123.<u>8</u>',5,6]]));
-const rb = PG(ptag(PBH), RD([['⑴','6.','4','28','小数第1位','6',1,2],['⑵','2.6','7','9','小数第2位','2.<u>7</u>',3,4]]), 'rb');
+/* 四捨五入（先生の 指示 12/31）：a「小数第◯位は ここ」→ b 判定・その 位から 右を 斜線 → c 切り上げなら 矢印で 1つ 上の 位に ＋1 → 答え。
+   行＝[番号, 数, 見る 数字の 場所（文字の 番号）, 位, 答え（くり上がった 数字は <u>）, a, b, c] */
+const RD = rows => `<div class="urd">${rows.map(([n,x,k,pl,ans,a,b,c])=>{ const up=+x[k]>=5, dot=x[k-1]==='.', u=dot?k-2:k-1, D=dot?42:30;
+  const dg=[...x].map((ch,i)=> i<k ? (up&&i===u?`<span class="ru" data-o="${c}">${ch}</span>`:ch)
+    : `<span class="rd${i===k?' rk':''}"${i===k?` data-o="${a}"`:''}>${ch}<i class="cxl gwv ${a===b?'late':''}" data-wa="${b}" data-wb="99"></i>${i===k?`<span class="rh gwv" data-wa="${a}" data-wb="${c+1}">↑<br>${pl}は ここ</span>`
+      + (up?`<svg class="rar gwv" data-wa="${c}" data-wb="99" width="1" height="1"><path class="dr" pathLength="1" d="M0 0 C-2 -26, ${-D+2} -28, ${-D} -8"/><path class="hd" d="M${-D-1} 1 L${-D-8} -11 L${-D+7} -10 Z"/><text x="${-D/2}" y="-27" text-anchor="middle">＋1</text></svg>`:''):''}</span>`).join('');
+  return `<div class="rr"><b class="rn">${n}</b><span class="rx">${dg}</span><span class="rp">${pl}を 四捨五入</span><span class="rj lh" data-s="${b}">${x[k]} は ${up?'5 以上 → <b>切り上げ</b>':'4 以下 → <b>切り捨て</b>'}</span><span class="ra lh${up?' late':''}" data-s="${c}">${ans}</span></div>`; }).join('')}</div>`;
+const rd = PG(GHD('四捨五入の しかた'), `<div class="ukey top">その 位の 数字だけ を 見る</div>` + RD([['⑴','123.456',4,'小数第1位','123',1,2,3],['⑵','234.567',4,'小数第1位','23<u>5</u>',4,5,6],['⑶','123.789',5,'小数第2位','123.<u>8</u>',7,8,9]]));
+const rb = PG(ptag(PBH), RD([['⑴','6.428',2,'小数第1位','6',1,1,2],['⑵','2.679',3,'小数第2位','2.<u>7</u>',3,3,4]]), 'rb');
 /* ビル */
 const BLD = P => { const x=P.C[0]-30, y=P.B[1], h=P.C[1]-y, n=Math.floor(h/26); let w=''; for(let i=0;i<n;i++) for(let j=0;j<3;j++) w+=`<rect x="${x+8+j*17}" y="${y+9+i*26}" width="10" height="14" fill="#8fb4c8" opacity=".6"/>`; return `<g opacity=".55"><rect x="${x}" y="${y}" width="60" height="${h}" fill="#e3d6b8" stroke="#a89870"/>${w}</g>`; };
 const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54, td2:64};

@@ -107,10 +107,15 @@ const Q = (o, u, v, n, k, num, ans) => US(Object.assign({tag:PA, s:{k:1,u:1,w:2}
 const a1 = Q({hd:'⑴　x の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'cos'}, 'yok', 'x', 40, '10', '0.7660', '7.66');
 const a2 = Q({hd:'⑴　y の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'sin'}, 'tat', 'y', 40, '10', '0.6428', '6.428');
 const a3 = Q({hd:'⑵　x の 値', deg:20, lab:'15°', side:{tat:'x',yok:'10'}, k:'yok', f:'tan'}, 'tat', 'x', 15, '10', '0.2679', '2.679');
-/* 四捨五入：[番号, 前, 見る 数字, 後ろ, 位, 答え（くり上がった 数字は <u>）, 見る 番, 答えの 番] */
-const RD = rows => `<div class="urd">${rows.map(r=>`<div class="rr"><b class="rn">${r[0]}</b><span class="rx">${r[1]}<span class="rk${r[6]?' ':''}" data-o="${r[6]}">${r[2]}</span>${r[3]}</span><span class="rp">${r[4]}を 四捨五入</span><span class="rj lh" data-s="${r[6]}">${r[2]} は ${+r[2]<5?'4 以下 → <b>切り捨て</b>':'5 以上 → <b>切り上げ</b>'}</span><span class="ra lh" data-s="${r[7]}">${r[5]}</span></div>`).join('')}</div>`;
-const rd = PG(GHD('四捨五入の しかた'), `<div class="ukey top">その 位の 数字だけ を 見る</div>` + RD([['⑴','123.','4','56','小数第1位','123',1,2],['⑵','234.','5','67','小数第1位','23<u>5</u>',3,4],['⑶','123.7','8','9','小数第2位','123.<u>8</u>',5,6]]));
-const rb = PG(ptag(PBH), RD([['⑴','6.','4','28','小数第1位','6',1,2],['⑵','2.6','7','9','小数第2位','2.<u>7</u>',3,4]]), 'rb');
+/* 四捨五入（先生の 指示 12/31）：a「小数第◯位は ここ」→ b 判定・その 位から 右を 斜線 → c 切り上げなら 矢印で 1つ 上の 位に ＋1 → 答え。
+   行＝[番号, 数, 見る 数字の 場所（文字の 番号）, 位, 答え（くり上がった 数字は <u>）, a, b, c] */
+const RD = rows => `<div class="urd">${rows.map(([n,x,k,pl,ans,a,b,c])=>{ const up=+x[k]>=5, dot=x[k-1]==='.', u=dot?k-2:k-1, D=dot?42:30;
+  const dg=[...x].map((ch,i)=> i<k ? (up&&i===u?`<span class="ru" data-o="${c}">${ch}</span>`:ch)
+    : `<span class="rd${i===k?' rk':''}"${i===k?` data-o="${a}"`:''}>${ch}<i class="cxl gwv ${a===b?'late':''}" data-wa="${b}" data-wb="99"></i>${i===k?`<span class="rh gwv" data-wa="${a}" data-wb="${c+1}">↑<br>${pl}は ここ</span>`
+      + (up?`<svg class="rar gwv" data-wa="${c}" data-wb="99" width="1" height="1"><path class="dr" pathLength="1" d="M0 0 C-2 -26, ${-D+2} -28, ${-D} -8"/><path class="hd" d="M${-D-1} 1 L${-D-8} -11 L${-D+7} -10 Z"/><text x="${-D/2}" y="-27" text-anchor="middle">＋1</text></svg>`:''):''}</span>`).join('');
+  return `<div class="rr"><b class="rn">${n}</b><span class="rx">${dg}</span><span class="rp">${pl}を 四捨五入</span><span class="rj lh" data-s="${b}">${x[k]} は ${up?'5 以上 → <b>切り上げ</b>':'4 以下 → <b>切り捨て</b>'}</span><span class="ra lh${up?' late':''}" data-s="${c}">${ans}</span></div>`; }).join('')}</div>`;
+const rd = PG(GHD('四捨五入の しかた'), `<div class="ukey top">その 位の 数字だけ を 見る</div>` + RD([['⑴','123.456',4,'小数第1位','123',1,2,3],['⑵','234.567',4,'小数第1位','23<u>5</u>',4,5,6],['⑶','123.789',5,'小数第2位','123.<u>8</u>',7,8,9]]));
+const rb = PG(ptag(PBH), RD([['⑴','6.428',2,'小数第1位','6',1,1,2],['⑵','2.679',3,'小数第2位','2.<u>7</u>',3,3,4]]), 'rb');
 /* ビル */
 const BLD = P => { const x=P.C[0]-30, y=P.B[1], h=P.C[1]-y, n=Math.floor(h/26); let w=''; for(let i=0;i<n;i++) for(let j=0;j<3;j++) w+=`<rect x="${x+8+j*17}" y="${y+9+i*26}" width="10" height="14" fill="#8fb4c8" opacity=".6"/>`; return `<g opacity=".55"><rect x="${x}" y="${y}" width="60" height="${h}" fill="#e3d6b8" stroke="#a89870"/>${w}</g>`; };
 const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54, td2:64};
