@@ -122,8 +122,8 @@ const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54,
 const pC = PG('', LEAD(PCH, '図の ような ビルを、40 m 離れた 地点 '+UP('A')+' から 見上げたら、<br>見上げる 角度は 52° でした。ビルの 高さ '+UP('BC')+' は 何 m ですか。<br>小数第1位を 四捨五入して 答えなさい。').replace(/ m /g,` ${UP('m')} `)
   + PFIG('', 330, 52, bl.side, {lab:'52°', extra:BLD, fit:[330,260], tdt:80, td2:64}), 'uprob bl');
 const c1 = US(Object.assign({tag:PCH, hd:`${UP('BC')} を x ${UP('m')} と する`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
-  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.<span class="rk on">1</span>96`+UN('1 は 切り捨て'), 5]],
-  more:`<div class="ufin lh" data-s="6">約 <b>51 ${UP('m')}</b></div>`}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ');
+  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.${[...'196'].map((c,i)=>`<span class="rd${i?'':' rk'}"${i?'':' data-o="6"'}>${c}<i class="cxl gwv late" data-wa="6" data-wb="99"></i>${i?'':'<span class="rh gwv" data-wa="6" data-wb="7">小数第1位は ここ</span>'}</span>`).join('')}<span class="gwv" data-wa="6" data-wb="99">${UN('1 は 切り捨て')}</span>`, 5]],
+  more:`<div class="ufin lh" data-s="7">約 <b>51 ${UP('m')}</b></div>`}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ');
 DECK = {title:'③-1 三角比の利用', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">利用</span>', '辺の 長さを 求める', 'sin・cos・tan の どれを 使う？'.replace('sin・cos・tan',`${FN('sin')}・${FN('cos')}・${FN('tan')}`), fpol(`${CH('sha')} と ${CH('yok')}`, FN('cos'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
   {name:'今回の ポイント', html:POINT()}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2},
