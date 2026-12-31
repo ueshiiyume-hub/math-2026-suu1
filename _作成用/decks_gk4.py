@@ -61,11 +61,11 @@ const q2 = QS({n:'⑵',g:['cos','2',SQ(5)],P:{A:[40,250],B:[350,95],C:[350,250]}
   t:N4(3,4,`${CH('sha')}² ＝ ${CH('yok')}² ＋ ${CH('tat')}²`,NX,216) + B4(4,5,`(${SQ(5)})² ＝ <b>5</b><br>2乗で √ が とれる`,NX,240) + N4(5,6,'左右を 入れかえる',NX,350) + N4(6,7,`${X} ＞ 0 だから <b>1</b>`,NX,414)});
 const q3 = QS({n:'⑶',g:['tan','3','4'],P:{A:[60,250],B:[330,48],C:[330,250]},S:{sha:'x',tat:'3',yok:'4'},xr:'sha',eq:[[XX,'4² ＋ 3²'],['','16 ＋ 9'],['','25'],[X,'5']],an:[['sin','3','5'],['cos','4','5']],
   t:N4(3,4,`${CH('sha')}² ＝ ${CH('yok')}² ＋ ${CH('tat')}²`,NX,216) + B4(4,5,`今度は <b>斜め</b> が ${X}<br>→ <b>足し算</b> の まま`,NX,250) + N4(6,7,`${X} ＞ 0 だから <b>5</b>`,NX,414)});
-const TODO = rows => `<div class="tdh">今日の <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;
+const TODO = rows => `<div class="tdh">今から <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;
 const todo = PG('', TODO([['プリントの続き',UP('No.9'),[['④-1 ⑴',`${FN('sin')} から`],['④-1 ⑵',`${FN('cos')} から`],['④-1 ⑶',`${FN('tan')} から`]]],['演習プリント','<em>あとで 提出</em>',[['演習11','三角比の相互関係']]],['問題集','',[]]]));
 DECK = {title:'④-1 三角比の相互関係', pages:[
   {name:'表紙', html:coverF(KK, '三角比の <span class="mk">相互関係</span>', '1つ わかれば、残りの 2つも わかる', '三角形を かいて 求める', fpol(FN('sin'), `${FN('cos')}・${FN('tan')}`, '三角形を かく'), '残りの 2つを 求める')},
-  {name:'今回の ポイント', html:PT4}, {name:'例題4 三角形を かく', html:EX4(1)}, {name:'例題4 計算', html:EX4(2)}, {name:'今日の やること', html:todo},
+  {name:'今回の ポイント', html:PT4}, {name:'例題4 三角形を かく', html:EX4(1)}, {name:'例題4 計算', html:EX4(2)}, {name:'今から やること', html:todo},
   {name:'④-1 ⑴', html:q1}, {name:'④-1 ⑵', html:q2}, {name:'④-1 ⑶', html:q3}
 ]};
 '''

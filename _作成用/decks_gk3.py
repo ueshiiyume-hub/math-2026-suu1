@@ -134,15 +134,15 @@ const pC = PG('', LEAD(PCH, '図の ような ビルを、40 m 離れた 地点 
 const c1 = US(Object.assign({tag:PCH, hd:`${UP('BC')} を x ${UP('m')} と する`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
   eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', `4<span class="cxw">0${CXL(6,99)}</span> × 1.<span class="cxw">2${DPT(6,99)}</span>799`, 5], ['', '4 × 12.799', 6], ['', `51.${'<span class="rd rk" data-o="10">1<i class="cxl gwv late" data-wa="10" data-wb="99"></i><span class="rh gwv" data-wa="10" data-wb="11">小数第1位は ここ</span></span>'}${RZ('96',10)}<span class="gwv" data-wa="10" data-wb="99">${UN('1 は 切り捨て')}</span>`, 9]],
   more:`<div class="ufin lh" data-s="11">約 <b>51 ${UP('m')}</b></div>`+HISSAN(7)+W1(6,7,'40 の 0 を とって<br>→ <b>小数点を 右に 1つ</b>','','hnt')}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ').replace('class="ueq','class="ueq hq');
-/* 説明の あとの「今日の やること」（先生の 指示 12/31）：1 プリントの 続き → 2 演習プリント（提出）→ 3 問題集。縦に 同じ 内容が そろう。1クリックで 1つ */
-const TODO = rows => `<div class="tdh">今日の <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;
+/* 説明の あとの「今から やること」（先生の 指示 12/31）：1 プリントの 続き → 2 演習プリント（提出）→ 3 問題集。縦に 同じ 内容が そろう。1クリックで 1つ */
+const TODO = rows => `<div class="tdh">今から <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;
 const todo = PG('', TODO([
   ['プリントの続き',UP('No.7'),[[`③-1${UP('A')}`,'辺の 長さ'],[`③-1${UP('B')}`,'四捨五入の 練習'],[`③-1${UP('C')}`,'四捨五入を 使う 問題']]],
   ['演習プリント','<em>あとで 提出</em>',[['演習7','辺の 長さ'],['演習8','四捨五入の 練習'],['演習10','四捨五入を 使う 問題']]],
   ['問題集','',[]]]));
 DECK = {title:'③-1 三角比の利用', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">利用</span>', '辺の 長さを 求める', 'sin・cos・tan の どれを 使う？'.replace('sin・cos・tan',`${FN('sin')}・${FN('cos')}・${FN('tan')}`), fpol(`${CH('sha')} と ${CH('yok')}`, FN('cos'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
-  {name:'今回の ポイント', html:POINT()}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2}, {name:'今日の やること', html:todo},
+  {name:'今回の ポイント', html:POINT()}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2}, {name:'今から やること', html:todo},
   {name:'プリント問題③-1A', html:pA}, {name:'③-1A ⑴ x', html:a1}, {name:'③-1A ⑴ y', html:a2}, {name:'③-1A ⑵', html:a3},
   {name:'四捨五入の しかた', html:rd}, {name:'③-1B 答え合わせ', html:rb}, {name:'プリント問題③-1C', html:pC}, {name:'③-1C 答え合わせ', html:c1}
 ]};

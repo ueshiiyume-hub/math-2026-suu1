@@ -310,7 +310,7 @@ body.dark .hsn :is(.kt,.kp),[data-theme="dark"] .hsn :is(.kt,.kp){color:#7cc0f5}
 .ufin.an{top:430px}.uokr{position:absolute;left:760px;top:530px;font-size:25px;font-weight:700;color:var(--ink);white-space:nowrap}.uokr.nf{left:716px;top:520px;font-size:23px}
 .portrait .tcard .ufin.an{top:940px}.portrait .uokr{left:300px;top:1036px}
 .portrait .tcard.uform .unear.nf{left:412px}
-/* 今日の やること（TODO） */
+/* 今から やること（TODO） */
 .tdh{position:absolute;left:50px;top:26px;font-size:44px;font-weight:700;color:var(--ink)}.tdh b{color:var(--accent)}
 .tdl{position:absolute;left:50px;right:50px;top:112px;display:flex;flex-direction:column;gap:22px}
 .tdr{display:flex;align-items:center;gap:22px;min-height:146px;box-sizing:border-box;padding:14px 22px;border-radius:18px;background:rgba(120,170,215,.16);color:var(--ink)}
