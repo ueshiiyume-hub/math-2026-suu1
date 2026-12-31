@@ -117,14 +117,23 @@ const RD = rows => `<div class="urd">${rows.map(([n,x,k,pl,ans,a,b,c])=>{ const 
   return `<div class="rr"><b class="rn">${n}</b><span class="rx">${dg}</span><span class="rp">${pl}を 四捨五入</span><span class="rj lh" data-s="${b}">${x[k]} は ${up?'5 以上 → <b>切り上げ</b>':'4 以下 → <b>切り捨て</b>'}</span><span class="ra lh${up?' late':''}" data-s="${c}">${ans}</span></div>`; }).join('')}</div>`;
 const rd = PG(GHD('四捨五入の しかた'), `<div class="ukey top">その 位の 数字だけ を 見る</div>` + RD([['⑴','123.456',4,'小数第1位','123',1,2,3],['⑵','234.567',4,'小数第1位','23<u>5</u>',4,5,6],['⑶','123.789',5,'小数第2位','123.<u>8</u>',7,8,9]]));
 const rb = PG(ptag(PBH), RD([['⑴','6.428',2,'小数第1位','6',1,1,2],['⑵','2.679',3,'小数第2位','2.<u>7</u>',3,3,4]]), 'rb');
+/* かけ算の 筆算 1.2799 × 40（先生の 指示 12/31）。4 を 9 の 下、0 は 右に 出す。a 式を 書く → a+1 右から 1けたずつ（小さい 数＝くり上がり）→ a+2 小数点（右に 4けた）・終わりの 0 を 消す */
+const HISSAN = a => { const X=i=>i*34, c=(i,y,t,o='')=>`<b style="left:${X(i)}px;top:${y}px" ${o}>${t}</b>`;
+  const at=(i,y,t,n,d,k='')=>`<b class="gwv ${k}" data-wa="${n}" data-wb="99" style="left:${X(i)}px;top:${y}px;--d:${d}s">${t}</b>`;
+  return `<div class="hsn gwv" data-wa="${a}" data-wb="99">` + [...'12799'].map((t,i)=>c(i,0,t)).join('') + `<b class="pt" style="left:${X(1)}px;top:0">.</b>` + c(1.6,52,'×') + c(4,52,'4') + c(5,52,'0') + '<i class="ln"></i>'
+    + [['0',5,0],['6',4,.6],['9',3,1.2],['1',2,1.8],['1',1,2.4],['5',0,3]].map(([t,i,d])=>at(i,122,t,a+1,d)).join('')
+    + [['3',3,.6],['3',2,1.2],['3',1,1.8],['1',0,2.4]].map(([t,i,d])=>at(i,106,t,a+1,d,'ca')).join('')
+    + `<i class="br gwv" data-wa="${a+2}" data-wb="99" style="left:${X(1)+5}px;top:46px"></i><i class="br gwv" data-wa="${a+2}" data-wb="99" style="left:${X(2)+5}px;top:172px"></i>`
+    + `<b class="pt gwv" data-wa="${a+2}" data-wb="99" style="left:${X(2)}px;top:122px;--d:.5s">.</b><i class="cxl gwv" data-wa="${a+2}" data-wb="99" style="--d:1s"></i>`
+    + `<small class="gwv" data-wa="${a+2}" data-wb="99">小数点の 右は 4けた</small></div>`; };
 /* ビル */
 const BLD = P => { const x=P.C[0]-30, y=P.B[1], h=P.C[1]-y, n=Math.floor(h/26); let w=''; for(let i=0;i<n;i++) for(let j=0;j<3;j++) w+=`<rect x="${x+8+j*17}" y="${y+9+i*26}" width="10" height="14" fill="#8fb4c8" opacity=".6"/>`; return `<g opacity=".55"><rect x="${x}" y="${y}" width="60" height="${h}" fill="#e3d6b8" stroke="#a89870"/>${w}</g>`; };
 const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54, td2:64};
 const pC = PG('', LEAD(PCH, '図の ような ビルを、40 m 離れた 地点 '+UP('A')+' から 見上げたら、<br>見上げる 角度は 52° でした。ビルの 高さ '+UP('BC')+' は 何 m ですか。<br>小数第1位を 四捨五入して 答えなさい。').replace(/ m /g,` ${UP('m')} `)
   + PFIG('', 330, 52, bl.side, {lab:'52°', extra:BLD, fit:[330,260], tdt:80, td2:64}), 'uprob bl');
 const c1 = US(Object.assign({tag:PCH, hd:`${UP('BC')} を x ${UP('m')} と する`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
-  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.${'<span class="rd rk" data-o="6">1<i class="cxl gwv late" data-wa="6" data-wb="99"></i><span class="rh gwv" data-wa="6" data-wb="7">小数第1位は ここ</span></span>'}${RZ('96',6)}<span class="gwv" data-wa="6" data-wb="99">${UN('1 は 切り捨て')}</span>`, 5]],
-  more:`<div class="ufin lh" data-s="7">約 <b>51 ${UP('m')}</b></div>`}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ');
+  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.${'<span class="rd rk" data-o="9">1<i class="cxl gwv late" data-wa="9" data-wb="99"></i><span class="rh gwv" data-wa="9" data-wb="10">小数第1位は ここ</span></span>'}${RZ('96',9)}<span class="gwv" data-wa="9" data-wb="99">${UN('1 は 切り捨て')}</span>`, 8]],
+  more:`<div class="ufin lh" data-s="10">約 <b>51 ${UP('m')}</b></div>`+HISSAN(6)}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ');
 DECK = {title:'③-1 三角比の利用', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">利用</span>', '辺の 長さを 求める', 'sin・cos・tan の どれを 使う？'.replace('sin・cos・tan',`${FN('sin')}・${FN('cos')}・${FN('tan')}`), fpol(`${CH('sha')} と ${CH('yok')}`, FN('cos'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
   {name:'今回の ポイント', html:POINT()}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2},
