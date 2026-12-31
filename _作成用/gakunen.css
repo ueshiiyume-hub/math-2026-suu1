@@ -288,3 +288,6 @@ body.dark .fn3.goal,[data-theme="dark"] .fn3.goal{color:#7cc0f5}
 .rar.wv-on .dr{stroke-dashoffset:0;transition:stroke-dashoffset .5s}.rar.wv-on .hd{opacity:1;transition:opacity .15s .45s}
 .rd{margin-right:3px}.rd .cxl{left:-13px;right:-13px;height:4px;background:#d0342c;transform:rotate(-58deg)}.rd.rk{padding:0 1px;margin-left:2px;margin-right:6px}
 .portrait .rh{font-size:19px;top:96%}.portrait .rh br{display:none}.portrait .rr .rj,.portrait .rr .ra{margin-top:20px}
+/* 四捨五入：見る 数字より 後ろは 無視＝うすく（先生の 指示 12/31） */
+.rz{position:relative;display:inline-block;transition:color .3s}.rz.on{color:rgba(130,130,150,.38)}
+.rz small{position:absolute;left:50%;top:-.75em;transform:translateX(-50%);font-size:17px;line-height:1;font-weight:700;color:#8a8a9a;white-space:nowrap}

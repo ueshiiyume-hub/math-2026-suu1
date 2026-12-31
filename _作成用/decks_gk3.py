@@ -107,12 +107,13 @@ const Q = (o, u, v, n, k, num, ans) => US(Object.assign({tag:PA, s:{k:1,u:1,w:2}
 const a1 = Q({hd:'⑴　x の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'cos'}, 'yok', 'x', 40, '10', '0.7660', '7.66');
 const a2 = Q({hd:'⑴　y の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'sin'}, 'tat', 'y', 40, '10', '0.6428', '6.428');
 const a3 = Q({hd:'⑵　x の 値', deg:20, lab:'15°', side:{tat:'x',yok:'10'}, k:'yok', f:'tan'}, 'tat', 'x', 15, '10', '0.2679', '2.679');
-/* 四捨五入（先生の 指示 12/31）：a「小数第◯位は ここ」→ b 判定・その 位から 右を 斜線 → c 切り上げなら 矢印で 1つ 上の 位に ＋1 → 答え。
+/* 四捨五入（先生の 指示 12/31）：a「小数第◯位は ここ」→ （後ろの 数字は うすく「無視」）→ b 判定・見る 数字だけ 斜線 → c 切り上げなら 矢印で 1つ 上の 位に ＋1 → 答え。
    行＝[番号, 数, 見る 数字の 場所（文字の 番号）, 位, 答え（くり上がった 数字は <u>）, a, b, c] */
+const RZ = (t,a) => `<span class="rz" data-o="${a}">${t}<small class="gwv" data-wa="${a}" data-wb="99">無視</small></span>`;
 const RD = rows => `<div class="urd">${rows.map(([n,x,k,pl,ans,a,b,c])=>{ const up=+x[k]>=5, dot=x[k-1]==='.', u=dot?k-2:k-1, D=dot?42:30;
-  const dg=[...x].map((ch,i)=> i<k ? (up&&i===u?`<span class="ru" data-o="${c}">${ch}</span>`:ch)
+  const dg=[...x.slice(0,k+1)].map((ch,i)=> i<k ? (up&&i===u?`<span class="ru" data-o="${c}">${ch}</span>`:ch)
     : `<span class="rd${i===k?' rk':''}"${i===k?` data-o="${a}"`:''}>${ch}<i class="cxl gwv ${a===b?'late':''}" data-wa="${b}" data-wb="99"></i>${i===k?`<span class="rh gwv" data-wa="${a}" data-wb="${c+1}">↑<br>${pl}は ここ</span>`
-      + (up?`<svg class="rar gwv" data-wa="${c}" data-wb="99" width="1" height="1"><path class="dr" pathLength="1" d="M0 0 C-2 -26, ${-D+2} -28, ${-D} -8"/><path class="hd" d="M${-D-1} 1 L${-D-8} -11 L${-D+7} -10 Z"/><text x="${-D/2}" y="-27" text-anchor="middle">＋1</text></svg>`:''):''}</span>`).join('');
+      + (up?`<svg class="rar gwv" data-wa="${c}" data-wb="99" width="1" height="1"><path class="dr" pathLength="1" d="M0 0 C-2 -26, ${-D+2} -28, ${-D} -8"/><path class="hd" d="M${-D-1} 1 L${-D-8} -11 L${-D+7} -10 Z"/><text x="${-D/2}" y="-27" text-anchor="middle">＋1</text></svg>`:''):''}</span>`).join('') + RZ(x.slice(k+1),a);
   return `<div class="rr"><b class="rn">${n}</b><span class="rx">${dg}</span><span class="rp">${pl}を 四捨五入</span><span class="rj lh" data-s="${b}">${x[k]} は ${up?'5 以上 → <b>切り上げ</b>':'4 以下 → <b>切り捨て</b>'}</span><span class="ra lh${up?' late':''}" data-s="${c}">${ans}</span></div>`; }).join('')}</div>`;
 const rd = PG(GHD('四捨五入の しかた'), `<div class="ukey top">その 位の 数字だけ を 見る</div>` + RD([['⑴','123.456',4,'小数第1位','123',1,2,3],['⑵','234.567',4,'小数第1位','23<u>5</u>',4,5,6],['⑶','123.789',5,'小数第2位','123.<u>8</u>',7,8,9]]));
 const rb = PG(ptag(PBH), RD([['⑴','6.428',2,'小数第1位','6',1,1,2],['⑵','2.679',3,'小数第2位','2.<u>7</u>',3,3,4]]), 'rb');
@@ -122,7 +123,7 @@ const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54,
 const pC = PG('', LEAD(PCH, '図の ような ビルを、40 m 離れた 地点 '+UP('A')+' から 見上げたら、<br>見上げる 角度は 52° でした。ビルの 高さ '+UP('BC')+' は 何 m ですか。<br>小数第1位を 四捨五入して 答えなさい。').replace(/ m /g,` ${UP('m')} `)
   + PFIG('', 330, 52, bl.side, {lab:'52°', extra:BLD, fit:[330,260], tdt:80, td2:64}), 'uprob bl');
 const c1 = US(Object.assign({tag:PCH, hd:`${UP('BC')} を x ${UP('m')} と する`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
-  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.${[...'196'].map((c,i)=>`<span class="rd${i?'':' rk'}"${i?'':' data-o="6"'}>${c}<i class="cxl gwv late" data-wa="6" data-wb="99"></i>${i?'':'<span class="rh gwv" data-wa="6" data-wb="7">小数第1位は ここ</span>'}</span>`).join('')}<span class="gwv" data-wa="6" data-wb="99">${UN('1 は 切り捨て')}</span>`, 5]],
+  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.${'<span class="rd rk" data-o="6">1<i class="cxl gwv late" data-wa="6" data-wb="99"></i><span class="rh gwv" data-wa="6" data-wb="7">小数第1位は ここ</span></span>'}${RZ('96',6)}<span class="gwv" data-wa="6" data-wb="99">${UN('1 は 切り捨て')}</span>`, 5]],
   more:`<div class="ufin lh" data-s="7">約 <b>51 ${UP('m')}</b></div>`}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ');
 DECK = {title:'③-1 三角比の利用', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">利用</span>', '辺の 長さを 求める', 'sin・cos・tan の どれを 使う？'.replace('sin・cos・tan',`${FN('sin')}・${FN('cos')}・${FN('tan')}`), fpol(`${CH('sha')} と ${CH('yok')}`, FN('cos'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
