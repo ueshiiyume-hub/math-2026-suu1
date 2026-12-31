@@ -52,18 +52,22 @@ const FRM = (cls, ox, oy, k, body) => { const px=v=>(v*k).toFixed(1);
 const FTRI = (f, A, B, side, on, o={}) => { const a=f.p(A[0],A[1]), b=f.p(B[0],B[1]); return TRI({P:{A:a,B:b,C:[b[0],a[1]]}, w:430, h:200, x:0, y:0, vd:20, sides:[['A','B',side.sha||'','sha',26],['B','C',side.tat||'','tat',22],['C','A',side.yok||'','yok',26]], angs:[{v:'A',lab:o.lab||'',ld:86}], on}); };
 /* 問いかけ → 「斜 と 横 が 入っている」（カードの 左） */
 const ASK = (k,u,a,b) => `<div class="uask fq gwv" data-wa="${a}" data-wb="${b}">2つとも 入っているのは？</div><div class="ufit sv" data-s="${b}">${CH(k)} と ${CH(u)} が 入っている</div>`;
-/* 計算の 手順の 動き（例 ⑴、先生の 指示 12/31）。言葉・矢印・表は その 番だけ 出して 次で 消す。座標は .fmR の 中（枠 2 の 左＝81・右＝373、1行目の 中心 y＝53・2行目 163）
-   e＝{q:部分点, sw:入れかえ, m:両辺×10, c:約分, x:3行目, t:表, v:表の 値, p:小数点, a:答え} */
+/* 計算の 手順の 動き（例 ⑴、先生の 指示 12/31）：**目標が 出る → 次の 番で 操作（矢印が 出て、数字が 動く）**。言葉・矢印・表は 次で 消す。座標は .fmR の 中
+   e＝{q:部分点, sg:目標「x を 左に」, sw:入れかえ, mg:目標「10分の が じゃま」, m:両辺×10, c:約分, x:3行目, tg:目標「値が ほしい」, t:表, v:表の 値, pg:目標「10倍したい」, p:小数点, a:答え}
+   MV(html, dx, dy, 待ち秒, 色)＝その 場所に (dx,dy) から 飛んで くる */
+const MV = (h,dx,dy,w=0,c='') => `<span class="mvi" style="--dx:${dx}px;--dy:${dy}px;--w:${w}s${c?`;--c:${c}`:''}">${h}</span>`;
 const W1 = (a,b,html,st,c='') => `<div class="fn3 gwv ${c}" data-wa="${a}" data-wb="${b}" style="${st}">${html}</div>`;
 const CXL = (a,b) => `<i class="cxl gwv" data-wa="${a}" data-wb="${b}"></i>`;                       // 約分の 斜線
-const DPT = (a,b) => `<svg class="dmv gwv" data-wa="${a}" data-wb="${b}" viewBox="0 0 30 22"><path d="M2 3 C6 19, 22 19, 27 7" fill="none" stroke="#e07b00" stroke-width="3.5" stroke-linecap="round"/><path d="M29 1 L30 11 L21 7 Z" fill="#e07b00"/></svg>`;   // 小数点を 右に 1つ
+const DPT = (a,b) => `<svg class="dmv gwv" data-wa="${a}" data-wb="${b}" viewBox="0 0 30 22"><path d="M2 3 C6 19, 22 19, 27 7" fill="none" stroke="#e07b00" stroke-width="3.5" stroke-linecap="round"/><path d="M29 1 L30 11 L21 7 Z" fill="#e07b00"/></svg><i class="dmp gwv" data-wa="${a}" data-wb="${b}"></i>`;   // 小数点を 右に 1つ
 const T3 = (f,d,a,b) => `<div class="t3 gwv" data-wa="${a}" data-wb="${b}"><div class="hd"><span>A</span>${['sin','cos','tan'].map(g=>`<span class="${g===f?'co':''}">${FN(g)}A</span>`).join('')}</div>${[d-1,d,d+1].map(k=>`<div class="${k===d?'ro':''}"><span>${k}°</span>${['sin','cos','tan'].map(g=>`<span class="${g===f?'co':''}${g===f&&k===d?' hit':''}">${VALT(g,k)}</span>`).join('')}</div>`).join('')}</div>`;
 const STEPS = (e,f) => W1(e.q,e.q+1,`<b>式を 書いたら 部分点！</b><br>ここからの 計算は 手順が 特殊<br>→ <b>手順を ぼんやり 覚える</b>`,'left:310px;top:-28px','box')
-  + `<svg class="gwv gsw3" data-wa="${e.sw}" data-wb="${e.sw+1}" width="380" height="140" viewBox="0 0 380 140"><path d="M92 78 C120 118, 200 104, 252 134" stroke="#e07b00"/><path d="M262 141 L247 140 L255 127 Z" style="fill:#e07b00;stroke:none"/><path d="M240 100 C232 124, 196 112, 164 128" stroke="#2a8bd0"/><path d="M151 134 L158 120 L168 133 Z" style="fill:#2a8bd0;stroke:none"/></svg>`
-  + W1(e.sw,e.sw+1,`<i class="v">x</i> を 左に したい<br>→ <b>左右を そのまま<br>　 入れかえる</b>`,'left:392px;top:112px')
-  + W1(e.m,e.x+1,`10 ×${CXL(e.c,e.x+1)}`,'left:6px;top:137px','x10') + W1(e.m,e.x+1,'× 10','left:380px;top:137px','x10')
-  + W1(e.m,e.c,`「10分の」が じゃま<br>→ <b>両辺に × 10</b>`,'left:462px;top:126px') + W1(e.c,e.x+1,`左は 約分で 消える<br>右には <b>× 10</b> が 残る`,'left:462px;top:126px')
-  + T3(f,20,e.t,e.p) + W1(e.p,e.a+1,`10倍 → 小数点を <b>右に 1つ</b>`,'left:392px;top:392px');
+  + W1(e.sg,e.sw+1,`<i class="v">x</i> を 左に おきたい`,'left:392px;top:88px','goal') + W1(e.sw,e.sw+1,`→ <b>左右を そのまま<br>　 入れかえる</b>`,'left:392px;top:152px')
+  + `<svg class="gwv gsw3" data-wa="${e.sw}" data-wb="${e.sw+1}" width="380" height="140" viewBox="0 0 380 140"><path class="dr" pathLength="1" d="M92 78 C120 118, 200 104, 252 134" stroke="#e07b00"/><path class="hd" d="M262 141 L247 140 L255 127 Z" style="fill:#e07b00;stroke:none"/><path class="dr" pathLength="1" d="M240 100 C232 124, 196 112, 164 128" stroke="#2a8bd0"/><path class="hd" d="M151 134 L158 120 L168 133 Z" style="fill:#2a8bd0;stroke:none"/></svg>`
+  + W1(e.mg,e.c,`「10分の」が じゃま`,'left:462px;top:102px','goal') + W1(e.m,e.c,`→ <b>両辺に × 10</b>`,'left:462px;top:166px')
+  + W1(e.m,e.x+1,`10 ×${CXL(e.c,e.x+1)}`,'left:6px;top:137px','x10') + W1(e.m,e.x,'× 10','left:380px;top:137px','x10')
+  + W1(e.c,e.x,`左は 約分で 消える<br>右には <b>× 10</b> が 残る`,'left:462px;top:126px')
+  + W1(e.tg,e.v+1,`${FN(f)}20° の 値は？`,'left:456px;top:246px','goal') + W1(e.t,e.v+1,`→ <b>三角比の 表</b>`,'left:456px;top:308px') + T3(f,20,e.t,e.v+1)
+  + W1(e.pg,e.a+1,`10倍したい`,'left:456px;top:284px','goal') + W1(e.p,e.a+1,`→ <b>小数点を 右に 1つ</b>`,'left:456px;top:348px');
 /* 辺の 長さの 例（③-1）。s＝{k,u,a（問いかけ）,w,e:[式の 番 5つ]}、sb・ub＝図の 中の 色の 枠 */
 const FEX = o => { const s=o.s, u=o.u, on={sha:s.k,[u]:s.u};
   const L=FRM('fmL',62.8,240,1.97,f=>FTRI(f,[78.5,322.6],[210.8,259.7],{},on,{lab:'20°'})
@@ -71,9 +75,9 @@ const FEX = o => { const s=o.s, u=o.u, on={sha:s.k,[u]:s.u};
     + `<div class="fpn" style="left:0;top:${f.px(137.3)}px;width:${f.px(218)}px;height:${f.px(93)}px"></div>`
     + f.T(74,389,'わかっている値は') + f.FB([152.8,386.3,175.4,408.9],'c-sha',s.k,'斜') + f.T(178,389,'、求めたい値は') + f.FB([247.8,386.3,270.4,408.9],'c-'+u,s.u,ROLE[u])
     + f.AR(143.4,418.8) + f.FB([117.3,437.3,195.8,459.8],'c-bl',s.w,FN(o.f)) + f.T(199,440,'を使う。'));
-  const E=363.5, fn=`${FN(o.f)}20°`, e=s.e, g=o.st, D10=g?`<span class="cxw">10${CXL(g.c,g.x+1)}</span>`:'10', pv=o.v.replace(/^0\.(\d)/,(_,a)=>`0.<span class="cxw">${a}${g?DPT(g.p,g.a+1):DPT(e[3],e[3]+1)}</span>`);
-  const Rr=FRM('fmR',293.9,272.6,2.33,f=>f.FB([293.9,272.6,418.9,318],'c-bl bd',e[0],[fn,FRC('x','10')],E)+f.FB([328.9,321.8,453.9,363.3],'c-bl',e[1],[FRC('x',D10),fn],E)
-    + f.FB([328.9,364.8,483.4,396],'c-bl',e[2],['x',`10 × ${fn}`],E)+f.FB([356.5,397.3,483.4,428.5],'c-bl',e[3],['',`10 × ${pv}`],E)+f.FB([356.5,429.8,452.8,461],'c-an',e[4],['',o.ans],E)
+  const E=363.5, fn=`${FN(o.f)}20°`, e=s.e, g=o.st, D10=g?`<span class="cxw">10<i class="rg gwv" data-wa="${g.mg}" data-wb="${g.m}"></i>${CXL(g.c,g.x+1)}</span>`:'10', pv=o.v.replace(/^0\.(\d)/,(_,a)=>`0.<span class="cxw">${a}${g?DPT(g.p,g.a+1):DPT(e[3],e[3]+1)}</span>`);
+  const Rr=FRM('fmR',293.9,272.6,2.33,f=>f.FB([293.9,272.6,418.9,318],'c-bl bd',e[0],[fn,FRC('x','10')],E)+f.FB([328.9,321.8,453.9,363.3],'c-bl',e[1],g?[MV(FRC('x',D10),117,-110,1.3),MV(fn,-200,-110,.5)]:[FRC('x',D10),fn],E)
+    + f.FB([328.9,364.8,483.4,396],'c-bl',e[2],g?[MV('x',0,-106),MV('10 × ',177,-88,.5,'#e07b00')+MV(fn,-79,-88)]:['x',`10 × ${fn}`],E)+f.FB([356.5,397.3,483.4,428.5],'c-bl',e[3],['',g?MV('10 × ',-27,-76)+MV(pv,142,-285,.2):`10 × ${pv}`],E)+f.FB([356.5,429.8,452.8,461],'c-an',e[4],['',g?MV(o.ans,95,-76):o.ans],E)
     + (g?STEPS(g,o.f):''));
   return PG(`<div class="uh">${o.hd}</div>`, ASK('sha',u,s.a,s.w)+CARDS('sha',u,o.f,s)+L+Rr, 'uform'); };
 /* 今回の ポイント（表紙の すぐ 次、先生の 指示）：2つの 辺を 見て 三角比を 選ぶ。st＝true なら はじめから 全部 */
@@ -87,7 +91,7 @@ const PFIG = (n, x, deg, side, o={}) => `<div class="upf" style="--x:${x}px"><b>
 D31 = r'''
 const KK = GK + '　③-1';
 const S = (f,a) => `${FN(f)}${a}°`;
-const e1 = FEX({hd:`例 ⑴　${UP('AC')} の 長さ`, u:'yok', f:'cos', ub:[136.4,327.3,158.9,349.9], v:'0.9397', ans:'9.397', st:{q:6,sw:7,m:8,c:9,x:10,t:11,v:12,p:13,a:14}, s:{k:1,u:2,a:3,w:4,e:[5,7,10,12,14]}});
+const e1 = FEX({hd:`例 ⑴　${UP('AC')} の 長さ`, u:'yok', f:'cos', ub:[136.4,327.3,158.9,349.9], v:'0.9397', ans:'9.397', st:{q:6,sg:7,sw:8,mg:9,m:10,c:11,x:12,tg:13,t:14,v:15,pg:16,p:17,a:18}, s:{k:1,u:2,a:3,w:4,e:[5,8,12,15,18]}});
 const e2 = FEX({hd:`例 ⑵　${UP('BC')} の 長さ`, u:'tat', f:'sin', ub:[215.4,279.3,237.9,301.9], v:'0.3420', ans:'3.42', s:{k:1,u:1,a:1,w:2,e:[3,4,4,5,5]}});
 const PA = `プリント問題③-1${UP('A')}`, PBH = `プリント問題③-1${UP('B')}`, PCH = `プリント問題③-1${UP('C')}`;
 const LEAD = (t, m) => `<div class="uph">◎${t}</div><div class="upl">${m}</div>`;
