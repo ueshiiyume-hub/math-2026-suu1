@@ -453,3 +453,4 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .bx5.nb>span{--h:#fffef9;text-shadow:0 0 5px var(--h),0 0 5px var(--h),0 0 5px var(--h),0 0 5px var(--h),0 0 5px var(--h)}:is(body.dark,[data-theme="dark"]) .bx5.nb>span{--h:#3b3850}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .bx5.nb>span{--h:#3b3850}}
 .sg4{font-size:.84em;letter-spacing:-.04em}
+.hi9.h-sha{background:#b03a37}.g4 .hi9.h-sha{inset:-5px 4px 0;box-shadow:0 0 0 4px #ffc93c}
