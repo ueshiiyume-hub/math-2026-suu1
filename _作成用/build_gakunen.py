@@ -20,7 +20,7 @@ TAIL_BODY = '''<body>
 <script>
 '''
 # 学年末の プリントの No.（プリント右上の No. と 同じ。デッキ番号は DECK.title の はじめ）
-PNO = {'①-1': '1・2', '①-2': '3', '①-3・①-4': '4', '②-1': '5', '③-1': '6・7', '③-2': '8'}
+PNO = {'①-1': '1・2', '①-2': '3', '①-3・①-4': '4', '②-1': '5', '③-1': '6・7', '③-2': '8', '④-1': '9'}
 def page(title, deck_js):
     h = head.replace('<title>2次関数のグラフ</title>', f'<title>{title}</title>')
     return h + TAIL_BODY + core + f'\nconst PNO_OVERRIDE = {json.dumps(PNO, ensure_ascii=False)};\n/* ====== このプリントのスライド ====== */\n' + deck_js + '\n' + engine + '\n</script>\n</body>\n</html>\n'
@@ -30,10 +30,11 @@ sys.path.insert(0, B)
 import decks_gk1; decks_gk1.add(decks)      # ① 三角比（No.1〜4）
 import decks_gk2; decks_gk2.add(decks)      # ② 三角比の表（No.5）
 import decks_gk3; decks_gk3.add(decks)      # ③ 三角比の利用（No.6〜8）
+import decks_gk4; decks_gk4.add(decks)      # ④ 三角比の相互関係（No.9）
 
 VERS = json.load(open(os.path.join(B, 'versions.json'), encoding='utf-8'))
 os.makedirs(OUT, exist_ok=True)
-SERIES_LIST = [('1-1_三角比', '①-1', '三角比'), ('1-2_三平方の定理', '①-2', '三平方の定理'), ('1-3_特別角の三角比', '①-3・①-4', '特別角の 三角比'), ('2-1_三角比の表', '②-1', '三角比の表'), ('3-1_三角比の利用', '③-1', '三角比の利用'), ('3-2_角度を求める', '③-2', '角度を 求める')]
+SERIES_LIST = [('1-1_三角比', '①-1', '三角比'), ('1-2_三平方の定理', '①-2', '三平方の定理'), ('1-3_特別角の三角比', '①-3・①-4', '特別角の 三角比'), ('2-1_三角比の表', '②-1', '三角比の表'), ('3-1_三角比の利用', '③-1', '三角比の利用'), ('3-2_角度を求める', '③-2', '角度を 求める'), ('4-1_三角比の相互関係', '④-1', '三角比の 相互関係')]
 SER = [dict(f=f, no=no, t=tt, v=VERS.get(f, {}).get('v', '') + '_' + VERS.get(f, {}).get('date', '')) for f, no, tt in SERIES_LIST if f in decks]
 for fn, (title, js) in decks.items():
     vv = VERS.get(fn, {'v': '1.0', 'date': ''})
