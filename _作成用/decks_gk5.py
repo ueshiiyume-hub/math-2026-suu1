@@ -1,4 +1,4 @@
-"""学年末考査まで ⑤（No.10〜14）：⑤-1・⑤-2 三角比の拡張 の デッキ（2026-12-31。⑤-1 と ⑤-2 は 1つの スライド、間に 区切りの ページ＝先生の 指示）
+"""学年末考査まで ⑤（No.10〜15。12/31 に ⑤-2 の プリントが 2ページに）：⑤-1・⑤-2 三角比の拡張 の デッキ（2026-12-31。⑤-1 と ⑤-2 は 1つの スライド、間に 区切りの ページ＝先生の 指示）
 いちばん 大事な こと：⑤-1＝sin は 縦・cos は 横・tan は 傾き、⑤-2＝点P の 場所を 見れば 決まる。
 円の 図は UC（点P が 番ごとに 円の 上を 動く）、⑤-2 の 枠は PM（プリントの 1段と 同じ 形、座標は プリントの pdf の pt）。答えは 解答ページ（kaitou_nogk5.py）と 同じ"""
 from decks_gk3 import COMMON, END
@@ -95,7 +95,7 @@ const P1 = [
 D52 = r'''
 /* ⑤-2：区切りの ページから */
 const PP = UP('P');
-const SEC = PG('', `<div class="sec5"><i>⑤-2　プリント No.11</i><b>三角比の <em>＋・−</em></b><span>点${PP} の 場所を 見れば 決まる</span></div>`);
+const SEC = PG('', `<div class="sec5"><i>⑤-2　プリント No.11・12</i><b>三角比の <em>＋・−</em></b><span>点${PP} の 場所を 見れば 決まる</span></div>`);
 /* ポイント：点P の 場所 → ＋・− */
 const PT = PG('', `<div class="ukey pt p5">点${UP('P')} の <b>場所</b> を 見れば、<b>＋・−</b> が 決まる</div><div class="pc5">${[['sin',{tat:[0],ang:[[0,50],[1,310]]},'上か 下か'],['cos',{yok:[0],dot:1,ang:[[0,50],[2,130]]},'右か 左か'],['tan',{line:[0],ang:[[0,50],[3,130]]},'右上がりか 右下がりか']].map(([f,o,t],i)=>`<div class="d-${f}"><div class="f">${FT(f)}　<b>${NM5[f]}</b></div>${UC({W:300,H:270,cx:150,cy:135,R:92,x:20,y:66,one:1,...o})}<b class="lh s" data-s="${i+1}">${t}</b></div>`).join('')}</div>`);
 /* プリントの 1段：[中心の x, 半径, 角度, 枠の 左, 名前, 答え]（pt、y は 段の 上から）。図は 印刷 済み、答えは 番ごと */
@@ -119,13 +119,20 @@ const tC = TEACH('cos',[50,130,90,0,180],[[176.1,28,50,169.9,'右','＋'],[264.1
 const tT = TEACH('tan',[45,135,180,90],[[176.1,28,45,184.1,'右上がり','＋'],[264.1,28,135,272.1,'右下がり','−'],[352.1,28,180,350.6,'水平','0'],[464.1,28,90,459.6,'垂直','なし']],
   [['<b>右上がり</b>','傾きは <b>＋</b>'],['<b>右下がり</b>','傾きは <b>−</b>'],['<b>水平</b>','<b>0</b>'],['<b>垂直</b>','<b>なし</b>','横が 0 → 0 では わり算 できない']]);
 const TODO = rows => `<div class="tdh">今から <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc two">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;
-const todo = PG('', TODO([['プリントの続き',UP('No.11'),[[`⑤-2${UP('A')}`,'＋ か − か'],[`⑤-2${UP('B')}`,'0・1・−1・なし から 選ぶ']]],['問題集','',[]]]));
+const todo = PG('', TODO([['プリントの続き',UP('No.12'),[[`⑤-2${UP('A')}`,'＋ か − か'],[`⑤-2${UP('B')}`,'0・1・−1・なし から 選ぶ']]],['問題集','',[]]]));
+/* 例 ⑴〜⑷（プリント No.11。先生の 指示：鈍角・第3象限・y軸上・x軸上）：1つに 2回＝場所を 見る（円の 縦・横・傾きが 光る）→ 答え */
+const EX5 = (n,d,w,v,note) => PG(`<div class="uh"><span class="ex5">例${n}</span>　${d}°</div>`,
+  UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===240?22:32,tat:[1],yok:[3],line:[5]})
+  + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${2*i+1}">${w[i]}</div><div class="a"><b class="lh" data-s="${2*i+2}">${v[i]}</b></div></div>`).join('')}</div>` + note, 'tq5');
 /* 問：1問 1ページ。w＝[縦の 理由, 横, 傾き]、v＝答え */
 const Q5 = (tag,n,d,w,v) => PG(ptag('プリント問題⑤-2'+tag)+`<div class="uh p">${n}　${d}°</div>`,
   UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===0?null:d===60?28:d===315?160:d===210?65:32,tat:[1],yok:[2],line:[3]})
   + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${i+1}">${w[i]}</div><div class="a"><b class="lh late" data-s="${i+1}">${v[i]}</b></div></div>`).join('')}</div>`, 'tq5');
 DECK = {title:'⑤-1・⑤-2 三角比の拡張', pages:[...P1,
-  {name:'⑤-2　＋・−', html:SEC}, {name:'＋・−の ポイント', html:PT}, {name:'sin θ は 縦', html:tS}, {name:'cos θ は 横', html:tC}, {name:'tan θ は 傾き', html:tT}, {name:'今から やること', html:todo},
+  {name:'⑤-2　＋・−', html:SEC}, {name:'＋・−の ポイント', html:PT}, {name:'sin θ は 縦', html:tS}, {name:'cos θ は 横', html:tC}, {name:'tan θ は 傾き', html:tT}, 
+  {name:'例 ⑴', html:EX5('⑴',120,['上','左','右下がり'],['＋','−','−'],N4(0,1,`点${UP('P')} は <b>どこに</b> ある？`,560,4,'l'))}, {name:'例 ⑵', html:EX5('⑵',240,['下','左','右上がり'],['−','−','＋'],'')},
+  {name:'例 ⑶', html:EX5('⑶',90,['上の はし','横が ない','垂直'],['1','0','なし'],N4(0,1,`点${UP('P')} が <b>軸の 上</b> → 0・1・−1・なし`,560,4,'l'))}, {name:'例 ⑷', html:EX5('⑷',180,['縦が ない','左の はし','水平'],['0','−1','0'],'')},
+  {name:'今から やること', html:todo},
   {name:'⑤-2A ⑴', html:Q5(UP('A'),'⑴',60,['上','右','右上がり'],['＋','＋','＋'])}, {name:'⑤-2A ⑵', html:Q5(UP('A'),'⑵',150,['上','左','右下がり'],['＋','−','−'])},
   {name:'⑤-2A ⑶', html:Q5(UP('A'),'⑶',210,['下','左','右上がり'],['−','−','＋'])}, {name:'⑤-2A ⑷', html:Q5(UP('A'),'⑷',315,['下','右','右下がり'],['−','＋','−'])},
   {name:'⑤-2B ⑴', html:Q5(UP('B'),'⑴',0,['縦が ない','右の はし','水平'],['0','1','0'])}, {name:'⑤-2B ⑵', html:Q5(UP('B'),'⑵',90,['上の はし','横が ない','垂直'],['1','0','なし'])},
