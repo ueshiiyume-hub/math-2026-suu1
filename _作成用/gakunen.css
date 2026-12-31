@@ -382,3 +382,4 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 :is(body.dark,[data-theme="dark"]) .hl5 .h-1{fill:#ff8080}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .hl5 .h-1{fill:#ff8080}html:not([data-theme="light"]) .h-man line{stroke:#c3cde0}html:not([data-theme="light"]) :is(.wy5>div+div p b,.qa5.row .w b){color:#ff8f84}}
 .slide.active .hl5 .lh.show{transition-delay:2.1s;animation-delay:2.1s}
+.h-gh{fill:none;stroke:var(--muted);stroke-width:4;stroke-dasharray:10 8;opacity:.75}.hl5 .h-gt{fill:var(--muted);font-size:24px}.qa5.row .a.s{font-size:34px}.qa5.row .w{font-size:35px}
