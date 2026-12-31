@@ -142,9 +142,7 @@ const todo = PG('', TODO([
   ['問題集','',[]]]));
 DECK = {title:'③-1 三角比の利用', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">利用</span>', '辺の 長さを 求める', 'sin・cos・tan の どれを 使う？'.replace('sin・cos・tan',`${FN('sin')}・${FN('cos')}・${FN('tan')}`), fpol(`${CH('sha')} と ${CH('yok')}`, FN('cos'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
-  {name:'今回の ポイント', html:POINT()},
-  /* 録音の ずれの 確認用（12/31、あとで 消す。台本の 3ページ目も） */ {name:'テスト', html:PG('', `<div class="ukey pt">録音の テスト用 ページ</div><div class="uone lh" data-s="1" style="top:280px">1つ目の <b>テスト</b></div><div class="uone lh" data-s="2" style="top:380px">2つ目の <b>テスト</b></div>`)},
-  {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2}, {name:'今日の やること', html:todo},
+  {name:'今回の ポイント', html:POINT()}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2}, {name:'今日の やること', html:todo},
   {name:'プリント問題③-1A', html:pA}, {name:'③-1A ⑴ x', html:a1}, {name:'③-1A ⑴ y', html:a2}, {name:'③-1A ⑵', html:a3},
   {name:'四捨五入の しかた', html:rd}, {name:'③-1B 答え合わせ', html:rb}, {name:'プリント問題③-1C', html:pC}, {name:'③-1C 答え合わせ', html:c1}
 ]};
