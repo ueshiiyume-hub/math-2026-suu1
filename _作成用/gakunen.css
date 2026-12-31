@@ -292,12 +292,14 @@ body.dark .fn3.goal,[data-theme="dark"] .fn3.goal{color:#7cc0f5}
 .rz{position:relative;display:inline-block;transition:color .3s}.rz.on{color:rgba(130,130,150,.38)}
 .rz small{position:absolute;left:50%;top:-.75em;transform:translateX(-50%);font-size:17px;line-height:1;font-weight:700;color:#8a8a9a;white-space:nowrap}
 /* かけ算の 筆算（HISSAN） */
-.hsn{position:absolute;left:962px;top:180px;width:204px;height:210px;color:var(--ink);font-size:40px}
-.hsn b{position:absolute;width:34px;text-align:center;line-height:48px;font-weight:500}.hsn b.pt{width:0;margin-left:-5px;font-weight:700}
-.hsn .ln{position:absolute;left:-4px;right:-4px;top:103px;height:3px;background:var(--ink)}
-.hsn .ca{font-size:17px;line-height:20px;color:#e07b00;width:16px;font-weight:700}
-.hsn .br{position:absolute;width:126px;height:5px;border-radius:3px;background:#2a8bd0}
-.hsn .cxl{left:172px;right:auto;width:30px;top:146px;transform:rotate(-58deg);background:#d0342c}
-.hsn small{position:absolute;right:0;top:184px;font-size:19px;font-weight:700;color:#1f6fb2;white-space:nowrap}
+.ueq.hq{top:128px}.hq .cxw .cxl{left:-9px;right:-9px;background:#d0342c;transform:rotate(-58deg)}.fn3.hnt{left:942px;top:262px}
+.hsn{position:absolute;left:942px;top:160px;width:220px;height:190px;color:var(--ink);font-size:40px}
+.hsn b{position:absolute;width:30px;text-align:center;line-height:48px;font-weight:500}.hsn b.pt{width:0;margin-left:-5px;font-weight:700}
+.hsn .ln{position:absolute;left:-4px;width:190px;top:103px;height:3px;background:var(--ink)}
+.hsn .ca{font-size:17px;line-height:20px;color:#e07b00;width:14px;font-weight:700}
+.hsn .br{position:absolute;width:84px;height:5px;border-radius:3px;background:#2a8bd0}
+.hsn .kt{left:193px;width:28px;height:28px;box-sizing:border-box;border:2.5px solid #2a8bd0;border-radius:50%;font-size:20px;line-height:23px;color:#1f6fb2;font-weight:700}
+.hsn .kp{left:193px;width:28px;font-size:18px;line-height:20px;color:#1f6fb2;font-weight:700}
+body.dark .hsn :is(.kt,.kp),[data-theme="dark"] .hsn :is(.kt,.kp){color:#7cc0f5}
 .hsn .gwv.wv-on{animation:lateon .25s var(--d,0s) backwards}
-.portrait .hsn{left:500px;top:575px}
+.portrait .hsn{left:490px;top:575px}.portrait .tcard .fn3.hnt{left:476px;top:735px}

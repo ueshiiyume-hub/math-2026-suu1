@@ -1632,15 +1632,17 @@ body.dark .fn3.goal,[data-theme="dark"] .fn3.goal{color:#7cc0f5}
 .rz{position:relative;display:inline-block;transition:color .3s}.rz.on{color:rgba(130,130,150,.38)}
 .rz small{position:absolute;left:50%;top:-.75em;transform:translateX(-50%);font-size:17px;line-height:1;font-weight:700;color:#8a8a9a;white-space:nowrap}
 /* かけ算の 筆算（HISSAN） */
-.hsn{position:absolute;left:962px;top:180px;width:204px;height:210px;color:var(--ink);font-size:40px}
-.hsn b{position:absolute;width:34px;text-align:center;line-height:48px;font-weight:500}.hsn b.pt{width:0;margin-left:-5px;font-weight:700}
-.hsn .ln{position:absolute;left:-4px;right:-4px;top:103px;height:3px;background:var(--ink)}
-.hsn .ca{font-size:17px;line-height:20px;color:#e07b00;width:16px;font-weight:700}
-.hsn .br{position:absolute;width:126px;height:5px;border-radius:3px;background:#2a8bd0}
-.hsn .cxl{left:172px;right:auto;width:30px;top:146px;transform:rotate(-58deg);background:#d0342c}
-.hsn small{position:absolute;right:0;top:184px;font-size:19px;font-weight:700;color:#1f6fb2;white-space:nowrap}
+.ueq.hq{top:128px}.hq .cxw .cxl{left:-9px;right:-9px;background:#d0342c;transform:rotate(-58deg)}.fn3.hnt{left:942px;top:262px}
+.hsn{position:absolute;left:942px;top:160px;width:220px;height:190px;color:var(--ink);font-size:40px}
+.hsn b{position:absolute;width:30px;text-align:center;line-height:48px;font-weight:500}.hsn b.pt{width:0;margin-left:-5px;font-weight:700}
+.hsn .ln{position:absolute;left:-4px;width:190px;top:103px;height:3px;background:var(--ink)}
+.hsn .ca{font-size:17px;line-height:20px;color:#e07b00;width:14px;font-weight:700}
+.hsn .br{position:absolute;width:84px;height:5px;border-radius:3px;background:#2a8bd0}
+.hsn .kt{left:193px;width:28px;height:28px;box-sizing:border-box;border:2.5px solid #2a8bd0;border-radius:50%;font-size:20px;line-height:23px;color:#1f6fb2;font-weight:700}
+.hsn .kp{left:193px;width:28px;font-size:18px;line-height:20px;color:#1f6fb2;font-weight:700}
+body.dark .hsn :is(.kt,.kp),[data-theme="dark"] .hsn :is(.kt,.kp){color:#7cc0f5}
 .hsn .gwv.wv-on{animation:lateon .25s var(--d,0s) backwards}
-.portrait .hsn{left:500px;top:575px}
+.portrait .hsn{left:490px;top:575px}.portrait .tcard .fn3.hnt{left:476px;top:735px}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2587,8 +2589,8 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.0_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.3_2026-12-31"}], ME = "3-1_三角比の利用";
-const VER = '<i class="nv">ver</i> 2.0　2026-12-31';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.1_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.3_2026-12-31"}], ME = "3-1_三角比の利用";
+const VER = '<i class="nv">ver</i> 2.1　2026-12-31';
 
 var DECK;
 {
@@ -2696,23 +2698,23 @@ const RD = rows => `<div class="urd">${rows.map(([n,x,k,pl,ans,a,b,c])=>{ const 
   return `<div class="rr"><b class="rn">${n}</b><span class="rx">${dg}</span><span class="rp">${pl}を 四捨五入</span><span class="rj lh" data-s="${b}">${x[k]} は ${up?'5 以上 → <b>切り上げ</b>':'4 以下 → <b>切り捨て</b>'}</span><span class="ra lh${up?' late':''}" data-s="${c}">${ans}</span></div>`; }).join('')}</div>`;
 const rd = PG(GHD('四捨五入の しかた'), `<div class="ukey top">その 位の 数字だけ を 見る</div>` + RD([['⑴','123.456',4,'小数第1位','123',1,2,3],['⑵','234.567',4,'小数第1位','23<u>5</u>',4,5,6],['⑶','123.789',5,'小数第2位','123.<u>8</u>',7,8,9]]));
 const rb = PG(ptag(PBH), RD([['⑴','6.428',2,'小数第1位','6',1,1,2],['⑵','2.679',3,'小数第2位','2.<u>7</u>',3,3,4]]), 'rb');
-/* かけ算の 筆算 1.2799 × 40（先生の 指示 12/31）。4 を 9 の 下、0 は 右に 出す。a 式を 書く → a+1 右から 1けたずつ（小さい 数＝くり上がり）→ a+2 小数点（右に 4けた）・終わりの 0 を 消す */
-const HISSAN = a => { const X=i=>i*34, c=(i,y,t,o='')=>`<b style="left:${X(i)}px;top:${y}px" ${o}>${t}</b>`;
-  const at=(i,y,t,n,d,k='')=>`<b class="gwv ${k}" data-wa="${n}" data-wb="99" style="left:${X(i)}px;top:${y}px;--d:${d}s">${t}</b>`;
-  return `<div class="hsn gwv" data-wa="${a}" data-wb="99">` + [...'12799'].map((t,i)=>c(i,0,t)).join('') + `<b class="pt" style="left:${X(1)}px;top:0">.</b>` + c(1.6,52,'×') + c(4,52,'4') + c(5,52,'0') + '<i class="ln"></i>'
-    + [['0',5,0],['6',4,.6],['9',3,1.2],['1',2,1.8],['1',1,2.4],['5',0,3]].map(([t,i,d])=>at(i,122,t,a+1,d)).join('')
-    + [['3',3,.6],['3',2,1.2],['3',1,1.8],['1',0,2.4]].map(([t,i,d])=>at(i,106,t,a+1,d,'ca')).join('')
-    + `<i class="br gwv" data-wa="${a+2}" data-wb="99" style="left:${X(1)+5}px;top:46px"></i><i class="br gwv" data-wa="${a+2}" data-wb="99" style="left:${X(2)+5}px;top:172px"></i>`
-    + `<b class="pt gwv" data-wa="${a+2}" data-wb="99" style="left:${X(2)}px;top:122px;--d:.5s">.</b><i class="cxl gwv" data-wa="${a+2}" data-wb="99" style="--d:1s"></i>`
-    + `<small class="gwv" data-wa="${a+2}" data-wb="99">小数点の 右は 4けた</small></div>`; };
+/* かけ算の 筆算 12.799 × 4（先生の 手書き 12/31）。先に 40 × 1.2799 ＝ 4 × 12.799 に する。a 式 → a+1 右から 1けたずつ（小さい 数＝くり上がり）→ a+2 小数点より 右の けた数 ③＋⓪＝③ → 小数点 */
+const HISSAN = a => { const X=i=>i*30, A=(n,d)=>`data-wa="${n}" data-wb="99" style="--d:${d}s;`, c=(i,y,t)=>`<b style="left:${X(i)}px;top:${y}px">${t}</b>`;
+  const at=(i,y,t,n,d,k='')=>`<b class="gwv ${k}" ${A(n,d)}left:${X(i)}px;top:${y}px">${t}</b>`;
+  return `<div class="hsn gwv" data-wa="${a}" data-wb="99">` + [...'12799'].map((t,i)=>c(i+1,0,t)).join('') + `<b class="pt" style="left:${X(3)}px;top:0">.</b>` + c(0,52,'×') + c(5,52,'4') + '<i class="ln"></i>'
+    + [['6',5,0],['9',4,.6],['1',3,1.2],['1',2,1.8],['5',1,2.4]].map(([t,i,d])=>at(i,122,t,a+1,d)).join('')
+    + [['3',4,0],['3',3,.6],['3',2,1.2],['1',1,1.8]].map(([t,i,d])=>at(i,106,t,a+1,d,'ca')).join('')
+    + [[3,56,0],[3,178,2]].map(([i,y,d])=>`<i class="br gwv" ${A(a+2,d)}left:${X(i)+3}px;top:${y-10}px"></i>`).join('')
+    + [['3',8,.2],['0',60,.8],['3',130,1.6]].map(([t,y,d])=>`<b class="kt gwv" ${A(a+2,d)}top:${y}px">${t}</b>`).join('') + [['＋',38,.8],['∥',97,1.6]].map(([t,y,d])=>`<b class="kp gwv" ${A(a+2,d)}top:${y}px">${t}</b>`).join('')
+    + `<b class="pt gwv" ${A(a+2,2.2)}left:${X(3)}px;top:122px">.</b></div>`; };
 /* ビル */
 const BLD = P => { const x=P.C[0]-30, y=P.B[1], h=P.C[1]-y, n=Math.floor(h/26); let w=''; for(let i=0;i<n;i++) for(let j=0;j<3;j++) w+=`<rect x="${x+8+j*17}" y="${y+9+i*26}" width="10" height="14" fill="#8fb4c8" opacity=".6"/>`; return `<g opacity=".55"><rect x="${x}" y="${y}" width="60" height="${h}" fill="#e3d6b8" stroke="#a89870"/>${w}</g>`; };
 const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54, td2:64};
 const pC = PG('', LEAD(PCH, '図の ような ビルを、40 m 離れた 地点 '+UP('A')+' から 見上げたら、<br>見上げる 角度は 52° でした。ビルの 高さ '+UP('BC')+' は 何 m ですか。<br>小数第1位を 四捨五入して 答えなさい。').replace(/ m /g,` ${UP('m')} `)
   + PFIG('', 330, 52, bl.side, {lab:'52°', extra:BLD, fit:[330,260], tdt:80, td2:64}), 'uprob bl');
 const c1 = US(Object.assign({tag:PCH, hd:`${UP('BC')} を x ${UP('m')} と する`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
-  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', '40 × 1.2799', 5], ['', `51.${'<span class="rd rk" data-o="9">1<i class="cxl gwv late" data-wa="9" data-wb="99"></i><span class="rh gwv" data-wa="9" data-wb="10">小数第1位は ここ</span></span>'}${RZ('96',9)}<span class="gwv" data-wa="9" data-wb="99">${UN('1 は 切り捨て')}</span>`, 8]],
-  more:`<div class="ufin lh" data-s="10">約 <b>51 ${UP('m')}</b></div>`+HISSAN(6)}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ');
+  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', `4<span class="cxw">0${CXL(6,99)}</span> × 1.<span class="cxw">2${DPT(6,99)}</span>799`, 5], ['', '4 × 12.799', 6], ['', `51.${'<span class="rd rk" data-o="10">1<i class="cxl gwv late" data-wa="10" data-wb="99"></i><span class="rh gwv" data-wa="10" data-wb="11">小数第1位は ここ</span></span>'}${RZ('96',10)}<span class="gwv" data-wa="10" data-wb="99">${UN('1 は 切り捨て')}</span>`, 9]],
+  more:`<div class="ufin lh" data-s="11">約 <b>51 ${UP('m')}</b></div>`+HISSAN(7)+W1(6,7,'40 の 0 を とって<br>→ <b>小数点を 右に 1つ</b>','','hnt')}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ').replace('class="ueq','class="ueq hq');
 DECK = {title:'③-1 三角比の利用', pages:[
   {name:'表紙', html:coverF(KK, '三角比の<span class="mk">利用</span>', '辺の 長さを 求める', 'sin・cos・tan の どれを 使う？'.replace('sin・cos・tan',`${FN('sin')}・${FN('cos')}・${FN('tan')}`), fpol(`${CH('sha')} と ${CH('yok')}`, FN('cos'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
   {name:'今回の ポイント', html:POINT()}, {name:'例 ⑴', html:e1}, {name:'例 ⑵', html:e2},
