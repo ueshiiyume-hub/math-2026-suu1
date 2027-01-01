@@ -293,33 +293,34 @@ const CC = (a,ak,b,bk) => `<span class="tf9"><b class="c5-${ak}">${a}</b><b clas
 const CT = (cx,cy,R,d,tr,w,h) => { const t=d*Math.PI/180, PX=cx+R*Math.cos(t), PY=cy-R*Math.sin(t), at=AT(tr), e=R*1.13, q=R*.11;
   return `<svg class="ct5" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><circle class="u-c" cx="${cx}" cy="${cy}" r="${R}"/><path class="u-ax" d="M${cx-e} ${cy}H${cx+e}M${cx} ${cy+e}V${cy-e}"/><path class="u-ah" d="M${cx+e+9} ${cy}l-12 -5v10ZM${cx} ${cy-e-9}l-5 12h10Z"/><g class="${at.c}"${at.t}><path class="v-y" d="M${cx} ${cy}H${PX}"/><path class="v-t" d="M${PX} ${cy}V${PY}"/><path class="u-sq" d="M${PX+q} ${cy}v${-q}h${-q}"/><path class="u-r" d="M${cx} ${cy}L${PX} ${PY}"/><circle class="u-p" cx="${PX}" cy="${PY}" r="${R>140?9:6}"/><text class="u-tp" x="${PX-R*.13}" y="${PY-R*.13}">P</text></g></svg>`; };
 /* 欄：[色, x, y, 横, 縦, 中身の 並び [[番, 消える 番（なければ 残る）, html], …], 塗る 番 [a,b]] */
-const BX = (k,x,y,w,h,L,hi,cls='') => `<div class="bx5 k-${k} ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${L.map(([a,b,t])=>`<span class="${b!=null?'gwv':'lh'}" ${b!=null?`data-wa="${a}" data-wb="${b}"`:`data-s="${a}"`}>${t}</span><i class="now gwv" data-wa="${a}" data-wb="${a+1}"></i>`).join('')}${(hi||[]).map(([a,b])=>`<strong class="hi5 gwv" data-wa="${a}" data-wb="${b}">${L[L.length-1][2].replace('＋','')}</strong>`).join('')}</div>`;
+const BX = (k,x,y,w,h,L,hi,cls='') => `<div class="bx5 k-${k} ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${L.map(([a,b,t])=>`<span class="${b!=null?'gwv':'lh'}" ${b!=null?`data-wa="${a}" data-wb="${b}"`:`data-s="${a}"`}>${t}</span><i class="now gwv" data-wa="${a}" data-wb="${a+1}"></i>`).join('')}${(hi||[]).map(([a,b,c])=>`<strong class="hi5 gwv" data-wa="${a}" data-wb="${b}">${c||L[L.length-1][2].replace('＋','')}</strong>`).join('')}</div>`;
 /* ちがうのは ＋・− だけ */
 const DIF = PG(`<div class="uh">④-1 と 同じ。ちがうのは <b class="x9">＋・−</b> だけ</div>`, UC({W:580,H:540,cx:290,cy:280,R:200,x:14,y:76,ang:[[0,48],[1,132]],tat:[0],yok:[0],sq:[0]})
   + `<div class="say5 h9"><div class="gwv" data-wa="0" data-wb="1"><span>④-1：<b>90° より 小さい</b></span><em class="q9">縦も 横も ＋</em></div><div class="sv" data-s="1"><span>⑤-5：<b>${HAN}</b></span><em>${PP} は <b class="x9">左</b></em><div class="lh" data-s="2"><em class="y9">横だけ −</em></div></div></div>`);
 /* 例：プリント No.15 の 枠（座標は make_kakucho.py の page7 の pt × K5）。書く ところを ズーム → 全体 → 次（⑤-3 の 例1 と 同じ） */
 const K5 = 1.8, D5 = 180-Math.asin(2/3)*180/Math.PI, ox5 = 4, oy5 = 6;
-const Z5 = [[1,5,14,2,1.5],[6,12,222,14,1.31],[13,15,14,2,1.5],[16,20,-4,72,1.5]];   // [始まり, 終わり, 左上の x・y（pt）, 倍率]
+const Z5 = [[1,5,14,2,1.5],[13,15,14,2,1.5],[16,20,-4,72,1.5]];   // [始まり, 終わり, 左上の x・y（pt）, 倍率]。6〜12（計算）は ズーム しない＝左の 図を 見ながら 三平方の 式を 書く（先生の 指示）
 const b5 = (k,x,y,w,h,L,hi,c) => BX(k,x*K5,y*K5,w*K5,h*K5,L,hi,c), at5 = (x,y,t,c='') => `<div class="tx5 ${c}" style="left:${x*K5}px;top:${y*K5}px">${t}</div>`;
 const AR5 = (x,y,c='#7f7f7f') => `<svg class="ar5" style="left:${x*K5}px;top:${y*K5}px" width="40" height="22" viewBox="0 0 40 22"><path d="M10 0H30V11H40L20 22L0 11H10Z" fill="${c}"/></svg>`;
 const T5 = (a,b,t,box) => W1(a,b,t,'left:882px;top:80px','n4 l t4x'+(box?' box':''));
 const cx5=105, cy5=150, R5=60, px5=cx5+R5*Math.cos(D5*Math.PI/180), py5=cy5-R5*Math.sin(D5*Math.PI/180);
-const TRI5 = `<div class="rem9 gwv" data-wa="6" data-wb="12">${TRI({cls:'t9',P:{A:[230,170],B:[66,60],C:[66,170]},w:290,h:230,x:0,y:0,td:40,vx:false,sides:[['A','B','3','sha',30],['B','C','2','tat',26],['C','A','x','yok',34]],angs:[],on:{sha:0,tat:0,yok:0}})}</div>`;
+/* 式の 中の 数：その 番だけ 図と 同じ 色で 光る */
+const TK5 = (k,t) => `<b class="tk5">${t}<em class="k5-${k} gwv" data-wa="7" data-wb="8">${t}</em></b>`;
 const EX5R = PG(`<div class="uh h5"><span class="ex5">例</span>　${FT('sin')} ＝ ${FRC('2','3')} のとき、${FT('cos')} と ${FT('tan')} の 値<small>${HAN}</small></div>`, `<div class="z9 z5">${Z5.map(([a,b,x,y,k])=>`<div class="z9i" data-wa="${a}" data-wb="${b}" style="--zt:translate(${(-x*K5*k).toFixed(1)}px,${(-y*K5*k).toFixed(1)}px) scale(${k})">`).join('')}<div class="ex5r">`
   + `<div class="gb5" style="left:${26*K5}px;top:${4*K5}px;width:${158*K5}px;height:${56*K5}px"></div>` + at5(30,16,`${FT('sin')} ＝ <span class="fr5"><span>2</span><i></i><span>3</span></span>`,'on')
   + `<svg class="ar5" style="left:${108*K5}px;top:${8*K5}px" width="68" height="90" viewBox="0 0 68 90"><path d="M64 22H12" stroke="#76923c" stroke-width="3"/><path d="M14 15L0 22L14 29Z" fill="#76923c"/><path d="M64 67H12" stroke="#c00000" stroke-width="3"/><path d="M14 60L0 67L14 74Z" fill="#c00000"/></svg>`
   + b5('tat',148,8,30,23,[[2,null,'縦']]) + b5('sha',148,33,30,23,[[2,null,'斜']]) + AR5(94,64)
   + `<div class="ci5" style="left:0;top:${78*K5}px">${CT(cx5*K5,(cy5-78)*K5,R5*K5,D5,0,400,260)}</div>`
-  + b5('sha',(cx5+px5)/2+1,(cy5+py5)/2-24,20,20,[[3,null,'3']],[[17,18]]) + b5('tat',px5-30,(cy5+py5)/2-10,27,20,[[3,14,'2'],[14,null,'＋2']],[[18,20]]) + b5('yok',(cx5+px5)/2-19,cy5+5,36,21,[[4,14,X],[14,null,'−'+SQ(5)]],[[17,20]])
+  + b5('sha',(cx5+px5)/2+1,(cy5+py5)/2-24,20,20,[[3,null,'3']],[[7,8],[17,18]]) + b5('tat',px5-30,(cy5+py5)/2-10,27,20,[[3,14,'2'],[14,null,'＋2']],[[7,8],[18,20]]) + b5('yok',(cx5+px5)/2-19,cy5+5,36,21,[[4,14,X],[14,null,'−'+SQ(5)]],[[7,8,X],[17,20]])
   + `<svg class="ar5" style="left:${180*K5}px;top:${158*K5}px" width="${38*K5}" height="${15*K5}" viewBox="0 0 38 15"><path d="M0 4H26V0L38 7.5L26 15V11H0Z" fill="#a9e6c7"/></svg>` + AR5(94,224)
   + at5(0,250,`${FT('cos')} ＝`) + b5('an',53,242,48,36,[[17,null,'−'+FRC(SQ(5),'3')]]) + at5(107,250,`${FT('tan')} ＝`) + b5('an',159,242,48,36,[[19,null,'−'+FRC('2',SQ(5))]])
-  + `<s class="ve5 gwv" data-wa="0" data-wb="5"></s><s class="ve5 all gwv" data-wa="1" data-wb="5"></s><s class="ve5 all gwv" data-wa="13" data-wb="15"></s><s class="ve5 all r5 gwv" data-wa="16" data-wb="20"></s><s class="ve5 all le gwv" data-wa="6" data-wb="12"></s>`
+  + `<s class="ve5 gwv" data-wa="0" data-wb="5"></s><s class="ve5 all gwv" data-wa="1" data-wb="5"></s><s class="ve5 all gwv" data-wa="13" data-wb="15"></s><s class="ve5 all r5 gwv" data-wa="16" data-wb="20"></s>`
   + `<div class="gf5" style="left:${226*K5}px;top:${30*K5}px;width:${238*K5}px;height:${248*K5}px"></div>` + at5(238,37,'<b>三平方の定理</b>','t')
-  + b5('bl',260,58,170,28,[[7,null,`3²&ensp;＝&ensp;${XX} ＋ 2²`]],0,'fb5') + b5('bl',260,94,170,28,[[8,null,`9&ensp;＝&ensp;${XX} ＋ 4`]]) + at5(262,130,`<span>${XX} ＝</span>`) + b5('bl',306,130,124,28,[[9,null,'9 − 4']]) + at5(262,166,`<span>${XX} ＝</span>`) + b5('bl',306,166,124,28,[[10,null,'5']]) + AR5(357,199)
+  + b5('bl',260,58,170,28,[[7,null,`${TK5('sha','3²')}&ensp;＝&ensp;${TK5('yok',XX)}&ensp;＋&ensp;${TK5('tat','2²')}`]],0,'fb5') + b5('bl',260,94,170,28,[[8,null,`9&ensp;＝&ensp;${XX} ＋ 4`]]) + at5(262,130,`<span>${XX} ＝</span>`) + b5('bl',306,130,124,28,[[9,null,'9 − 4']]) + at5(262,166,`<span>${XX} ＝</span>`) + b5('bl',306,166,124,28,[[10,null,'5']]) + AR5(357,199)
   + at5(266,215,`${X} ＝`) + b5('yok',306,215,124,28,[[11,null,SQ(5)]]) + at5(238,250,'※図に書くときは，＋・−をつける','nt5')
-  + `</div>${'</div>'.repeat(Z5.length+1)}` + TRI5
+  + `</div>${'</div>'.repeat(Z5.length+1)}`
   + T5(0,1,'やることは<br><b>④-1 と 同じ</b>',1) + T5(1,2,'2 と 3 は<br>何の 長さ？') + T5(2,3,`${FT('sin')} ＝ ${CC('縦','tat','斜','sha')}`) + T5(3,4,'図に <b>長さ</b> を<br>書く') + T5(4,5,`残った <b class="nm-cos">横</b> を<br>${X} と おく`)
-  + T5(6,7,`${X} を 求めたい<br>→ <b>三平方の定理</b>`) + T5(7,8,'斜² ＝ 横² ＋ 縦²') + T5(8,9,'2乗を 計算') + T5(9,10,'4 を 左へ<br>→ <b>引き算</b>') + T5(10,11,'9 − 4 ＝ 5') + T5(11,12,'<b>長さ</b>だから<br>＋ だけ')
+  + T5(6,7,`${X} を 求めたい<br>→ <b>三平方の定理</b>`) + T5(7,8,'<b class="t5-sha">斜</b>² ＝ <b class="t5-yok">横</b>² ＋ <b class="t5-tat">縦</b>²<br><small>左の 図から 入れる</small>') + T5(8,9,'2乗を 計算') + T5(9,10,'4 を 左へ<br>→ <b>引き算</b>') + T5(10,11,'9 − 4 ＝ 5') + T5(11,12,'<b>長さ</b>だから<br>＋ だけ')
   + T5(12,13,'図に もどる',1) + T5(13,14,`${PP} は <b>左</b><br>横は ＋？ −？`) + T5(14,15,`横は <b>−</b><br>つけ忘れ 注意！`,1)
   + T5(16,17,`${FT('cos')} ＝ ${CC('横','yok','斜','sha')}`) + T5(17,18,`${CC('−'+SQ(5),'yok','3','sha')} ＝ −${FRC(SQ(5),'3')}<br><small>− は 前に 出す</small>`) + T5(18,19,`<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b><br>${TF('2','−'+SQ(5))}`) + T5(19,20,`${TF('2','−'+SQ(5))} ＝ −${FRC('2',SQ(5))}`)
   + T5(20,21,'<b>1つ</b> わかれば<br><b>残りの 2つ</b> も<br>求められた！',1), 'uq94 uq5');

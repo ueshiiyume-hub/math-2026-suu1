@@ -499,3 +499,5 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .st0{color:var(--ink);line-height:1.5}.st0 b{color:var(--accent)}
 .ld9>div{height:37px;isolation:isolate}.ld9>div.f9r{height:55px}.ld9.l-tan>div{height:44px}.ld9.l-tan>div.f9r{height:58px}.ld9>div>b{font-size:29px}.ld9>div>b .gfr{font-size:.72em;line-height:.98}.ld9>div>.now{z-index:-1}
 .st0{left:390px;top:66px;width:730px;height:220px;box-sizing:border-box;border:4px solid #ffc93c;border-radius:18px;background:rgba(255,201,60,.16);gap:6px;line-height:1.4}.st0 p{margin:0;font-size:50px}.st0 p.q{font-size:38px}.st0 .nm-sin{color:var(--tat)}.st0 .nm-cos{color:var(--yok)}
+/* ⑤-5 例：三平方の 最初の 式と 図の 辺を 同じ 色で（TK5） */
+.tk5{position:relative;font-weight:inherit}.tk5>em{position:absolute;inset:1px -5px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;border-radius:4px}.tk5 .k5-sha{background:#b03a37}.tk5 .k5-yok{background:#00804a}.tk5 .k5-tat{background:#5f8a12}.n4 b.t5-sha{color:#c0392b}.n4 b.t5-yok{color:var(--yok)}.n4 b.t5-tat{color:var(--tat)}
