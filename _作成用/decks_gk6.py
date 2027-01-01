@@ -380,12 +380,12 @@ const KK = GK + '　⑥-6', NM66 = ['三角比','正弦定理','余弦定理'];
 const RA66 = (t,n,d=11) => { const v=t.P[n], [a,b]=t.ot(n).map(m=>_U(_V(v,t.P[m]))), q=(x,y)=>_p([v[0]+a[0]*x*d+b[0]*y*d,v[1]+a[1]*x*d+b[1]*y*d]); return `<path class="ra66" d="M${q(1,0)}L${q(1,1)}L${q(0,1)}"/>`; };
 /* 見分け方：プリントの 上の 枠 */
 const FLOW = (()=>{ const ar=(d,c,s)=>`<svg class="ar66 ${c} sv" data-s="${s}" width="1184" height="560" viewBox="0 0 1184 560"><path d="${d}"/></svg>`;
-  const go=(y,c,lab,nm,s,fig)=>ar(`M352 ${y+44}H578M566 ${y+34}L580 ${y+44}L566 ${y+54}`,c,s)+`<div class="lb66 ${c} sv" data-s="${s}" style="top:${y}px">${lab}</div><div class="rs66 ${c} sv" data-s="${s}" style="top:${y}px">${nm}</div><svg class="fg66 ${c} sv" data-s="${s}" style="top:${y-8}px" width="190" height="106" viewBox="0 0 190 106">${fig}</svg>`;
+  const go=(y,c,lab,nm,rf,s,fig)=>ar(`M352 ${y+44}H578M566 ${y+34}L580 ${y+44}L566 ${y+54}`,c,s)+`<div class="lb66 ${c} sv" data-s="${s}" style="top:${y}px">${lab}</div><div class="rs66 ${c} sv" data-s="${s}" style="top:${y}px">${nm}<small>参考：${rf}</small></div><svg class="fg66 ${c} sv" data-s="${s}" style="top:${y-8}px" width="190" height="106" viewBox="0 0 190 106">${fig}</svg>`;
   const tr=(sd,an)=>{ const t=T6('ABC',30,94,130,50,55); return `<polygon class="bg" points="${PT6(t)}"/>${an.map(n=>WD6(t,n,30)).join('')}<polygon class="e6" points="${PT6(t)}"/>${sd.map(([p,q])=>`<path class="sd" d="M${_p(t.P[p])}L${_p(t.P[q])}"/>`).join('')}`; }, r=T6('ACB',24,94,142,30,90);
   return PG(`<div class="uh">どれを 使う？ <b class="x9">2回</b> 確かめる だけ</div>`, `<div class="q66" style="top:96px;height:88px"><b>① <span class="sR66">直角三角形</span>？</b></div>`
-    + go(96,'g66',"はい",'三角比',1,`<polygon class="bg" points="${PT6(r)}"/>${WD6(r,'A',34)}<polygon class="e6" points="${PT6(r)}"/>${RA66(r,'C',15)}`)
+    + go(96,'g66',"はい",'三角比','③-1(辺)・③-2(角)',1,`<polygon class="bg" points="${PT6(r)}"/>${WD6(r,'A',34)}<polygon class="e6" points="${PT6(r)}"/>${RA66(r,'C',15)}`)
     + ar('M196 190V246M186 234L196 248L206 234','n66',2) + `<div class="no66 sv" data-s="2">いいえ</div><div class="q66 sv" data-s="2" style="top:256px;height:226px"><b>② 見ている ものは？</b><span class="lh" data-s="3">わかっている 値</span><span class="lh" data-s="3">＋ <em>求める 値</em></span></div>`
-    + go(264,'s66','2辺と 2角','正弦定理',4,tr(['BC','CA'],['A','B'])) + go(386,'c66','3辺と 1角','余弦定理',5,tr(['AB','BC','CA'],['A'])), 'uq6'); })();
+    + go(264,'s66','2辺と 2角','正弦定理','⑥-2・⑥-3(外接円)',4,tr(['BC','CA'],['A','B'])) + go(386,'c66','3辺と 1角','余弦定理','⑥-4(辺)・⑥-5(角)',5,tr(['AB','BC','CA'],['A'])), 'uq6'); })();
 /* 1問：f＝求める もの、L＝図に ある 値、k＝r 三角比・s 正弦・c 余弦。左＝図、右＝どれを 使う（○）→ 数える → 式 */
 const SEL = o => { const t=o.t, K='rsc'.indexOf(o.k), key=Object.keys(o.L), isA=n=>/[A-C]/.test(n), ang=key.filter(isA), sd=key.filter(n=>!isA(n)), fA=isA(o.f), N=ang[0], opp=N.toLowerCase();
   const sh=n=>/^[a-c]$/.test(o.L[n])?V(o.L[n]):o.L[n], col=n=>o.k==='s'?'s'+n.toUpperCase():o.k==='r'?'sB':isA(n)?'sT':n===opp?'sA':'sB';
