@@ -1912,8 +1912,9 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 /* ⑥-5 余弦定理（角）：左辺の 数は 紫の 項（m4） */
 .tm6.m4 .tmb{background:#dccdf3}.tmg6 .tm6.m4{margin-left:10px;padding:0 8px}.r6>span>.sk6>.tm6,.r6>span .fl6>.tm6{height:54px}.r6>.lh>.tm6.m3,.r6>.lh .fl6>.tm6.m3{margin-left:0}
 .eqs6.sb5>small{position:absolute;left:14px;top:4px;font-size:19px;color:#6b6877}.eqs6.sb5{padding-top:22px}.ng55{position:absolute;inset:14px 70px 8px;font-size:0;background:linear-gradient(to top right,transparent calc(50% - 5px),#d0342c calc(50% - 5px) calc(50% + 5px),transparent calc(50% + 5px)),linear-gradient(to bottom right,transparent calc(50% - 5px),#d0342c calc(50% - 5px) calc(50% + 5px),transparent calc(50% + 5px))}.ng55.sv.show{opacity:.6}.ca5 .u6.un2{padding:8px 10px;gap:8px}.ca5 .un2>svg{width:124px;height:auto}.ca5 .un2>div{font-size:22px!important;gap:5px}.cq5{position:relative}.cq5>i{position:absolute;inset:-8px;border:4px solid var(--accent);border-radius:10px}
-.ik5 .r6{font-size:38px}.ik5 .eq6{font-size:38px}.ik5 .tmg6 .tmp6{width:44px}.ik5 .tm6,.ik5 .r6:not(.w):not(.a) .tm6{height:60px;min-width:70px;padding:0 12px}
 .ng5{position:absolute;display:flex;align-items:center;gap:16px;width:490px;height:104px;box-sizing:border-box;padding:0 20px;border:3px solid #d0342c;border-radius:14px;background:#fdeceb;color:#2b2f3a;font-weight:700;font-size:31px;white-space:nowrap}.ng5>b{font-size:54px;color:#d0342c;line-height:1}.ng5 em{font-style:normal;color:#d0342c}.ng5 small{display:block;font-size:20px;font-weight:600;margin-top:4px}
+.ng5.s5{width:292px;height:72px;padding:0 6px;gap:5px;font-size:20px}.ng5.s5>b{font-size:36px}.ng5.s5 small{font-size:17px;margin-top:2px}
+.rn6{position:absolute;right:76px;top:16px;font-size:24px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:5px 20px;white-space:nowrap}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2876,8 +2877,8 @@ const flyRun6 = root => root.querySelectorAll('.tcard').forEach(P=>{ if(!P.query
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1・⑤-2": "10・11・12", "⑤-3・⑤-4": "13・14", "⑤-5": "15", "⑥-1": "16", "⑥-2": "17", "⑥-3": "18", "⑥-4": "19", "⑥-5": "20"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.6_2027-01-01"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.21_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.1_2027-01-01"}, {"f": "6-1_三角形の面積", "no": "⑥-1", "t": "三角形の 面積", "v": "1.5_2027-01-01"}, {"f": "6-2_正弦定理", "no": "⑥-2", "t": "正弦定理", "v": "1.2_2027-01-01"}, {"f": "6-3_正弦定理_外接円", "no": "⑥-3", "t": "正弦定理（外接円の 半径）", "v": "1.3_2027-01-01"}, {"f": "6-4_余弦定理_辺", "no": "⑥-4", "t": "余弦定理（辺を 求める）", "v": "1.1_2027-01-01"}, {"f": "6-5_余弦定理_角", "no": "⑥-5", "t": "余弦定理（角を 求める）", "v": "1.0_2027-01-01"}], ME = "6-4_余弦定理_辺";
-const VER = '<i class="nv">ver</i> 1.1　2027-01-01';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.6_2027-01-01"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.21_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.1_2027-01-01"}, {"f": "6-1_三角形の面積", "no": "⑥-1", "t": "三角形の 面積", "v": "1.5_2027-01-01"}, {"f": "6-2_正弦定理", "no": "⑥-2", "t": "正弦定理", "v": "1.3_2027-01-01"}, {"f": "6-3_正弦定理_外接円", "no": "⑥-3", "t": "正弦定理（外接円の 半径）", "v": "1.4_2027-01-01"}, {"f": "6-4_余弦定理_辺", "no": "⑥-4", "t": "余弦定理（辺を 求める）", "v": "1.2_2027-01-01"}, {"f": "6-5_余弦定理_角", "no": "⑥-5", "t": "余弦定理（角を 求める）", "v": "1.1_2027-01-01"}], ME = "6-4_余弦定理_辺";
+const VER = '<i class="nv">ver</i> 1.2　2027-01-01';
 
 var DECK;
 {
@@ -2997,6 +2998,8 @@ const X6 = '<span class="x6">×</span>', F1 = a => FRC(a,'1');
 const UN6 = (d,word,val,a,b,x,y) => { const R=92, cx=112, cy=112, t=d*Math.PI/180, PX=cx+R*Math.cos(t), PY=cy-R*Math.sin(t); return `<div class="u6 gwv" data-wa="${a}" data-wb="${b}" style="left:${x}px;top:${y}px"><svg width="224" height="126" viewBox="0 0 224 126"><path class="c" d="M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}"/><path class="x" d="M6 ${cy}H218"/><path class="v" d="M${PX} ${cy}V${PY}"/><path class="ur" d="M${cx} ${cy}L${PX} ${PY}"/></svg><div><small>⑤-4 の 表</small><span>縦が <b>${word}</b></span><span>${FV('sin',d+'°')} ＝ <b class="g">${val}</b></span></div></div>`; };
 const TODO = rows => `<div class="tdh">今から <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc n${items.length}">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;
 
+/* 「式を 立てる 練習 ⑴」の 札（プリントに ない 練習は 式を 立てて おしまい） */
+const RN6 = n => `<div class="rn6">式を 立てる 練習　${n}</div>`;
 const MX6 = (p,q,u) => [p[0]+(q[0]-p[0])*u, p[1]+(q[1]-p[1])*u];
 /* セットの 両矢印：辺の まん中 ⇔ 向かいの 角 */
 const DB6 = (t,n,at,u1=.08,u2=.72,lw=9) => { const m=t.side(n.toLowerCase()), p=MX6(m,t.P[n],u1), q=MX6(m,t.P[n],u2), u=_U(_V(p,q)), L=lw*1.9, W=lw*1.15, v=[-u[1],u[0]];
@@ -3050,7 +3053,7 @@ const CH64 = (()=>{ const t=T6('ABC',46,112,150,42,58,2.5), on={A:[0,1],B:[2,3],
 /* 立式だけの 練習：求めたい 辺 → 左辺 → 角を はさむ 2辺 → 右辺。n＝角、p・q＝はさむ 辺 [名前, 数] */
 const YD = o => { const t=o.t, [ps,pv]=o.p, [qs,qv]=o.q, s=o.n.toLowerCase();
   const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(3),7,.62,8,ps)}${WD6(t,o.n,15,AT(0),'sT')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
-  return PG(`<div class="uh"><b class="x9">${V(s)}</b> を 求めたい。式を 立てよう　${o.no}</div>`, FG6(20,110,500,410,svg, BL6(t.side(s,17),V(s),{r:32,c:'sA',lit:[[1,2]]})+[o.p,o.q].map(([m,v])=>BL6(t.side(m,17),v,{r:32,c:'sB',lit:[[3,99]]})).join('')+AY6(t,o.n,o.ad,o.v,[[3,4],[5,99]]))
+  return PG(`<div class="uh"><b class="x9">${V(s)}</b> を 求めたい</div>${RN6(o.no)}`, FG6(20,110,500,410,svg, BL6(t.side(s,17),V(s),{r:32,c:'sA',lit:[[1,2]]})+[o.p,o.q].map(([m,v])=>BL6(t.side(m,17),v,{r:32,c:'sB',lit:[[3,99]]})).join('')+AY6(t,o.n,o.ad,o.v,[[3,4],[5,99]]))
     + `<div class="eqs6 ey6"><span class="lh" data-s="1"><b class="ft6 sA">${V(s)}²</b> ＝</span><span class="lh" data-s="4"><b class="ft6 sB">${pv}²</b> ＋ <b class="ft6 sB">${qv}²</b></span><span class="lh" data-s="5">− 2 × <b class="ft6 sB">${pv}</b> × <b class="ft6 sB">${qv}</b> × <b class="ft6 sT">${FV('cos',o.v)}</b></span></div>`
     + B4(0,1,`${V(s)} を 求めたい。<br>まず 何を 書く？`,600,280,'l') + N4(1,2,`左辺に <b>${V(s)}²</b>`,600,280,'l') + B4(2,3,'右辺に 使う 2辺は どれ？',600,280,'l') + N4(3,4,`${V(s)} の 向かいの 角 ${o.v} を <b>はさむ 2辺</b>`,560,280,'l') + N4(4,6,RC6([null,4,4,5,5,5],1),600,280,'l') + B4(6,99,o.last,600,280,'l'), Y6); };
 const F1S = YD({no:'⑴',t:T6('ABC',20,104,60,38.2,120,3),n:'B',v:'120°',ad:22,p:['a','5'],q:['c','3'],last:`左辺は、角の <b>向かいの 辺</b>`});
@@ -3080,7 +3083,7 @@ const Q1 = Y6P({t:T6('CBA',16,92,102,27,60,2.35),n:'B',v:'60°',ad:24,wr:13,p:['
 const todo = PG('', TODO([['プリントの続き',UP('No.19'),[[`⑥-4${UP('A')}`,'左辺は どの 辺？']]],['演習プリント','<em>あとで 提出</em>',[['演習18','余弦定理（辺）']]],['問題集','',[]]]));
 DECK = {title:'⑥-4 余弦定理（辺を求める）', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">余弦定理</span>', '辺を 求める', '公式は 図で 覚える', fpol('2辺と 角', '向かいの 辺', 'はさむ 2辺'), '左辺は 向かいの 辺')},
-  {name:'正弦定理は 使える？', html:WHY}, {name:'余弦定理', html:PO}, {name:'角が 変わっても 同じ', html:CH64}, {name:'式を 立てる ⑴', html:F1S}, {name:'式を 立てる ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-4A', html:Q1}
+  {name:'正弦定理は 使える？', html:WHY}, {name:'余弦定理', html:PO}, {name:'角が 変わっても 同じ', html:CH64}, {name:'式を 立てる 練習 ⑴', html:F1S}, {name:'式を 立てる 練習 ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-4A', html:Q1}
 ]};
 
 }
