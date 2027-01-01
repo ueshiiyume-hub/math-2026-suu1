@@ -46,8 +46,8 @@ D61 = r'''
 const KK = GK + '　⑥-1', S = V('S'), HF = FRC('1','2');
 /* 公式：b・c・A を 図と 同じ 色で */
 const FM = (p,q,n) => `${S} ＝ ${HF}<b class="c-e">${V(p)}${V(q)}</b> <b class="c-g">${FV('sin',n)}</b>`;
-/* ことばの 公式：½ × 辺 × 辺 × sin 間の角（先生の 教え方）。a＝その 番から 辺・辺・間の角 を 1つずつ 光らせる */
-const pw=(c,t,a)=>`<b class="pw ${c}">${a==null?t:TK6(c,t,a,a+1)}</b>`, RULE6 = a => `${S} ＝ ${HF}${X6}${pw('e','辺',a)}${X6}${pw('e','辺',a==null?a:a+1)}${X6}<b class="c-g">${FN('sin')}</b> ${pw('g','間の角',a==null?a:a+2)}`;
+/* ことばの 公式：½ × 辺 × 辺 × sin（先生の 言い方）。辺は 図と 同じ 濃い 緑の 丸。a＝その 番から 辺・辺・sin を 1つずつ 光らせる（それ以外は うすい 丸） */
+const pw=(c,t,a)=>a==null?`<b class="pw ${c} on">${t}</b>`:`<b class="pw ${c}">${t}<em class="gwv" data-wa="${a}" data-wb="${a+1}">${t}</em></b>`, RULE6 = a => `${S} ＝ ${HF}${X6}${pw('e','辺',a)}${X6}${pw('e','辺',a==null?a:a+1)}${X6}${pw('g',FN('sin'),a==null?a:a+2)}`;
 /* なぜ sin：底辺 × 高さ ÷ 2 の 高さを sin で 出す */
 const WHY = (()=>{ const t=T6('ABC',50,330,440,38,58), {A,B,C}=t.P, H=[C[0],A[1]];
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/><path class="q6 sv" data-s="2" d="M${_p(A)}L${_p(H)}L${_p(C)}Z"/><path class="o6 sv" data-s="1" d="M${_p(A)}L${_p(B)}"/><path class="d6 sv" data-s="1" d="M${_p(C)}L${_p(H)}"/><path class="sq6 sv" data-s="1" d="M${H[0]+18} ${H[1]}v-18h-18"/><path class="ha6 sv" data-s="2" d="M${_p(A)}L${_p(C)}"/>${WD6(t,'A',46)}${VN6(t,24)}`;
@@ -72,7 +72,7 @@ const MEM = (()=>{ const t=T6('ABC',46,118,150,42,58,2.5), bl=(s)=>BL6(t.side(s,
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${HUG6(t,'A',AT(2))}${WD6(t,'A',24,AT(2))}<polygon class="e6" points="${PT6(t)}"/>${ST6(t,'A',42,24,AT(2)).replace(/>A<\/text>/,'></text>')}`;
   return PG(`<div class="uh">この 公式、どう 覚える？</div>`, FG6(20,120,560,400,svg, bl('b')+bl('c'))
     + `<div class="me6"><div class="ng"><h5>アルファベットで 覚える<b class="lh" data-s="1">✕</b></h5><div class="m">${FM('b','c','A')}</div><p class="lh" data-s="1">角が 変わると 文字も 変わる → 公式が <b>3つ</b>に…</p></div>`
-    + `<div class="ok lh" data-s="2"><h5>図で 覚える<b>◎</b></h5><div class="m">${RULE6()}</div><p><b class="c-e">2辺</b> と、その <b class="c-g">間の 角 ★</b></p></div></div>`
+    + `<div class="ok lh" data-s="2"><h5>図で 覚える<b>◎</b></h5><div class="m">${RULE6()}</div><p><b class="c-g">★</b> を <b class="c-e">はさむ 2辺</b></p></div></div>`
     + B4(3,99,'どの 角でも、覚えるのは <b>これ 1つ</b>！',600,498,'l'), 'uq6'); })();
 /* 角を 変えても 同じ */
 const CH6 = (()=>{ const t=T6('ABC',46,118,150,42,58,2.5), on={A:[0,1],B:[2,3],C:[4,99]}, sh={A:[0,1],B:[1,3],C:[3,99]}, sd={A:['b','c'],B:['c','a'],C:['a','b']}, W=n=>AT(...sh[n]);
