@@ -20,7 +20,8 @@ const PT6 = t => ['A','B','C'].map(n=>_p(t.P[n])).join(' ');
 /* 角の 扇形・★・はさむ 2辺を つなぐ 太い 帯・頂点の 名前 */
 const WD6 = (t,n,r,at=AT(0),cls='') => { const v=t.P[n], [a,b]=t.ot(n).map(m=>_U(_V(v,t.P[m]))), R=r*t.k, sw=a[0]*b[1]-a[1]*b[0]>0?1:0; return `<path class="w6 ${cls}${at.c}"${at.t} d="M${_p(v)}L${_p([v[0]+a[0]*R,v[1]+a[1]*R])}A${R} ${R} 0 0 ${sw} ${_p([v[0]+b[0]*R,v[1]+b[1]*R])}Z"/>`; };
 const ST6 = (t,n,d,z,at=AT(0)) => { const [x,y]=t.at(n,d), R=z*t.k/2; return `<g class="s6${at.c}"${at.t}><polygon points="${[...Array(10)].map((_,i)=>{ const a=-Math.PI/2+i*Math.PI/5, q=i%2?R*.42:R; return _p([x+q*Math.cos(a),y+q*Math.sin(a)]); }).join(' ')}"/><text x="${x}" y="${y+1}" style="font-size:${(z*t.k*.4).toFixed(0)}px">${n}</text></g>`; };
-const HUG6 = (t,n,at=AT(0),lw=8,u=.62,out=9) => { const o=out*t.k, [x,y]=t.P[n], v=t.ot(n).map(m=>{ const [dx,dy]=_V(t.P[n],t.P[m]), L=Math.hypot(dx,dy); let w=[dy/L,-dx/L]; if(w[0]*(t.G[0]-x)+w[1]*(t.G[1]-y)>0) w=[-w[0],-w[1]]; return [[x+dx*u+w[0]*o,y+dy*u+w[1]*o],[x+dx*.1+w[0]*o,y+dy*.1+w[1]*o]]; });
+/* 帯は 式に 書く 順に 引く：f＝先に 引く 辺（なければ 公式の 順 bc・ca・ab） */
+const HUG6 = (t,n,at=AT(0),lw=8,u=.62,out=9,f={A:'b',B:'c',C:'a'}[n]) => { const o=out*t.k, [x,y]=t.P[n], v=[t.ot(n).find(m=>m!==f.toUpperCase()),f.toUpperCase()].map(m=>{ const [dx,dy]=_V(t.P[n],t.P[m]), L=Math.hypot(dx,dy); let w=[dy/L,-dx/L]; if(w[0]*(t.G[0]-x)+w[1]*(t.G[1]-y)>0) w=[-w[0],-w[1]]; return [[x+dx*u+w[0]*o,y+dy*u+w[1]*o],[x+dx*.1+w[0]*o,y+dy*.1+w[1]*o]]; });
   const b=t.at(n,-20), md=p=>[(p[0]+b[0])/2,(p[1]+b[1])/2]; return `<path class="h6${at.c}"${at.t} pathLength="1" style="stroke-width:${lw*t.k}px" d="M${_p(v[0][0])}L${_p(v[0][1])}C${_p(md(v[0][1]))} ${_p(md(v[1][1]))} ${_p(v[1][1])}L${_p(v[1][0])}"/>`; };
 const VN6 = (t,d=10) => ['A','B','C'].map(n=>{ const u=_U(_V(t.G,t.P[n])); return `<text class="n6" x="${(t.P[n][0]+u[0]*d*t.k).toFixed(1)}" y="${(t.P[n][1]+u[1]*d*t.k).toFixed(1)}">${n}</text>`; }).join('');
 /* 辺の 丸（文字・数）：lit＝[[a,b],…] の 間 だけ 濃い 色 */
@@ -64,12 +65,20 @@ const K1 = 2.35, PO = (()=>{ const t=T6('ABC',52,97,134,36,55,K1);
   return PG(`<div class="ukey pt">面積の 公式は <b>図</b> で 覚える</div>`, FG6(20,120,500,310,svg, BL6(t.side('b',17),V('b'),{lit:[[2,99]]})+BL6(t.side('c',17),V('c'),{lit:[[2,99]]}))
     + `<div class="fc6" style="left:560px;top:166px;width:570px;height:190px"><h4>三角形の面積の公式（三角比${UP('Ver.')}）</h4><div class="lh" data-s="3">${S} ＝ ${HF} <b class="m-e">${V('b')}</b> <b class="m-e">${V('c')}</b> <b class="m-g">${FV('sin','A')}</b></div></div>`
     + `<div class="st6"><div class="lh" data-s="1"><i>1</i><b class="c-g">角</b> に 着目 <em>★</em></div><div class="lh" data-s="2"><i>2</i>その角を <b class="c-e">はさむ 2辺</b></div></div>`, 'uq6'); })();
+/* 文字では なく 図で 覚える（公式が 3つに 見えない ように、3つを 見せる 前に。先生の 指示） */
+const RULE6 = `${S} ＝ ${HF}${X6}<i class="o0"></i>${X6}<i class="o0"></i>${X6}<b class="c-g">${FN('sin')}<em class="s0">★</em></b>`;
+const MEM = (()=>{ const t=T6('ABC',46,118,150,42,58,2.5), bl=(s)=>BL6(t.side(s,17),'',{r:32,lit:[[2,99]]});
+  const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${HUG6(t,'A',AT(2))}${WD6(t,'A',24,AT(2))}<polygon class="e6" points="${PT6(t)}"/>${ST6(t,'A',42,24,AT(2)).replace(/>A<\/text>/,'></text>')}`;
+  return PG(`<div class="uh">この 公式、どう 覚える？</div>`, FG6(20,120,560,400,svg, bl('b')+bl('c'))
+    + `<div class="me6"><div class="ng"><h5>アルファベットで 覚える<b class="lh" data-s="1">✕</b></h5><div class="m">${FM('b','c','A')}</div><p class="lh" data-s="1">角が 変わると 文字も 変わる → 公式が <b>3つ</b>に…</p></div>`
+    + `<div class="ok lh" data-s="2"><h5>図で 覚える<b>◎</b></h5><div class="m">${RULE6}</div><p><b class="c-g">★</b> を <b class="c-e">はさむ 2辺</b> を かける</p></div></div>`
+    + B4(3,99,'どの 角でも、覚えるのは <b>これ 1つ</b>！',600,498,'l'), 'uq6'); })();
 /* 角を 変えても 同じ */
 const CH6 = (()=>{ const t=T6('ABC',46,118,150,42,58,2.5), on={A:[0,1],B:[2,3],C:[4,99]}, sh={A:[0,1],B:[1,3],C:[3,99]}, sd={A:['b','c'],B:['c','a'],C:['a','b']}, W=n=>AT(...sh[n]);
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${['A','B','C'].map(n=>HUG6(t,n,AT(...on[n]))+WD6(t,n,24,W(n))).join('')}<polygon class="e6" points="${PT6(t)}"/>${['A','B','C'].map(n=>ST6(t,n,n==='C'?36:42,24,W(n))).join('')}${VN6(t)}`;
   const lit=s=>['A','B','C'].filter(n=>sd[n].includes(s)).map(n=>on[n]);
-  return PG(`<div class="uh">角が 変わっても 同じ。<b class="x9">はさむ 2辺</b> は どれ？</div>`, FG6(20,120,560,400,svg, ['a','b','c'].map(s=>BL6(t.side(s,17),V(s),{r:32,lit:lit(s)})).join(''))
-    + `<div class="ch6">${[['A',0,0],['B',1,2],['C',3,4]].map(([n,a,b])=>`<div class="${a?'lh':''}"${a?` data-s="${a}"`:''}><span class="k">${V(n)} に 着目</span><span class="m">${b?`<span class="lh" data-s="${b}">${FM(...sd[n],n)}</span>`:`<span>${FM(...sd[n],n)}</span>`}</span></div>`).join('')}</div>`
+  return PG(`<div class="uh">角が 変わっても、図は 同じ。<b class="x9">はさむ 2辺</b> は どれ？</div>`, FG6(20,120,560,400,svg, ['a','b','c'].map(s=>BL6(t.side(s,17),V(s),{r:32,lit:lit(s)})).join(''))
+    + `<div class="ru6"><small>覚えるのは これ 1つ</small>${RULE6}</div><div class="ch6">${[['A',0,0],['B',1,2],['C',3,4]].map(([n,a,b])=>`<div class="${a?'lh':''}"${a?` data-s="${a}"`:''}><span class="k">${V(n)} に 着目</span><span class="m">${b?`<span class="lh" data-s="${b}">${FM(...sd[n],n)}</span>`:`<span>${FM(...sd[n],n)}</span>`}</span></div>`).join('')}</div>`
     + B4(5,99,'向かいの 辺は <b>使わない</b>！',600,500,'l'), 'uq6'); })();
 /* 例：プリント No.16 の 枠（pt × K2）。図は 最後まで 消さない */
 const K2 = 2.3, EX = (()=>{ const t=T6('ABC',26,96,104,34,49,K2), k=v=>v*K2, r=(x,y,w,h,...a)=>RW6(k(x),k(y),k(w),k(h),...a), eq=y=>`<span class="eq6" style="left:${k(187)}px;top:${k(y)}px">＝</span>`;
@@ -84,7 +93,7 @@ const K2 = 2.3, EX = (()=>{ const t=T6('ABC',26,96,104,34,49,K2), k=v=>v*K2, r=(
     + B4(0,1,'まず、<b>どの 角</b> に 着目する？',60,470,'xl') + N4(1,2,`${V('A')} ＝ 30° に 着目 <b>★</b>`,60,470,'l') + N4(2,3,'はさむ 2辺は <b class="c-e">6</b> と <b class="c-e">8</b>',60,470,'l') + N4(3,4,`公式に 入れる　${FM('b','c','A')}`,60,470,'l')
     + UN6(30,'短い',HF,4,6,60,452) + N4(5,6,'整数は <b>1分の</b> に する',640,470,'l') + N4(6,8,'上と 下で <b>約分</b>',640,470,'l') + N4(8,9,'3 × 4 ＝ <b>12</b>',640,470,'l'), 'uq6'); })();
 /* 問：1問 1ページ。n＝着目する 角、lab＝辺の 数、rows＝[立式, 分数, 答え]、c＝約分の 最後の 番 */
-const Q6 = o => { const t=o.t, svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(2,4),6,.62,8)}${WD6(t,o.n,o.wr||16)}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`, ag=t.at(o.n,o.ad);
+const Q6 = o => { const t=o.t, svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(2,4),6,.62,8,Object.keys(o.lab)[0])}${WD6(t,o.n,o.wr||16)}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`, ag=t.at(o.n,o.ad);
   const sin=FV('sin',o.v), [p,q]=Object.entries(o.lab), e=o.c+1;
   return PG(ptag('プリント問題⑥-1'+UP('A'))+`<div class="uh p">${o.q}　△${V('ABC')} の 面積 ${S}</div>`, FG6(14,110,480,330,svg, [p,q].map(([s,v])=>BL6(t.side(s,15),v,{r:36,lit:[[2,4]]})).join('')+AG6(ag,o.v,'g')+`<div class="a6 g on gwv" data-wa="1" data-wb="5" style="left:${ag[0]}px;top:${ag[1]}px">${o.v}</div>`)
     + `<div class="p6 q" style="left:510px;top:112px">${RW6(0,0,70,106,'w',3,S)}${[53,165,266].map(y=>`<span class="eq6" style="left:92px;top:${y}px">＝</span>`).join('')}`
@@ -98,6 +107,6 @@ const q2 = Q6({q:'⑵',n:'C',v:'120°',t:T6('BCA',22,92,104,25.285,120,2.8),ad:2
 const todo = PG('', TODO([['プリントの続き',UP('No.16'),[[`⑥-1${UP('A')} ⑴`,`着目する 角は どれ？`],[`⑥-1${UP('A')} ⑵`,`着目する 角は どれ？`]]],['演習プリント','<em>あとで 提出</em>',[['演習15','三角形の面積']]],['問題集','',[]]]));
 DECK = {title:'⑥-1 三角形の面積', pages:[
   {name:'表紙', html:coverF(KK, '三角形の <span class="mk">面積</span>', '高さが わからなくても 求められる', '公式は 図で 覚える', fpol('2辺と 角', '面積 '+S, 'はさむ 2辺'), '角に 着目する')},
-  {name:'なぜ sin？', html:WHY}, {name:'面積の 公式', html:PO}, {name:'角が 変わっても 同じ', html:CH6}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-1A ⑴', html:q1}, {name:'⑥-1A ⑵', html:q2}
+  {name:'なぜ sin？', html:WHY}, {name:'面積の 公式', html:PO}, {name:'図で 覚える', html:MEM}, {name:'角が 変わっても 同じ', html:CH6}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-1A ⑴', html:q1}, {name:'⑥-1A ⑵', html:q2}
 ]};
 '''
