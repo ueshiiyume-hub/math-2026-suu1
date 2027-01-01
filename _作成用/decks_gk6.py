@@ -48,16 +48,16 @@ const KK = GK + '　⑥-1', S = V('S'), HF = FRC('1','2');
 const FM = (p,q,n) => `${S} ＝ ${HF}<b class="c-e">${V(p)}${V(q)}</b> <b class="c-g">${FV('sin',n)}</b>`;
 /* ことばの 公式：½ × 辺 × 辺 × sin（先生の 言い方）。辺は 図と 同じ 濃い 緑の 丸。a＝その 番から 辺・辺・sin を 1つずつ 光らせる（それ以外は うすい 丸） */
 const pw=(c,t,a)=>a==null?`<b class="pw ${c} on">${t}</b>`:`<b class="pw ${c}">${t}<em class="gwv" data-wa="${a}" data-wb="${a+1}">${t}</em></b>`, RULE6 = a => `${S} ＝ ${HF}${X6}${pw('e','辺',a)}${X6}${pw('e','辺',a==null?a:a+1)}${X6}${pw('g',FN('sin'),a==null?a:a+2)}`;
-/* なぜ sin：高さが b sin A で 書ける ところ まで（面積の 式までは 行かない）。③-1 例⑵（斜辺 10・20°）の 思い出しと 上下に そろえて 見くらべる。先生の 指示 */
+/* なぜ sin：高さを sin で 表す（数で：b＝10・c＝12・A＝40°。文字だと わかりにくい）ところ まで（面積の 式までは 行かない）。③-1 例⑵（斜辺 10・20°）の 思い出しと 上下に そろえて 見くらべる。先生の 指示 */
 const ROW6 = (t,h,sn) => `<span class="c1 k-h">${t}</span><span class="c2">＝</span><span class="c3 k-s">${h}</span><span class="c4">×</span><span class="c5">${sn}</span>`;
-const WHY = (()=>{ const t=T6('ABC',50,330,440,38,58), {A,B,C}=t.P, H=[C[0],A[1]];
+const WHY = (()=>{ const t=T6('ABC',50,330,440,40,56), {A,B,C}=t.P, H=[C[0],A[1]];
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/><path class="q6 sv" data-s="2" d="M${_p(A)}L${_p(H)}L${_p(C)}Z"/><path class="o6 sv" data-s="1" d="M${_p(A)}L${_p(B)}"/><path class="d6 sv" data-s="1" d="M${_p(C)}L${_p(H)}"/><path class="sq6 sv" data-s="1" d="M${H[0]+18} ${H[1]}v-18h-18"/><path class="ha6 sv" data-s="2" d="M${_p(A)}L${_p(C)}"/>${WD6(t,'A',46)}${VN6(t,24)}`;
   const l=(x,y,h,c,s)=>AG6([x,y],h,c,AT(s)), mAC=t.side('b',28);
-  return PG(`<div class="uh">三角形の <b class="x9">高さ</b>を ${FN('sin')} で 表せる</div>`, FG6(20,110,560,400,svg, l((A[0]+B[0])/2,H[1]+30,V('c'),'big',0)+l(mAC[0],mAC[1],V('b'),'big',0)
-      + `<div class="a6 tag gwv" data-wa="1" data-wb="3" style="left:${H[0]+48}px;top:${(C[1]+H[1])/2}px">高さ<b>？</b></div>` + l(H[0]+62,(C[1]+H[1])/2,`${V('b')}&thinsp;${FV('sin','A')}`,'tag hi',3))
+  return PG(`<div class="uh">三角形の <b class="x9">高さ</b>を ${FN('sin')} で 表せる</div>`, FG6(20,110,560,400,svg, l((A[0]+B[0])/2,H[1]+30,'12','big',0)+l(mAC[0],mAC[1],'10','big',0)+l(t.at('A',78)[0],t.at('A',78)[1]+4,'40°','g',0)
+      + `<div class="a6 tag gwv" data-wa="1" data-wb="3" style="left:${H[0]+48}px;top:${(C[1]+H[1])/2}px">高さ<b>？</b></div>` + l(H[0]+92,(C[1]+H[1])/2,`10 × ${FV('sin','40°')}`,'tag hi',3))
     + `<div class="y6"><div><span>面積 ＝ ${HF} × <b class="k-o">底辺</b> × <b class="k-h">高さ</b></span></div></div>`
-    + `<div class="mm6 lh" data-s="2"><h5>思い出そう　③-1 例 ⑵<small>斜辺が 10 の とき</small></h5><svg width="200" height="112" viewBox="0 0 200 112"><path class="q6" d="M12 92L172 92L172 22Z"/><path class="w6" d="M12 92H58A46 46 0 0 0 54.1 73.6Z"/><path class="e6" d="M12 92L172 92L172 22Z"/><path class="ha6" d="M12 92L172 22"/><path class="d6" d="M172 92V22"/></svg><span class="n" style="left:70px;top:66px"><b class="k-s">10</b></span><span class="n" style="left:66px;top:134px"><i>20°</i></span><div class="m">${ROW6('縦','10',FV('sin','20°'))}</div></div>`
-    + `<div class="mr6 lh" data-s="3">${ROW6('高さ',V('b'),FV('sin','A'))}</div>`
+    + `<div class="mm6 lh" data-s="2"><h5>思い出そう　③-1 例 ⑵<small>斜辺が 10 の とき</small></h5><svg width="200" height="112" viewBox="0 0 200 112"><path class="q6" d="M12 92L172 92L172 22Z"/><path class="w6" d="M12 92H58A46 46 0 0 0 54.1 73.6Z"/><path class="e6" d="M12 92L172 92L172 22Z"/><path class="ha6" d="M12 92L172 22"/><path class="d6" d="M172 92V22"/></svg><span class="n" style="left:70px;top:56px"><b class="k-s">10</b></span><span class="n" style="left:66px;top:125px"><i>20°</i></span><div class="m">${ROW6('縦','10',FV('sin','20°'))}</div></div>`
+    + `<div class="mr6 lh" data-s="3">${ROW6('高さ','10',FV('sin','40°'))}</div>`
     + N4(0,1,'小学校からの 公式',640,234) + B4(1,2,'高さが <b>わからない</b>！',640,234,'l'), 'uq6'); })();
 /* 今回の ポイント：プリントの 上の 枠（図 ＋ 公式の カード） */
 const K1 = 2.35, PO = (()=>{ const t=T6('ABC',52,97,134,36,55,K1);
