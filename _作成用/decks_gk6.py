@@ -274,12 +274,6 @@ const TM6 = (i,html,c,a,b) => `<span class="tm6 m${i}"><i class="tmb lh" data-s=
 
 D64 = r"""
 const KK = GK + '　⑥-4';
-/* 正弦定理では 求められない：向かい合う セットが 1つも そろわない */
-const WHY = (()=>{ const t=T6('ABC',34,104,100,60,38.2,3), q=(n,d)=>AG6(t.at(n,d),'？','sx s'+n,AT(2));
-  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,'A',AT(4),7,.62,8)}${DB6(t,'A',AT(1,4),.08,.6,8)}${WD6(t,'A',16,AT(0),'sT')}${WD6(t,'B',14,AT(2),'s0')}${WD6(t,'C',12,AT(2),'s0')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
-  return PG(`<div class="uh">${V('a')} を 求めたい。<b class="x9">正弦定理</b> は 使える？</div>`, FG6(20,110,500,400,svg, BL6(t.side('a',17),V('a'),{r:32,c:'sA',lit:[[1,2]]})+BL6(t.side('b',17),'5',{r:32,c:'sB',lit:[[2,99]]})+BL6(t.side('c',17),'8',{r:32,c:'sB',lit:[[2,99]]})+AY6(t,'A',28,'60°',[[1,2],[4,99]])+q('B',24)+q('C',21))
-    + `<div class="eqs6 wh6"><span class="lh" data-s="1"><b class="ft6 sA">${FRC(V('a'),FV('sin','60°'))}</b></span><span class="lh" data-s="2">＝ <b class="ft6 sB">${FRC('5',FV('sin','？'))}</b> ＝ <b class="ft6 sB">${FRC('8',FV('sin','？'))}</b></span></div>`
-    + B4(0,1,'2セット 見つかる？',600,330,'l') + N4(1,2,`<b>求めたい</b> セット：${V('a')} と 60°`,600,320,'l') + N4(2,3,'5 も 8 も、<b>向かいの 角</b>が わからない',560,320,'l') + B4(3,4,'セットが たりない<br>→ 正弦定理は <b>使えない</b>',600,320,'l') + B4(4,99,'角を <b>はさむ 2辺</b> が わかっている<br>→ <b>余弦定理</b>！',600,320,'l'), Y6); })();
 /* 公式：プリントの 上の 枠。★ → はさむ 2辺＝右辺 → 向かいの 辺＝左辺 */
 const PO = (()=>{ const t=T6('ABC',56,100,122,40,57,2.4), w=(x,y,c,s,h)=>`<div class="lb6 ${c} sv" data-s="${s}" style="left:${x}px;top:${y}px">${h}</div>`;
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${HUG6(t,'A',AT(2))}${WD6(t,'A',26,AT(1),'sT')}<polygon class="e6" points="${PT6(t)}"/>${ST6(t,'A',44,25,AT(1))}${VN6(t)}`;
@@ -327,20 +321,13 @@ const Q1 = Y6P({t:T6('CBA',16,92,102,27,60,2.35),n:'B',v:'60°',ad:24,wr:13,p:['
 const todo = PG('', TODO([['プリントの続き',UP('No.19'),[[`⑥-4${UP('A')}`,'左辺は どの 辺？']]],['演習プリント','<em>あとで 提出</em>',[['演習18','余弦定理（辺）']]],['問題集','',[]]]));
 DECK = {title:'⑥-4 余弦定理（辺を求める）', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">余弦定理</span>', '辺を 求める', '公式は 図で 覚える', fpol('2辺と 角', '向かいの 辺', 'はさむ 2辺'), '左辺は 向かいの 辺')},
-  {name:'正弦定理は 使える？', html:WHY}, {name:'余弦定理', html:PO}, {name:'角が 変わっても 同じ', html:CH64}, {name:'式を 立てる 練習 ⑴', html:F1S}, {name:'式を 立てる 練習 ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-4A', html:Q1}
+  {name:'余弦定理', html:PO}, {name:'角が 変わっても 同じ', html:CH64}, {name:'式を 立てる 練習 ⑴', html:F1S}, {name:'式を 立てる 練習 ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-4A', html:Q1}
 ]};
 """
 
 D65 = r"""
 const KK = GK + '　⑥-5';
 const QQ = '？', CA = n => FV('cos',n);
-/* 3辺が わかっている → 正弦定理は 使えない。余弦定理なら わからないのは cos だけ（⑥-4 の WHY と 同じ 三角形） */
-const WH5 = (()=>{ const t=T6('ABC',34,104,100,60,38.2,3), q=(n,d)=>AG6(t.at(n,d),QQ,'sx s'+n,AT(1,3));
-  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,'A',AT(3),7,.62,8)}${WD6(t,'A',16,AT(0),'sT')}${WD6(t,'B',14,AT(1,3),'s0')}${WD6(t,'C',12,AT(1,3),'s0')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`, f=(n,h)=>`<b class="ft6 s${n}">${h}</b>`;
-  return PG(`<div class="uh"><b class="x9">3つの 辺</b> が わかっている。角 ${V('A')} を 求めたい</div>`, FG6(20,110,500,400,svg, BL6(t.side('a',17),'7',{r:32,c:'sA',lit:[[1,2],[3,99]]})+BL6(t.side('b',17),'5',{r:32,c:'sB',lit:[[1,2],[3,99]]})+BL6(t.side('c',17),'8',{r:32,c:'sB',lit:[[1,2],[3,99]]})+AY6(t,'A',28,QQ,[[4,99]])+q('B',24)+q('C',21))
-    + `<div class="eqs6 wh6 sb5"><small>正弦定理</small><span class="lh" data-s="1">${f('A',FRC('7',FV('sin',QQ)))} ＝ ${f('B',FRC('5',FV('sin',QQ)))} ＝ ${f('C',FRC('8',FV('sin',QQ)))}</span><i class="ng55 sv" data-s="2">×</i></div>`
-    + `<div class="eqs6 ey6 sb5 lh" data-s="3" style="top:286px"><small>余弦定理</small><span>${f('A','7²')} ＝ ${f('B','5²')} ＋ ${f('B','8²')} − 2 × ${f('B','5')} × ${f('B','8')} × <b class="cq5">${f('T',CA('A'))}<i class="gwv" data-wa="4" data-wb="99"></i></b></span></div>`
-    + B4(0,1,'正弦定理は 使える？',600,310,'l') + N4(1,2,'角が <b>1つも</b> わからない',600,310,'l') + B4(2,3,'正弦定理は <b>使えない</b>。<br>では、余弦定理は？',600,310,'l') + N4(3,4,'辺は <b>全部</b> 入る',600,440,'l') + B4(4,99,`わからないのは <b>${CA('A')} だけ</b><br>→ 求められる！`,600,430,'l'), Y6); })();
 /* 公式は ⑥-4 と 同じ。求める 角に 着目 → 向かいの 辺を 左辺に */
 const PO5 = (()=>{ const t=T6('ABC',56,100,122,40,57,2.4), w=(x,y,c,s,h)=>`<div class="lb6 ${c} sv" data-s="${s}" style="left:${x}px;top:${y}px">${h}</div>`;
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${HUG6(t,'A',AT(3))}${WD6(t,'A',26,AT(1),'sT')}<polygon class="e6" points="${PT6(t)}"/>${ST6(t,'A',44,25,AT(1))}${VN6(t)}`;
@@ -379,6 +366,6 @@ const Q5 = A5P({t:T6('ABC',19,112,92,26.6,108.4,2.35),n:'C',v:SQ('5'),ad:20,wr:1
 const todo = PG('', TODO([['プリントの続き',UP('No.20'),[[`⑥-5${UP('A')}`,'左辺は どの 辺？']]],['演習プリント','<em>あとで 提出</em>',[['演習19','余弦定理（角）']]],['問題集','',[]]]));
 DECK = {title:'⑥-5 余弦定理（角を求める）', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">余弦定理</span>', '角を 求める', '左辺は 求める 角の 向かい', fpol('3つの 辺', '角', '余弦定理'), '求める 角に 着目')},
-  {name:'3辺が わかっている', html:WH5}, {name:'左辺は どの 辺？', html:PO5}, {name:'式を 立てる 練習 ⑴', html:A1S}, {name:'式を 立てる 練習 ⑵', html:A2S}, {name:'例', html:EX5}, {name:'今から やること', html:todo}, {name:'⑥-5A', html:Q5}
+  {name:'左辺は どの 辺？', html:PO5}, {name:'式を 立てる 練習 ⑴', html:A1S}, {name:'式を 立てる 練習 ⑵', html:A2S}, {name:'例', html:EX5}, {name:'今から やること', html:todo}, {name:'⑥-5A', html:Q5}
 ]};
 """
