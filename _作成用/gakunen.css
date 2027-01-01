@@ -454,3 +454,5 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .bx5.nb>span{--h:#3b3850}}
 .sg4{font-size:.84em;letter-spacing:-.04em}
 .hi9.h-sha{background:#b03a37}.g4 .hi9.h-sha{inset:-5px 4px 0;box-shadow:0 0 0 4px #ffc93c}
+/* ⑤-2 ポイント：次に 説明する 欄を ズーム（PTZ） */
+.zp5{position:absolute;left:0;top:0;width:1184px;height:640px;transform-origin:0 0;transition:transform .9s ease-in-out}.zp5.wv-on{transform:var(--zt)}.card.zpc{overflow:hidden}.zp5 .pc5>div{transition:opacity .6s}.zp5.wv-on .pc5>div:not(.on){opacity:.18}

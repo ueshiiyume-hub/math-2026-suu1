@@ -100,8 +100,8 @@ D52 = r'''
 /* ⑤-2：区切りの ページから */
 const PP = UP('P');
 const SEC = PG('', `<div class="sec5"><i>⑤-2　プリント No.11・12</i><b>三角比の <em>＋・−</em></b><span>点${PP} の 場所を 見れば 決まる</span></div>`);
-/* ポイント：点P の 場所 → ＋・− */
-const PT = PG('', `<div class="ukey pt p5">点${UP('P')} の <b>場所</b> を 見れば、<b>＋・−</b> が 決まる</div><div class="pc5">${[['sin',{tat:[0],ang:[[0,50],[1,310]]},'上か 下か'],['cos',{yok:[0],dot:1,ang:[[0,50],[2,130]]},'右か 左か'],['tan',{line:[0],ang:[[0,50],[3,130]]},'右上がりか 右下がりか']].map(([f,o,t],i)=>`<div class="d-${f}"><div class="f">${FT(f)}　<b>${NM5[f]}</b></div>${UC({W:300,H:270,cx:150,cy:135,R:92,x:20,y:66,one:1,...o})}<b class="lh s" data-s="${i+1}">${t}</b></div>`).join('')}</div>`);
+/* ポイント：点P の 場所 → ＋・−。sin・cos・tan の 説明の 前に 毎回 出す（先生の 指示）：全体 → 次に 説明する k 番目の 欄を ズーム（ほかは うすく）→「上か 下か」と 点P が 動く。説明が すんだ 欄は 答えを 出して おく */
+const PTZ = k => PG('', `<div class="zp5" data-wa="1" data-wb="99" style="--zt:translate(${(592-(228.7+363.3*k)*1.42).toFixed(1)}px,${(320-394*1.42).toFixed(1)}px) scale(1.42)"><div class="ukey pt p5">点${UP('P')} の <b>場所</b> を 見れば、<b>＋・−</b> が 決まる</div><div class="pc5">${[['sin',{tat:[0]},310,'上か 下か'],['cos',{yok:[0],dot:1},130,'右か 左か'],['tan',{line:[0]},130,'右上がりか 右下がりか']].map(([f,o,d,t],i)=>`<div class="d-${f}${i===k?' on':''}"><div class="f">${FT(f)}　<b>${NM5[f]}</b></div>${UC({W:300,H:270,cx:150,cy:135,R:92,x:20,y:66,one:1,ang:i<k?[[0,d]]:i>k?[[0,50]]:[[0,50],[2,d]],...o})}${i>k?'':`<b class="s${i===k?' lh" data-s="2':''}">${t}</b>`}</div>`).join('')}</div></div>`, 'zpc');
 /* プリントの 1段：[中心の x, 半径, 角度, 枠の 左, 名前, 答え]（pt、y は 段の 上から）。図は 印刷 済み、答えは 番ごと */
 const PM = (f,F) => { const col={sin:['#f3f7e9','#9bbb59'],cos:['#e8f7ee','#00b050'],tan:['#faeeed','#c0504d']}[f], bg={'＋':'#fbd5b5','−':'#daeef3','1':'#fbd5b5','−1':'#daeef3'};
   let h=`<rect x="64.7" y="0" width="467" height="102" fill="#fff" stroke="#bfbfbf" stroke-width=".6"/><rect x="64.7" y="0" width="67.9" height="102" fill="${col[0]}"/><rect x="64.7" y="0" width="4" height="102" fill="${col[1]}"/><text class="p1" x="101" y="38"><tspan class="rm">${f}</tspan><tspan dx="2" class="it">θ</tspan></text><text class="p2" x="101" y="66" fill="${col[1]}">${NM5[f]}</text>`;
@@ -133,7 +133,7 @@ const Q5 = (tag,n,d,w,v) => PG(ptag('プリント問題⑤-2'+tag)+`<div class="
   UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===0?null:d===60?28:d===315?160:d===210?65:32,tat:[1],yok:[2],line:[3]})
   + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${i+1}">${w[i]}</div><div class="a"><b class="lh late" data-s="${i+1}">${v[i]}</b></div></div>`).join('')}</div>`, 'tq5');
 DECK = {title:'⑤-1・⑤-2 三角比の拡張', pages:[...P1,
-  {name:'⑤-2　＋・−', html:SEC}, {name:'＋・−の ポイント', html:PT}, {name:'sin θ は 縦', html:tS}, {name:'cos θ は 横', html:tC}, {name:'tan θ は 傾き', html:tT}, 
+  {name:'⑤-2　＋・−', html:SEC}, {name:'＋・−の ポイント（sin）', html:PTZ(0)}, {name:'sin θ は 縦', html:tS}, {name:'＋・−の ポイント（cos）', html:PTZ(1)}, {name:'cos θ は 横', html:tC}, {name:'＋・−の ポイント（tan）', html:PTZ(2)}, {name:'tan θ は 傾き', html:tT}, 
   {name:'例 ⑴', html:EX5('⑴',120,['上','左','右下がり'],['＋','−','−'],N4(0,1,`点${UP('P')} は <b>どこに</b> ある？`,560,4,'l'))}, {name:'例 ⑵', html:EX5('⑵',240,['下','左','右上がり'],['−','−','＋'],'')},
   {name:'例 ⑶', html:EX5('⑶',90,['上の はし','横が ない','垂直'],['1','0','なし'],N4(0,1,`点${UP('P')} が <b>軸の 上</b> → 0・1・−1・なし`,560,4,'l'))}, {name:'例 ⑷', html:EX5('⑷',180,['縦が ない','左の はし','水平'],['0','−1','0'],'')},
   {name:'今から やること', html:todo},
