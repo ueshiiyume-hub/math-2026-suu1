@@ -46,6 +46,8 @@ D61 = r'''
 const KK = GK + '　⑥-1', S = V('S'), HF = FRC('1','2');
 /* 公式：b・c・A を 図と 同じ 色で */
 const FM = (p,q,n) => `${S} ＝ ${HF}<b class="c-e">${V(p)}${V(q)}</b> <b class="c-g">${FV('sin',n)}</b>`;
+/* ことばの 公式：½ × 辺 × 辺 × sin 間の角（先生の 教え方）。a＝その 番から 辺・辺・間の角 を 1つずつ 光らせる */
+const pw=(c,t,a)=>`<b class="pw ${c}">${a==null?t:TK6(c,t,a,a+1)}</b>`, RULE6 = a => `${S} ＝ ${HF}${X6}${pw('e','辺',a)}${X6}${pw('e','辺',a==null?a:a+1)}${X6}<b class="c-g">${FN('sin')}</b> ${pw('g','間の角',a==null?a:a+2)}`;
 /* なぜ sin：底辺 × 高さ ÷ 2 の 高さを sin で 出す */
 const WHY = (()=>{ const t=T6('ABC',50,330,440,38,58), {A,B,C}=t.P, H=[C[0],A[1]];
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/><path class="q6 sv" data-s="2" d="M${_p(A)}L${_p(H)}L${_p(C)}Z"/><path class="o6 sv" data-s="1" d="M${_p(A)}L${_p(B)}"/><path class="d6 sv" data-s="1" d="M${_p(C)}L${_p(H)}"/><path class="sq6 sv" data-s="1" d="M${H[0]+18} ${H[1]}v-18h-18"/><path class="ha6 sv" data-s="2" d="M${_p(A)}L${_p(C)}"/>${WD6(t,'A',46)}${VN6(t,24)}`;
@@ -63,47 +65,48 @@ const WHY = (()=>{ const t=T6('ABC',50,330,440,38,58), {A,B,C}=t.P, H=[C[0],A[1]
 const K1 = 2.35, PO = (()=>{ const t=T6('ABC',52,97,134,36,55,K1);
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${HUG6(t,'A',AT(2))}${WD6(t,'A',26,AT(1))}<polygon class="e6" points="${PT6(t)}"/>${ST6(t,'A',46,25,AT(1))}${VN6(t)}`;
   return PG(`<div class="ukey pt">面積の 公式は <b>図</b> で 覚える</div>`, FG6(20,120,500,310,svg, BL6(t.side('b',17),V('b'),{lit:[[2,99]]})+BL6(t.side('c',17),V('c'),{lit:[[2,99]]}))
-    + `<div class="fc6" style="left:560px;top:166px;width:570px;height:190px"><h4>三角形の面積の公式（三角比${UP('Ver.')}）</h4><div class="lh" data-s="3">${S} ＝ ${HF} <b class="m-e">${V('b')}</b> <b class="m-e">${V('c')}</b> <b class="m-g">${FV('sin','A')}</b></div></div>`
+    + `<div class="fc6" style="left:560px;top:166px;width:570px;height:190px"><h4>三角形の面積の公式（三角比${UP('Ver.')}）</h4><div class="lh" data-s="4">${S} ＝ ${HF} <b class="m-e">${V('b')}</b> <b class="m-e">${V('c')}</b> <b class="m-g">${FV('sin','A')}</b></div></div><div class="wr6 lh" data-s="3">${RULE6()}</div>`
     + `<div class="st6"><div class="lh" data-s="1"><i>1</i><b class="c-g">角</b> に 着目 <em>★</em></div><div class="lh" data-s="2"><i>2</i>その角を <b class="c-e">はさむ 2辺</b></div></div>`, 'uq6'); })();
 /* 文字では なく 図で 覚える（公式が 3つに 見えない ように、3つを 見せる 前に。先生の 指示） */
-const RULE6 = `${S} ＝ ${HF}${X6}<i class="o0"></i>${X6}<i class="o0"></i>${X6}<b class="c-g">${FN('sin')}<em class="s0">★</em></b>`;
-const MEM = (()=>{ const t=T6('ABC',46,118,150,42,58,2.5), bl=(s)=>BL6(t.side(s,17),'',{r:32,lit:[[2,99]]});
+const MEM = (()=>{ const t=T6('ABC',46,118,150,42,58,2.5), bl=(s)=>BL6(t.side(s,17),'<small>辺</small>',{r:32,lit:[[2,99]]});
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${HUG6(t,'A',AT(2))}${WD6(t,'A',24,AT(2))}<polygon class="e6" points="${PT6(t)}"/>${ST6(t,'A',42,24,AT(2)).replace(/>A<\/text>/,'></text>')}`;
   return PG(`<div class="uh">この 公式、どう 覚える？</div>`, FG6(20,120,560,400,svg, bl('b')+bl('c'))
     + `<div class="me6"><div class="ng"><h5>アルファベットで 覚える<b class="lh" data-s="1">✕</b></h5><div class="m">${FM('b','c','A')}</div><p class="lh" data-s="1">角が 変わると 文字も 変わる → 公式が <b>3つ</b>に…</p></div>`
-    + `<div class="ok lh" data-s="2"><h5>図で 覚える<b>◎</b></h5><div class="m">${RULE6}</div><p><b class="c-g">★</b> を <b class="c-e">はさむ 2辺</b> を かける</p></div></div>`
+    + `<div class="ok lh" data-s="2"><h5>図で 覚える<b>◎</b></h5><div class="m">${RULE6()}</div><p><b class="c-e">2辺</b> と、その <b class="c-g">間の 角 ★</b></p></div></div>`
     + B4(3,99,'どの 角でも、覚えるのは <b>これ 1つ</b>！',600,498,'l'), 'uq6'); })();
 /* 角を 変えても 同じ */
 const CH6 = (()=>{ const t=T6('ABC',46,118,150,42,58,2.5), on={A:[0,1],B:[2,3],C:[4,99]}, sh={A:[0,1],B:[1,3],C:[3,99]}, sd={A:['b','c'],B:['c','a'],C:['a','b']}, W=n=>AT(...sh[n]);
   const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${['A','B','C'].map(n=>HUG6(t,n,AT(...on[n]))+WD6(t,n,24,W(n))).join('')}<polygon class="e6" points="${PT6(t)}"/>${['A','B','C'].map(n=>ST6(t,n,n==='C'?36:42,24,W(n))).join('')}${VN6(t)}`;
   const lit=s=>['A','B','C'].filter(n=>sd[n].includes(s)).map(n=>on[n]);
   return PG(`<div class="uh">角が 変わっても、図は 同じ。<b class="x9">はさむ 2辺</b> は どれ？</div>`, FG6(20,120,560,400,svg, ['a','b','c'].map(s=>BL6(t.side(s,17),V(s),{r:32,lit:lit(s)})).join(''))
-    + `<div class="ru6"><small>覚えるのは これ 1つ</small>${RULE6}</div><div class="ch6">${[['A',0,0],['B',1,2],['C',3,4]].map(([n,a,b])=>`<div class="${a?'lh':''}"${a?` data-s="${a}"`:''}><span class="k">${V(n)} に 着目</span><span class="m">${b?`<span class="lh" data-s="${b}">${FM(...sd[n],n)}</span>`:`<span>${FM(...sd[n],n)}</span>`}</span></div>`).join('')}</div>`
+    + `<div class="ru6"><small>覚えるのは これ 1つ</small>${RULE6()}</div><div class="ch6">${[['A',0,0],['B',1,2],['C',3,4]].map(([n,a,b])=>`<div class="${a?'lh':''}"${a?` data-s="${a}"`:''}><span class="k">${V(n)} に 着目</span><span class="m">${b?`<span class="lh" data-s="${b}">${FM(...sd[n],n)}</span>`:`<span>${FM(...sd[n],n)}</span>`}</span></div>`).join('')}</div>`
     + B4(5,99,'向かいの 辺は <b>使わない</b>！',600,500,'l'), 'uq6'); })();
+/* 立式を 1つずつ：[色, 数] を a 番から 順に 書き、その 番だけ 光る（図の 丸と 同じ 番に） */
+const IN6 = (L,a) => L.map(([c,t],i)=>`<span class="lh" data-s="${a+i}">${X6}${TK6(c,t,a+i,a+i+1)}</span>`).join('');
 /* 例：プリント No.16 の 枠（pt × K2）。図は 最後まで 消さない */
 const K2 = 2.3, EX = (()=>{ const t=T6('ABC',26,96,104,34,49,K2), k=v=>v*K2, r=(x,y,w,h,...a)=>RW6(k(x),k(y),k(w),k(h),...a), eq=y=>`<span class="eq6" style="left:${k(187)}px;top:${k(y)}px">＝</span>`;
-  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,'A',AT(2,4),6,.62,8)}${WD6(t,'A',17)}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
-  const fig=FG6(0,0,345,322,svg, BL6(t.side('b',15),'6',{r:27,lit:[[2,4]]})+BL6(t.side('c',15),'8',{r:27,lit:[[2,4]]})+AG6(t.at('A',36),'30°','g')+`<div class="a6 g on gwv" data-wa="1" data-wb="6" style="left:${t.at('A',36)[0]}px;top:${t.at('A',36)[1]}px">30°</div>`);
+  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,'A',AT(4,8),6,.62,8)}${WD6(t,'A',17)}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
+  const fig=FG6(0,0,345,322,svg, BL6(t.side('b',15),'6',{r:27,lit:[[5,6]]})+BL6(t.side('c',15),'8',{r:27,lit:[[6,7]]})+AG6(t.at('A',36),'30°','g')+[[3,4],[7,10]].map(([a,b])=>`<div class="a6 g on gwv" data-wa="${a}" data-wb="${b}" style="left:${t.at('A',36)[0]}px;top:${t.at('A',36)[1]}px">30°</div>`).join(''));
   return PG(`<div class="uh h5"><span class="ex5">例</span>　${V('b')} ＝ 6，${V('c')} ＝ 8，${V('A')} ＝ 30° である △${V('ABC')} の 面積 ${S}</div>`, `<div class="p6" style="left:24px;top:84px">${fig}`
-    + `<div class="hd6" style="left:${k(148)}px;top:-6px">三角形の面積の公式より</div>` + r(148,17,30,42.5,'w',3,S) + eq(38.2) + eq(83) + eq(122)
-    + r(196,17,140,42.5,'w',3,`${HF}${X6}${TK6('e','6',3,4)}${X6}${TK6('e','8',3,4)}${X6}${TK6('g',FV('sin','30°'),3,6)}`)
-    + r(196,61.7,140,42.5,'',5,`${FRC('1',KS6('2','1',6,'d'))}${X6}${F1(KS6('6','3',6,'u'))}${X6}${F1(KS6('8','4',7,'u',2))}${X6}${FRC('1',KS6('2','1',7,'d',2))}`,8)
-    + r(196,106.5,80,31,'a',8,'12')
-    + NT6(k(336),k(42),k(336),k(79),`${FV('sin','30°')} を 数字にする`,4) + NT6(k(336),k(87),k(276),k(122),'かけ算をする',6) + '</div>'
-    + B4(0,1,'まず、<b>どの 角</b> に 着目する？',60,470,'xl') + N4(1,2,`${V('A')} ＝ 30° に 着目 <b>★</b>`,60,470,'l') + N4(2,3,'はさむ 2辺は <b class="c-e">6</b> と <b class="c-e">8</b>',60,470,'l') + N4(3,4,`公式に 入れる　${FM('b','c','A')}`,60,470,'l')
-    + UN6(30,'短い',HF,4,6,60,452) + N4(5,6,'整数は <b>1分の</b> に する',640,470,'l') + N4(6,8,'上と 下で <b>約分</b>',640,470,'l') + N4(8,9,'3 × 4 ＝ <b>12</b>',640,470,'l'), 'uq6'); })();
+    + `<div class="hd6" style="left:${k(148)}px;top:-6px">三角形の面積の公式より</div>` + r(148,17,30,42.5,'w',1,S) + eq(38.2) + eq(83) + eq(122)
+    + r(196,17,140,42.5,'w',4,`${HF}${IN6([['e','6'],['e','8'],['g',FV('sin','30°')]],5)}`,8)
+    + r(196,61.7,140,42.5,'',9,`${FRC('1',KS6('2','1',10,'d'))}${X6}${F1(KS6('6','3',10,'u'))}${X6}${F1(KS6('8','4',11,'u',2))}${X6}${FRC('1',KS6('2','1',11,'d',2))}`,12)
+    + r(196,106.5,80,31,'a',12,'12')
+    + NT6(k(336),k(42),k(336),k(79),`${FV('sin','30°')} を 数字にする`,8) + NT6(k(336),k(87),k(276),k(122),'かけ算をする',10) + '</div>'
+    + N4(1,2,`まず、${S} <b>＝</b> と 書く`,60,470,'l') + B4(2,3,'<b>どの 角</b> に 着目する？',60,470,'xl') + N4(3,4,`${V('A')} ＝ 30° に 着目 <b>★</b>`,60,470,'l') + N4(4,8,RULE6(5),60,470,'l ru')
+    + UN6(30,'短い',HF,8,10,60,452) + N4(9,10,'整数は <b>1分の</b> に する',640,470,'l') + N4(10,12,'上と 下で <b>約分</b>',640,470,'l') + N4(12,13,'3 × 4 ＝ <b>12</b>',640,470,'l'), 'uq6'); })();
 /* 問：1問 1ページ。n＝着目する 角、lab＝辺の 数、rows＝[立式, 分数, 答え]、c＝約分の 最後の 番 */
-const Q6 = o => { const t=o.t, svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(2,4),6,.62,8,Object.keys(o.lab)[0])}${WD6(t,o.n,o.wr||16)}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`, ag=t.at(o.n,o.ad);
+const Q6 = o => { const t=o.t, svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(2,6),6,.62,8,Object.keys(o.lab)[0])}${WD6(t,o.n,o.wr||16)}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`, ag=t.at(o.n,o.ad);
   const sin=FV('sin',o.v), [p,q]=Object.entries(o.lab), e=o.c+1;
-  return PG(ptag('プリント問題⑥-1'+UP('A'))+`<div class="uh p">${o.q}　△${V('ABC')} の 面積 ${S}</div>`, FG6(14,110,480,330,svg, [p,q].map(([s,v])=>BL6(t.side(s,15),v,{r:36,lit:[[2,4]]})).join('')+AG6(ag,o.v,'g')+`<div class="a6 g on gwv" data-wa="1" data-wb="5" style="left:${ag[0]}px;top:${ag[1]}px">${o.v}</div>`)
-    + `<div class="p6 q" style="left:510px;top:112px">${RW6(0,0,70,106,'w',3,S)}${[53,165,266].map(y=>`<span class="eq6" style="left:92px;top:${y}px">＝</span>`).join('')}`
-    + RW6(114,0,430,106,'w',3,`${HF}${X6}${TK6('e',p[1],3,4)}${X6}${TK6('e',q[1],3,4)}${X6}${TK6('g',sin,3,5)}`) + RW6(114,112,430,106,'',4,o.r2,e) + RW6(114,224,220,84,'a',e,o.ans) + '</div>'
-    + B4(0,1,'<b>どの 角</b> に 着目する？',60,470,'xl') + N4(1,2,`${V(o.n)} ＝ ${o.v} に 着目 <b>★</b>`,60,470,'l') + N4(2,3,`はさむ 2辺は <b class="c-e">${p[1]}</b> と <b class="c-e">${q[1]}</b>`,60,470,'l') + N4(3,4,`公式に 入れる　${FM(p[0],q[0],o.n)}`,60,470,'l')
-    + UN6(+o.v.replace('°',''),o.word,o.val,4,5,60,452) + N4(5,e,'上と 下で <b>約分</b>',624,470,'l') + (o.last?N4(e,e+1,o.last,624,470,'l'):''), 'uq6'); };
-const q1 = Q6({q:'⑴',n:'B',v:'45°',t:T6('CAB',18,106,112,33.7,101.3,2.9),ad:31,wr:18,lab:{a:'5',c:'2'+R2},word:'中くらい',val:FRC('1',R2),c:6,
-  r2:`${FRC('1',KS6('2','1',5,'d'))}${X6}${F1('5')}${X6}${F1(KS6('2','1',5,'u')+'&thinsp;'+KS6(R2,'1',6,'u',2))}${X6}${FRC('1',KS6(R2,'1',6,'d',2))}`,ans:'5'});
-const q2 = Q6({q:'⑵',n:'C',v:'120°',t:T6('BCA',22,92,104,25.285,120,2.8),ad:25,wr:13,lab:{a:'4',b:'3'},word:'長い',val:FRC(R3,'2'),c:6,
-  r2:`${FRC('1',KS6('2','1',5,'d'))}${X6}${F1(KS6('4',KS6('2','1',6,'u',2),5,'u'))}${X6}${F1('3')}${X6}${FRC(R3,KS6('2','1',6,'d',2))}`,ans:'3'+R3,last:`3 × ${R3} ＝ <b>3${R3}</b>`});
+  return PG(ptag('プリント問題⑥-1'+UP('A'))+`<div class="uh p">${o.q}　△${V('ABC')} の 面積 ${S}</div>`, FG6(14,110,480,330,svg, [p,q].map(([s,v],i)=>BL6(t.side(s,15),v,{r:36,lit:[[3+i,4+i]]})).join('')+AG6(ag,o.v,'g')+[[1,2],[5,7]].map(([a,b])=>`<div class="a6 g on gwv" data-wa="${a}" data-wb="${b}" style="left:${ag[0]}px;top:${ag[1]}px">${o.v}</div>`).join(''))
+    + `<div class="p6 q" style="left:510px;top:112px">${RW6(0,0,70,106,'w',1,S)}${[53,165,266].map(y=>`<span class="eq6" style="left:92px;top:${y}px">＝</span>`).join('')}`
+    + RW6(114,0,430,106,'w',2,`${HF}${IN6([['e',p[1]],['e',q[1]],['g',sin]],3)}`,6) + RW6(114,112,430,106,'',6,o.r2,e) + RW6(114,224,220,84,'a',e,o.ans) + '</div>'
+    + B4(0,1,'<b>どの 角</b> に 着目する？',60,470,'xl') + N4(1,2,`${V(o.n)} ＝ ${o.v} に 着目 <b>★</b>`,60,470,'l') + N4(2,6,RULE6(3),60,470,'l ru')
+    + UN6(+o.v.replace('°',''),o.word,o.val,6,7,60,452) + N4(7,e,'上と 下で <b>約分</b>',624,470,'l') + (o.last?N4(e,e+1,o.last,624,470,'l'):''), 'uq6'); };
+const q1 = Q6({q:'⑴',n:'B',v:'45°',t:T6('CAB',18,106,112,33.7,101.3,2.9),ad:31,wr:18,lab:{a:'5',c:'2'+R2},word:'中くらい',val:FRC('1',R2),c:8,
+  r2:`${FRC('1',KS6('2','1',7,'d'))}${X6}${F1('5')}${X6}${F1(KS6('2','1',7,'u')+'&thinsp;'+KS6(R2,'1',8,'u',2))}${X6}${FRC('1',KS6(R2,'1',8,'d',2))}`,ans:'5'});
+const q2 = Q6({q:'⑵',n:'C',v:'120°',t:T6('BCA',22,92,104,25.285,120,2.8),ad:25,wr:13,lab:{a:'4',b:'3'},word:'長い',val:FRC(R3,'2'),c:8,
+  r2:`${FRC('1',KS6('2','1',7,'d'))}${X6}${F1(KS6('4',KS6('2','1',8,'u',2),7,'u'))}${X6}${F1('3')}${X6}${FRC(R3,KS6('2','1',8,'d',2))}`,ans:'3'+R3,last:`3 × ${R3} ＝ <b>3${R3}</b>`});
 const todo = PG('', TODO([['プリントの続き',UP('No.16'),[[`⑥-1${UP('A')} ⑴`,`着目する 角は どれ？`],[`⑥-1${UP('A')} ⑵`,`着目する 角は どれ？`]]],['演習プリント','<em>あとで 提出</em>',[['演習15','三角形の面積']]],['問題集','',[]]]));
 DECK = {title:'⑥-1 三角形の面積', pages:[
   {name:'表紙', html:coverF(KK, '三角形の <span class="mk">面積</span>', '高さが わからなくても 求められる', '公式は 図で 覚える', fpol('2辺と 角', '面積 '+S, 'はさむ 2辺'), '角に 着目する')},
