@@ -177,18 +177,15 @@ const F9 = (f,d) => `<span class="ftn">${FN(f)}&thinsp;<span class="rm9">${d}°<
 /* 右の 答え 3つ。a＝[[ことば, 答え, 番], …]（sin・cos・tan） */
 const QA = (d,a,c='') => `<div class="qa5 v9 ${c}">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${F9(f,d)}</div><div class="lh w" data-s="${a[i][2]}">${a[i][0]}</div><div class="a"><b class="lh" data-s="${a[i][2]}">${a[i][1]}</b><i class="now gwv" data-wa="${a[i][2]}" data-wb="${a[i][2]+1}"></i></div></div>`).join('')}</div>`;
 const NT = (a,b,t,c='') => N4(a,b,t,560,4,'l '+c), BT = (a,b,t) => B4(a,b,t,560,4,'l');
-/* どうやって 求める？ */
-const HOW = PG(`<div class="uh">${F9('sin',150)} の 値は？</div>`, VF({d:150,p:0,t:1,a:2}) +
-  `<div class="say5 h9"><div class="gwv" data-wa="0" data-wb="1"><span>${FN('sin')} は <b class="nm-sin">縦</b></span><em class="q9">縦の 長さは どれくらい？</em></div>
-   <div class="sv" data-s="1"><span>点${PP} から、<b class="x9">x軸に 向かって</b></span><span><b class="x9">垂直な 線</b> を 下ろす</span><div class="lh" data-s="1"><em>直角三角形が できた！</em></div><div class="lh" data-s="2"><em><b class="rm9">30°</b> の 三角形</em></div><div class="lh" data-s="3"><em class="y9">1 ： 2 ： ${R3} が 使える！</em></div></div></div>`);
 /* y軸に 下ろさない */
 const MC = ok => { const cx=250, cy=205, R=165, X=cx-R*.866, Y=cy-R*.5; return `<svg class="vf5" width="500" height="400" viewBox="0 0 500 400"><circle class="u-c" cx="${cx}" cy="${cy}" r="${R}"/><path class="u-ax" d="M${cx-195} ${cy}H${cx+190}M${cx} ${cy+190}V${cy-190}"/><path class="u-ah" d="M${cx+198} ${cy}l-13 -6v12ZM${cx} ${cy-198}l-6 13h12Z"/>
   ${ok?`<path class="v-in" d="M${cx} ${cy}h-48A48 48 0 0 1 ${cx-41.6} ${cy-24}Z"/><path class="v-t f" d="M${X} ${cy}V${Y}"/><path class="u-sq" d="M${X+18} ${cy}v-18h-18"/><text class="i9" x="${cx-76}" y="${cy-18}">30°</text>`:`<path class="v-ng" d="M${cx} ${cy}v-32A32 32 0 0 0 ${cx-27.7} ${cy-16}Z"/><path class="v-g f" d="M${cx} ${Y}H${X}"/><path class="u-sq" d="M${cx-18} ${Y}v18h18"/><text class="i9 g" x="${cx-34}" y="${cy-50}">60°</text>`}
   <path class="u-r" d="M${cx} ${cy}L${X} ${Y}"/><circle class="u-p" cx="${X}" cy="${Y}" r="9"/><text class="u-tp" x="${X-24}" y="${Y-14}">P</text></svg>`; };
 const XY = PG(`<div class="uh">線を 下ろすのは、<b class="x9">必ず x軸</b></div>`, `<div class="xy9"><div><h4>○　x軸へ</h4>${MC(1)}</div><div class="lh ng" data-s="1"><h4>×　y軸へ</h4>${MC(0)}</div></div>` + BT(2,3,'使うのは <b>x軸との 間</b> の 角'));
 /* 使う 三角形は 2つだけ */
-const T9 = (P,s,a,n) => TRI({cls:'t9 lh" data-s="'+n,P,w:520,h:390,x:0,y:0,td:54,vx:false,sides:[['A','B',s[0],'sha',34],['B','C',s[1],'tat',30],['C','A',s[2],'yok',36]],angs:a,on:{sha:0,tat:0,yok:0}});
-const TW = PG(`<div class="uh">使う 三角形は <b class="x9">2つだけ</b></div>`, `<div class="tw9"><div>${T9({A:[60,290],B:[419,83],C:[419,290]},['2','1','√3'],[{v:'A',lab:'30°',r:64,ld:98},{v:'B',lab:'60°',r:40,ld:66}],1)}<p class="lh" data-s="1">1 ： 2 ： ${R3}</p></div><div>${T9({A:[120,290],B:[345,65],C:[345,290]},['√2','1','1'],[{v:'A',lab:'45°',r:56,ld:86},{v:'B',lab:'45°',r:56,ld:86}],2)}<p class="lh" data-s="2">1 ： 1 ： ${R2}</p></div></div>`);
+/* 1つずつ：角度の 入った 三角形（n 番）→ 辺の 比（n+1 番）。先生の 指示 */
+const T9 = (P,s,a,n) => [['','',''],s].map((v,i)=>`<div class="gwv" data-wa="${n+i}" data-wb="${i?99:n+1}">${TRI({cls:'t9',P,w:520,h:390,x:0,y:0,td:54,vx:false,sides:[['A','B',v[0],'sha',34],['B','C',v[1],'tat',30],['C','A',v[2],'yok',36]],angs:a,on:{sha:0,tat:0,yok:0}})}</div>`).join('');
+const TW = PG(`<div class="uh">使う 三角形は <b class="x9">2つだけ</b></div>`, `<div class="tw9"><div>${T9({A:[60,290],B:[419,83],C:[419,290]},['2','1','√3'],[{v:'A',lab:'30°',r:64,ld:98},{v:'B',lab:'60°',r:40,ld:66}],1)}<p class="lh" data-s="2">1 ： 2 ： ${R3}</p></div><div>${T9({A:[120,290],B:[345,65],C:[345,290]},['√2','1','1'],[{v:'A',lab:'45°',r:56,ld:86},{v:'B',lab:'45°',r:56,ld:86}],3)}<p class="lh" data-s="4">1 ： 1 ： ${R2}</p></div></div>`);
 /* 例1：プリントと 同じ 4つの 枠（① ② ／ ③ ④）を はじめから 全部 見せ、いま 書く 枠だけ 赤い ふち（先生の 指示：どこに 何を 書くか わかる ように）。座標は プリントの pt（make_kakucho.py の page3）×K4 */
 /* tan ＝ 横分の縦：図の 数を 濃い 色で 塗り、同じ 色の まま 分数に 入れる（先生の 指示。割り算の 式には しない） */
 const TF = (t,y) => `<span class="tf9"><b class="c-t">${t}</b><b class="c-y">${y}</b></span>`;
@@ -251,7 +248,7 @@ const TAB = PG(`<div class="uh"><span class="ex5">⑤-4</span>　三角比の �
   + W1(10,99,`90°を こえると<br>${FN('sin')} → <b>同じ</b><br>${FN('cos')}・${FN('tan')} → <b>−</b> が つく`,'left:838px;top:60px','n4 box tn9'), 'tq9');
 DECK = {title:'⑤-3・⑤-4 三角比の値', pages:[
   {name:'表紙', html:coverF(KK, '三角比の <span class="mk">値</span>', '90°を 超える 角の 値を 求める', '直角三角形を 作れば、わかる', fpol('垂直な 線', '直角三角形', '1：2：'+R3), 'x軸に 垂直な 線')},
-  {name:'どうやって 求める？', html:HOW}, {name:'使う 三角形は 2つだけ', html:TW}, {name:'例1　150°', html:EX1},
+  {name:'使う 三角形は 2つだけ', html:TW}, {name:'例1　150°', html:EX1},
   {name:'例2 ⑴　120°', html:EX2('⑴',120)}, {name:'例2 ⑵　225°', html:EX2('⑵',225)}, {name:'線は 必ず x軸へ', html:XY},   /* 注意は 例の あと・問題の 前に（先生の 指示） */
   {name:'付録の 案内', html:furo}, {name:'今から やること', html:todo},
   ...[['A','⑴',135],['A','⑵',240],['B','⑴',315],['B','⑵',60],['C','⑴',45],['C','⑵',120],['C','⑶',330],['C','⑷',210]].map(([t,n,d])=>({name:`⑤-3${t} ${n}`, html:Q9(t,n,d)})),
