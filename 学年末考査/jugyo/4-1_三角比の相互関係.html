@@ -1807,6 +1807,9 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .dr9.show .u-r{transform:rotate(-150deg);transition:transform 1.6s .8s ease-in-out}.dr9 .d-p{opacity:0}.dr9.show .d-p{opacity:1;transition:opacity .35s 2.4s}
 .dt9 :is(.v-t,.v-y){stroke-dasharray:1 2;stroke-dashoffset:1}.dt9.show :is(.v-t,.v-y){stroke-dashoffset:0}.dt9.show .v-t{transition:stroke-dashoffset .8s .2s ease-in-out}.dt9.show .v-y{transition:stroke-dashoffset .7s 1.1s ease-in-out}.dt9 .u-sq{opacity:0}.dt9.show .u-sq{opacity:1;transition:opacity .3s 1.8s}
 .lk9{fill:#ffb800;stroke:#e07b00;stroke-width:3;stroke-linejoin:round}.wv-on>.lk9{animation:lk9 .8s 3 ease-in-out}@keyframes lk9{50%{fill:#fff0a8;stroke-width:6}}
+/* 例1：sin は 縦の 長さ → 値（線が 光る） */
+.s4p .lv9{stroke-width:11}.lv9.wv-on{animation:lv9 .7s 3 ease-in-out}@keyframes lv9{50%{stroke-width:20}}
+.lw9{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:25px;font-weight:700;line-height:1.25;text-align:center}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2753,7 +2756,7 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1・⑤-2": "10・11・12", "⑤-3・⑤-4": "13・14", "⑤-5": "15"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.14_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "4-1_三角比の相互関係";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.15_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "4-1_三角比の相互関係";
 const VER = '<i class="nv">ver</i> 1.4　2026-12-31';
 
 var DECK;
