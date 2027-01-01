@@ -32,9 +32,9 @@ if os.path.exists(K):
     for k, t in K.items():
         if not re.fullmatch(r'\d+-\d+', k): continue
         assert k in L, '台本に ない 番：' + k
-        w[k] = t if t == 'stop' or not isinstance(t, str) else w_sec(t, L[k])
+        w[k] = t if not isinstance(t, str) or t.startswith('stop') else w_sec(t, L[k])
     for k, v in K.get('足す', {}).items(): w[k] = round(max(0, w.get(k, 0) + v), 1)
-    d['w'] = w; print('書く時間', round(sum(v for v in w.values() if v != 'stop')), '秒', w)
+    d['w'] = w; print('書く時間', round(sum(v for v in w.values() if not isinstance(v, str))), '秒', w)
 PL = os.path.join(B, '../../2026_mathc_private/声のAI/koe_ai/player.js')
 tail = '<script>' + open(PL, encoding='utf-8').read() + '</script>' if os.path.exists(PL) else h[h.index('<script>', q + n):h.rindex('</body>')]
 h = h[:i] + '<script>window.KDATA=' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>' + tail + h[h.rindex('</body>'):]
