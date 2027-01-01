@@ -251,8 +251,8 @@ const TAB = PG(`<div class="uh"><span class="ex5">⑤-4</span>　三角比の �
   + W1(10,99,`90°を こえると<br>${FN('sin')} → <b>同じ</b><br>${FN('cos')}・${FN('tan')} → <b>−</b> が つく`,'left:838px;top:60px','n4 box tn9'), 'tq9');
 DECK = {title:'⑤-3・⑤-4 三角比の値', pages:[
   {name:'表紙', html:coverF(KK, '三角比の <span class="mk">値</span>', '90°を 超える 角の 値を 求める', '直角三角形を 作れば、わかる', fpol('垂直な 線', '直角三角形', '1：2：'+R3), 'x軸に 垂直な 線')},
-  {name:'どうやって 求める？', html:HOW}, {name:'線は 必ず x軸へ', html:XY}, {name:'使う 三角形は 2つだけ', html:TW}, {name:'例1　150°', html:EX1},
-  {name:'例2 ⑴　120°', html:EX2('⑴',120)}, {name:'例2 ⑵　225°', html:EX2('⑵',225)},
+  {name:'どうやって 求める？', html:HOW}, {name:'使う 三角形は 2つだけ', html:TW}, {name:'例1　150°', html:EX1},
+  {name:'例2 ⑴　120°', html:EX2('⑴',120)}, {name:'例2 ⑵　225°', html:EX2('⑵',225)}, {name:'線は 必ず x軸へ', html:XY},   /* 注意は 例の あと・問題の 前に（先生の 指示） */
   {name:'付録の 案内', html:furo}, {name:'今から やること', html:todo},
   ...[['A','⑴',135],['A','⑵',240],['B','⑴',315],['B','⑵',60],['C','⑴',45],['C','⑵',120],['C','⑶',330],['C','⑷',210]].map(([t,n,d])=>({name:`⑤-3${t} ${n}`, html:Q9(t,n,d)})),
   {name:'⑤-4 三角比の 値の 表', html:TAB}
