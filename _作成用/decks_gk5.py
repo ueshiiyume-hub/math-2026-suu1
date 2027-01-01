@@ -15,7 +15,7 @@ const N4 = (a,b,t,x,y,c='') => W1(a,b,t,`left:${x}px;top:${y}px`,'n4 '+c), B4 = 
    o＝{W, H（svg の 大きさ）, cx, cy, R, x, y, ang, tat・yok・line＝[出す 番, 消す 番]（縦・横・傾きの 線、なければ 出さない）, r1（半径の「1」）, lt・ly（縦・横の 線の 名前）, lab（角の 名前）, la（角の 名前の 向き。なければ 自動）, one（1・−1 の めもり）, xy（軸の 先の 矢印）, sq（直角の 印）, dot（縦の 点線と 直角の 印＝cos の とき 直角三角形が 見える ように。先生の 指示）} */
 const UCT = {縦:'縦',横:'横'}, uTX = t => /^(sin|cos)$/.test(t) ? `<tspan class="rm">${t}</tspan><tspan dx="4">θ</tspan>` : t;
 const UC = o => { const {W,H,cx,cy,R}=o, G=(v,h)=>{ if(!v) return ''; const a=AT(...v); return `<g class="${a.c}"${a.t}>${h}</g>`; }, e=o.ext||R+34, L=(x1,y1,x2,y2,c)=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-  return `<svg class="uc5 ${o.cls||''}" data-uc="${o.ang.map(a=>a.join(':')).join(',')}" data-g="${[cx,cy,R,o.la??'',o.line?1:0].join(',')}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="left:${o.x||0}px;top:${o.y||0}px">
+  return `<svg class="uc5 ${o.cls||''}"${o.pl?` data-pl="${o.pl.join()}"`:''} data-uc="${o.ang.map(a=>a.join(':')).join(',')}" data-g="${[cx,cy,R,o.la??'',o.line?1:0].join(',')}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="left:${o.x||0}px;top:${o.y||0}px">
   <path class="u-arc"/><circle class="u-c" cx="${cx}" cy="${cy}" r="${R}"/>${L(cx-e,cy,cx+e-6,cy,'u-ax')}${L(cx,cy+e,cx,cy-e+6,'u-ax')}<path class="u-ah" d="M${cx+e} ${cy}l-13 -6v12ZM${cx} ${cy-e}l-6 13h12Z"/>
   ${o.one?`<text class="u-n" x="${cx+R+10}" y="${cy+17}">1</text><text class="u-n" x="${cx-R-18}" y="${cy+20}">−1</text><text class="u-n" x="${cx+16}" y="${cy-R-12}">1</text><text class="u-n" x="${cx+25}" y="${cy+R+15}">−1</text>`:''}
   ${G(o.line,'<line class="u-line"/>')}${o.sq?G(o.tat,'<path class="u-sq"/>'):''}${G(o.yok,'<line class="u-yok"/>'+(o.ly?`<text class="u-ty">${uTX(o.ly)}</text>`:''))}${o.dot?'<line class="u-dot"/><path class="u-sq"/>':''}${G(o.tat,'<line class="u-tat"/>'+(o.lt?`<text class="u-tt">${uTX(o.lt)}</text>`:''))}
@@ -47,9 +47,14 @@ const hlSet = (s,d,p) => { const {L,x,y}=HO, t=d*Math.PI/180, c=Math.cos(t), n=M
   const w=.42*Math.cos(p*8*Math.PI); [[1,w],[2,-w]].forEach(([k,a])=>A('.h-l'+k,{x1:0,y1:-38,x2:38*Math.sin(a),y2:-38+38*Math.cos(a)})); };
 /* 90°の 壁：登った あと、横を ギューッと 引っぱる（だんだん 重く、少し ふるえる）→ ピュンと もどって 少し はずむ → 0（先生の 指示）。t＝登り終わってからの ms */
 const PULL = t => { const W=150; if(t<1100){ const k=t/1100; return W*(1-(1-k)**3)+(k>.55?2.5*Math.sin(t/16):0); } if(t<1350) return W+2.5*Math.sin(t/16); if(t<1480) return W*(1-((t-1350)/130)**2); const u=(t-1480)/420; return u<1?-16*Math.sin(u*2*Math.PI)*(1-u):0; };
+/* 円の 縦・横が 0 に なる ところ：同じ 動きを 短く（0.75秒、先生の 指示）。UC の pl＝['yok'か'tat', 番]。横は 右へ、縦は 上へ のびて もどる。wait＝点P が 動き終わるまで 待つ ms */
+const PULL2 = t => { if(t<400) return 1-(1-t/400)**3; if(t<470) return 1; if(t<560) return 1-((t-470)/90)**2; const u=(t-560)/190; return u<1?-.13*Math.sin(u*Math.PI)*(1-u):0; };
+const ucPull = (s,k,wait) => { const [cx,cy,R]=s.dataset.g.split(',').map(Number), ln=s.querySelector('.u-'+k), W=R*.62, an=s._pa=s.animate([{opacity:1},{opacity:1}],{duration:wait+750}); let live=true; an.oncancel=()=>{ live=false; ucSet(s,...s._v); };
+  const f=()=>{ if(!live) return; if(an.playState==='finished') return ucSet(s,...s._v); const t=(an.currentTime??0)-wait; if(t>=0){ const v=W*PULL2(t); k==='yok'?ln.setAttribute('x2',cx+v):ln.setAttribute('y2',cy-v); } requestAnimationFrame(f); }; f(); };
 /* 今の 番の 形（円＝[角度]、坂＝[角度, わりあい]）へ。同じ ページで 進んだ ときだけ 動かす（もどる・ページを ひらく ときは すぐ 置く） */
 const ucRun = r => r.querySelectorAll('.uc5,.hl5').forEach(s=>{ const hl=s.classList.contains('hl5'), set=v=>{ s._v=v; (hl?hlSet:ucSet)(s,...v); }, sl=s.closest('.slide'), cur=sl===els[si]?st:0;
-  const to=s.dataset.uc.split(',').map(a=>a.split(':').map(Number)).filter(a=>a[0]<=cur).pop().slice(1), key=to.join();
+  const to=s.dataset.uc.split(',').map(a=>a.split(':').map(Number)).filter(a=>a[0]<=cur).pop().slice(1), key=to.join(), pl=s.dataset.pl?.split(',');
+  if(pl&&cur!==s._st&&s._pa){ s._pa.cancel(); s._pa=null; } if(pl&&cur===+pl[1]&&sl.classList.contains('active')&&s._v&&cur===s._st+1) ucPull(s,pl[0],s._to===key?0:Math.min(3000,500+Math.abs(to[0]-s._v[0])*8)+30);
   if(s._to===key&&s._v){ s._st=cur; return; } const go=sl.classList.contains('active')&&s._v&&cur===s._st+1; s._to=key; s._st=cur; s._an&&s._an.cancel(); s._ex=0; if(!go) return set(to);
   const a=s._v, D=Math.abs(to[0]-a[0]), T=hl?(to[1]!==a[1]?2600:1000+D*22):Math.min(3000,500+D*8), pull=hl&&to[0]===90&&to[1]>a[1], an=s._an=s.animate([{opacity:1},{opacity:1}],{duration:T+(pull?1900:0)}); let live=true; an.oncancel=()=>live=false;
   const f=()=>{ if(!live) return; if(an.playState==='finished'){ s._ex=0; return set(to); } const now=an.currentTime??0, p=Math.min(1,now/T), _=pull&&(s._ex=now<T?null:PULL(now-T)), e=p<.5?2*p*p:1-(2-2*p)**2/2; set(a.map((v,i)=>v+(to[i]-v)*e)); requestAnimationFrame(f); }; f(); });
@@ -114,7 +119,7 @@ const PM = (f,F) => { const col={sin:['#f3f7e9','#9bbb59'],cos:['#e8f7ee','#00b0
   return `<svg class="pm5" viewBox="63 -1.5 470.4 105" width="1128" height="252">${h}</svg>`; };
 /* 上：大きな 円で 点P が 動く ＋ ことば（1つに 2回：場所「P が 上」で 止まる → 答え「縦は ＋」。先生の 指示）。下：プリントの 段 */
 const TEACH = (f,ang,F,T) => PG(`<div class="uh">${FT(f)} ＝ <b class="nm-${f}">${NM5[f]}</b></div>`,
-  UC({W:360,H:310,cx:180,cy:155,R:112,x:130,y:46,one:1,ang:[[0,ang[0]],...ang.map((d,i)=>[2*i+1,d])],...(f==='sin'?{tat:[0]}:f==='cos'?{yok:[0],dot:1}:{line:[0]})})
+  UC({W:360,H:310,cx:180,cy:155,R:112,x:130,y:46,one:1,ang:[[0,ang[0]],...ang.map((d,i)=>[2*i+1,d])],...(f==='sin'?{tat:[0],pl:['tat',5]}:f==='cos'?{yok:[0],dot:1,pl:['yok',5]}:{line:[0]})})
   + `<div class="say5">${T.map(([a,b,c],i)=>`<div class="gwv" data-wa="${2*i+1}" data-wb="${2*i+3}"><span>${a}</span><div class="lh" data-s="${2*i+2}"><em>${b}</em>${c?`<small>${c}</small>`:''}</div></div>`).join('')}<div class="gwv" data-wa="0" data-wb="1"><span>点${UP('P')} が 動くと、<b class="nm-${f}">${NM5[f]}</b> は？</span></div></div>` + PM(f,F), 'tp5');
 const tS = TEACH('sin',[50,310,180,90,270],[[176.1,28,50,169.9,'上','＋'],[264.1,28,-50,257.9,'下','−'],[352.1,28,180,360.1,'縦がない','0'],[433.1,21,90,432.1,'上端','1'],[495.1,21,-90,494.1,'下端','−1']],
   [[PP+' が <b>上</b>','縦は <b>＋</b>'],[PP+' が <b>下</b>','縦は <b>−</b>'],['縦が <b>ない</b>','<b>0</b>'],[PP+' が <b>上の はし</b>','<b>1</b>','半径が 1 だから'],[PP+' が <b>下の はし</b>','<b>−1</b>']]);
@@ -125,13 +130,15 @@ const tT = TEACH('tan',[45,135,180,90],[[176.1,28,45,184.1,'右上がり','＋']
 const TODO = rows => `<div class="tdh">今から <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc two">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;
 const todo = PG('', TODO([['プリントの続き',UP('No.12'),[[`⑤-2${UP('A')}`,'＋ か − か'],[`⑤-2${UP('B')}`,'0・1・−1・なし から 選ぶ']]],['問題集','',[]]]));
 /* 例 ⑴〜⑷（プリント No.11。先生の 指示：鈍角・第3象限・y軸上・x軸上）：1つに 2回＝場所を 見る（円の 縦・横・傾きが 光る）→ 答え */
+/* 0 に なる 角：引っぱる 線と 番（e＝例、番が 1・3）。言葉・答えは もどってから 出す（.ml・.ml2） */
+const PL5 = (d,e) => d%180===0?{pl:['tat',1]}:d%90===0?{pl:['yok',e?3:2]}:{}, ML = t => /ない/.test(t)?' ml':'';
 const EX5 = (n,d,w,v,note) => PG(`<div class="uh"><span class="ex5">例${n}</span>　${d}°</div>`,
-  UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===240?22:32,tat:[1],yok:[3],line:[5]})
-  + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${2*i+1}">${w[i]}</div><div class="a"><b class="lh" data-s="${2*i+2}">${v[i]}</b></div></div>`).join('')}</div>` + note, 'tq5');
+  UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===240?22:32,tat:[1],yok:[3],line:[5],...PL5(d,1)})
+  + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w${ML(w[i])}" data-s="${2*i+1}">${w[i]}</div><div class="a"><b class="lh" data-s="${2*i+2}">${v[i]}</b></div></div>`).join('')}</div>` + note, 'tq5');
 /* 問：1問 1ページ。w＝[縦の 理由, 横, 傾き]、v＝答え */
 const Q5 = (tag,n,d,w,v) => PG(ptag('プリント問題⑤-2'+tag)+`<div class="uh p">${n}　${d}°</div>`,
-  UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===0?null:d===60?28:d===315?160:d===210?65:32,tat:[1],yok:[2],line:[3]})
-  + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w" data-s="${i+1}">${w[i]}</div><div class="a"><b class="lh late" data-s="${i+1}">${v[i]}</b></div></div>`).join('')}</div>`, 'tq5');
+  UC({W:560,H:540,cx:280,cy:270,R:190,x:20,y:92,one:1,ang:[[0,d]],lab:d+'°',la:d===0?null:d===60?28:d===315?160:d===210?65:32,tat:[1],yok:[2],line:[3],...PL5(d)})
+  + `<div class="qa5">${['sin','cos','tan'].map((f,i)=>`<div class="d-${f}"><div class="f">${FT(f)}</div><div class="k">${NM5[f]}</div><div class="lh w${ML(w[i])}" data-s="${i+1}">${w[i]}</div><div class="a"><b class="lh ${ML(w[i])?'ml2':'late'}" data-s="${i+1}">${v[i]}</b></div></div>`).join('')}</div>`, 'tq5');
 DECK = {title:'⑤-1・⑤-2 三角比の拡張', pages:[...P1,
   {name:'⑤-2　＋・−', html:SEC}, {name:'＋・−の ポイント（sin）', html:PTZ(0)}, {name:'sin θ は 縦', html:tS}, {name:'＋・−の ポイント（cos）', html:PTZ(1)}, {name:'cos θ は 横', html:tC}, {name:'＋・−の ポイント（tan）', html:PTZ(2)}, {name:'tan θ は 傾き', html:tT}, 
   {name:'例 ⑴', html:EX5('⑴',120,['上','左','右下がり'],['＋','−','−'],N4(0,1,`点${UP('P')} は <b>どこに</b> ある？`,560,4,'l'))}, {name:'例 ⑵', html:EX5('⑵',240,['下','左','右上がり'],['−','−','＋'],'')},
