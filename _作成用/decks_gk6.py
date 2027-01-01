@@ -6,6 +6,7 @@ from decks_gk3 import COMMON, END
 
 def add(decks):
     decks['6-1_三角形の面積'] = ('⑥-1 三角形の面積', COMMON + GEO6 + D61 + END)
+    decks['6-2_正弦定理'] = ('⑥-2 正弦定理', COMMON + GEO6 + SIN6 + D62 + END)
 
 GEO6 = r'''
 const V = t => `<i class="v">${t}</i>`, FV = (f,a) => `<span class="ftn">${FN(f)}&thinsp;${/^[A-C]$/.test(a)?V(a):a}</span>`, R2 = SQ('2'), R3 = SQ('3');
@@ -111,3 +112,70 @@ DECK = {title:'⑥-1 三角形の面積', pages:[
   {name:'高さを sin で 表す', html:WHY}, {name:'面積の 公式', html:PO}, {name:'図で 覚える', html:MEM}, {name:'角が 変わっても 同じ', html:CH6}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-1A ⑴', html:q1}, {name:'⑥-1A ⑵', html:q2}
 ]};
 '''
+
+# 正弦定理（⑥-2・⑥-3）の 部品：1セット＝向かい合う 辺と 角。色は プリントと 同じ（A＝赤 sA・B＝青 sB・C＝緑 sC）
+SIN6 = r"""
+const MX6 = (p,q,u) => [p[0]+(q[0]-p[0])*u, p[1]+(q[1]-p[1])*u];
+/* セットの 両矢印：辺の まん中 ⇔ 向かいの 角 */
+const DB6 = (t,n,at,u1=.08,u2=.72,lw=9) => { const m=t.side(n.toLowerCase()), p=MX6(m,t.P[n],u1), q=MX6(m,t.P[n],u2), u=_U(_V(p,q)), L=lw*1.9, W=lw*1.15, v=[-u[1],u[0]];
+  const hd=(e,d)=>`<path class="hd" d="M${_p(e)}L${_p([e[0]-d*u[0]*L+v[0]*W,e[1]-d*u[1]*L+v[1]*W])}L${_p([e[0]-d*u[0]*L-v[0]*W,e[1]-d*u[1]*L-v[1]*W])}Z"/>`;
+  return `<g class="db6 s${n}${at.c}"${at.t}><path style="stroke-width:${lw}px" d="M${_p([p[0]+u[0]*L*.8,p[1]+u[1]*L*.8])}L${_p([q[0]-u[0]*L*.8,q[1]-u[1]*L*.8])}"/>${hd(p,-1)}${hd(q,1)}</g>`; };
+const WS6 = (t,n,r) => WD6(t,n,r,AT(0),'s'+n);
+/* 角の 大きさ：その 番だけ 濃い 札に なる */
+const AS6 = (t,n,d,v,lit) => { const p=t.at(n,d); return AG6(p,v,'sx s'+n)+lit.map(([a,b])=>AG6(p,v,'sx on s'+n,AT(a,b))).join(''); };
+/* 辺／sin 角。a＝辺、a＋1＝sin を 書く 番（null なら はじめから） */
+const SF6 = (n,x,v,a) => a==null ? FRC(x,FV('sin',v)) : `<span class="lh" data-s="${a}">${FRC(TK6('s'+n,x,a,a+1),`<span class="lh" data-s="${a+1}">${TK6('s'+n,FV('sin',v),a+1,a+2)}</span>`)}</span>`;
+/* ことばの 公式：辺／sin ＝ 辺／sin。a 番から 辺・sin・辺・sin が 1つずつ 光る */
+const pq = (c,n,x,a) => `<b class="pw ${c} s${n}">${x}${a==null?'':`<em class="gwv s${n}" data-wa="${a}" data-wb="${a+1}">${x}</em>`}</b>`;
+const RS6 = (n,m,a) => `<span class="rs6">${FRC(pq('e',n,'辺',a),pq('g',n,FN('sin'),a==null?a:a+1))} ＝ ${FRC(pq('e',m,'辺',a==null?a:a+2),pq('g',m,FN('sin'),a==null?a:a+3))}</span>`;
+/* 45°・60° の sin：単位円の 縦の 長さ（⑤-4 の 表） */
+const UN62 = (a,b,x,y) => { const R=84, cx=92, cy=96, pt=d=>[cx+R*Math.cos(d*Math.PI/180),cy-R*Math.sin(d*Math.PI/180)], L=(d,c)=>{ const [X,Y]=pt(d); return `<path class="v ${c}" d="M${X} ${cy}V${Y}"/><path class="ur" d="M${cx} ${cy}L${X} ${Y}"/>`; };
+  return `<div class="u6 un2 gwv" data-wa="${a}" data-wb="${b}" style="left:${x}px;top:${y}px"><svg width="184" height="104" viewBox="0 0 184 104"><path class="c" d="M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}"/><path class="x" d="M2 ${cy}H182"/>${L(45,'')}${L(60,'')}</svg><div><small>⑤-4 の 表：縦の 長さ</small><span>${FV('sin','45°')} ＝ <b>${FRC('1',R2)}</b></span><span>${FV('sin','60°')} ＝ <b>${FRC(R3,'2')}</b></span></div></div>`; };
+"""
+
+D62 = r"""
+const KK = GK + '　⑥-2';
+/* 公式：セットを 見つける → その セットを 書く、を 3回 */
+const TS = T6('BCA',32,106,96,42,67,2.6);
+const FS6 = (sets,on) => `<polygon class="e6 pk" points="${PT6(TS)}"/>${sets.map(([n,a,z])=>DB6(TS,n,z?AT(a,z):on?AT(0):AT(a))).join('')}${['A','B','C'].map(n=>WS6(TS,n,15)).join('')}<polygon class="e6" points="${PT6(TS)}"/>`;
+const FB6 = (sets) => sets.map(([n,a,z])=>BL6(TS.side(n.toLowerCase(),15),V(n.toLowerCase()),{r:29,c:'s'+n,lit:[[a,z||99]]})+BL6(TS.at(n,-14),V(n),{r:26,c:'s'+n,lit:[[a,z||99]]})).join('');
+const PO = (()=>{ const L=[['A',1],['B',3],['C',5]];
+  return PG(`<div class="ukey pt"><b>向かい合う</b> 辺と 角が <b>セット</b></div>`, FG6(10,124,480,340,FS6(L),FB6(L))
+    + `<div class="fc6 s62" style="left:560px;top:176px;width:570px;height:190px"><h4>正弦定理</h4><div>${L.map(([n,a],i)=>`<span class="lh" data-s="${a+1}">${i?'＝ ':''}<b class="ft6 s${n}">${SF6(n,V(n.toLowerCase()),n)}</b></span>`).join('')}</div></div>`
+    + L.map(([n,a])=>N4(a,a+1,`${V(n.toLowerCase())} の 向かいは ${V(n)}`,600,400,'l')).join('') + N4(2,3,`<b>辺</b> が 上、${FN('sin')} が 下`,600,400,'l') + B4(6,99,'どの セットも <b>同じ 形</b>',600,400,'l'), 'uq6'); })();
+/* 使うのは 2セット だけ */
+const TW = (()=>{ const L=[['A',0],['B',0],['C',0,1]];
+  return PG(`<div class="uh">使うのは、3つの うち <b class="x9">2セット だけ</b></div>`, FG6(10,124,480,340,FS6(L,1),FB6(L))
+    + `<div class="fc6 s62" style="left:560px;top:110px;width:570px;height:190px"><h4>正弦定理</h4><div>${L.map(([n],i)=>`<span class="cw">${i?'＝ ':''}<b class="ft6 s${n}">${SF6(n,V(n.toLowerCase()),n)}</b>${n==='C'?'<i class="cut6 gwv" data-wa="1" data-wb="99"></i>':''}</span>`).join('')}</div></div>`
+    + `<div class="two6 lh" data-s="2"><small>覚えるのは この 形</small>${RS6('A','B')}</div>`
+    + B4(0,1,'3つとも 使う？',600,340,'l') + N4(1,2,'<b>わかっている</b> セット と <b>求めたい</b> セット',560,340) + B4(3,99,'2セットを <b>「＝」</b> で 結ぶ！',600,500,'l'), 'uq6'); })();
+/* セット探し：数が 入った 図から 使う 2セットを 見つける（計算は しない）。w＝求める 辺の 角、g＝わかっている 組 */
+const FD = o => { const t=o.t, S=[o.w,o.g], W=i=>[i+1,99];
+  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${S.map(([n],i)=>DB6(t,n,AT(i+1),.08,.6,8)+WS6(t,n,17)).join('')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
+  return PG(`<div class="uh">${V(o.w[0].toLowerCase())} を 求めたい。使う <b class="x9">2セット</b> は どれ？　${o.q}</div>`, FG6(20,110,520,360,svg, S.map(([n,x,v],i)=>BL6(t.side(n.toLowerCase(),16),x,{r:33,c:'s'+n,lit:[W(i)]})+AS6(t,n,o.ad[i],v,[W(i)])).join(''))
+    + `<div class="eqs6"><span class="lh" data-s="1"><b class="ft6 s${o.w[0]}">${SF6(...o.w)}</b></span><span class="lh" data-s="2">＝ <b class="ft6 s${o.g[0]}">${SF6(...o.g)}</b></span></div>`
+    + N4(1,2,`<b>求めたい</b> セット：${o.w[1]} と ${o.w[2]}`,600,370,'l') + N4(2,3,`<b>わかっている</b> セット：${o.g[1]} と ${o.g[2]}`,600,370,'l') + (o.last?B4(3,99,o.last,600,370,'l'):''), 'uq6'); };
+const F1S = FD({q:'⑴',t:T6('ABC',46,166,118,60,75,1.72),w:['A',V('a'),'60°'],g:['C','6','45°'],ad:[42,54]});
+const F2S = FD({q:'⑵',t:T6('ABC',18,96,84,30,120,3),w:['B',V('b'),'120°'],g:['A','5','30°'],ad:[16,42],last:'向かいどうし を 見つける だけ！'});
+/* 途中式：プリントの 6つの 枠。o.w＝求める [角, 辺, 角度]、o.g＝わかっている、図は 消さない。y は pt × H6 */
+const H6 = 1.95, S6P = o => { const t=o.t, k=2, bx=366, lw=o.lw*k, rx=bx+lw+36, W=o.rw*k, ys=[0,50.4,95.1,128.5,173.2,217.9].map(v=>28+v*H6), hs=[48.2,42.5,31.2,42.5,42.5,31.2].map(v=>v*H6), [wn,wx,wv]=o.w, [gn,gx,gv]=o.g;
+  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${DB6(t,wn,AT(1),.06,.5,7)}${DB6(t,gn,AT(2),.06,.5,7)}${WS6(t,wn,15)}${WS6(t,gn,15)}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
+  const fig=FG6(0,0,350,290,svg, BL6(t.side(wn.toLowerCase(),15),wx,{r:28,c:'s'+wn,lit:[[1,2],[3,4]]})+BL6(t.side(gn.toLowerCase(),15),gx,{r:28,c:'s'+gn,lit:[[2,3],[5,6]]})+AS6(t,wn,o.ad[0],wv,[[1,2],[4,5],[7,8]])+AS6(t,gn,o.ad[1],gv,[[2,3],[6,7]]));
+  const r=(i,w,c,s,h,e)=>RW6(rx,ys[i],w,hs[i],c,s,h,e), sw=FV('sin',wv), sg=FV('sin',gv), nt=(i,x1,x2,h,s)=>NT6(x1,ys[i]+hs[i]*.62,x2,ys[i+1]+hs[i+1]*.4,`<span class="nt62">${h}</span>`,s), e=o.end;
+  return PG(o.head, `<div class="p6 s6p" style="left:24px;top:${o.top||76}px">${fig}<div class="hd6" style="left:${bx}px;top:-8px">正弦定理より</div>`
+    + RW6(bx,ys[0],lw,hs[0],'w',3,SF6(wn,wx,wv,3),5) + r(0,o.lw*k,'w',5,SF6(gn,gx,gv,5),7) + ys.map((y,i)=>`<span class="eq6" style="left:${rx-18}px;top:${y+hs[i]/2}px">＝</span>`).join('')
+    + RW6(bx+lw-72,ys[1],72,hs[1],'',7,wx) + r(1,W,'',7,`${FRC(gx,sg)}${X6}${TK6('s'+wn,sw,7,8)}`) + r(2,W,'',8,`<span class="sm6">${gx} ÷ ${sg}${X6}${sw}</span>`) + r(3,W,'',9,`${gx} ÷ ${o.vg}${X6}${o.vw}`) + r(4,W,'',10,o.r5,e) + r(5,160,'a',e,o.ans)
+    + (o.note?nt(0,rx+lw,rx+W,`両辺に × ${sw}<br>※左辺を「${wx} ＝」に する`,7)+nt(1,rx+W,rx+W,'分数を わり算に 直す<br>※分子 ÷ 分母',8)+nt(2,rx+W,rx+W,`${sg} と ${sw} を<br>数字に 直す`,9)+nt(3,rx+W,rx+W,`わり算を かけ算に 直す<br>※${gx} は ${FRC(gx,'1')}`,10)+nt(4,rx+W,rx+160,'かけ算を する',11):'') + '</div>'
+    + B4(0,1,'まず、図で <b>2セット</b>！',50,410,'l') + N4(1,2,`<b>求めたい</b> セット<br>${wx} と ${wv}`,50,400,'l') + N4(2,3,`<b>わかっている</b> セット<br>${gx} と ${gv}`,50,400,'l') + N4(3,7,RS6(wn,gn,3),50,400,'l') + N4(7,8,`両辺に × ${sw}`,50,410,'l') + N4(8,9,`分数 → <b>わり算</b>`,50,410,'l') + UN62(9,10,36,410) + N4(10,11,'わり算 → <b>ひっくり返して</b> かけ算',50,410) + o.cards, 'uq6'); };
+const EX = S6P({t:T6('BCA',20,92,96,45,75,2.3), w:['A',V('a'),'60°'], g:['B','4','45°'], ad:[30,31], lw:64, rw:142, note:1, end:12, ans:'2'+SQ('6'), vg:FRC('1',R2), vw:FRC(R3,'2'),
+  head:`<div class="uh h5"><span class="ex5">例</span>　△${V('ABC')} で、${V('b')} ＝ 4，${V('A')} ＝ 60°，${V('B')} ＝ 45° の とき、${V('a')} を 求めよ。</div>`,
+  r5:`${F1(KS6('4','2',11,'u'))}${X6}${F1(R2)}${X6}${FRC(R3,KS6('2','1',11,'d'))}`, cards:N4(11,12,'上と 下で <b>約分</b>',50,410,'l')+N4(12,13,`2 × ${R2} × ${R3} ＝ <b>2${SQ('6')}</b>`,50,410,'l')});
+const Q1 = S6P({t:T6('CBA',26,90,112,60,45,2.25), w:['B',V('b'),'45°'], g:['C',R3,'60°'], ad:[32,28], lw:80, rw:166, top:94, end:13, ans:R2, vg:FRC(R3,'2'), vw:FRC('1',R2),
+  head:ptag('プリント問題⑥-2'+UP('A'))+`<div class="uh p">△${V('ABC')} で、${V('c')} ＝ ${R3}，${V('B')} ＝ 45°，${V('C')} ＝ 60° の とき、${V('b')} を 求めよ。</div>`,
+  r5:`${F1(KS6(R3,'1',11,'u'))}${X6}${FRC(KS6('2',R2,12,'u',2),KS6(R3,'1',11,'d'))}${X6}${FRC('1',KS6(R2,'1',12,'d',2))}`, cards:N4(11,12,'上と 下で <b>約分</b>',50,410,'l')+N4(12,13,`2 ＝ ${R2} × ${R2} だから<br><b>${R2}</b> が 1つ のこる`,50,400,'l')});
+const todo = PG('', TODO([['プリントの続き',UP('No.17'),[[`⑥-2${UP('A')}`,'使う 2セットは どれ？']]],['演習プリント','<em>あとで 提出</em>',[['演習16','正弦定理']]],['問題集','',[]]]));
+DECK = {title:'⑥-2 正弦定理', pages:[
+  {name:'表紙', html:coverF(KK, '<span class="mk">正弦定理</span>', '向かい合う 辺と 角が セット', '公式は 図で 覚える', fpol('辺と 角', '辺の 長さ', '2セット'), '「＝」で 結ぶ')},
+  {name:'向かい合う 辺と 角', html:PO}, {name:'2セット だけ 使う', html:TW}, {name:'セット探し ⑴', html:F1S}, {name:'セット探し ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-2A', html:Q1}
+]};
+"""
