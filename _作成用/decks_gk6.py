@@ -224,7 +224,7 @@ const FD = o => { const t=o.t, c=CC6(t), [n,x,v]=o.g, m=n.toLowerCase();
     + `<div class="eqs6 e63" style="top:110px"><span class="lh" data-s="1"><b class="ft6 sR">${TR}</b> ＝</span><span class="lh" data-s="3"><b class="ft6 s${n}">${SF6(...o.g)}</b></span></div>`
     + B4(0,1,`${RR} を 求めたい。<br>式では まず 何を 書く？`,600,300,'l') + N4(1,2,`${RR} を 求めたい → <b>${TR}</b>`,600,300,'l') + CD63(600,290,2,99,3,n) + N4(3,4,`<b>向かい合う</b> のは ${x} と ${v}`,600,436,'l') + B4(4,99,o.last,600,436,'l'), 'uq6'); };
 const F1S = FD({q:'⑴',t:T6('ABC',42,98,88,60,45,3),g:['B','4','45°'],ad:29,xa:['A','60°'],xd:25,rv:'C',rd:24,last:'60° の 向かいの 辺は わからない<br>→ <b>使わない</b>'});
-const F2S = FD({q:'⑵',t:T6('BCA',38,46,100,28.7,31.3,3),g:['A','5','120°'],ad:19,xs:['c','3'],rv:'C',rd:24,sd:15,last:'3 の 向かいの 角は わからない<br>→ <b>使わない</b>'});
+const F2S = FD({q:'⑵',t:T6('CAB',42,98,86,60,50,3),g:['C','5','60°'],ad:25,rv:'A',rd:-24,last:`外接円 と きたら、まず <b>${TR}</b>！`});
 /* 途中式：プリントの 6つの 枠。e＝番 {g:「2倍」が じゃま, m:両辺 ÷2, c:消える, x:2行目, r:上÷下, d:3行目, v:値, h:すぐ 後ろ だけ, f:1つ目を ひっくり返す, f2:2つ目, k:約分, end:答え}。o.q＝問（1クリック ＝ 1行） */
 const H6 = 1.95, R6P = o => { const t=o.t, c=CC6(t), k=2, bx=o.bx, lw=o.lw*k, rx=bx+lw+108, W=o.rw*k, ys=[0,50.4,95.1,128.5,173.2,217.9].map(v=>28+v*H6), hs=[48.2,42.5,31.2,42.5,42.5,o.ah||31.2].map(v=>v*H6), [n,x,v]=o.s, e=o.e, [v1,v2]=o.vg, sn=FV('sin',v), m=n.toLowerCase();
   const fig=FG6(0,0,350,330, `<polygon class="e6 gr" points="${PT6(t)}"/>${CI6(c)}${DB6(t,n,AT(3),.06,o.u2||.5,6)}${WS6(t,n,13)}<polygon class="e6" points="${PT6(t)}"/>${RL6(t,c,o.rv,AT(0),[[1,3]])}${VN6(t,8)}`,
