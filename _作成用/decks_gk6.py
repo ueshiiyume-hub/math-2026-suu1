@@ -9,6 +9,7 @@ def add(decks):
     decks['6-2_正弦定理'] = ('⑥-2 正弦定理', COMMON + GEO6 + SIN6 + D62 + END)
     decks['6-3_正弦定理_外接円'] = ('⑥-3 正弦定理（外接円の半径）', COMMON + GEO6 + SIN6 + D63 + END)
     decks['6-4_余弦定理_辺'] = ('⑥-4 余弦定理（辺を求める）', COMMON + GEO6 + SIN6 + COS6 + D64 + END)
+    decks['6-5_余弦定理_角'] = ('⑥-5 余弦定理（角を求める）', COMMON + GEO6 + SIN6 + COS6 + D65 + END)
 
 GEO6 = r'''
 const V = t => `<i class="v">${t}</i>`, FV = (f,a) => `<span class="ftn">${FN(f)}&thinsp;${/^[A-C]$/.test(a)?V(a):a}</span>`, R2 = SQ('2'), R3 = SQ('3');
@@ -265,6 +266,8 @@ const RC6 = (L,br) => { const p=(i,c,n,x)=>L?pq(c,n,x,L[i]):`<b class="pw ${c} s
 const AY6 = (t,n,d,v,lit,at=AT(0)) => { const p=t.at(n,d); return AG6(p,v,'sx sT',at)+lit.map(([a,b])=>AG6(p,v,'sx on sT',AT(a,b))).join(''); };
 /* cos の 値：単位円の 横の 長さ（⑤-4 の 表） */
 const CN6 = (d,word,val,a,b,x,y) => { const R=84, cx=92, cy=96, X=cx+R*Math.cos(d*Math.PI/180), Y=cy-R*Math.sin(d*Math.PI/180); return `<div class="u6 un2 gwv" data-wa="${a}" data-wb="${b}" style="left:${x}px;top:${y}px"><svg width="184" height="108" viewBox="0 0 184 108"><path class="c" d="M${cx-R} ${cy}A${R} ${R} 0 0 1 ${cx+R} ${cy}"/><path class="x" d="M2 ${cy}H182"/><path class="v y" d="M${cx} ${cy}H${X}"/><path class="ur" d="M${cx} ${cy}L${X} ${Y}"/></svg><div><small>⑤-4 の 表</small><span>横が <b>${word}</b></span><span>${FV('cos',d+'°')} ＝ <b>${val}</b></span></div></div>`; };
+/* 式の 項ごとの 色の 地（⑥-4・⑥-5）。i＝1 黄・2 緑・3 オレンジ・4 紫（⑥-5 の 左辺の 数）。c＝色が 出る 番、a〜b＝赤い ふち */
+const TM6 = (i,html,c,a,b) => `<span class="tm6 m${i}"><i class="tmb lh" data-s="${c}"></i>${a?`<i class="tmr gwv" data-wa="${a}" data-wb="${b}"></i>`:''}<span>${html}</span></span>`;
 """
 
 D64 = r"""
@@ -299,7 +302,6 @@ const F1S = YD({no:'⑴',t:T6('ABC',20,104,60,38.2,120,3),n:'B',v:'120°',ad:22,
 const F2S = YD({no:'⑵',t:T6('CAB',34,106,80,45,82.5,3),n:'C',v:'45°',ad:30,p:['a','5'],q:['b','4'],last:'どの 角でも、形は <b>同じ</b>！'});
 /* 途中式：プリントの 5つの 枠。右辺の 3つの 項を 色で 分けて（TM6、1 黄・2 緑・3 オレンジ）、1行目 → 3行目 まで 項ごとに べつべつに 計算する（先生の 指示）。
    e＝番 {p,q:2乗を 書く, m:「−2」, mp,mq,mc:辺・辺・cos, c:項の 色, t1,t2,v:項ごとに 計算（v は cos を 数字に）, k:約分, r3, r4, end}。o.z＝問（1クリック ＝ 1行） */
-const TM6 = (i,html,c,a,b) => `<span class="tm6 m${i}"><i class="tmb lh" data-s="${c}"></i>${a?`<i class="tmr gwv" data-wa="${a}" data-wb="${b}"></i>`:''}<span>${html}</span></span>`;
 const Y6P = o => { const t=o.t, H=2.4, kw=o.kw, s=o.n.toLowerCase(), A=V(s), [ps,pv]=o.p, [qs,qv]=o.q, e=o.e, bx=o.bx, lw=o.lw, rx=bx+lw+36, ys=[0,33.4,78.1,111.5,144.9].map(v=>28+v*H), hs=[31.2,42.5,31.2,31.2,31.2].map(v=>v*H), W=o.w.map(v=>v*kw), cs=FV('cos',o.v);
   const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(3),6,.62,8,ps)}${WD6(t,o.n,o.wr||15,AT(0),'sT')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
   const fig=FG6(0,0,320,320,svg, BL6(t.side(s,15),A,{r:27,c:'sA',lit:[[1,2]]})+BL6(t.side(ps,15),pv,{r:27,c:'sB',lit:[[3,4],[e.p,e.p+1],[e.mp,e.mp+1]]})+BL6(t.side(qs,15),qv,{r:27,c:'sB',lit:[[3,4],[e.q,e.q+1],[e.mq,e.mq+1]]})+AY6(t,o.n,o.ad,o.v,[[3,4],[e.mc,e.mc+1]]));
@@ -324,5 +326,65 @@ const todo = PG('', TODO([['プリントの続き',UP('No.19'),[[`⑥-4${UP('A')
 DECK = {title:'⑥-4 余弦定理（辺を求める）', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">余弦定理</span>', '辺を 求める', '公式は 図で 覚える', fpol('2辺と 角', '向かいの 辺', 'はさむ 2辺'), '左辺は 向かいの 辺')},
   {name:'正弦定理は 使える？', html:WHY}, {name:'余弦定理', html:PO}, {name:'角が 変わっても 同じ', html:CH64}, {name:'式を 立てる ⑴', html:F1S}, {name:'式を 立てる ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-4A', html:Q1}
+]};
+"""
+
+D65 = r"""
+const KK = GK + '　⑥-5';
+const QQ = '？', CA = n => FV('cos',n);
+/* 3辺が わかっている → 正弦定理は 使えない。余弦定理なら わからないのは cos だけ（⑥-4 の WHY と 同じ 三角形） */
+const WH5 = (()=>{ const t=T6('ABC',34,104,100,60,38.2,3), q=(n,d)=>AG6(t.at(n,d),QQ,'sx s'+n,AT(1,3));
+  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,'A',AT(3),7,.62,8)}${WD6(t,'A',16,AT(0),'sT')}${WD6(t,'B',14,AT(1,3),'s0')}${WD6(t,'C',12,AT(1,3),'s0')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`, f=(n,h)=>`<b class="ft6 s${n}">${h}</b>`;
+  return PG(`<div class="uh"><b class="x9">3つの 辺</b> が わかっている。角 ${V('A')} を 求めたい</div>`, FG6(20,110,500,400,svg, BL6(t.side('a',17),'7',{r:32,c:'sA',lit:[[1,2],[3,99]]})+BL6(t.side('b',17),'5',{r:32,c:'sB',lit:[[1,2],[3,99]]})+BL6(t.side('c',17),'8',{r:32,c:'sB',lit:[[1,2],[3,99]]})+AY6(t,'A',28,QQ,[[4,99]])+q('B',24)+q('C',21))
+    + `<div class="eqs6 wh6 sb5"><small>正弦定理</small><span class="lh" data-s="1">${f('A',FRC('7',FV('sin',QQ)))} ＝ ${f('B',FRC('5',FV('sin',QQ)))} ＝ ${f('C',FRC('8',FV('sin',QQ)))}</span><i class="ng55 sv" data-s="2">×</i></div>`
+    + `<div class="eqs6 ey6 sb5 lh" data-s="3" style="top:286px"><small>余弦定理</small><span>${f('A','7²')} ＝ ${f('B','5²')} ＋ ${f('B','8²')} − 2 × ${f('B','5')} × ${f('B','8')} × <b class="cq5">${f('T',CA('A'))}<i class="gwv" data-wa="4" data-wb="99"></i></b></span></div>`
+    + B4(0,1,'正弦定理は 使える？',600,310,'l') + N4(1,2,'角が <b>1つも</b> わからない',600,310,'l') + B4(2,3,'正弦定理は <b>使えない</b>。<br>では、余弦定理は？',600,310,'l') + N4(3,4,'辺は <b>全部</b> 入る',600,440,'l') + B4(4,99,`わからないのは <b>${CA('A')} だけ</b><br>→ 求められる！`,600,430,'l'), Y6); })();
+/* 公式は ⑥-4 と 同じ。求める 角に 着目 → 向かいの 辺を 左辺に */
+const PO5 = (()=>{ const t=T6('ABC',56,100,122,40,57,2.4), w=(x,y,c,s,h)=>`<div class="lb6 ${c} sv" data-s="${s}" style="left:${x}px;top:${y}px">${h}</div>`;
+  const svg=`<polygon class="e6 pk" points="${PT6(t)}"/>${HUG6(t,'A',AT(3))}${WD6(t,'A',26,AT(1),'sT')}<polygon class="e6" points="${PT6(t)}"/>${ST6(t,'A',44,25,AT(1))}${VN6(t)}`;
+  return PG(`<div class="ukey pt">公式は ⑥-4 と <b>同じ</b></div>`, FG6(20,124,520,330,svg, BL6(t.side('b',17),V('b'),{r:32,c:'sB',lit:[[3,99]]})+BL6(t.side('c',17),V('c'),{r:32,c:'sB',lit:[[3,99]]})+BL6(t.side('a',18),V('a'),{r:32,c:'sA',lit:[[2,99]]})+w(70,40,'sB',3,'右辺')+w(430,40,'sA',2,'左辺'))
+    + `<div class="fc6 yc6" style="left:560px;top:176px;width:590px;height:150px"><h4>余弦定理</h4><div><span class="lh" data-s="2"><b class="ft6 sA">${V('a')}²</b> ＝</span><span class="lh" data-s="3"><b class="ft6 sB">${V('b')}²</b> ＋ <b class="ft6 sB">${V('c')}²</b> − 2<b class="ft6 sB">${V('b')}${V('c')}</b> <b class="ft6 sT">${CA('A')}</b></span></div></div><div class="wy6 lh" style="top:344px" data-s="4">${RC6()}</div>`
+    + B4(0,1,`角 ${V('A')} を 求めたい。<br>左辺は どの 辺？`,600,356,'l') + N4(1,2,'<b>求める 角</b> に 着目 ★',600,356,'l') + N4(2,3,'<b>向かいの 辺</b> → 左辺',600,356,'l') + N4(3,4,'<b>はさむ 2辺</b> → 右辺',600,356,'l') + B4(4,99,'左辺は <b>求める 角</b> の 向かい！',600,446,'l'), Y6); })();
+/* 立式だけの 練習：求める 角 → 向かいの 辺 → 左辺 → はさむ 2辺 → 右辺 */
+const YA = o => { const t=o.t, [ps,pv]=o.p, [qs,qv]=o.q, s=o.n.toLowerCase();
+  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(3),7,.62,8,ps)}${WD6(t,o.n,15,AT(0),'sT')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
+  return PG(`<div class="uh">角 <b class="x9">${V(o.n)}</b> を 求めたい。式を 立てよう　${o.no}</div>`, FG6(20,110,500,410,svg, BL6(t.side(s,17),o.v,{r:32,c:'sA',lit:[[1,2]]})+[o.p,o.q].map(([m,v])=>BL6(t.side(m,17),v,{r:32,c:'sB',lit:[[3,99]]})).join('')+AY6(t,o.n,o.ad,QQ,[[0,2],[5,99]]))
+    + `<div class="eqs6 ey6"><span class="lh" data-s="1"><b class="ft6 sA">${o.v}²</b> ＝</span><span class="lh" data-s="4"><b class="ft6 sB">${pv}²</b> ＋ <b class="ft6 sB">${qv}²</b></span><span class="lh" data-s="5">− 2 × <b class="ft6 sB">${pv}</b> × <b class="ft6 sB">${qv}</b> × <b class="ft6 sT">${CA(o.n)}</b></span></div>`
+    + B4(0,1,'左辺は どの 辺？',600,280,'l') + N4(1,2,`${V(o.n)} の <b>向かいの 辺</b> → ${o.v}²`,600,280,'l') + B4(2,3,'右辺に 使う 2辺は どれ？',600,280,'l') + N4(3,4,`${V(o.n)} を <b>はさむ 2辺</b>`,600,280,'l') + N4(4,6,RC6([null,4,4,5,5,5],1),600,280,'l') + B4(6,99,o.last,600,280,'l'), Y6); };
+const A1S = YA({no:'⑴',t:T6('ABC',22,96,100,21.8,120,2.9),n:'B',v:'7',ad:20,p:['a','3'],q:['c','5'],last:'左辺は <b>求める 角</b> の 向かい'});
+const A2S = YA({no:'⑵',t:T6('BCA',34,108,100,38.2,60,3),n:'C',v:'7',ad:26,p:['a','8'],q:['b','5'],last:`わからないのは <b>${CA('C')} だけ</b>`});
+/* 移項：−30 cosB は ひとかたまり（⑴ の つづき） */
+const IKO = (()=>{ const lx=70, lw=230, rx=348, ys=[96,192,288], h=80, big=`30&thinsp;${CA('B')}`, l=(i,s,x,z)=>RW6(lx,ys[i],lw,h,'',s,x,z), r=(i,s,x,w,z)=>RW6(rx,ys[i],w,h,'',s,x,z), pl='<span class="tmp6">＋</span>', g=(...x)=>`<span class="tmg6">${x.join('')}</span>`;
+  return PG(`<div class="uh">⑴ の つづき：<b class="x9">${CA('B')} ＝</b> の 形に したい</div>`, `<div class="ik5">` + ys.map((y,i)=>`<span class="eq6" style="left:${rx-24}px;top:${y+h/2}px">＝</span>`).join('')
+    + l(0,0,SK6('k',TM6(4,'49',0)),0) + r(0,0,g(TM6(1,'9',0),pl,TM6(2,'25',0),SK6('c',TM6(3,`− ${big}`,0,1,3))),500,0)
+    + l(1,2,FL6('c',TM6(3,big,2))) + r(1,2,g(TM6(1,'9',2),pl,TM6(2,'25',2),FL6('k',TM6(4,'− 49',3),0,'',3)),500,4)
+    + l(2,4,TM6(3,big,4)) + r(2,4,'− 15',200) + `</div>`
+    + B4(0,1,'何を 移項する？',70,410,'l') + N4(1,2,`<b>− ${big}</b> は かけ算 → <b>ひとかたまり</b>`,70,410,'l') + N4(2,3,`左へ 移項 → <b>＋</b>30&thinsp;${CA('B')}`,70,410,'l') + N4(3,4,'49 は 右へ 移項 → <b>− 49</b>',70,410,'l') + N4(4,5,'右辺を 計算',70,410,'l')
+    + `<div class="ng5 sv" data-s="5" style="left:70px;top:396px"><b>×</b><span>− 30 <em>だけ</em> 移項<small>${CA('B')} と かけ算で くっついている</small></span></div><div class="ng5 sv" data-s="5" style="left:590px;top:396px"><b>×</b><span>34 − 30&thinsp;${CA('B')} ＝ 4&thinsp;${CA('B')}<small>34 に ${CA('B')} は ついて いない</small></span></div>`, Y6); })();
+/* 途中式：プリントの 6つの 枠。項は 4つ（左辺の 数＝紫）。e＝番 {p,q:2乗, m:− 2×辺×辺, mc:cos, c:色, l2,a2,t2:2行目, ask:発問, r3,k3:移項, r4, r5, k:約分, askA:発問, end} */
+const A5P = o => { const t=o.t, H=2.25, kw=o.kw, s=o.n.toLowerCase(), [ps,pv]=o.p, [qs,qv]=o.q, e=o.e, bx=o.bx, lw=o.lw, rx=bx+lw+36, ys=[0,33.4,66.8,100.2,133.6,178.3].map(v=>28+v*H), hs=[31.2,31.2,31.2,31.2,42.5,31.2].map(v=>v*H), W=o.w.map(v=>v*kw), cs=CA(o.n), big=`${o.m}&thinsp;${cs}`;
+  const svg=`<polygon class="e6 gr" points="${PT6(t)}"/>${HUG6(t,o.n,AT(2),6,.62,8,ps)}${WD6(t,o.n,o.wr||15,AT(0),'sT')}<polygon class="e6" points="${PT6(t)}"/>${VN6(t,9)}`;
+  const fig=FG6(0,0,320,320,svg, BL6(t.side(s,15),o.v,{r:27,c:'sA',lit:[[1,2]]})+BL6(t.side(ps,15),pv,{r:27,c:'sB',lit:[[2,3],[e.p,e.p+1],[e.m,e.m+1]]})+BL6(t.side(qs,15),qv,{r:27,c:'sB',lit:[[2,3],[e.q,e.q+1],[e.m,e.m+1]]})+AY6(t,o.n,o.ad,QQ,[[0,2],[e.mc,e.mc+1]]));
+  const l=(i,h,n,c='',z)=>RW6(bx,ys[i],lw,hs[i],c,n,h,z), r=(i,h,n,c='',z)=>RW6(rx,ys[i],W[i],hs[i],c,n,h,z), lh=(n,h)=>`<span class="lh" data-s="${n}">${h}</span>`, nt=(i,h,n)=>NT6(rx+W[i],ys[i]+hs[i]*.62,rx+W[i+1],ys[i+1]+hs[i+1]*.4,`<span class="nt62">${h}</span>`,n), tk=(c,h,a)=>TK6(c,h,a,a+1), pl='<span class="tmp6">＋</span>', g=(...x)=>`<span class="tmg6">${x.join('')}</span>`, sq2=x=>x.includes('<')?`(${x})²`:`${x}²`;
+  return PG(o.head, `<div class="p6 y6p a5p${o.z?' z5':''}" style="left:24px;top:${o.top||72}px">${fig}<div class="hd6" style="left:${bx}px;top:-8px">余弦定理より</div>` + ys.map((y,i)=>`<span class="eq6" style="left:${rx-18}px;top:${y+hs[i]/2}px">＝</span>`).join('')
+    + l(0,TM6(4,tk('sA',sq2(o.v),1),e.c,o.z?0:e.l2,e.a2),1,'w') + r(0,g(TM6(1,tk('sB',sq2(pv),e.p),e.c,o.z?0:e.a2,e.t2), lh(e.q,pl), TM6(2,lh(e.q,tk('sB',sq2(qv),e.q)),e.c,o.z?0:e.a2,e.t2), TM6(3,`${lh(e.m,`− 2${X6}${tk('sB',pv,e.m)}${X6}${tk('sB',qv,e.m)}`)}${lh(e.mc,`${X6}${tk('sT',cs,e.mc)}`)}`,e.c,o.z?0:e.t2,e.ask)),e.p,'w',e.c)
+    + l(1,SK6('k',TM6(4,o.s1,e.l2)),e.l2) + r(1,g(TM6(1,o.s2[0],e.a2),pl,TM6(2,o.s2[1],e.a2),SK6('c',lh(e.t2,TM6(3,`− ${big}`,e.t2)))),e.a2,'',e.ask)
+    + l(2,FL6('c',TM6(3,big,e.r3)),e.r3) + r(2,g(TM6(1,o.s2[0],e.r3),pl,TM6(2,o.s2[1],e.r3),e.k3===e.r3?FL6('k',TM6(4,`− ${o.s1}`,e.r3),.6):FL6('k',TM6(4,`− ${o.s1}`,e.k3),0,'',e.k3)),e.r3,'',e.r4)
+    + l(3,TM6(3,big,e.r4),e.r4) + r(3,o.r4,e.r4) + l(4,cs,e.r5) + r(4,`${FRC(KS6(o.f[0],'1',e.k,'u'),`${KS6(o.f[1],o.f[2],e.k,'d')}${o.f[3]?'&ensp;'+o.f[3]:''}`)}${lh(e.k,`&thinsp;＝&thinsp;${o.val}`)}`,e.r5,'',e.askA) + l(5,V(o.n),e.end,'a') + r(5,o.ans,e.end,'a')
+    + (o.z?'':nt(0,'<b>それぞれ</b> 計算する',e.l2)+nt(1,`${o.s1} と − ${big} を<br>移項する`,e.r3)+nt(2,'たし算・ひき算',e.r4)+nt(3,`両辺を ${o.m} で わる`,e.r5)+nt(4,'三角比の表（⑤-4）から',e.end)) + '</div>'
+    + B4(0,1,`角 ${V(o.n)} を 求めたい。<br>左辺は どの 辺？`,30,420,'l sm64') + N4(1,2,`${V(o.n)} の <b>向かい</b><br>→ ${sq2(o.v)}`,44,420,'l') + N4(2,e.p,`${V(o.n)} を <b>はさむ 2辺</b><br>${pv} と ${qv}`,44,420,'l') + N4(e.p,e.c,RC6([null,e.p,e.q,e.m,e.m,e.mc],1),30,410,'l')
+    + B4(e.c,e.l2,'項は 全部で <b>4つ</b><br><b>それぞれ</b> 計算する',30,410,'l sm64')
+    + (o.z?'':N4(e.l2,e.a2,`左辺：${o.v}² ＝ <b>${o.s1}</b>`,30,410,'l sm64')+N4(e.a2,e.t2,'右辺の 2乗も 計算',30,410,'l sm64')+N4(e.t2,e.ask,`2 × ${pv} × ${qv} ＝ <b>${o.m}</b><br>${cs} は そのまま`,30,410,'l sm64')+B4(e.ask,e.r3,`${cs} ＝ の 形に。<br>何を 移項する？`,30,410,'l sm64')+N4(e.r3,e.k3,`<b>ひとかたまり</b> で 左へ<br>→ ＋${big}`,30,410,'l sm64')+N4(e.k3,e.r4,`${o.s1} は 右へ<br>→ <b>− ${o.s1}</b>`,30,410,'l sm64')+N4(e.k,e.askA,'<b>約分</b>',44,420,'l'))
+    + (o.z?'':B4(e.askA,e.end,`${FN('cos')} が ${o.val} に<br>なる 角は？`,30,410,'l sm64')) + `<div class="ca5">${CN6(o.ang[0],o.ang[1],o.val,e.end,99,20,414)}</div>`, Y6); };
+const EX5 = A5P({t:T6('ABC',34,118,46,60,81.8,2.3),n:'A',v:'7',ad:22,p:['b','8'],q:['c','3'],s1:'49',s2:['64','9'],m:'48',r4:'24',f:['24','48','2'],val:FRC('1','2'),ang:[60,'短い'],ans:'60°',bx:312,lw:132,kw:2.95,w:[144,144,144,80,80,80],
+  e:{p:3,q:4,m:5,mc:6,c:7,l2:8,a2:9,t2:10,ask:11,r3:12,k3:13,r4:14,r5:15,k:16,askA:17,end:18},
+  head:`<div class="uh h5"><span class="ex5">例</span>　△${V('ABC')} で、${V('a')} ＝ 7，${V('b')} ＝ 8，${V('c')} ＝ 3 の とき、${V('A')} を 求めよ。</div>`});
+const Q5 = A5P({t:T6('ABC',19,112,92,26.6,108.4,2.35),n:'C',v:SQ('5'),ad:20,wr:13,p:['a',SQ('2')],q:['b','3'],s1:'5',s2:['2','9'],m:`6${SQ('2')}`,r4:'6',f:['6','6','1',SQ('2')],val:FRC('1',SQ('2')),ang:[45,'中くらい'],ans:'45°',bx:356,lw:170,kw:2.15,w:[236,236,236,120,100,100],z:1,top:86,
+  e:{p:3,q:3,m:4,mc:4,c:5,l2:6,a2:6,t2:6,ask:7,r3:7,k3:7,r4:8,r5:9,k:10,askA:11,end:11},
+  head:ptag('プリント問題⑥-5'+UP('A'))+`<div class="uh p">△${V('ABC')} で、${V('a')} ＝ ${SQ('2')}，${V('b')} ＝ 3，${V('c')} ＝ ${SQ('5')} の とき、${V('C')} を 求めよ。</div>`});
+const todo = PG('', TODO([['プリントの続き',UP('No.20'),[[`⑥-5${UP('A')}`,'左辺は どの 辺？']]],['演習プリント','<em>あとで 提出</em>',[['演習19','余弦定理（角）']]],['問題集','',[]]]));
+DECK = {title:'⑥-5 余弦定理（角を求める）', pages:[
+  {name:'表紙', html:coverF(KK, '<span class="mk">余弦定理</span>', '角を 求める', '左辺は 求める 角の 向かい', fpol('3つの 辺', '角', '余弦定理'), '求める 角に 着目')},
+  {name:'3辺が わかっている', html:WH5}, {name:'左辺は どの 辺？', html:PO5}, {name:'式を 立てる ⑴', html:A1S}, {name:'式を 立てる ⑵', html:A2S}, {name:'移項の しかた', html:IKO}, {name:'例', html:EX5}, {name:'今から やること', html:todo}, {name:'⑥-5A', html:Q5}
 ]};
 """
