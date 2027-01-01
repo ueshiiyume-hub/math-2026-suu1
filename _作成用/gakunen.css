@@ -591,3 +591,8 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .dv5>i{flex:none}.z5 .dv5{font-size:25px!important}.dv5{position:absolute;inset:0;z-index:2;background:#dce6f1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:30px}.dv5>i{width:78%;max-width:130px;height:4px;border-radius:2px;background:#e07b00;margin:1px 0}.dv5 .dn5{color:#d06f00;display:inline-flex;align-items:center}.dv5 .up5{display:inline-flex;align-items:center}
 .dv5.wv-on .up5{animation:up5 .5s ease-out}.dv5.wv-on .dn5,.dv5.wv-on>i{animation:dn5 .5s .35s ease-out backwards}@keyframes up5{from{transform:translateY(17px)}}@keyframes dn5{from{opacity:0;transform:scale(1.6)}}
 .jm5{position:relative}.jm5>i{position:absolute;inset:-5px -6px;border:4px solid #e07b00;border-radius:10px}
+/* ①-1：三角形が 元の 場所から 回って くる（.gmv。--ox,--oy＝回す 中心、--dx,--dy＝元の 場所まで）・筆記体（.gcur） */
+.gtri.gmv{overflow:visible}.gmv.show :is(.gedge,.grt,.gang){transform-origin:var(--ox) var(--oy);animation:gmv 1.5s .3s cubic-bezier(.45,0,.2,1) backwards}@keyframes gmv{from{transform:translate(var(--dx),var(--dy)) rotate(-90deg)}}
+.gmv.show text:not(.gtag){animation:gmvt .4s 1.8s backwards}@keyframes gmvt{from{opacity:0}}
+.gcur{position:absolute;overflow:visible}.gcur .garr.rest.show .gdraw{transition-delay:1.5s}.gcur .gdraw{stroke-width:7}.gcur .rest .gdraw{stroke:#a9a6b8}
+.gbx.n1{min-width:78px}

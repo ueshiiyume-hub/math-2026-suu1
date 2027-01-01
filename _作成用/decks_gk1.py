@@ -89,11 +89,15 @@ const gdefs = GSL(GHD('三角比の 定義')
 const MP = {A:[30,200], B:[250,35], C:[250,200]};
 const gmini = (x, arrs, s) => TRI({P:MP, w:300, h:240, x, y:40, angs:[{v:'A'}], vx:false, sides:[['A','B','','sha'],['B','C','','tat'],['C','A','','yok']],
   extra:(P,cen)=>arrs.map((a,i)=>SEGARR(P[a[0]],P[a[1]],cen,22,'c'+(i+1),s,i===1)).join('')});
+/* 筆記体の 文字：線は 三角形の 矢印と 同じ 色・同じ 順（① オレンジ → ② 青）。t の のこりは 灰色 */
+const CUR = {s:['M6 88 C34 80 54 50 60 12','M60 12 C62 42 86 54 80 76 C74 94 48 94 36 80'], c:['M80 30 C76 8 48 8 34 32 C22 52 20 70 28 80','M28 80 C40 98 70 92 94 66'], t:['M6 84 C22 86 36 76 44 60','M44 60 L62 8','M62 8 L48 66 C42 90 62 92 86 70 M36 32 L80 32']};
+const CURS = (k, x, s) => `<svg class="gcur" viewBox="0 0 100 100" width="104" height="104" style="left:${x}px;top:112px">${CUR[k].map((d,i)=>`<g class="garr c${i+1}${i?' late':''}${i>1?' rest':''}" data-s="${s}"><path pathLength="1" class="gdraw" d="${d}"/></g>`).reverse().join('')}</svg>`;
 const gmemo = GSL(GHD('参考：よく 聞く 覚え方') + `<div class="gref">紹介 だけ</div>`
-  + gmini(30, [['A','B'],['B','C']], 1) + gmini(420, [['B','A'],['A','C']], 2) + gmini(810, [['A','C'],['C','B']], 3)
-  + NOTE(`<span class="fn" style="font-size:40px;font-family:cursive">s</span>　${SIN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 斜</span>')}`, 1, 'left:70px;top:290px;font-size:30px')
-  + NOTE(`<span class="fn" style="font-size:40px;font-family:cursive">c</span>　${COS()} ＝ ${FRC('<span style="color:#4a8fe0">② 横</span>','<span style="color:#e0904a">① 斜</span>')}`, 2, 'left:460px;top:290px;font-size:30px')
-  + NOTE(`<span class="fn" style="font-size:40px;font-family:cursive">t</span>　${TAN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 横</span>')}`, 3, 'left:850px;top:290px;font-size:30px')
+  + gmini(5, [['A','B'],['B','C']], 1) + gmini(395, [['B','A'],['A','C']], 2) + gmini(785, [['A','C'],['C','B']], 3)
+  + CURS('s', 290, 1) + CURS('c', 680, 2) + CURS('t', 1070, 3)
+  + NOTE(`${SIN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 斜</span>')}`, 1, 'left:45px;top:290px;font-size:32px')
+  + NOTE(`${COS()} ＝ ${FRC('<span style="color:#4a8fe0">② 横</span>','<span style="color:#e0904a">① 斜</span>')}`, 2, 'left:435px;top:290px;font-size:32px')
+  + NOTE(`${TAN()} ＝ ${FRC('<span style="color:#4a8fe0">② 縦</span>','<span style="color:#e0904a">① 横</span>')}`, 3, 'left:825px;top:290px;font-size:32px')
   + `<div class="gknote lh" data-s="4" style="left:110px;top:392px"><span class="gpref">そのまま 覚えよう　${SIN()} ＝ ${FRC('縦','斜')}　${COS()} ＝ ${FRC('横','斜')}　${TAN()} ＝ ${FRC('縦','横')}</span></div>`, [
   `<b>参考</b>：筆記体の 書き順で 覚える 方法を よく 聞くので、<b>紹介 だけ</b> して おくね。　頭文字を 筆記体で 書く 順に 辺を なぞり、先に なぞる 辺が 分母（①）、あとが 分子（②）。`,
   `<b>s</b>：A から 斜を のぼって ①、縦を おりて ②。　${SIN()} ＝ ${FRC('縦','斜')}。`,
@@ -153,17 +157,19 @@ const gq7 = QS({no:'⑺', tag:PTH, orig:gsm({A:[250,50],B:[30,220],C:[250,220]},
 /* プリント問題①-1B：同じ 三角形で A と B。B から 見ると 縦と 横が 入れかわる */
 const PB1 = 'プリント問題①-1B', PB1H = `プリント問題①-1${UP('B')}`;
 const gqb = GSL(ptag(PB1H)
-  + TRI({P:STD, x:30, y:70, sides:[['A','B','5','sha'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'A', lab:'A'},{v:'B', cls:'b2', lab:'B', s:4}],
+  + TRI({P:{A:[40,215],B:[260,50],C:[260,215]}, w:310, h:270, x:10, y:75, ld:24, sides:[['A','B','5','sha'],['B','C','3','tat'],['C','A','4','yok']], angs:[{v:'A', lab:'A'},{v:'B', cls:'b2', lab:'B', s:4}],
          hl:[['tat',1,4],['yok',1,4],['sha',1,4]]})
-  + `<svg class="gtri sv" data-s="4" width="480" height="360" style="left:30px;top:70px"><text class="gtag gtag-tat" x="230" y="366">縦</text><text class="gtag gtag-yok" x="476" y="165">横</text></svg>`
-  + ROWS([[SIN(), BOX(FRC('3','5'),1)], [COS(), BOX(FRC('4','5'),2)], [TAN(), BOX(FRC('3','4'),3)]], {x:530, y:30, gap:22, fs:36})
-  + ROWS([[SIN('B'), BOX(FRC('4','5'),5,'gb2')], [COS('B'), BOX(FRC('3','5'),6,'gb2')], [TAN('B'), BOX(FRC('4','3'),7,'gb2')]], {x:850, y:30, gap:22, fs:36, pc:'pr2'})
-  + NOTE(`${SIN()} ＝ ${COS('B')}　${COS()} ＝ ${SIN('B')}`, 8, 'left:580px;top:410px;font-size:32px'), [
+  + ROWS([[SIN(), BOX(FRC('3','5'),1,'n1')], [COS(), BOX(FRC('4','5'),2,'n1')], [TAN(), BOX(FRC('3','4'),3,'n1')]], {x:318, y:50, gap:20, fs:36})
+  + ROWS([[SIN('B'), BOX(FRC('4','5'),6,'gb2 n1')], [COS('B'), BOX(FRC('3','5'),7,'gb2 n1')], [TAN('B'), BOX(FRC('4','3'),8,'gb2 n1')]], {x:872, y:50, gap:20, fs:36, pc:'pr2'})
+  + TRI({P:{A:[80,30],B:[245,250],C:[80,250]}, w:290, h:340, x:588, y:40, s:4, cls:'gmv', style:'--ox:80px;--oy:250px;--dx:-398px;--dy:0px', ld:24, td:62, tdr:{tat:54}, sides:[['A','B','5','sha'],['A','C','4','tat'],['C','B','3','yok']], angs:[{v:'B', cls:'b2', lab:'B'}], tags:{sha:5,tat:5,yok:5},
+         hl:[['tat',5,9],['yok',5,9],['sha',5,9]]})
+  + NOTE(`${SIN()} ＝ ${COS('B')}　${COS()} ＝ ${SIN('B')}`, 9, 'left:390px;top:418px;font-size:32px'), [
   `${PB1H}　同じ 三角形で、角 A と 角 B の 両方の 三角比を 求めよう。`,
   `まず 角 A。　縦 3、横 4、斜 5 なので ${SIN()} ＝ ${FRC('3','5')}。`,
   `${COS()} ＝ ${FRC('4','5')}。`,
   `${TAN()} ＝ ${FRC('3','4')}。`,
-  `こんどは 角 B から 見る。　B の 向かいの <b>AC が 縦</b>（4）、<b>BC が 横</b>（3）。　縦と 横が <b>入れかわる</b>！`,
+  `こんどは 角 B。　B と 直角（C）が <b>下</b> に なる ように <b>回す</b>。`,
+  `縦は 4、横は 3。　さっきと 縦と 横が <b>入れかわる</b>！`,
   `${SIN('B')} ＝ ${FRC('縦','斜')} ＝ ${FRC('4','5')}。`,
   `${COS('B')} ＝ ${FRC('横','斜')} ＝ ${FRC('3','5')}。`,
   `${TAN('B')} ＝ ${FRC('縦','横')} ＝ ${FRC('4','3')}。`,

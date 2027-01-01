@@ -335,7 +335,7 @@ def trio(x, y, ang, vals, s=12, gap=36):
 
 
 import math
-def rtri(x0, y0, w, h, sha, tat, yok, s=8.5, cap='向きを そろえる'):
+def rtri(x0, y0, w, h, sha, tat, yok, s=8.5, cap='向きを そろえる', v='AB'):
     """向きを そろえた 図（着目する 角 A を 左下・直角 C を 右下）を 答えの 横に 小さく。x0,y0＝B の 上の 高さ の 左上、w＝横、h＝縦（pt）"""
     A, C, B = (x0, y0 + h), (x0 + w, y0 + h), (x0 + w, y0)
     lw = 0.8
@@ -345,7 +345,7 @@ def rtri(x0, y0, w, h, sha, tat, yok, s=8.5, cap='向きを そろえる'):
     pg.draw_polyline([(C[0] - k, C[1]), (C[0] - k, C[1] - k), (C[0], C[1] - k)], color=COL[0], width=0.6)
     th = math.atan2(h, w); r = 9                             # 角 A の 印
     pg.draw_polyline([(A[0] + r * math.cos(-th * i / 8), A[1] + r * math.sin(-th * i / 8)) for i in range(9)], color=COL[0], width=0.6)
-    for t, (x, y) in ((Rm('A'), (A[0] - 9, A[1] + 3)), (Rm('B'), (B[0] + 2, B[1] - 2)), (Rm('C'), (C[0] + 2, C[1] + 7))):
+    for t, (x, y) in ((Rm(v[0]), (A[0] - 9, A[1] + 3)), (Rm(v[1]), (B[0] + 2, B[1] - 2)), (Rm('C'), (C[0] + 2, C[1] + 7))):
         draw(pg, t, x, y, s)
     def lab(e, cx, cy):
         ww, a, d = measure(e, s); draw(pg, e, cx - ww / 2, cy + (a - d) / 2, s)
