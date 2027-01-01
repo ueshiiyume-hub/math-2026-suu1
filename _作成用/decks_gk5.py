@@ -25,8 +25,8 @@ const ucSet = (s,d) => { const [cx,cy,R,la,ln]=s.dataset.g.split(',').map((v,i)=
   const ar=R*(R>150?.2:.25), rad=v=>v*Math.PI/180; A(q('u-arc'),{d:m<.5&&d<1?'M0 0':`M${cx} ${cy}L${cx+ar} ${cy}A${ar} ${ar} 0 ${m>180?1:0} 0 ${cx+ar*Math.cos(t)} ${cy-ar*n}Z`});
   const lt=la!=null?la:Math.min(m/2,m<=90?45:62), lr=ar+(/°/.test(q('u-th').textContent)?40:big?26:30); A(q('u-th'),{x:cx+lr*Math.cos(rad(lt)),y:cy-lr*Math.sin(rad(lt))-(m<1&&la==null?28:0)});
   A(q('u-r'),{x1:cx,y1:cy,x2:X,y2:Y}); A(q('u-p'),{cx:X,cy:Y}); A(q('u-tp'),{x:cx+(R+27)*Math.cos(t+(Math.abs(n)<.05?.2*sx:Math.abs(c)<.05?.2*sy:ln?26/(R+27):0)),y:cy-(R+27)*Math.sin(t+(Math.abs(n)<.05?.2*sx:Math.abs(c)<.05?.2*sy:ln?26/(R+27):0))});
-  const ot=-sy*12*Math.max(0,1-Math.abs(c)/.12), oy=12*Math.max(0,1-Math.abs(n)/.12);   /* 軸の 上（長さ 1）では 赤い 線と 重なる → となりに ずらして 両方 見せる（先生の 指示） */
-  A(q('u-tat'),{x1:X+ot,y1:cy,x2:X+ot,y2:Y}); A(q('u-dot'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-yok'),{x1:cx,y1:cy+oy,x2:X,y2:cy+oy}); A(q('u-line'),{x1:cx-1.24*R*c,y1:cy+1.24*R*n,x2:cx+1.24*R*c,y2:cy-1.24*R*n});
+  const fat=(e,v)=>{ if(e) e.style.strokeWidth=v<.12?10+(R>150?16:13)*(1-v/.12)+'px':''; }; fat(q('u-tat'),Math.abs(c)); fat(q('u-yok'),Math.abs(n));   /* 軸の 上（長さ 1）では 赤い 線と 重なる → 場所は ずらさず、色の 線を 太く して 赤い 線の 両がわに 見せる（先生の 指示） */
+  A(q('u-tat'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-dot'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-yok'),{x1:cx,y1:cy,x2:X,y2:cy}); A(q('u-line'),{x1:cx-1.24*R*c,y1:cy+1.24*R*n,x2:cx+1.24*R*c,y2:cy-1.24*R*n});
   const k=Math.min(18,Math.abs(R*c)*.5,Math.abs(R*n)*.5); A(q('u-sq'),{d:`M${X-sx*k} ${cy}v${-sy*k}h${sx*k}`});
   A(q('u-tt'),{x:X+sx*8,y:(Y+cy)/2,style:`text-anchor:${sx>0?'start':'end'}`}); A(q('u-ty'),{x:(X+cx)/2,y:cy+sy*(big?24:22)});
   A(q('u-t1'),{x:(cx+X)/2-sx*20*Math.abs(n),y:(cy+Y)/2-sy*20*Math.abs(c)-4}); };
