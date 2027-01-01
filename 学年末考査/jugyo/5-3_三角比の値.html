@@ -1798,6 +1798,9 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .zp5{position:absolute;left:0;top:0;width:1184px;height:640px;transform-origin:0 0;transition:transform .9s ease-in-out}.zp5.wv-on{transform:var(--zt)}.card.zpc{overflow:hidden}.zp5 .pc5>div{transition:opacity .6s}.zp5.wv-on .pc5>div:not(.on){opacity:.18}
 /* 縦・横が 0 に なる とき：線が もどってから 言葉 → 答え */
 .qa5 .lh.ml.show{transition-delay:1.5s}.qa5 .lh.ml2.show{transition-delay:2.1s}
+/* 例1 ④：「分子の 2 に 注目」が 出てから 2 の 色が 変わる ／ 斜め 2/2 ＝ 1 */
+.g4 .hi9.h-sha.wv-on{animation:hi9s .7s .8s ease-in-out backwards}@keyframes hi9s{from{background:transparent;color:var(--sha);box-shadow:0 0 0 0 transparent}55%{transform:scale(1.28)}}
+.eq1{position:absolute;z-index:3;display:flex;gap:3px;align-items:center;height:30px;padding:0 5px;border-radius:7px;background:#ffe9a3;color:#5a4300;font-size:26px;font-weight:700;line-height:30px;white-space:nowrap}.eq1 b{font-size:32px;color:#b03a37}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2744,8 +2747,8 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1・⑤-2": "10・11・12", "⑤-3・⑤-4": "13・14", "⑤-5": "15"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.11_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "5-3_三角比の値";
-const VER = '<i class="nv">ver</i> 1.11　2027-01-01';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.12_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "5-3_三角比の値";
+const VER = '<i class="nv">ver</i> 1.12　2027-01-01';
 
 var DECK;
 {
@@ -2924,24 +2927,24 @@ const K4 = 1.76, S4 = (i, cap, on, late, body) => { const K=K4, cx=150*K, cy=67.
 /* 枠の 中の 欄：[色, x, y, 横, 縦（pt）, 出す 番, 中身, 赤い ふちの 番…] */
 const Z4 = (k,x,y,w,h,n,t,...hot) => `<div class="vb on b-${k}" style="left:${x*K4}px;top:${y*K4}px;width:${w*K4}px;height:${h*K4}px">${Array.isArray(t)?`<span class="gwv" data-wa="${n}" data-wb="14">${t[0]}</span><span class="lh" data-s="14">${t[1]}</span>`:`<span class="lh" data-s="${n}">${t}</span>`}${[n,...hot].map(m=>`<i class="now gwv" data-wa="${m}" data-wb="${m+1}"></i>`).join('')}</div>`;
 const IN4 = n => `<div class="vin${n===2?'':' nb'}" style="left:${103*K4}px;top:${(67.5-15.7)*K4}px;width:${25*K4}px;height:${14.5*K4}px">${n===2?'<b></b>':''}<span class="sv" data-s="${n}">30°</span>${n===2?'<i class="now gwv" data-wa="2" data-wb="3"></i>':''}</div>`;
-const G4 = (c,x,y,w,t,...hot) => `<div class="g4 gc4-${c}" style="left:${x*K4}px;top:${y*K4}px;width:${w*K4}px"><span class="sv" data-s="16">${t}</span><em class="sv" data-s="16"></em>${c==='sha'?`<strong class="hi9 h-sha gwv" data-wa="16" data-wb="18">${t}</strong>`:`<u class="fr9 gwv" data-wa="${c==='tat'?20:21}" data-wb="${c==='tat'?21:22}"></u><strong class="hi9 h-${c} gwv" data-wa="22" data-wb="25">${t}</strong>`}</div>` + Z4(c,x+w/2-10.5,y+20,21,20,18,'2',...hot);
+const G4 = (c,x,y,w,t,...hot) => `<div class="g4 gc4-${c}" style="left:${x*K4}px;top:${y*K4}px;width:${w*K4}px"><span class="sv" data-s="16">${t}</span><em class="sv" data-s="16"></em>${c==='sha'?`<strong class="hi9 h-sha gwv" data-wa="16" data-wb="18">${t}</strong>`:`<u class="fr9 gwv" data-wa="${c==='tat'?21:22}" data-wb="${c==='tat'?22:23}"></u><strong class="hi9 h-${c} gwv" data-wa="23" data-wb="26">${t}</strong>`}</div>` + Z4(c,x+w/2-10.5,y+20,21,20,c==='sha'?18:19,'2',...hot) + (c==='sha'?`<div class="eq1 lh" data-s="18" style="left:${(x+w+1.5)*K4}px;top:${(y+5)*K4}px">＝<b>1</b></div>`:'');   /* 先に 斜めだけ 2/2 ＝ 1（18）→ 次で 縦・横も 2で 割る（19）。先生の 指示 */
 const px4=150-56*.866, my4=67.5-14, mx4=(150+px4)/2;
 const T4 = (a,b,n,t,box) => W1(a,b,`${n?`<i class="t4n">${n}</i>`:''}${t}`,`left:882px;top:80px`,'n4 l t4x'+(box?' box':''));
 /* ズーム：書く 枠を 2倍に → 終わったら 4つに 戻る → 次の 枠（先生の 指示）。[枠, 始まり, 終わり] */
-const ZM = [[0,1,3],[1,4,7],[2,8,15],[3,16,19],[3,22,24]], ZT = i => `translate(${3-(i%2*427+2)*2}px,${58-((i>>1)*247+4)*2}px) scale(2)`;
+const ZM = [[0,1,3],[1,4,7],[2,8,15],[3,16,20],[3,23,25]], ZT = i => `translate(${3-(i%2*427+2)*2}px,${58-((i>>1)*247+4)*2}px) scale(2)`;
 /* ③ で 思い出す 30° の 直角三角形（右の 列）。辺の 比は あとから 出る */
 const REM = [[9,10,'','',''],[10,15,'2','1','√3']].map(([a,b,p,q,r])=>`<div class="rem9 gwv" data-wa="${a}" data-wb="${b}">${TRI({cls:'t9',P:{A:[22,170],B:[230,50],C:[230,170]},w:290,h:230,x:0,y:0,td:40,vx:false,sides:[['A','B',p,'sha',32],['B','C',q,'tat',26],['C','A',r,'yok',34]],angs:[{v:'A',lab:'30°',r:44,ld:78}],on:{sha:0,tat:0,yok:0},hl:p?[['tat',11,12],['sha',12,13],['yok',13,14]]:[]})}</div>`).join('');
 const EX1 = PG(`<div class="uh"><span class="ex5">例1</span>　150° の 三角比</div>`, `<div class="z9">${ZM.map(([i,a,b])=>`<div class="z9i" data-wa="${a}" data-wb="${b}" style="--zt:${ZT(i)}">`).join('')}<div class="s4w">`
   + S4(0,'角を書く',[[1,3]],1,IN4(2))
   + S4(1,'＋・−を書く',[[4,7]],4,IN4(4)+Z4('tat',px4-27,my4-12,24,24,5,'＋')+Z4('yok',mx4-12,71.5,24,24,6,'−'))
   + S4(2,'比を書く',[[8,15]],8,IN4(8)+Z4('tat',px4-27,my4-12,24,24,11,['1','<span class="sg4">＋1</span>'],14)+Z4('yok',mx4-19,71.5,38,25,13,[R3,M3],14)+Z4('sha',117,19,24,24,12,'2'))
-  + S4(3,'「2分の」を<br>つける',[[16,19],[22,24],[20,22,'src'],[24,25,'src']],16,IN4(16)+G4('tat',px4-27,my4-21,24,'1')+G4('yok',mx4-19,70,38,M3)+G4('sha',117,5,24,'2'))
-  + `</div><div class="a4w">${[['sin',FRC('1','2')],['cos','−'+FRC(R3,'2')],['tan','−'+FRC('1',R3)]].map(([f,v],i)=>`<div><span>${F9(f,150)} ＝</span><div class="a"><b class="lh" data-s="${[20,21,24][i]}">${v}</b><i class="now gwv" data-wa="${[20,21,24][i]}" data-wb="${[21,22,25][i]}"></i></div></div>`).join('')}</div>${'</div>'.repeat(ZM.length+1)}` + REM
+  + S4(3,'斜めで 割る',[[16,20],[23,25],[21,23,'src'],[25,26,'src']],16,IN4(16)+G4('tat',px4-27,my4-21,24,'1')+G4('yok',mx4-19,70,38,M3)+G4('sha',117,5,24,'2'))
+  + `</div><div class="a4w">${[['sin',FRC('1','2')],['cos','−'+FRC(R3,'2')],['tan','−'+FRC('1',R3)]].map(([f,v],i)=>`<div><span>${F9(f,150)} ＝</span><div class="a"><b class="lh" data-s="${[21,22,25][i]}">${v}</b><i class="now gwv" data-wa="${[21,22,25][i]}" data-wb="${[22,23,26][i]}"></i></div></div>`).join('')}</div>${'</div>'.repeat(ZM.length+1)}` + REM
   + T4(0,1,'','<b>4つの ステップ</b><br>で 求めよう',1) + T4(1,2,'①','<b>x軸との 間</b> の<br>角は？') + T4(2,3,'①','180° − 150°<br>＝ <b>30°</b>')
   + T4(4,5,'②',`縦と 横は<br><b>＋？ −？</b>`) + T4(5,6,'②',`${PP} が <b>上</b><br>→ 縦は <b>＋</b>`) + T4(6,7,'②',`${PP} が <b>左</b><br>→ 横は <b>−</b>`)
   + T4(8,9,'③','<b>30°</b> の<br><b>直角三角形</b> を<br>思い出そう') + T4(9,10,'③',`辺の 比は？`) + T4(10,11,'③',`<b>1 ： 2 ： ${R3}</b>`) + T4(11,12,'③','向かい側は <b>1</b>') + T4(12,13,'③','斜めは <b>2</b>') + T4(13,14,'③',`残りは <b>${R3}</b>`) + T4(14,15,'③','最後に、②の<br><b>＋・−</b> を つける')
-  + T4(16,17,'④','斜めの <b>2</b> に<br>注目！') + T4(17,18,'④','ここを <b>1</b> に<br>したい') + T4(18,19,'④','だから 全部<br><b>「2分の」</b>')
-  + T4(20,21,'',`${FN('sin')} は ④の <b class="nm-sin">縦</b>`) + T4(21,22,'',`${FN('cos')} は ④の <b class="nm-cos">横</b>`) + T4(22,23,'④',`${FN('tan')} は <b>分子だけ</b><br>見る`) + T4(23,24,'④',`<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b><br>${TF('1',M3)}`) + T4(24,25,'',`${TF('1',M3)} ＝ −${FRC('1',R3)}<br><small>− は 前に 出す</small>`), 'uq94');
+  + T4(16,17,'④','分子の <b>2</b> に<br>注目！') + T4(17,18,'④','ここを <b>1</b> に<br>したい') + T4(18,19,'④',`<b>斜めの 2</b> で 割る<br><b>${FRC('2','2')} ＝ 1</b>`) + T4(19,20,'④','全部 割る！<br><b>縦も 横も</b><br><b>2</b> で 割る')
+  + T4(21,22,'',`${FN('sin')} は ④の <b class="nm-sin">縦</b>`) + T4(22,23,'',`${FN('cos')} は ④の <b class="nm-cos">横</b>`) + T4(23,24,'④',`${FN('tan')} は <b>分子だけ</b><br>見る`) + T4(24,25,'④',`<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b><br>${TF('1',M3)}`) + T4(25,26,'',`${TF('1',M3)} ＝ −${FRC('1',R3)}<br><small>− は 前に 出す</small>`), 'uq94');
 /* 例2・問：図 → 比 → 値。m＝A（色の 欄 あり）・B（なし）・C（点P も 自分で かく） */
 const V9 = {120:['2',R3,'−1'],210:['2','−1',M3],135:[R2,'1','−1'],240:['2',M3,'−1'],315:[R2,'−1','1'],60:['2',R3,'1'],45:[R2,'1','1'],330:['2','−1',R3],225:[R2,'−1','−1']};
 const A9 = (d) => { const [s,t,y]=V9[d], sg=x=>x[0]==='−'?['−',x.slice(1)]:['',x], [a,b]=sg(t), [c,e]=sg(y), m=(a?1:0)^(c?1:0)?'−':'';
