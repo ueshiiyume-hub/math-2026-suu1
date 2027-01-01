@@ -185,7 +185,9 @@ const XY = PG(`<div class="uh">線を 下ろすのは、<b class="x9">必ず x�
 /* 使う 三角形は 2つだけ */
 /* 1つずつ：角度の 入った 三角形（n 番）→ 辺の 比（n+1 番）。先生の 指示 */
 const T9 = (P,s,a,n) => [['','',''],s].map((v,i)=>`<div class="gwv" data-wa="${n+i}" data-wb="${i?99:n+1}">${TRI({cls:'t9',P,w:520,h:390,x:0,y:0,td:54,vx:false,sides:[['A','B',v[0],'sha',34],['B','C',v[1],'tat',30],['C','A',v[2],'yok',36]],angs:a,on:{sha:0,tat:0,yok:0}})}</div>`).join('');
-const TW = PG(`<div class="uh">使う 三角形は <b class="x9">2つだけ</b></div>`, `<div class="tw9"><div>${T9({A:[60,290],B:[419,83],C:[419,290]},['2','1','√3'],[{v:'A',lab:'30°',r:64,ld:98},{v:'B',lab:'60°',r:40,ld:66}],1)}<p class="lh" data-s="2">1 ： 2 ： ${R3}</p></div><div>${T9({A:[120,290],B:[345,65],C:[345,290]},['√2','1','1'],[{v:'A',lab:'45°',r:56,ld:86},{v:'B',lab:'45°',r:56,ld:86}],3)}<p class="lh" data-s="4">1 ： 1 ： ${R2}</p></div></div>`);
+/* 比の 枠 □：□：□（三角形と 同時に 出して 発問 → 次で 中に 入る。先生の 指示） */
+const RB9 = (n,v) => `<div class="rb9 lh" data-s="${n}">${v.map(x=>`<i><b class="lh" data-s="${n+1}">${x}</b></i>`).join('<em>：</em>')}</div>`;
+const TW = PG(`<div class="uh">使う 三角形は <b class="x9">2つだけ</b></div>`, `<div class="tw9"><div>${T9({A:[60,290],B:[419,83],C:[419,290]},['2','1','√3'],[{v:'A',lab:'30°',r:64,ld:98},{v:'B',lab:'60°',r:40,ld:66}],1)}${RB9(1,['1','2',R3])}</div><div>${T9({A:[120,290],B:[345,65],C:[345,290]},['√2','1','1'],[{v:'A',lab:'45°',r:56,ld:86},{v:'B',lab:'45°',r:56,ld:86}],3)}${RB9(3,['1','1',R2])}</div></div>`);
 /* 例1：プリントと 同じ 4つの 枠（① ② ／ ③ ④）を はじめから 全部 見せ、いま 書く 枠だけ 赤い ふち（先生の 指示：どこに 何を 書くか わかる ように）。座標は プリントの pt（make_kakucho.py の page3）×K4 */
 /* tan ＝ 横分の縦：図の 数を 濃い 色で 塗り、同じ 色の まま 分数に 入れる（先生の 指示。割り算の 式には しない） */
 const TF = (t,y) => `<span class="tf9"><b class="c-t">${t}</b><b class="c-y">${y}</b></span>`;
