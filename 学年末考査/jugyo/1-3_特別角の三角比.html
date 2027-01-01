@@ -1812,6 +1812,10 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .lw9{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:25px;font-weight:700;line-height:1.25;text-align:center}
 /* 例1 tan：「分子だけ 見る」が 出てから 縦 → 横 の 順に 色が 変わる */
 .g4 .hi9.h-tat.wv-on{animation:hi9t .7s 1.1s ease-in-out backwards}.g4 .hi9.h-yok.wv-on{animation:hi9t .7s 1.9s ease-in-out backwards}@keyframes hi9t{from{opacity:0}55%{transform:scale(1.22)}}
+/* 例2・問（VF）：動径が 回る → 点P、色の 欄は 中身と いっしょに */
+.dr9.v .d-a{stroke-width:34;stroke-dasharray:1 2;stroke-dashoffset:1}.dr9.v.show .d-a{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) .3s ease-in-out}.dr9.v.show .u-r{transform:rotate(var(--r));transition:transform var(--t) .3s ease-in-out}.dr9.v.show .d-p,.ap9.sv.show{transition:opacity .35s calc(var(--t) + .3s)}
+.wd9.show,.at9.sv.show{transition-delay:1.9s}.wd9.show .v-in{animation:wd9 .6s 2.1s 2 ease-in-out}@keyframes wd9{50%{fill:#ff9a1f}}
+.vb.on.ob.ob{background:none}.vb.ob>b{position:absolute;inset:0;border-radius:4px}.vb.b-tat>b{background:#d6e3bc}.vb.b-yok>b{background:#a9e6c7}.vb.b-sha>b{background:#f2dbdb}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2758,7 +2762,7 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1・⑤-2": "10・11・12", "⑤-3・⑤-4": "13・14", "⑤-5": "15"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.16_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "1-3_特別角の三角比";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.17_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "1-3_特別角の三角比";
 const VER = '<i class="nv">ver</i> 1.6　2026-12-31';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};

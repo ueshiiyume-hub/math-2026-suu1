@@ -1812,6 +1812,10 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .lw9{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:25px;font-weight:700;line-height:1.25;text-align:center}
 /* 例1 tan：「分子だけ 見る」が 出てから 縦 → 横 の 順に 色が 変わる */
 .g4 .hi9.h-tat.wv-on{animation:hi9t .7s 1.1s ease-in-out backwards}.g4 .hi9.h-yok.wv-on{animation:hi9t .7s 1.9s ease-in-out backwards}@keyframes hi9t{from{opacity:0}55%{transform:scale(1.22)}}
+/* 例2・問（VF）：動径が 回る → 点P、色の 欄は 中身と いっしょに */
+.dr9.v .d-a{stroke-width:34;stroke-dasharray:1 2;stroke-dashoffset:1}.dr9.v.show .d-a{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) .3s ease-in-out}.dr9.v.show .u-r{transform:rotate(var(--r));transition:transform var(--t) .3s ease-in-out}.dr9.v.show .d-p,.ap9.sv.show{transition:opacity .35s calc(var(--t) + .3s)}
+.wd9.show,.at9.sv.show{transition-delay:1.9s}.wd9.show .v-in{animation:wd9 .6s 2.1s 2 ease-in-out}@keyframes wd9{50%{fill:#ff9a1f}}
+.vb.on.ob.ob{background:none}.vb.ob>b{position:absolute;inset:0;border-radius:4px}.vb.b-tat>b{background:#d6e3bc}.vb.b-yok>b{background:#a9e6c7}.vb.b-sha>b{background:#f2dbdb}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2758,8 +2762,8 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1・⑤-2": "10・11・12", "⑤-3・⑤-4": "13・14", "⑤-5": "15"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.16_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "5-3_三角比の値";
-const VER = '<i class="nv">ver</i> 1.16　2027-01-01';
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.17_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "5-3_三角比の値";
+const VER = '<i class="nv">ver</i> 1.17　2027-01-01';
 
 var DECK;
 {
@@ -2899,21 +2903,21 @@ const DC = (f,n,sub) => `<div class="dc5 d-${f}"><div class="f">${FT(f)}</div><d
 
 const KK = GK + '　⑤-3・⑤-4', PP = UP('P'), R3 = SQ('3'), R2 = SQ('2'), M3 = '−'+R3;
 /* 円と 直角三角形（プリントの 図と 同じ 配置・色の 欄。R＝190）
-   o＝{d 角, p 点Pを 出す 番, t 直角三角形を 出す 番, a 中の 角を 出す 番, sha・tat・yok＝[[出す 番, 消す 番（なければ 残る）, 中身], …], box（色の 欄を はじめから 見せる）, big（例1：分数が 入る 大きさ）, w1（はじめから 三角形の 欄）} */
+   o＝{d 角, p 点Pを 出す 番, t 直角三角形を 出す 番, a 中の 角を 出す 番, sha・tat・yok＝[[出す 番, 消す 番（なければ 残る）, 中身], …], box（色の 欄。欄は 中身と いっしょに 1つずつ 出す）。p で 動径が 0° から d まで 回る → 点P（先生の 指示）, big（例1：分数が 入る 大きさ）, w1（はじめから 三角形の 欄）} */
 const VF = o => { const S=190/56, cx=290, cy=300, R=190, d=o.d, t=d*Math.PI/180, c=Math.cos(t), n=Math.sin(t), X=cx+R*c, Y=cy-R*n, sx=c>0?1:-1, sy=n>0?-1:1, v=Math.min(d%180,180-d%180), up=n>0;   // sy＝P が ある 縦の 向き（下が ＋）
-  const G=(k,h)=>{ const a=AT(k); return `<g class="${a.c}"${a.t}>${h}</g>`; }, L=(x1,y1,x2,y2,k)=>`<line class="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  const G=(k,h,c='')=>{ const a=AT(k); return `<g class="${a.c} ${c}"${a.t}>${h}</g>`; }, q=d*Math.PI/180, L=(x1,y1,x2,y2,k)=>`<line class="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
   const pie=(r,a,b,k)=>{ const q=x=>x*Math.PI/180; return `<path class="${k}" d="M${cx} ${cy}L${cx+r*Math.cos(q(a))} ${cy-r*Math.sin(q(a))}A${r} ${r} 0 ${b-a>180?1:0} 0 ${cx+r*Math.cos(q(b))} ${cy-r*Math.sin(q(b))}Z"/>`; };
   const [ia,iw,io,ih]={30:[25,20,1.2,13],45:[16,18.5,1.2,14],60:[11,17,7,13]}[v].map(x=>x*S), one=d<90, IA={1:[0,d],2:[d,180],3:[180,d],4:[d,360]}[Math.floor(d/90)+1], k=20;
   const svg=`<svg class="vf5" width="580" height="560" viewBox="0 0 580 560"><circle class="u-c" cx="${cx}" cy="${cy}" r="${R}"/>${L(cx-226,cy,cx+218,cy,'u-ax')}${L(cx,cy+226,cx,cy-218,'u-ax')}<path class="u-ah" d="M${cx+226} ${cy}l-13 -6v12ZM${cx} ${cy-226}l-6 13h12Z"/>
-   ${one?'':G(o.t,pie(44,IA[0],IA[1],'v-in'))}${G(o.p,pie(34,0,d,'u-arc'))}
-   ${G(o.t,L(cx,cy,X,cy,'v-y')+L(X,cy,X,Y,'v-t')+`<path class="u-sq" d="M${X-sx*k} ${cy}v${sy*k}h${sx*k}"/>`)}
-   ${G(o.p,L(cx,cy,X,Y,'u-r')+`<circle class="u-p" cx="${X}" cy="${Y}" r="9"/><text class="u-tp" x="${cx+(R+27)*c}" y="${cy-(R+27)*n}">P</text>`+(one?'':`<text x="${d>270?cx-78:cx+76}" y="${cy-30}">${d}°</text>`))}</svg>`;
-  const B=(k,x,y,w,h,list)=>`<div class="vb ${o.box?'on':''} b-${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">${list.map(([a,b,h2])=>`<span class="${b!=null?'gwv':a?'sv':''}" ${b!=null?`data-wa="${a}" data-wb="${b}"`:a?`data-s="${a}"`:''}>${h2}</span>`).join('')}${o.box?list.filter(l=>l[0]).map(l=>`<i class="now gwv" data-wa="${l[0]}" data-wb="${l[0]+1}"></i>`).join(''):''}${(o.rg||{})[k]?`<u class="fr9 gwv" data-wa="${o.rg[k]}" data-wb="${o.rg[k]+1}"></u>`:''}</div>`;
+   ${one?'':G(o.t,pie(44,IA[0],IA[1],'v-in'),'wd9')}${G(o.p,`<path class="d-a" pathLength="1" d="M${cx+17} ${cy}A17 17 0 ${d>180?1:0} 0 ${cx+17*Math.cos(q)} ${cy-17*Math.sin(q)}"/>`,'dr9 v')}
+   ${G(o.t,L(X,Y,X,cy,'v-t" pathLength="1')+L(X,cy,cx,cy,'v-y" pathLength="1')+`<path class="u-sq" d="M${X-sx*k} ${cy}v${sy*k}h${sx*k}"/>`,'dt9')}
+   ${G(o.p,`<path class="u-r" style="transform-origin:${cx}px ${cy}px" d="M${cx} ${cy}H${cx+R}"/><g class="d-p"><circle class="u-p" cx="${X}" cy="${Y}" r="9"/><text class="u-tp" x="${cx+(R+27)*c}" y="${cy-(R+27)*n}">P</text>`+(one?'':`<text x="${d>270?cx-78:cx+76}" y="${cy-30}">${d}°</text>`)+'</g>','dr9 v')}</svg>`;
+  const B=(k,x,y,w,h,list)=>`<div class="vb ${o.box?'on ob':''} b-${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">${o.box?`<b class="sv" data-s="${Math.min(...list.map(l=>l[0]))}"></b>`:''}${list.map(([a,b,h2])=>`<span class="${b!=null?'gwv':a?'sv':''}" ${b!=null?`data-wa="${a}" data-wb="${b}"`:a?`data-s="${a}"`:''}>${h2}</span>`).join('')}${o.box?list.filter(l=>l[0]).map(l=>`<i class="now gwv" data-wa="${l[0]}" data-wb="${l[0]+1}"></i>`).join(''):''}${(o.rg||{})[k]?`<u class="fr9 gwv" data-wa="${o.rg[k]}" data-wb="${o.rg[k]+1}"></u>`:''}</div>`;
   const my=(cy+Y)/2, mx=(cx+X)/2, big=o.big, nx=-sx*Math.abs(n), ny=sy*Math.abs(c);   // 斜辺の 外がわ（y軸の ほう）
   const tw=big?64:o.box?84:56, th=big?86:80, yw=big?104:o.box?94:72, hw=big?58:54, hh=big?86:80, od=big?62:o.box?48:36, hx=(cx+X)/2+nx*od*(.62/.62), hy=my+ny*od;
   const ish=one?iw+8:iw;
-  return `<div class="vfw"${o.st?` style="${o.st}"`:''}>${svg}`
-   + `<div class="vin ${o.a==null?'':''}" style="left:${sx>0?cx+ia:cx-ia-iw}px;top:${up?cy-io-ih:cy+io}px;width:${iw}px;height:${ih}px">${o.box&&!one?'<b></b>':''}<span class="${one?AT(o.p).c:AT(o.a).c}"${one?AT(o.p).t:AT(o.a).t}>${v}°</span>${o.box&&o.a?`<i class="now gwv" data-wa="${o.a}" data-wb="${o.a+1}"></i>`:''}</div>`
+  return `<div class="vfw" style="--r:-${d}deg;--t:${(.9+d/200).toFixed(2)}s;${o.st||''}">${svg}`
+   + `<div class="vin ${o.a==null?'':''}" style="left:${sx>0?cx+ia:cx-ia-iw}px;top:${up?cy-io-ih:cy+io}px;width:${iw}px;height:${ih}px">${o.box&&!one?`<b class="sv" data-s="${o.a}"></b>`:''}<span class="${one?AT(o.p).c+' ap9':AT(o.a).c+(o.a===o.t?' at9':'')}"${one?AT(o.p).t:AT(o.a).t}>${v}°</span>${o.box&&o.a?`<i class="now gwv" data-wa="${o.a}" data-wb="${o.a+1}"></i>`:''}</div>`
    + (o.sha?B('sha',hx-hw/2,hy-hh/2,hw,hh,o.sha):'') + (o.tat?B('tat',sx>0?X+8:X-8-tw,my-th/2+(o.box&&!big&&v!==30?sy*7:0),tw,th,o.tat):'')
    + (o.yok?B('yok',mx-yw/2+(o.box&&!big?sx*(v===60?34:14):0),sy>0?cy-12-(big?86:80):cy+12,yw,big?86:80,o.yok):'') + `</div>`; };
 const F9 = (f,d) => `<span class="ftn">${FN(f)}&thinsp;<span class="rm9">${d}°</span></span>`;
@@ -2979,12 +2983,13 @@ const RM9 = (a,d) => { const v=Math.min(d%180,180-d%180); return NT(a,a+1,`<b>${
 /* 比は 1 → 2 → √3（45° は 1 → 1 → √2）の 順、＋・− は 最後に まとめて（先生の 指示） */
 const AB9 = x => x.replace('−',''), SN9 = x => x.includes('−')?x:'＋'+x;
 const RT9 = (k,v,s,n,g,m) => k==='sha' ? [[n,g+1,s],[g+1,null,FRC(s,s)]] : [[n,g,AB9(v)],[g,g+1,SN9(v)],...FQ(k,v,s,g+1,m)];   // n＝比、g＝＋・−、g+1＝分数、m＝tan
-const EX2 = (n,d) => { const [s,t,y]=V9[d], a=A9(d), one=AB9(t)==='1', v=Math.min(d%180,180-d%180), N=v===45?{tat:4,yok:5,sha:6}:one?{tat:4,sha:5,yok:6}:{yok:4,sha:5,tat:6}; return PG(`<div class="uh"><span class="ex5">例2 ${n}</span>　${d}°</div>`,
-  VF({d,p:0,t:1,a:2,box:1,rg:{tat:9,yok:10},sha:RT9('sha',s,s,N.sha,7),tat:RT9('tat',t,s,N.tat,7,11),yok:RT9('yok',y,s,N.yok,7,11)}) + QA(d,a.map((v,i)=>[W9[i],v,9+i]))
-  + BT(1,2,'<b>x軸に 向かって 垂直な 線</b>') + NT(2,3,IN9(d)) + RM9(3,d) + (v===45 ? NT(4,5,'縦は <b>1</b>') + NT(5,6,'横も <b>1</b>') + NT(6,7,`斜めは <b>${R2}</b>`) : NT(4,5,one?`${v}° の 向かい側は <b>1</b>`:`30° の 向かい側（横）が <b>1</b>`) + NT(5,6,'斜めは <b>2</b>') + NT(6,7,`残りは <b>${R3}</b>`)) + NT(7,8,SG9(d)) + SC9(8,s) + TN9(d,11)); };
-const Q9 = (tag,n,d) => { const [s,t,y]=V9[d], a=A9(d), C=tag==='C', k=C?1:0; return PG(ptag('プリント問題⑤-3'+UP(tag))+`<div class="uh p">${n}　${d}°</div>`,
+const TR9 = (k,d) => NT(k,k+1,`<b>${d}°</b> 回る → 点${PP}`);
+const EX2 = (n,d) => { const [s,t,y]=V9[d], a=A9(d), one=AB9(t)==='1', v=Math.min(d%180,180-d%180), N=v===45?{tat:5,yok:6,sha:7}:one?{tat:5,sha:6,yok:7}:{yok:5,sha:6,tat:7}; return PG(`<div class="uh"><span class="ex5">例2 ${n}</span>　${d}°</div>`,
+  VF({d,p:1,t:2,a:3,box:1,rg:{tat:10,yok:11},sha:RT9('sha',s,s,N.sha,8),tat:RT9('tat',t,s,N.tat,8,12),yok:RT9('yok',y,s,N.yok,8,12)}) + QA(d,a.map((v,i)=>[W9[i],v,10+i]))
+  + TR9(1,d) + BT(2,3,'<b>x軸に 向かって 垂直な 線</b>') + NT(3,4,IN9(d)) + RM9(4,d) + (v===45 ? NT(5,6,'縦は <b>1</b>') + NT(6,7,'横も <b>1</b>') + NT(7,8,`斜めは <b>${R2}</b>`) : NT(5,6,one?`${v}° の 向かい側は <b>1</b>`:`30° の 向かい側（横）が <b>1</b>`) + NT(6,7,'斜めは <b>2</b>') + NT(7,8,`残りは <b>${R3}</b>`)) + NT(8,9,SG9(d)) + SC9(9,s) + TN9(d,12)); };
+const Q9 = (tag,n,d) => { const [s,t,y]=V9[d], a=A9(d), k=1;   /* はじめは 単位円 だけ（先生の 指示） */ return PG(ptag('プリント問題⑤-3'+UP(tag))+`<div class="uh p">${n}　${d}°</div>`,
   VF({d,p:k,t:k+1,a:k+1,rg:{tat:k+6,yok:k+7},box:tag==='A',sha:RT9('sha',s,s,k+3,k+4),tat:RT9('tat',t,s,k+3,k+4,k+8),yok:RT9('yok',y,s,k+3,k+4,k+8)}) + QA(d,a.map((v,i)=>[W9[i],v,k+6+i]))
-  + NT(k+1,k+2,IN9(d)) + RM9(k+2,d) + NT(k+3,k+4,'比を 書く') + NT(k+4,k+5,SG9(d)) + SC9(k+5,s) + TN9(d,k+8), 'tq9'); };
+  + TR9(k,d) + NT(k+1,k+2,IN9(d)) + RM9(k+2,d) + NT(k+3,k+4,'比を 書く') + NT(k+4,k+5,SG9(d)) + SC9(k+5,s) + TN9(d,k+8), 'tq9'); };
 /* 付録（理系は 必ず） */
 const furo = PG('', `<div class="tdh">付録に 続きが ある</div>
   <div class="fw4 u9"><div class="lh" data-s="1"><span><b>理系</b>で 大学に 進学したい人</span><i>➜</i><em>必ず やる！</em></div><div class="lh" data-s="2"><span><b>看護・情報系</b>などに 進みたい人</span><i>➜</i><em class="b">やっておいた方が いい</em></div></div>
