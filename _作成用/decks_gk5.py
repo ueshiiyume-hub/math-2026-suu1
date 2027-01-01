@@ -157,6 +157,9 @@ D53 = r'''
 const KK = GK + '　⑤-3・⑤-4', PP = UP('P'), R3 = SQ('3'), R2 = SQ('2'), M3 = '−'+R3;
 /* 円と 直角三角形（プリントの 図と 同じ 配置・色の 欄。R＝190）
    o＝{d 角, p 点Pを 出す 番, t 直角三角形を 出す 番, a 中の 角を 出す 番, sha・tat・yok＝[[出す 番, 消す 番（なければ 残る）, 中身], …], box（色の 欄。欄は 中身と いっしょに 1つずつ 出す）。p で 動径が 0° から d まで 回る → 点P（先生の 指示）, big（例1：分数が 入る 大きさ）, w1（はじめから 三角形の 欄）} */
+/* 欄の 中：比を 枠の 上に 書く → ＋・− を 左に → 横線と 分母が あとから 付いて 分数に（数は 動かさない・書き直さない。先生の 指示） */
+const NB9 = (k,{v,s,n,g,f,m}) => { const neg=v.includes('−'), num=v.replace('−',''), rt=num.length>1, w=rt?20:9, L=w+(neg?23:5), R=w+5;
+  return `<div class="n9 lh" data-s="${n}">${num}</div>${g?`<em class="n9s ${neg?'sv':'gwv'}" ${neg?`data-s="${g}"`:`data-wa="${g}" data-wb="${f}"`} style="--w:${w}px">${neg?'−':'＋'}</em>`:''}<div class="n9d sv" data-s="${f}" style="left:calc(50% - ${L}px);width:${L+R}px"><u></u>${s}</div>${m?`<strong class="n9h h-${k} sv" data-s="${m}" style="left:calc(50% - ${L}px);width:${L+R}px"><div class="n9" style="left:${L}px;right:auto;transform:translateX(-50%)">${num}</div>${neg?`<em class="n9s" style="left:0">−</em>`:''}</strong>`:''}`; };
 const VF = o => { const S=190/56, cx=290, cy=300, R=190, d=o.d, t=d*Math.PI/180, c=Math.cos(t), n=Math.sin(t), X=cx+R*c, Y=cy-R*n, sx=c>0?1:-1, sy=n>0?-1:1, v=Math.min(d%180,180-d%180), up=n>0;   // sy＝P が ある 縦の 向き（下が ＋）
   const G=(k,h,c='')=>{ const a=AT(k); return `<g class="${a.c} ${c}"${a.t}>${h}</g>`; }, q=d*Math.PI/180, L=(x1,y1,x2,y2,k)=>`<line class="${k}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
   const pie=(r,a,b,k)=>{ const q=x=>x*Math.PI/180; return `<path class="${k}" d="M${cx} ${cy}L${cx+r*Math.cos(q(a))} ${cy-r*Math.sin(q(a))}A${r} ${r} 0 ${b-a>180?1:0} 0 ${cx+r*Math.cos(q(b))} ${cy-r*Math.sin(q(b))}Z"/>`; };
@@ -165,13 +168,13 @@ const VF = o => { const S=190/56, cx=290, cy=300, R=190, d=o.d, t=d*Math.PI/180,
    ${one?'':G(o.t,pie(44,IA[0],IA[1],'v-in'),'wd9')}${G(o.p,`<path class="d-a" pathLength="1" d="M${cx+17} ${cy}A17 17 0 ${d>180?1:0} 0 ${cx+17*Math.cos(q)} ${cy-17*Math.sin(q)}"/>`,'dr9 v')}
    ${G(o.t,L(X,Y,X,cy,'v-t" pathLength="1')+L(X,cy,cx,cy,'v-y" pathLength="1')+`<path class="u-sq" d="M${X-sx*k} ${cy}v${sy*k}h${sx*k}"/>`,'dt9')}
    ${G(o.p,`<path class="u-r" style="transform-origin:${cx}px ${cy}px" d="M${cx} ${cy}H${cx+R}"/><g class="d-p"><circle class="u-p" cx="${X}" cy="${Y}" r="9"/><text class="u-tp" x="${cx+(R+27)*c}" y="${cy-(R+27)*n}">P</text>`+(one?'':`<text x="${d>270?cx-78:cx+76}" y="${cy-30}">${d}°</text>`)+'</g>','dr9 v')}</svg>`;
-  const B=(k,x,y,w,h,list)=>`<div class="vb ${o.box?'on ob':''} b-${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">${o.box?`<b class="sv" data-s="${Math.min(...list.map(l=>l[0]))}"></b>`:''}${list.map(([a,b,h2])=>`<span class="${b!=null?'gwv':a?'sv':''}" ${b!=null?`data-wa="${a}" data-wb="${b}"`:a?`data-s="${a}"`:''}>${h2}</span>`).join('')}${o.box?list.filter(l=>l[0]).map(l=>`<i class="now gwv" data-wa="${l[0]}" data-wb="${l[0]+1}"></i>`).join(''):''}${(o.rg||{})[k]?`<u class="fr9 gwv" data-wa="${o.rg[k]}" data-wb="${o.rg[k]+1}"></u>`:''}</div>`;
+  const B=(k,x,y,w,h,list)=>`<div class="vb ${o.box?'on ob':''} b-${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">${o.box?`<b class="sv" data-s="${list.n}"></b>`:''}${NB9(k,list)}${o.box?[list.n,list.g,list.f,list.m].filter(Boolean).map(l=>`<i class="now gwv" data-wa="${l}" data-wb="${l+1}"></i>`).join(''):''}${(o.rg||{})[k]?`<u class="fr9 gwv" data-wa="${o.rg[k]}" data-wb="${o.rg[k]+1}"></u>`:''}</div>`;
   const my=(cy+Y)/2, mx=(cx+X)/2, big=o.big, nx=-sx*Math.abs(n), ny=sy*Math.abs(c);   // 斜辺の 外がわ（y軸の ほう）
   const tw=big?64:o.box?84:56, th=big?86:80, yw=big?104:o.box?94:72, hw=big?58:54, hh=big?86:80, od=big?62:o.box?48:36, hx=(cx+X)/2+nx*od*(.62/.62), hy=my+ny*od;
   const ish=one?iw+8:iw;
   return `<div class="vfw" style="--r:-${d}deg;--t:${(.9+d/200).toFixed(2)}s;${o.st||''}">${svg}`
    + `<div class="vin ${o.a==null?'':''}" style="left:${sx>0?cx+ia:cx-ia-iw}px;top:${up?cy-io-ih:cy+io}px;width:${iw}px;height:${ih}px">${o.box&&!one?`<b class="sv" data-s="${o.a}"></b>`:''}<span class="${one?AT(o.p).c+' ap9':AT(o.a).c+(o.a===o.t?' at9':'')}"${one?AT(o.p).t:AT(o.a).t}>${v}°</span>${o.box&&o.a?`<i class="now gwv" data-wa="${o.a}" data-wb="${o.a+1}"></i>`:''}</div>`
-   + (o.sha?B('sha',hx-hw/2,hy-hh/2,hw,hh,o.sha):'') + (o.tat?B('tat',sx>0?X+8:X-8-tw,my-th/2+(o.box&&!big&&v!==30?sy*7:0),tw,th,o.tat):'')
+   + (o.sha?B('sha',hx-hw/2,hy-hh/2,hw,hh,o.sha):'') + (o.tat?B('tat',sx>0?X+8+(!o.box&&o.tat.v.includes('−')?(o.tat.v.length>2?24:12):0):X-8-tw,my-th/2+(o.box&&!big&&v!==30?sy*7:0),tw,th,o.tat):'')
    + (o.yok?B('yok',mx-yw/2+(o.box&&!big?sx*(v===60?34:14):0),sy>0?cy-12-(big?86:80):cy+12,yw,big?86:80,o.yok):'') + `</div>`; };
 const F9 = (f,d) => `<span class="ftn">${FN(f)}&thinsp;<span class="rm9">${d}°</span></span>`;
 /* 右の 答え 3つ。a＝[[ことば, 答え, 番], …]（sin・cos・tan） */
@@ -181,7 +184,9 @@ const NT = (a,b,t,c='') => N4(a,b,t,560,4,'l '+c), BT = (a,b,t) => B4(a,b,t,560,
 const MC = ok => { const cx=250, cy=205, R=165, X=cx-R*.866, Y=cy-R*.5; return `<svg class="vf5" width="500" height="400" viewBox="0 0 500 400"><circle class="u-c" cx="${cx}" cy="${cy}" r="${R}"/><path class="u-ax" d="M${cx-195} ${cy}H${cx+190}M${cx} ${cy+190}V${cy-190}"/><path class="u-ah" d="M${cx+198} ${cy}l-13 -6v12ZM${cx} ${cy-198}l-6 13h12Z"/>
   ${ok?`<path class="v-in" d="M${cx} ${cy}h-48A48 48 0 0 1 ${cx-41.6} ${cy-24}Z"/><path class="v-t f" d="M${X} ${cy}V${Y}"/><path class="u-sq" d="M${X+18} ${cy}v-18h-18"/><text class="i9" x="${cx-76}" y="${cy-18}">30°</text>`:`<path class="v-ng" d="M${cx} ${cy}v-32A32 32 0 0 0 ${cx-27.7} ${cy-16}Z"/><path class="v-g f" d="M${cx} ${Y}H${X}"/><path class="u-sq" d="M${cx-18} ${Y}v18h18"/><text class="i9 g" x="${cx-34}" y="${cy-50}">60°</text>`}
   <path class="u-r" d="M${cx} ${cy}L${X} ${Y}"/><circle class="u-p" cx="${X}" cy="${Y}" r="9"/><text class="u-tp" x="${X-24}" y="${Y-14}">P</text></svg>`; };
-const XY = PG(`<div class="uh">線を 下ろすのは、<b class="x9">必ず x軸</b></div>`, `<div class="xy9"><div><h4>○　x軸へ</h4>${MC(1)}</div><div class="lh ng" data-s="1"><h4>×　y軸へ</h4>${MC(0)}</div></div>` + BT(2,3,'使うのは <b>x軸との 間</b> の 角'));
+/* ○× は 太く 大きく、だめな 方は 図の 上にも 大きな × を 重ねる（先生の 指示） */
+const OX = ok => `<svg class="ox9" width="60" height="60" viewBox="0 0 60 60">${ok?'<circle cx="30" cy="30" r="22"/>':'<path d="M10 10L50 50M50 10L10 50"/>'}</svg>`;
+const XY = PG(`<div class="uh">線を 下ろすのは、<b class="x9">必ず x軸</b></div>`, `<div class="xy9"><div><h4>${OX(1)}<span>x軸へ</span></h4>${MC(1)}</div><div class="lh ng" data-s="1"><h4>${OX(0)}<span>y軸へ</span></h4>${MC(0)}<svg class="bx9" width="360" height="360" viewBox="0 0 360 360"><path pathLength="1" d="M20 20L340 340"/><path pathLength="1" d="M340 20L20 340"/></svg></div></div>` + BT(2,3,'使うのは <b>x軸との 間</b> の 角'));
 /* 使う 三角形は 2つだけ */
 /* 1つずつ：角度の 入った 三角形（n 番）→ 辺の 比（n+1 番）。先生の 指示 */
 const T9 = (P,s,a,n) => [['','',''],s].map((v,i)=>`<div class="gwv" data-wa="${n+i}" data-wb="${i?99:n+1}">${TRI({cls:'t9',P,w:520,h:390,x:0,y:0,td:54,vx:false,sides:[['A','B',v[0],'sha',34],['B','C',v[1],'tat',30],['C','A',v[2],'yok',36]],angs:a,on:{sha:0,tat:0,yok:0}})}</div>`).join('');
@@ -231,15 +236,13 @@ const IN9 = d => d<90?`そのまま <b>${d}°</b>`:d<180?`180° − ${d}° ＝ <
 const SG9 = d => `${PP} は <b>${d<180?'上':'下'}・${d<90||d>270?'右':'左'}</b> → 縦 <b>${d<180?'＋':'−'}</b>、横 <b>${d<90||d>270?'＋':'−'}</b>`;
 const TN9 = (d,k) => { const [,t,y]=V9[d]; return NT(k,k+1,`<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b> ＝ ${TF(t,y)} ＝ ${A9(d)[2]}`,'tn5'); };
 /* 比 → 斜めの 辺の 長さで 分数に（f 番）→ tan（m 番）で 分子を 塗る。例1 の ④ と 同じ（先生の 指示） */
-const FQ = (c,v,s,f,m) => [[f,m,FRC(v,s)],[m,null,FRC(`<b class="nf9 h-${c}">${v}</b>`,s)]];
 const SC9 = (k,s) => NT(k,k+1,`斜めを <b>1</b> に → 全部 <b>${s}</b> で わる`) + NT(k+1,k+2,`${FN('sin')} ＝ <b class="nm-sin">縦</b>の 長さ`) + NT(k+2,k+3,`${FN('cos')} ＝ <b class="nm-cos">横</b>の 長さ`);
 const W9 = ['<b class="nm-sin">縦</b>','<b class="nm-cos">横</b>','<b class="nm-cos">横</b>分の <b class="nm-sin">縦</b>'];
 const RM9 = (a,d) => { const v=Math.min(d%180,180-d%180); return NT(a,a+1,`<b>${v}° の 直角三角形</b> → ${v===45?`1：1：${R2}`:`1：2：${R3}`}`); };
 /* 比は 1 → 2 → √3（45° は 1 → 1 → √2）の 順、＋・− は 最後に まとめて（先生の 指示） */
-const AB9 = x => x.replace('−',''), SN9 = x => x.includes('−')?x:'＋'+x;
-const RT9 = (k,v,s,n,g,m) => k==='sha' ? [[n,g+1,s],[g+1,null,FRC(s,s)]] : [[n,g,AB9(v)],[g,g+1,SN9(v)],...FQ(k,v,s,g+1,m)];   // n＝比、g＝＋・−、g+1＝分数、m＝tan
+const RT9 = (k,v,s,n,g,m) => k==='sha' ? {v:s,s,n,f:g+1} : {v,s,n,g,f:g+1,m};   // n＝比、g＝＋・−、f＝分母が 付く、m＝tan で 塗る
 const TR9 = (k,d) => NT(k,k+1,`<b>${d}°</b> 回る → 点${PP}`);
-const EX2 = (n,d) => { const [s,t,y]=V9[d], a=A9(d), one=AB9(t)==='1', v=Math.min(d%180,180-d%180), N=v===45?{tat:5,yok:6,sha:7}:one?{tat:5,sha:6,yok:7}:{yok:5,sha:6,tat:7}; return PG(`<div class="uh"><span class="ex5">例2 ${n}</span>　${d}°</div>`,
+const EX2 = (n,d) => { const [s,t,y]=V9[d], a=A9(d), one=t.replace('−','')==='1', v=Math.min(d%180,180-d%180), N=v===45?{tat:5,yok:6,sha:7}:one?{tat:5,sha:6,yok:7}:{yok:5,sha:6,tat:7}; return PG(`<div class="uh"><span class="ex5">例2 ${n}</span>　${d}°</div>`,
   VF({d,p:1,t:2,a:3,box:1,rg:{tat:10,yok:11},sha:RT9('sha',s,s,N.sha,8),tat:RT9('tat',t,s,N.tat,8,12),yok:RT9('yok',y,s,N.yok,8,12)}) + QA(d,a.map((v,i)=>[W9[i],v,10+i]))
   + TR9(1,d) + BT(2,3,'<b>x軸に 向かって 垂直な 線</b>') + NT(3,4,IN9(d)) + RM9(4,d) + (v===45 ? NT(5,6,'縦は <b>1</b>') + NT(6,7,'横も <b>1</b>') + NT(7,8,`斜めは <b>${R2}</b>`) : NT(5,6,one?`${v}° の 向かい側は <b>1</b>`:`30° の 向かい側（横）が <b>1</b>`) + NT(6,7,'斜めは <b>2</b>') + NT(7,8,`残りは <b>${R3}</b>`)) + NT(8,9,SG9(d)) + SC9(9,s) + TN9(d,12)); };
 const Q9 = (tag,n,d) => { const [s,t,y]=V9[d], a=A9(d), k=1;   /* はじめは 単位円 だけ（先生の 指示） */ return PG(ptag('プリント問題⑤-3'+UP(tag))+`<div class="uh p">${n}　${d}°</div>`,
