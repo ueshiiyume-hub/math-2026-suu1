@@ -25,7 +25,8 @@ const ucSet = (s,d) => { const [cx,cy,R,la,ln]=s.dataset.g.split(',').map((v,i)=
   const ar=R*(R>150?.2:.25), rad=v=>v*Math.PI/180; A(q('u-arc'),{d:m<.5&&d<1?'M0 0':`M${cx} ${cy}L${cx+ar} ${cy}A${ar} ${ar} 0 ${m>180?1:0} 0 ${cx+ar*Math.cos(t)} ${cy-ar*n}Z`});
   const lt=la!=null?la:Math.min(m/2,m<=90?45:62), lr=ar+(/°/.test(q('u-th').textContent)?40:big?26:30); A(q('u-th'),{x:cx+lr*Math.cos(rad(lt)),y:cy-lr*Math.sin(rad(lt))-(m<1&&la==null?28:0)});
   A(q('u-r'),{x1:cx,y1:cy,x2:X,y2:Y}); A(q('u-p'),{cx:X,cy:Y}); A(q('u-tp'),{x:cx+(R+27)*Math.cos(t+(Math.abs(n)<.05?.2*sx:Math.abs(c)<.05?.2*sy:ln?26/(R+27):0)),y:cy-(R+27)*Math.sin(t+(Math.abs(n)<.05?.2*sx:Math.abs(c)<.05?.2*sy:ln?26/(R+27):0))});
-  A(q('u-tat'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-dot'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-yok'),{x1:cx,y1:cy,x2:X,y2:cy}); A(q('u-line'),{x1:cx-1.24*R*c,y1:cy+1.24*R*n,x2:cx+1.24*R*c,y2:cy-1.24*R*n});
+  const ot=-sy*12*Math.max(0,1-Math.abs(c)/.12), oy=12*Math.max(0,1-Math.abs(n)/.12);   /* 軸の 上（長さ 1）では 赤い 線と 重なる → となりに ずらして 両方 見せる（先生の 指示） */
+  A(q('u-tat'),{x1:X+ot,y1:cy,x2:X+ot,y2:Y}); A(q('u-dot'),{x1:X,y1:cy,x2:X,y2:Y}); A(q('u-yok'),{x1:cx,y1:cy+oy,x2:X,y2:cy+oy}); A(q('u-line'),{x1:cx-1.24*R*c,y1:cy+1.24*R*n,x2:cx+1.24*R*c,y2:cy-1.24*R*n});
   const k=Math.min(18,Math.abs(R*c)*.5,Math.abs(R*n)*.5); A(q('u-sq'),{d:`M${X-sx*k} ${cy}v${-sy*k}h${sx*k}`});
   A(q('u-tt'),{x:X+sx*8,y:(Y+cy)/2,style:`text-anchor:${sx>0?'start':'end'}`}); A(q('u-ty'),{x:(X+cx)/2,y:cy+sy*(big?24:22)});
   A(q('u-t1'),{x:(cx+X)/2-sx*20*Math.abs(n),y:(cy+Y)/2-sy*20*Math.abs(c)-4}); };
@@ -47,10 +48,10 @@ const hlSet = (s,d,p) => { const {L,x,y}=HO, t=d*Math.PI/180, c=Math.cos(t), n=M
   const w=.42*Math.cos(p*8*Math.PI); [[1,w],[2,-w]].forEach(([k,a])=>A('.h-l'+k,{x1:0,y1:-38,x2:38*Math.sin(a),y2:-38+38*Math.cos(a)})); };
 /* 90°の 壁：登った あと、横を ギューッと 引っぱる（だんだん 重く、少し ふるえる）→ ピュンと もどって 少し はずむ → 0（先生の 指示）。t＝登り終わってからの ms */
 const PULL = t => { const W=150; if(t<1100){ const k=t/1100; return W*(1-(1-k)**3)+(k>.55?2.5*Math.sin(t/16):0); } if(t<1350) return W+2.5*Math.sin(t/16); if(t<1480) return W*(1-((t-1350)/130)**2); const u=(t-1480)/420; return u<1?-16*Math.sin(u*2*Math.PI)*(1-u):0; };
-/* 円の 縦・横が 0 に なる ところ：同じ 動きを 短く（0.75秒、先生の 指示）。UC の pl＝['yok'か'tat', 番]。横は 右へ、縦は 上へ のびて もどる。wait＝点P が 動き終わるまで 待つ ms */
-const PULL2 = t => { if(t<400) return 1-(1-t/400)**3; if(t<470) return 1; if(t<560) return 1-((t-470)/90)**2; const u=(t-560)/190; return u<1?-.13*Math.sin(u*Math.PI)*(1-u):0; };
-const ucPull = (s,k,wait) => { const [cx,cy,R]=s.dataset.g.split(',').map(Number), ln=s.querySelector('.u-'+k), W=R*.62, an=s._pa=s.animate([{opacity:1},{opacity:1}],{duration:wait+750}); let live=true; an.oncancel=()=>{ live=false; ucSet(s,...s._v); };
-  const f=()=>{ if(!live) return; if(an.playState==='finished') return ucSet(s,...s._v); const t=(an.currentTime??0)-wait; if(t>=0){ const v=W*PULL2(t); k==='yok'?ln.setAttribute('x2',cx+v):ln.setAttribute('y2',cy-v); } requestAnimationFrame(f); }; f(); };
+/* 円の 縦・横が 0 に なる ところ：ゴムの ように ギューッと（だんだん 重く・細く、ふるえる）→ ためて → ピュンと もどる（1.8秒。0.75秒は 速すぎた、先生の 指示）。UC の pl＝['yok'か'tat', 番]。横は 右へ、縦は 上へ。wait＝点P が 動き終わるまで 待つ ms */
+const PULL2 = t => { const j=.016*Math.sin(t/17); if(t<1050){ const k=t/1050; return 1-(1-k)**2.6+(k>.5?j*(k-.5)*2:0); } if(t<1330) return 1+j; if(t<1460) return 1-((t-1330)/130)**2; const u=(t-1460)/340; return u<1?-.13*Math.sin(u*2*Math.PI)*(1-u):0; };
+const ucPull = (s,k,wait) => { const [cx,cy,R]=s.dataset.g.split(',').map(Number), ln=s.querySelector('.u-'+k), W=R*.74, w0=parseFloat(getComputedStyle(ln).strokeWidth), an=s._pa=s.animate([{opacity:1},{opacity:1}],{duration:wait+1800}), end=()=>{ ln.style.strokeWidth=''; ucSet(s,...s._v); }; let live=true; an.oncancel=()=>{ live=false; end(); };
+  const f=()=>{ if(!live) return; if(an.playState==='finished') return end(); const t=(an.currentTime??0)-wait; if(t>=0){ const e=PULL2(t), v=W*e; ln.style.strokeWidth=w0*(1.25-.5*Math.max(0,e))+'px'; if(k==='yok') ln.setAttribute('x2',cx+v); else ln.setAttribute('y2',cy-v); } requestAnimationFrame(f); }; f(); };
 /* 今の 番の 形（円＝[角度]、坂＝[角度, わりあい]）へ。同じ ページで 進んだ ときだけ 動かす（もどる・ページを ひらく ときは すぐ 置く） */
 const ucRun = r => r.querySelectorAll('.uc5,.hl5').forEach(s=>{ const hl=s.classList.contains('hl5'), set=v=>{ s._v=v; (hl?hlSet:ucSet)(s,...v); }, sl=s.closest('.slide'), cur=sl===els[si]?st:0;
   const to=s.dataset.uc.split(',').map(a=>a.split(':').map(Number)).filter(a=>a[0]<=cur).pop().slice(1), key=to.join(), pl=s.dataset.pl?.split(',');
