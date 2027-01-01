@@ -257,16 +257,27 @@ const todo = PG('', TODO([['プリントの続き',UP('No.13・14'),[[`⑤-3${UP
 /* ⑤-4 表：1列ずつ。上の 半円で 点P が 動く */
 const DG=[0,30,45,60,90,120,135,150,180], h2=FRC('1','2'), q2=FRC('1',R2), t2=FRC(R3,'2'), q3=FRC('1',R3), ng=x=>'−'+x;
 const TB9={sin:['0',h2,q2,t2,'1',t2,q2,h2,'0'],cos:['1',t2,q2,h2,'0',ng(h2),ng(q2),ng(t2),'−1'],tan:['0',q3,'1',R3,'なし',ng(R3),'−1',ng(q3),'0']};
-const TAB = PG(`<div class="uh"><span class="ex5">⑤-4</span>　三角比の 値の 表</div>`, UC({cls:'hf9',W:440,H:256,cx:220,cy:212,R:172,x:372,y:10,one:1,pr:8,ang:[[0,0],...DG.map((d,i)=>[i+1,d])],tat:[1],yok:[1]})
-  + `<div class="tb9"><div class="t9r h"><span></span>${DG.map((d,i)=>`<span>${d}°<i class="now gwv" data-wa="${i+1}" data-wb="${i+2}"></i></span>`).join('')}</div>${['sin','cos','tan'].map(f=>`<div class="t9r"><span class="h">${FT(f)}</span>${TB9[f].map((v,i)=>`<span class="${i>4?'m':''}"><b class="lh" data-s="${i+1}">${v}</b></span>`).join('')}</div>`).join('')}</div>`
-  + W1(10,99,`90°を こえると<br>${FN('sin')} → <b>同じ</b><br>${FN('cos')}・${FN('tan')} → <b>−</b> が つく`,'left:838px;top:60px','n4 box tn9'), 'tq9');
+/* ⑤-4：sin → cos → tan の 順に 1行ずつ（単位円の 動きを 3回）。図の 長さ・傾きを 見て 数が さっと 出る ように（先生の 指示）。
+   左＝めやす LD（長さ・傾きの ことば ↔ 数）、右＝斜めを 1 に した 直角三角形 ST（図と 同じ 向き） */
+const LI = {sin:[0,1,2,3,4,3,2,1,0],cos:[4,3,2,1,0,1,2,3,4],tan:[0,1,2,3,4,3,2,1,0]}, LN=[0,.5,.7071,.866,1];
+const LD = f => { const T=f==='tan', W=T?['平ら','ゆるい','中くらい','急','垂直']:['ない','短い','中くらい','長い','半径いっぱい'], V=T?['0',q3,'1',R3,'なし']:['0',h2,q2,t2,'1'];
+  return `<div class="ld9 l-${f}"><h5>${T?'線の 傾き':(f==='sin'?'縦':'横')+'の 長さ'}</h5>${W.map((w,i)=>`<div class="${V[i].includes('gfr')?'f9r':''}"><span>${w}</span><svg width="84" height="40" viewBox="0 0 84 40">${T?(()=>{ const a=[0,30,45,60,90][i]*Math.PI/180, r=i?19:30, x=r*Math.cos(a), y=r*Math.sin(a); return `<path d="M${42-x} ${20+y}L${42+x} ${20-y}"/>`; })():i?`<path d="M4 20h${76*LN[i]}"/>`:'<circle cx="6" cy="20" r="4"/>'}</svg><b>${V[i]}</b>${LI[f].map((k,n)=>k===i?`<i class="now gwv" data-wa="${n+1}" data-wb="${n+2}"></i>`:'').join('')}</div>`).join('')}</div>`; };
+const ST = (d,f,n) => { const v=Math.min(d,180-d), W=290, H=246, at=`class="st4 gwv" data-wa="${n}" data-wb="${n+1}"`; if(v===0||v===90) return `<div ${at}><p>三角形に<br>ならない</p></div>`;
+  const S=182, a=v*Math.PI/180, w=S*Math.cos(a), h=S*Math.sin(a), m=d>90?-1:1, ox=145-m*w/2, oy=108+h/2, X=ox+m*w, Y=oy-h, V={30:[h2,t2],45:[q2,q2],60:[t2,h2]}[v], on={sin:[1,0],cos:[0,1],tan:[1,1]}[f], r=30;
+  return `<div ${at}><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="p" d="M${ox} ${oy}h${m*r}A${r} ${r} 0 0 ${m>0?0:1} ${ox+m*r*Math.cos(a)} ${oy-r*Math.sin(a)}Z"/><path class="q" d="M${X-m*14} ${oy}v-14h${m*14}"/><path class="y${on[1]?' o':''}" d="M${ox} ${oy}H${X}"/><path class="t${on[0]?' o':''}" d="M${X} ${oy}V${Y}"/><path class="s" d="M${ox} ${oy}L${X} ${Y}"/><text x="${ox+m*(v===60?43:60)}" y="${oy-(v===60?27:v===45?19:14)}">${v}°</text></svg>
+    <b class="s" style="left:${(ox+X)/2-m*18*Math.sin(a)}px;top:${(oy+Y)/2-18*Math.cos(a)}px">1</b><b class="t${on[0]?' o':''}" style="left:${X+m*28}px;top:${(oy+Y)/2}px">${V[0]}</b><b class="y${on[1]?' o':''}" style="left:${(ox+X)/2}px;top:${oy+36}px">${V[1]}</b></div>`; };
+const T54 = f => { const F=['sin','cos','tan'], q=F.indexOf(f), what={sin:'<b class="nm-sin">縦の 長さ</b>',cos:'<b class="nm-cos">横の 長さ</b>',tan:'<b>線の 傾き</b>'}[f];
+  return PG(`<div class="uh"><span class="ex5">⑤-4</span>　${FN(f)} は ${what}</div>`, UC({cls:'hf9',W:500,H:290,cx:250,cy:250,R:196,x:342,y:8,one:1,pr:8,ang:[[0,0],...DG.map((d,i)=>[i+1,d])],...(f==='sin'?{tat:[1]}:f==='cos'?{yok:[1],dot:1}:{line:[1]})})
+  + LD(f) + `<div class="st0 gwv" data-wa="0" data-wb="1"><div><b>${f==='tan'?'傾き':'長さ'}</b>を 見て<br>すぐ 数を 言おう</div></div>` + DG.map((d,i)=>ST(d,f,i+1)).join('')
+  + `<div class="tb9 t54"><div class="t9r h"><span></span>${DG.map((d,i)=>`<span>${d}°<i class="now gwv" data-wa="${i+1}" data-wb="${i+2}"></i></span>`).join('')}</div>${F.map((g,k)=>`<div class="t9r${k===q?' cu':''}"><span class="h">${FT(g)}</span>${TB9[g].map((v,i)=>`<span>${k<q?`<b>${v}</b>`:k===q?`<b class="lh" data-s="${i+1}">${v}</b><i class="now gwv" data-wa="${i+1}" data-wb="${i+2}"></i>`:''}</span>`).join('')}</div>`).join('')}</div>`
+  + (f==='cos'?W1(6,10,'<b>左</b>に あるから <b>−</b>','left:846px;top:4px','n4 tn9 sg5'):f==='tan'?W1(6,9,'<b>右下がり</b>だから <b>−</b>','left:846px;top:4px','n4 tn9 sg5')+W1(10,99,`90°を こえると<br>${FN('sin')} → <b>同じ</b><br>${FN('cos')}・${FN('tan')} → <b>−</b> が つく`,'left:846px;top:60px','n4 box tn9'):''), 'tq9'); };
 DECK = {title:'⑤-3・⑤-4 三角比の値', pages:[
   {name:'表紙', html:coverF(KK, '三角比の <span class="mk">値</span>', '90°を 超える 角の 値を 求める', '直角三角形を 作れば、わかる', fpol('垂直な 線', '直角三角形', '1：2：'+R3), 'x軸に 垂直な 線')},
   {name:'使う 三角形は 2つだけ', html:TW}, {name:'例1　150°', html:EX1},
   {name:'例2 ⑴　120°', html:EX2('⑴',120)}, {name:'例2 ⑵　225°', html:EX2('⑵',225)}, {name:'線は 必ず x軸へ', html:XY},   /* 注意は 例の あと・問題の 前に（先生の 指示） */
   {name:'付録の 案内', html:furo}, {name:'今から やること', html:todo},
   ...[['A','⑴',135],['A','⑵',240],['B','⑴',315],['B','⑵',60],['C','⑴',45],['C','⑵',120],['C','⑶',330],['C','⑷',210]].map(([t,n,d])=>({name:`⑤-3${t} ${n}`, html:Q9(t,n,d)})),
-  {name:'⑤-4 三角比の 値の 表', html:TAB}
+  {name:'⑤-4 sin（縦の 長さ）', html:T54('sin')}, {name:'⑤-4 cos（横の 長さ）', html:T54('cos')}, {name:'⑤-4 tan（傾き）', html:T54('tan')}
 ]};
 '''
 
