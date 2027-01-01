@@ -96,3 +96,19 @@ const AT = (a,b) => b!=null ? {c:' gwv', t:` data-wa="${a}" data-wb="${b}"`} : a
 /* 吹き出し：一度に 1つ。[文, a, b]、q＝問いかけ */
 const BUB = l => l.map(([t,a,b,q])=>{ const v=AT(a,b); return `<div class="tbub${q?' q':''}${v.c}"${v.t}>${t}</div>`; }).join('');
 const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}">${hd}${body}</div>`;
+
+/* ====== 数が 飛んで くる（③-1・⑥-2）：SK6＝もとの 場所（名前 k。図の svg の 文字は data-key だけでも よい）、FL6＝行き先（w＝待ち 秒、c＝飛ぶ 間の 色、n＝この 番で 出す）。
+   AR6＝その 矢印 [名前, L 左から 回る／R 右から 回る／D まっすぐ 下／S 右はし → 左はし, 色]。同じ カードの 中で 名前を 合わせる。場所は 画面で 測る（flyRun6） ====== */
+const SK6 = (k,h) => `<span class="sk6" data-key="${k}">${h}</span>`;
+const FL6 = (k,h,w=0,c='',n) => { const f=`<span class="fl6${n==null?'':' own'}" data-fr="${k}" style="--w:${w}s${c?`;--c:${c}`:''}">${h}</span>`; return n==null?f:`<span class="lh" data-s="${n}">${f}</span>`; };
+const OR6 = '#e07b00', BU6 = '#2a8bd0', FLC = {sha:'#d0504c', tat:'#6b9a16', yok:'#1f9d63'};
+const AR6 = (a,b,L) => `<svg class="gwv gsw3 ar6" data-wa="${a}" data-wb="${b}" width="10" height="10">${L.map(([k,d,c])=>`<g data-ar="${k}" data-d="${d}"><path class="dr" pathLength="1" d="" stroke="${c}"/><path class="hd" d="" style="fill:${c};stroke:none"/></g>`).join('')}</svg>`;
+const flyRun6 = root => root.querySelectorAll('.tcard').forEach(P=>{ if(!P.querySelector('.fl6')||!P.offsetWidth) return;
+  const box=e=>{ if(e.ownerSVGElement){ const r=e.getBoundingClientRect(), p=P.getBoundingClientRect(), k=p.width/P.offsetWidth||1, x=(r.left-p.left)/k, y=(r.top-p.top)/k, w=r.width/k, h=r.height/k; return {x,y,w,h,cx:x+w/2,cy:y+h/2}; }
+    let x=0,y=0,w=e.offsetWidth,h=e.offsetHeight; for(let q=e;q&&q!==P;q=q.offsetParent){ x+=q.offsetLeft; y+=q.offsetTop; } return {x,y,w,h,cx:x+w/2,cy:y+h/2}; };
+  const fl={}; P.querySelectorAll('.fl6').forEach(e=>{ const k=e.dataset.fr, o=P.querySelector(`[data-key="${k}"]`); if(!o||!e.offsetWidth) return; const a=box(o), b=box(e); fl[k]=[a,b]; e.style.setProperty('--dx',(a.cx-b.cx).toFixed(1)+'px'); e.style.setProperty('--dy',(a.cy-b.cy).toFixed(1)+'px'); });
+  P.querySelectorAll('[data-ar]').forEach(g=>{ const f=fl[g.dataset.ar]; if(!f) return; const [a,b]=f, d=g.dataset.d, u=d==='L'?-1:1, O=box(g.closest('svg').parentElement);
+    const S=d==='D'?[a.cx,a.y+a.h-2]:d==='S'?[a.x+a.w+10,a.cy]:[a.cx+u*(a.w/2+3),a.cy], E=d==='D'?[b.cx,b.y+1]:d==='S'?[b.x-8,b.cy]:[b.cx+u*(b.w/2+5),b.cy], C=d==='D'?[(S[0]+E[0])/2,(S[1]+E[1])/2]:d==='S'?[(S[0]+E[0])/2,Math.max(S[1],E[1])+30]:[u*Math.max(u*S[0],u*E[0])+u*34,(S[1]+E[1])/2+8];
+    const t=[E[0]-C[0],E[1]-C[1]], L=Math.hypot(...t)||1, ux=t[0]/L, uy=t[1]/L, B=[E[0]-ux*11,E[1]-uy*11], q=(x,y)=>`${(x-O.x).toFixed(1)} ${(y-O.y).toFixed(1)}`, [dr,hd]=g.children;
+    dr.setAttribute('d',`M${q(...S)}Q${q(...C)} ${q(...B)}`); hd.setAttribute('d',`M${q(...E)}L${q(E[0]-ux*14-uy*7,E[1]-uy*14+ux*7)}L${q(E[0]-ux*14+uy*7,E[1]-uy*14-ux*7)}Z`); }); });
+{ const old=layoutExtra; layoutExtra = r => { old(r); flyRun6(r); }; }

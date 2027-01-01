@@ -30,11 +30,13 @@ const UN = t => `<span class="un">${t}</span>`, UANS = t => `<b class="uans">${t
 function US(o){
   const s=o.s, on={[o.k]:s.k,[o.u]:s.u}, sv=(n,t,c='')=>{ const v=AT(n); return `<div class="${c}${v.c}"${v.t}>${t}</div>`; };
   const fig=RT(o.deg, o.side, {on, tags:on, q:o.both?'':o.u, lab:o.lab, x:0, y:o.tag?46:34, extra:o.extra, ld:o.ld, tdt:o.tdt, td2:o.td2, fit:o.fit, top:o.top});
+  /* 式の 数は 図から 飛んで くる（③-1。o.fly＝[分母の 数, 分子の 文字]） */
+  const fg=o.fly?fig.replace(/<text class="gln([^>]*)>([^<]*)</g,(m,a,t)=>{ const i=o.fly.indexOf(t); return i<0?m:`<text data-key="${'ku'[i]}" class="gln${a}>${t}<`; }):fig;
   const rows=o.both ? sv(s.k,`わかっている値は ${CH(o.k)}<span class="${AT(s.u).c}"${AT(s.u).t}> と ${CH(o.u)}</span>`)
     : sv(s.k,`わかっている値は ${CH(o.k)}`)+sv(s.u,`求めたい値は ${CH(o.u)}`);
   const ask=s.q?(v=>`<div class="uask${v.c}"${v.t}>2つとも 入っているのは？</div>`)(AT(...s.q)):'';
   return PG((o.tag?ptag(o.tag):'')+`<div class="uh${o.tag?' p':''}">${o.hd}</div>`,
-    fig + `<div class="upan">${rows}<div class="uslot">${ask}${sv(s.w,`${CH(o.k)} と ${CH(o.u)} が 入っている<br><em>${FN(o.f)}</em> を 使う`,'ures')}</div></div>`
+    fg + `<div class="upan">${rows}<div class="uslot">${ask}${sv(s.w,`${CH(o.k)} と ${CH(o.u)} が 入っている<br><em>${FN(o.f)}</em> を 使う`,'ures')}</div></div>`
     + CARDS(o.k,o.u,o.f,s)
     + `<div class="ueq${o.both?" both":""}">${o.eq.map(r=>`<div class="ur lh" data-s="${r[2]}"><span class="ul">${r[0]}</span><span>＝</span><span class="uv">${r[1]}</span></div>`).join('')}</div>` + (o.more||''));
 }
@@ -75,12 +77,13 @@ const STEPS2 = (e,f) => W1(e.sw,e.sw+1,`<b>左右を 入れかえる</b>`,'left:
 /* 辺の 長さの 例（③-1）。s＝{k,u,a（問いかけ）,w,e:[式の 番 5つ]}、sb・ub＝図の 中の 色の 枠 */
 const FEX = o => { const s=o.s, u=o.u, on={sha:s.k,[u]:s.u};
   const L=FRM('fmL',62.8,240,1.97,f=>FTRI(f,[78.5,322.6],[210.8,259.7],{},on,{lab:'20°'})
-    + `<div class="fb c-sha pr" style="left:${f.px(55.5)}px;top:${f.px(27.3)}px;width:${f.px(22.6)}px;height:${f.px(22.6)}px"><span>10</span></div>` + f.FB(o.ub,'c-'+u,s.u,'x')
+    + `<div class="fb c-sha pr" style="left:${f.px(55.5)}px;top:${f.px(27.3)}px;width:${f.px(22.6)}px;height:${f.px(22.6)}px"><span>${SK6('k','10')}</span></div>` + f.FB(o.ub,'c-'+u,s.u,SK6('u','x'))
     + `<div class="fpn" style="left:0;top:${f.px(137.3)}px;width:${f.px(218)}px;height:${f.px(93)}px"></div>`
     + f.T(74,389,'わかっている値は') + f.FB([152.8,386.3,175.4,408.9],'c-sha',s.k,'斜') + f.T(178,389,'、求めたい値は') + f.FB([247.8,386.3,270.4,408.9],'c-'+u,s.u,ROLE[u])
     + f.AR(143.4,418.8) + f.FB([117.3,437.3,195.8,459.8],'c-bl',s.w,FN(o.f)) + f.T(199,440,'を使う。'));
   const E=363.5, fn=`${FN(o.f)}20°`, h=o.st&&o.st.sh, V=(t,x,y,w,w2,c)=>h?MV(t,x,y,w2,c).replace('mvi','mvi hid'):MV(t,x,y,w,c), e=s.e, g=o.st, D10=g&&g.sh?`<span class="cxw">10${CXL(g.x,g.x+1,'late')}</span>`:g?`<span class="cxw">10<i class="rg gwv" data-wa="${g.mg}" data-wb="${g.m}"></i>${CXL(g.c,g.x+1)}</span>`:'10', pv=o.v.replace(/^0\.(\d)/,(_,a)=>`0.<span class="cxw">${a}${g?DPT(g.p||g.a,g.a+1):DPT(e[3],e[3]+1)}</span>`);
-  const Rr=FRM('fmR',293.9,272.6,2.33,f=>f.FB([293.9,272.6,418.9,318],'c-bl bd',e[0],[fn,FRC('x','10')],E)+f.FB([328.9,321.8,453.9,363.3],'c-bl',e[1],g?[MV(FRC('x',D10),117,-110,1.3),MV(fn,-200,-110,.5)]:[FRC('x',D10),fn],E)
+  const Rr=FRM('fmR',293.9,272.6,2.33,f=>(h?f.FB([293.9,272.6,418.9,318],'c-bl bd',e[0],[fn,FRC(FL6('u','x',1.7,FLC[u]),FL6('k','10',.4,FLC.sha))],E)
+      : f.FB([293.9,272.6,418.9,318],'c-bl bd',e[0],[fn,`<span class="lh" data-s="${e[0]+1}">${FRC(FL6('u','x',0,FLC[u],e[0]+2),FL6('k','10',0,FLC.sha,e[0]+1))}</span>`],E).replace(`data-wb="${e[0]+1}"`,`data-wb="${g.q}"`) + AR6(e[0]+1,e[0]+2,[['k','S',FLC.sha]]) + AR6(e[0]+2,g.q,[['u','S',FLC[u]]]) + W1(e[0],g.q,`${FN(o.f)} ＝ ${CH('sha')} 分の ${CH(u)}`,'left:310px;top:20px;font-size:28px'))+f.FB([328.9,321.8,453.9,363.3],'c-bl',e[1],g?[MV(FRC('x',D10),117,-110,1.3),MV(fn,-200,-110,.5)]:[FRC('x',D10),fn],E)
     + f.FB([328.9,364.8,483.4,396],'c-bl',e[2],g?[V('x',0,-106,0,1.7),V('10 × ',177,-88,.5,2.3,'#e07b00')+V(fn,-79,-88,0,1.7)]:['x',`10 × ${fn}`],E)+f.FB([356.5,397.3,483.4,428.5],'c-bl',e[3],['',g?V('10 × ',-27,-76,0,1)+V(pv,142,-285,.2,1):`10 × ${pv}`],E)+f.FB([356.5,429.8,452.8,461],'c-an',e[4],['',g?V(o.ans,95,-76,0,1.1):o.ans],E)
     + (h?STEPS2(g,o.f):g?STEPS(g,o.f):''));
   return PG(`<div class="uh">${o.hd}</div>`, ASK('sha',u,s.a,s.w)+CARDS('sha',u,o.f,s)+L+Rr, 'uform'); };
@@ -95,7 +98,7 @@ const PFIG = (n, x, deg, side, o={}) => `<div class="upf" style="--x:${x}px"><b>
 D31 = r'''
 const KK = GK + '　③-1';
 const S = (f,a) => `${FN(f)}${a}°`;
-const e1 = FEX({hd:`例 ⑴　${UP('AC')} の 長さ`, u:'yok', f:'cos', ub:[136.4,327.3,158.9,349.9], v:'0.9397', ans:'9.397', st:{q:6,sg:7,sw:8,mg:9,m:10,c:11,x:12,tg:13,t:14,v:15,pg:16,p:17,a:18}, s:{k:1,u:2,a:3,w:4,e:[5,8,12,15,18]}});
+const e1 = FEX({hd:`例 ⑴　${UP('AC')} の 長さ`, u:'yok', f:'cos', ub:[136.4,327.3,158.9,349.9], v:'0.9397', ans:'9.397', st:{q:8,sg:9,sw:10,mg:11,m:12,c:13,x:14,tg:15,t:16,v:17,pg:18,p:19,a:20}, s:{k:1,u:2,a:3,w:4,e:[5,10,14,17,20]}});
 const e2 = FEX({hd:`例 ⑵　${UP('BC')} の 長さ`, u:'tat', f:'sin', ub:[215.4,279.3,237.9,301.9], v:'0.3420', ans:'3.42', st:{sh:1,sw:4,x:5,v:6,a:7}, s:{k:1,u:1,a:1,w:2,e:[3,4,5,6,7]}});
 const PA = `プリント問題③-1${UP('A')}`, PBH = `プリント問題③-1${UP('B')}`, PCH = `プリント問題③-1${UP('C')}`;
 const LEAD = (t, m) => `<div class="uph">◎${t}</div><div class="upl">${m}</div>`;
@@ -103,7 +106,7 @@ const pA = PG('', LEAD(PA, '図の 直角三角形 '+UP('ABC')+' に おいて�
   + PFIG('⑴', 90, 40, {sha:'10',tat:'y',yok:'x'}, {lab:'40°'}) + PFIG('⑵', 640, 20, {tat:'x',yok:'10'}, {lab:'15°',fit:[300,170]})
   + `<div class="ukey low">まず <b>どの 三角比を 使うか</b> 選ぼう</div>`, 'uprob');
 const Q = (o, u, v, n, k, num, ans) => US(Object.assign({tag:PA, s:{k:1,u:1,w:2},
-  eq:[[S(o.f,n), CF(o.f,v,k), 3], [v, `${k} × ${S(o.f,n)}`, 4], ['', `${k} × ${num}`, 5], ['', UANS(ans), 5]], u}, o));
+  fly:[k,v], eq:[[S(o.f,n), CF(o.f,FL6('u',v,1.7,FLC[u]),FL6('k',k,.4,FLC[o.k])), 3], [v, `${k} × ${S(o.f,n)}`, 4], ['', `${k} × ${num}`, 5], ['', UANS(ans), 5]], u}, o));
 const a1 = Q({hd:'⑴　x の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'cos'}, 'yok', 'x', 40, '10', '0.7660', '7.66');
 const a2 = Q({hd:'⑴　y の 値', deg:40, lab:'40°', side:{sha:'10',tat:'y',yok:'x'}, k:'sha', f:'sin'}, 'tat', 'y', 40, '10', '0.6428', '6.428');
 const a3 = Q({hd:'⑵　x の 値', deg:20, lab:'15°', side:{tat:'x',yok:'10'}, k:'yok', f:'tan'}, 'tat', 'x', 15, '10', '0.2679', '2.679');
@@ -132,7 +135,7 @@ const bl = {deg:52, lab:'52°', side:{tat:'？ m',yok:'40 m'}, extra:BLD, ld:54,
 const pC = PG('', LEAD(PCH, '図の ような ビルを、40 m 離れた 地点 '+UP('A')+' から 見上げたら、<br>見上げる 角度は 52° でした。ビルの 高さ '+UP('BC')+' は 何 m ですか。<br>小数第1位を 四捨五入して 答えなさい。').replace(/ m /g,` ${UP('m')} `)
   + PFIG('', 330, 52, bl.side, {lab:'52°', extra:BLD, fit:[330,260], tdt:80, td2:64}), 'uprob bl');
 const c1 = US(Object.assign({tag:PCH, hd:`${UP('BC')} を x ${UP('m')} と する`, k:'yok', u:'tat', f:'tan', s:{k:1,u:1,w:2}, tdt:122, fit:[270,158], top:72,
-  eq:[[S('tan',52), CF('tan','x','40'), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', `4<span class="cxw">0${CXL(6,99)}</span> × 1.<span class="cxw">2${DPT(6,99)}</span>799`, 5], ['', '4 × 12.799', 6], ['', `51.${'<span class="rd rk" data-o="10">1<i class="cxl gwv late" data-wa="10" data-wb="99"></i><span class="rh gwv" data-wa="10" data-wb="11">小数第1位は ここ</span></span>'}${RZ('96',10)}<span class="gwv" data-wa="10" data-wb="99">${UN('1 は 切り捨て')}</span>`, 9]],
+  fly:['40','x'], eq:[[S('tan',52), CF('tan',FL6('u','x',1.7,FLC.tat),FL6('k','40',.4,FLC.yok)), 3], ['x', `40 × ${S('tan',52)}`, 4], ['', `4<span class="cxw">0${CXL(6,99)}</span> × 1.<span class="cxw">2${DPT(6,99)}</span>799`, 5], ['', '4 × 12.799', 6], ['', `51.${'<span class="rd rk" data-o="10">1<i class="cxl gwv late" data-wa="10" data-wb="99"></i><span class="rh gwv" data-wa="10" data-wb="11">小数第1位は ここ</span></span>'}${RZ('96',10)}<span class="gwv" data-wa="10" data-wb="99">${UN('1 は 切り捨て')}</span>`, 9]],
   more:`<div class="ufin lh" data-s="11">約 <b>51 ${UP('m')}</b></div>`+HISSAN(7)+W1(6,7,'40 の 0 を とって<br>→ <b>小数点を 右に 1つ</b>','','hnt')}, bl, {side:{tat:'x',yok:'40 m'}, td2:52, tdt:92})).replace('class="gln q" ','class="gln q bm" ').replace('class="ueq','class="ueq hq');
 /* 説明の あとの「今から やること」（先生の 指示 12/31）：1 プリントの 続き → 2 演習プリント（提出）→ 3 問題集。縦に 同じ 内容が そろう。1クリックで 1つ */
 const TODO = rows => `<div class="tdh">今から <b>やること</b></div><div class="tdl">${rows.map(([t,sub,items],i)=>`<div class="tdr lh" data-s="${i+1}"><i>${i+1}</i><div class="tdt">${t}${sub?`<small>${sub}</small>`:''}</div>${items.length?`<div class="tdc">${items.map(([n,m])=>`<div><b>${n}</b><span>${m}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div>`;

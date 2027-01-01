@@ -18,6 +18,11 @@ i = h.index('{', h.rindex('window.KDATA=')); d, n = json.JSONDecoder().raw_decod
 miss = [f"{l['page']+1}-{l['step']}" for l in d['lines'] if not d['snd'].get(l['uid'])]
 assert not miss, '音声の ない 行：' + ' '.join(miss)
 now = open(os.path.join(os.path.dirname(out), 'jugyo', deck + '.html'), encoding='utf-8').read()
+TXT = open(os.path.join(B, 'narration', deck + '.txt'), encoding='utf-8').read(); W, pg = set(), -1
+for l in TXT.splitlines():
+    if l.startswith('=='): pg += 1
+    elif re.match(r'\d+録?:', l): W.add((pg, int(re.match(r'\d+', l)[0])))
+if SW: assert W == {(l['page'], l['step']) for l in d['lines']}, 'スライドの クリックが 録音の ときと 変わって いる → 先生に 書き出し直して もらう'   # 2027-01-01（③-1 v2.6）
 if SW: h = now[:now.rindex('</body>')] + h[h.rindex('<script>window.KDATA='):]
 elif h[:h.rindex('<script>window.KDATA=')].rstrip() != now[:now.rindex('</body>')].rstrip(): print('注意：スライドが 今の 版と ちがいます')
 f = lambda k: k + '_音声つき'
