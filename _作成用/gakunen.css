@@ -476,3 +476,9 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .dr9.v .d-a{stroke-width:34;stroke-dasharray:1 2;stroke-dashoffset:1}.dr9.v.show .d-a{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) .3s ease-in-out}.dr9.v.show .u-r{transform:rotate(var(--r));transition:transform var(--t) .3s ease-in-out}.dr9.v.show .d-p,.ap9.sv.show{transition:opacity .35s calc(var(--t) + .3s)}
 .wd9.show,.at9.sv.show{transition-delay:1.9s}.wd9.show .v-in{animation:wd9 .6s 2.1s 2 ease-in-out}@keyframes wd9{50%{fill:#ff9a1f}}
 .vb.on.ob.ob{background:none}.vb.ob>b{position:absolute;inset:0;border-radius:4px}.vb.b-tat>b{background:#d6e3bc}.vb.b-yok>b{background:#a9e6c7}.vb.b-sha>b{background:#f2dbdb}
+/* 例1 ③：② の ＋・− が 矢印に そって 移る */
+.sgf{position:absolute;top:0;bottom:0;width:32px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:35px;font-weight:700;z-index:4}.sgf.f-tat{left:calc(50% - 41px);--dx:452px;--dy:-247px;--w:1.5s}.sgf.f-yok{left:calc(50% - 56px);--dx:467px;--dy:-248px;--w:3.1s}
+.sgf.sv{transition:none}.sgf.show{animation:sgf .9s var(--w) ease-in-out backwards}@keyframes sgf{from{transform:translate(var(--dx),var(--dy))}}
+.sga{position:absolute;left:0;top:0;z-index:3;pointer-events:none}.sga .l{fill:none;stroke:#e07b00;stroke-width:5;stroke-dasharray:1 2}.sga .h{fill:#e07b00}.sga rect{fill:none;stroke:#e07b00;stroke-width:4}.sga .f-tat{--w:1s}.sga .f-yok{--w:2.6s}
+.sga.wv-on .l{animation:sgl .5s var(--w) ease-out backwards}@keyframes sgl{from{stroke-dashoffset:1.1}}.sga.wv-on .h{animation:sgo .15s calc(var(--w) + .4s) backwards}.sga.wv-on rect{animation:sgo .3s .9s backwards}.sga.wv-on rect.b{animation-delay:2.5s}@keyframes sgo{from{opacity:0}}
+.sgf{border-radius:4px 0 0 4px}.sgf.f-tat{background:#d6e3bc}.sgf.f-yok{background:#a9e6c7}

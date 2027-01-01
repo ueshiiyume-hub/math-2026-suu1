@@ -1816,6 +1816,12 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .dr9.v .d-a{stroke-width:34;stroke-dasharray:1 2;stroke-dashoffset:1}.dr9.v.show .d-a{stroke-dashoffset:0;transition:stroke-dashoffset var(--t) .3s ease-in-out}.dr9.v.show .u-r{transform:rotate(var(--r));transition:transform var(--t) .3s ease-in-out}.dr9.v.show .d-p,.ap9.sv.show{transition:opacity .35s calc(var(--t) + .3s)}
 .wd9.show,.at9.sv.show{transition-delay:1.9s}.wd9.show .v-in{animation:wd9 .6s 2.1s 2 ease-in-out}@keyframes wd9{50%{fill:#ff9a1f}}
 .vb.on.ob.ob{background:none}.vb.ob>b{position:absolute;inset:0;border-radius:4px}.vb.b-tat>b{background:#d6e3bc}.vb.b-yok>b{background:#a9e6c7}.vb.b-sha>b{background:#f2dbdb}
+/* 例1 ③：② の ＋・− が 矢印に そって 移る */
+.sgf{position:absolute;top:0;bottom:0;width:32px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:35px;font-weight:700;z-index:4}.sgf.f-tat{left:calc(50% - 41px);--dx:452px;--dy:-247px;--w:1.5s}.sgf.f-yok{left:calc(50% - 56px);--dx:467px;--dy:-248px;--w:3.1s}
+.sgf.sv{transition:none}.sgf.show{animation:sgf .9s var(--w) ease-in-out backwards}@keyframes sgf{from{transform:translate(var(--dx),var(--dy))}}
+.sga{position:absolute;left:0;top:0;z-index:3;pointer-events:none}.sga .l{fill:none;stroke:#e07b00;stroke-width:5;stroke-dasharray:1 2}.sga .h{fill:#e07b00}.sga rect{fill:none;stroke:#e07b00;stroke-width:4}.sga .f-tat{--w:1s}.sga .f-yok{--w:2.6s}
+.sga.wv-on .l{animation:sgl .5s var(--w) ease-out backwards}@keyframes sgl{from{stroke-dashoffset:1.1}}.sga.wv-on .h{animation:sgo .15s calc(var(--w) + .4s) backwards}.sga.wv-on rect{animation:sgo .3s .9s backwards}.sga.wv-on rect.b{animation-delay:2.5s}@keyframes sgo{from{opacity:0}}
+.sgf{border-radius:4px 0 0 4px}.sgf.f-tat{background:#d6e3bc}.sgf.f-yok{background:#a9e6c7}
 
 /* ===== 手書き ===== */
 #ink{position:fixed;left:0;top:0;z-index:15;pointer-events:none;touch-action:none}
@@ -2762,7 +2768,7 @@ const PG = (hd, body, cls='') => `<div class="card abs dcard gkcard tcard ${cls}
 
 const PNO_OVERRIDE = {"①-1": "1・2", "①-2": "3", "①-3・①-4": "4", "②-1": "5", "③-1": "6・7", "③-2": "8", "④-1": "9", "⑤-1・⑤-2": "10・11・12", "⑤-3・⑤-4": "13・14", "⑤-5": "15"};
 /* ====== このプリントのスライド ====== */
-const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.17_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "1-3_特別角の三角比";
+const SERIES = [{"f": "1-1_三角比", "no": "①-1", "t": "三角比", "v": "1.7_2026-12-31"}, {"f": "1-2_三平方の定理", "no": "①-2", "t": "三平方の定理", "v": "1.8_2026-12-31"}, {"f": "1-3_特別角の三角比", "no": "①-3・①-4", "t": "特別角の 三角比", "v": "1.6_2026-12-31"}, {"f": "2-1_三角比の表", "no": "②-1", "t": "三角比の表", "v": "1.5_2026-12-31"}, {"f": "3-1_三角比の利用", "no": "③-1", "t": "三角比の利用", "v": "2.5_2026-12-31"}, {"f": "3-2_角度を求める", "no": "③-2", "t": "角度を 求める", "v": "1.5_2026-12-31"}, {"f": "4-1_三角比の相互関係", "no": "④-1", "t": "三角比の 相互関係", "v": "1.4_2026-12-31"}, {"f": "5-1_三角比の拡張", "no": "⑤-1・⑤-2", "t": "三角比の 拡張", "v": "3.8_2027-01-01"}, {"f": "5-3_三角比の値", "no": "⑤-3・⑤-4", "t": "三角比の 値", "v": "1.18_2027-01-01"}, {"f": "5-5_三角比の相互関係", "no": "⑤-5", "t": "三角比の 相互関係", "v": "1.0_2027-01-01"}], ME = "1-3_特別角の三角比";
 const VER = '<i class="nv">ver</i> 1.6　2026-12-31';
 
 const STD = {A:[50,300], B:[410,30], C:[410,300]};
