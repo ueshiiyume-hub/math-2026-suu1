@@ -7,6 +7,7 @@ from decks_gk3 import COMMON, END
 def add(decks):
     decks['6-1_三角形の面積'] = ('⑥-1 三角形の面積', COMMON + GEO6 + D61 + END)
     decks['6-2_正弦定理'] = ('⑥-2 正弦定理', COMMON + GEO6 + SIN6 + D62 + END)
+    decks['6-3_正弦定理_外接円'] = ('⑥-3 正弦定理（外接円の半径）', COMMON + GEO6 + SIN6 + D63 + END)
 
 GEO6 = r'''
 const V = t => `<i class="v">${t}</i>`, FV = (f,a) => `<span class="ftn">${FN(f)}&thinsp;${/^[A-C]$/.test(a)?V(a):a}</span>`, R2 = SQ('2'), R3 = SQ('3');
@@ -187,5 +188,67 @@ const todo = PG('', TODO([['プリントの続き',UP('No.17'),[[`⑥-2${UP('A')
 DECK = {title:'⑥-2 正弦定理', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">正弦定理</span>', '向かい合う 辺と 角が セット', '公式は 図で 覚える', fpol('辺と 角', '辺の 長さ', '2セット'), '「＝」で 結ぶ')},
   {name:'向かい合う 辺と 角', html:PO}, {name:'2セット だけ 使う', html:TW}, {name:'セット探し ⑴', html:F1S}, {name:'セット探し ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-2A', html:Q1}
+]};
+"""
+
+D63 = r"""
+const KK = GK + '　⑥-3', TR = `2${V('R')}`, RR = V('R');
+/* 外接円：t の 3頂点を 通る 円（中心 O・半径 r） */
+const CC6 = t => { const [A,B,C]=['A','B','C'].map(n=>t.P[n]), q=p=>p[0]*p[0]+p[1]*p[1], d=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1]));
+  const O=[(q(A)*(B[1]-C[1])+q(B)*(C[1]-A[1])+q(C)*(A[1]-B[1]))/d,(q(A)*(C[0]-B[0])+q(B)*(A[0]-C[0])+q(C)*(B[0]-A[0]))/d]; return {O,r:Math.hypot(A[0]-O[0],A[1]-O[1])}; };
+const CI6 = (c,at=AT(0)) => `<circle class="ci6${at.c}"${at.t} pathLength="1" cx="${c.O[0]}" cy="${c.O[1]}" r="${c.r}"/>`;
+/* 半径（中心 → 頂点 n）：lit の 間は 太く。RP6＝半径の まん中から 横に d ずらした 点（R の 丸の 場所） */
+const RL6 = (t,c,n,at=AT(0),lit=[]) => `<g class="${at.c}"${at.t}>${[['',''],...lit.map(([a,b])=>[' on gwv',` data-wa="${a}" data-wb="${b}"`])].map(([k,w])=>`<path class="rl63${k}"${w} d="M${_p(c.O)}L${_p(t.P[n])}"/>`).join('')}<circle class="o63" cx="${c.O[0]}" cy="${c.O[1]}" r="5"/></g>`;
+const RP6 = (t,c,n,d,u=.5) => { const m=MX6(c.O,t.P[n],u), v=_U(_V(c.O,t.P[n])); return [m[0]-v[1]*d,m[1]+v[0]*d]; };
+/* 正弦定理の つづき */
+const TC = T6('BCA',45,104,74,52,68,3), CT = CC6(TC);
+const FR3 = L => L.map(([n,i])=>`<span class="cw">${i?'＝ ':''}<b class="ft6 s${n}">${SF6(n,V(n.toLowerCase()),n)}</b>`);
+const ABC3 = [['A',0],['B',1],['C',2]];
+const PO = PG(`<div class="uh">正弦定理には、<b class="x9">つづき</b> が ある</div>`, FG6(10,110,500,400, `<polygon class="e6 pk" points="${PT6(TC)}"/>${CI6(CT,AT(1))}${ABC3.map(([n])=>WS6(TC,n,13)).join('')}<polygon class="e6" points="${PT6(TC)}"/>`
+      + `<path class="rl63 d63 gwv" data-wa="3" data-wb="99" d="M${_p(CT.O)}L${_p([2*CT.O[0]-TC.P.B[0],2*CT.O[1]-TC.P.B[1]])}"/>` + RL6(TC,CT,'B',AT(2),[[3,99]]) + VN6(TC,9),
+      `<div class="sv" data-s="2">${BL6(RP6(TC,CT,'B',26,.42),RR,{r:20,c:'sR',lit:[[2,3]]})}</div>`)
+  + `<div class="fc6 s62 s63" style="left:540px;top:130px;width:590px;height:190px"><h4>正弦定理</h4><div>${FR3(ABC3).map(x=>x+'</span>').join('')}<span class="lh" data-s="4">＝ <b class="ft6 sR">${TR}</b></span></div></div>`
+  + N4(0,1,'⑥-2 で 使った 形',600,360,'l') + N4(1,2,'3つの 頂点を 通る 円 ＝ <b>外接円</b>',560,360,'l') + N4(2,3,`中心から 頂点まで ＝ <b>半径 ${RR}</b>`,560,360,'l') + N4(3,4,`端から 端まで ＝ 直径 <b>${TR}</b>`,560,360,'l') + B4(4,99,`どの セットも 直径 <b>${TR}</b> と 同じ！`,560,360,'l'), 'uq6');
+/* 使うのは 1セットと 2R */
+const TW = PG(`<div class="uh">外接円の 問題で 使うのは、<b class="x9">1セット と ${TR}</b></div>`, FG6(10,110,500,400, `<polygon class="e6 pk" points="${PT6(TC)}"/>${CI6(CT)}${DB6(TC,'A',AT(1),.08,.72,8)}${ABC3.map(([n])=>WS6(TC,n,13)).join('')}<polygon class="e6" points="${PT6(TC)}"/>${RL6(TC,CT,'B',AT(0),[[1,99]])}`,
+      BL6(RP6(TC,CT,'B',26,.42),RR,{r:20,c:'sR',lit:[[1,99]]}) + ABC3.map(([n])=>BL6(TC.side(n.toLowerCase(),n==='A'?22:26),V(n.toLowerCase()),{r:26,c:'s'+n,lit:n==='A'?[[1,99]]:[]})+BL6(TC.at(n,-12),V(n),{r:24,c:'s'+n,lit:n==='A'?[[1,99]]:[]})).join(''))
+  + `<div class="fc6 s62 s63" style="left:540px;top:110px;width:590px;height:190px"><h4>正弦定理</h4><div>${FR3(ABC3).map((x,i)=>x+(i?'<i class="cut6 gwv" data-wa="1" data-wb="99"></i>':'')+'</span>').join('')}<span>＝ <b class="ft6 sR">${TR}</b></span></div></div>`
+  + `<div class="two6 lh" data-s="2"><small>覚えるのは この 形</small><span class="rs6"><b class="ft6 sR">${TR}</b> ＝ ${FRC(pq('e','A','辺'),pq('g','A',FN('sin')))}</span></div>`
+  + B4(0,1,'全部 使う？',600,340,'l') + N4(1,2,`<b>1セット</b> だけで ${RR} が わかる`,600,340,'l') + B4(3,99,`<b>外接円</b> と きたら <b>${TR}</b>！`,600,500,'l'), 'uq6');
+/* セット探し：数は 3つ。向かい合って いるのは 1組 だけ。g＝使う 組 [角, 辺, 角度]、xa・xs＝使わない 角・辺 */
+const FD = o => { const t=o.t, c=CC6(t), [n,x,v]=o.g, m=n.toLowerCase();
+  return PG(`<div class="uh">${RR} を 求めたい。使う <b class="x9">1セット</b> は どれ？　${o.q}</div>`, FG6(20,100,500,410, `<polygon class="e6 gr" points="${PT6(t)}"/>${CI6(c)}${DB6(t,n,AT(1),.08,.48,8)}${WS6(t,n,13)}${o.xa?WD6(t,o.xa[0],13,AT(0),'s0'):''}<polygon class="e6" points="${PT6(t)}"/>${RL6(t,c,o.rv,AT(0),[[2,99]])}${VN6(t,9)}`,
+      BL6(t.side(m,o.sd||19),x,{r:28,c:'s'+n,lit:[[1,99]]}) + AS6(t,n,o.ad,v,[[1,99]]) + (o.xa?AG6(t.at(o.xa[0],o.xd),o.xa[1],'s0'):'') + (o.xs?BL6(t.side(o.xs[0],19),o.xs[1],{r:28,c:'s0'}):'') + BL6(RP6(t,c,o.rv,o.rd),RR,{r:19,c:'sR',lit:[[2,99]]}))
+    + `<div class="eqs6 e63"><span class="lh" data-s="2"><b class="ft6 sR">${TR}</b> ＝</span><span class="lh" data-s="1"><b class="ft6 s${n}">${SF6(...o.g)}</b></span></div>`
+    + N4(1,2,`<b>向かい合う</b> のは ${x} と ${v}`,600,370,'l') + N4(2,3,`1セット ＝ <b>${TR}</b>`,600,370,'l') + B4(3,99,o.last,600,370,'l'), 'uq6'); };
+const F1S = FD({q:'⑴',t:T6('ABC',42,98,88,60,45,3),g:['B','4','45°'],ad:29,xa:['A','60°'],xd:25,rv:'C',rd:24,last:'60° の 向かいの 辺は わからない<br>→ <b>使わない</b>'});
+const F2S = FD({q:'⑵',t:T6('BCA',38,46,100,28.7,31.3,3),g:['A','5','120°'],ad:19,xs:['c','3'],rv:'C',rd:24,sd:15,last:'3 の 向かいの 角は わからない<br>→ <b>使わない</b>'});
+/* 途中式：プリントの 6つの 枠。e＝番 {g:「2倍」が じゃま, m:両辺 ÷2, c:消える, x:2行目, r:上÷下, d:3行目, v:値, h:すぐ 後ろ だけ, f:1つ目を ひっくり返す, f2:2つ目, k:約分, end:答え}。o.q＝問（1クリック ＝ 1行） */
+const H6 = 1.95, R6P = o => { const t=o.t, c=CC6(t), k=2, bx=o.bx, lw=o.lw*k, rx=bx+lw+108, W=o.rw*k, ys=[0,50.4,95.1,128.5,173.2,217.9].map(v=>28+v*H6), hs=[48.2,42.5,31.2,42.5,42.5,o.ah||31.2].map(v=>v*H6), [n,x,v]=o.s, e=o.e, [v1,v2]=o.vg, sn=FV('sin',v), m=n.toLowerCase();
+  const fig=FG6(0,0,350,330, `<polygon class="e6 gr" points="${PT6(t)}"/>${CI6(c)}${DB6(t,n,AT(1),.06,o.u2||.5,6)}${WS6(t,n,13)}<polygon class="e6" points="${PT6(t)}"/>${RL6(t,c,o.rv,AT(0),[[2,4]])}${VN6(t,8)}`,
+    BL6(t.side(m,o.sd),x,{r:26,c:'s'+n,lit:[[1,2],[4,5]]}) + AS6(t,n,o.ad,v,[[1,2],[5,6]]) + BL6(RP6(t,c,o.rv,o.rd),RR,{r:18,c:'sR',lit:[[2,4]]}));
+  const r=(i,w,cl,s,h,z)=>RW6(rx,ys[i],w,hs[i],cl,s,h,z), nt=(i,x1,x2,h,s)=>NT6(x1,ys[i]+hs[i]*.62,x2,ys[i+1]+hs[i+1]*.4,`<span class="nt62">${h}</span>`,s), y0=ys[0]+hs[0]/2-26, gl=rx+W+84, lt=o.q?' late':'', op=w=>`<b class="op6" style="--w:${w}s">`, lh=(s,h)=>`<span class="lh" data-s="${s}">${h}</span>`;
+  return PG(o.head, `<div class="p6 s6p" style="left:24px;top:${o.top||76}px">${fig}<div class="hd6" style="left:${bx}px;top:-8px">正弦定理より</div>` + ys.map((y,i)=>`<span class="eq6" style="left:${rx-18}px;top:${y+hs[i]/2}px">＝</span>`).join('')
+    + RW6(bx,ys[0],lw,hs[0],'w',3,TK6('sR',`<span class="cx6">2${o.q?'':`<i class="rg gwv" data-wa="${e.g}" data-wb="${e.m}"></i>`}${CX6(e.c,e.x+1,lt)}</span>${RR}`,3,4)) + r(0,W,'w',4,SF6(n,x,v,4),6)
+    + `<div class="fn3 gwv x10" data-wa="${e.m}" data-wb="${e.x+1}" style="left:${bx+lw+8}px;top:${y0}px">÷ <span class="cx6">2${CX6(e.c,e.x+1,lt)}</span></div>` + W6(e.m,e.x,SK6('m','÷ 2'),rx+W+12,y0,'x10')
+    + (o.q?W6(e.m,e.x,'<b>両辺を</b> ÷ 2<br>左は 消える',gl,y0-8):W6(e.g,e.c,`左を ${RR} だけに したい`,gl,y0-34,'goal')+W6(e.m,e.c,'→ <b>両辺を</b> ÷ 2',gl,y0+34)+W6(e.c,e.x,`左は 2 ÷ 2 で 消える<br>右には <b>÷ 2</b> が 残る`,gl,y0-8))
+    + RW6(bx+lw-72,ys[1],72,hs[1],'',e.x,RR) + r(1,W,'',e.x,`${FRC(SK6('n',x),SK6('d',sn))} &thinsp;${FL6('m','÷ 2',0,OR6)}`)
+    + r(2,W,'',e.d,`${FL6('n',x,.2,OR6)} ${op(1.5)}÷</b> ${FL6('d',sn,.5,BU6)} ${op(0)}÷</b> 2`) + AR6(e.d,e.d+1,[['n','L',OR6],['d','D',BU6]])
+    + r(3,W,'',e.v,`${x} ${op(0)}÷</b> <span class="cx6">${FRC(SK6('a',v1),SK6('b',v2))}<i class="rg gwv" data-wa="${e.h}" data-wb="${e.f+1}"></i></span> ${op(0)}÷</b> <span class="cx6">${SK6('e','2')}<i class="rg gwv" data-wa="${o.q?e.h:e.f2}" data-wb="${e.f2+1}"></i></span>`)
+    + r(4,W,'',e.f,`${F1(x)} ${op(1.5)}×</b> ${FRC(FL6('b',o.r5[0],.3,BU6),FL6('a',o.r5[1],.3,OR6))}${lh(e.f2,`&thinsp;${op(0)}×</b> ${FRC('1',o.q?FL6('e',o.r5[2],.3,OR6):FL6('e',o.r5[2],.2,OR6,e.f2))}`)}`,e.end)
+    + AR6(e.f,e.f+1,[['a','L',OR6],['b','R',BU6],...(o.q?[['e','R',OR6]]:[])]) + (o.q?'':AR6(e.f2,e.f2+1,[['e','R',OR6]])) + r(5,160,'a',e.end,o.ans)
+    + (o.q?'':nt(0,rx+W,rx+W,`両辺に ÷ 2<br>※左辺を「${RR} ＝」に する`,e.x)+nt(1,rx+W,rx+W,'分数を わり算に 直す<br>※分子 ÷ 分母',e.d)+nt(2,rx+W,rx+W,`${sn} を 数字に 直す`,e.v)+nt(3,rx+W,rx+W,`わり算を かけ算に 直す<br>※2 は ${FRC('2','1')}`,e.f)+nt(4,rx+W,rx+160,'かけ算を する',e.k)) + '</div>'
+    + B4(0,1,'まず、図で <b>1セット</b>！',50,424,'l') + N4(1,2,`<b>わかっている</b> セット<br>${x} と ${v}`,50,416,'l') + N4(2,3,`<b>求めたい</b> もの<br>半径 ${RR} → 式では <b>${TR}</b>`,50,416,'l') + N4(3,6,`<span class="rs6"><b class="ft6 sR">${TR}</b> ＝ ${FRC(pq('e',n,'辺',4),pq('g',n,FN('sin'),5))}</span>`,50,416,'l')
+    + B4(e.r,e.d+1,`<span class="rl6">${FRC('<u class="o">上</u>','<u class="b">下</u>')} ＝ <u class="o">上</u> ÷ <u class="b">下</u></span>`,50,416,'xl') + UN6(+v.replace('°',''),o.word,FRC(v1,v2),e.v,e.v+1,36,420) + B4(e.h,e.f+1,'<b>÷ の すぐ 後ろ だけ</b><br>ひっくり返す',50,416,'l') + (o.q?'':B4(e.f2,e.f2+1,`2つ目の ÷ も 同じ<br>2 ＝ ${FRC('2','1')} → <b>${FRC('1','2')}</b>`,50,416,'l')) + N4(e.k,e.end,'上と 下で <b>約分</b>',50,424,'l') + (o.cards||''), 'uq6'); };
+const EX = R6P({t:T6('BCA',45,118,54,75,75,2), s:['A','2','30°'], sd:24, ad:40, u2:.36, rv:'C', rd:-24, bx:372, lw:44, rw:118, word:'短い', vg:['1','2'], r5:[KS6('2','1',16,'u'),'1',KS6('2','1',16,'d')], ans:'2',
+  e:{g:6,m:7,c:8,x:9,r:10,d:11,v:12,h:13,f:14,f2:15,k:16,end:17}, cards:N4(17,18,`半径 ${RR} ＝ <b>2</b>`,50,424,'l'),
+  head:`<div class="uh h5"><span class="ex5">例</span>　${V('a')} ＝ 2，${V('A')} ＝ 30° の △${V('ABC')} の 外接円の 半径 ${RR} を 求めよ。</div>`});
+const Q1 = R6P({t:T6('CBA',22,92,86,50,60,2.3), s:['B','2','60°'], sd:20, ad:27, u2:.4, rv:'A', rd:20, bx:396, lw:48, rw:150, top:94, ah:38, q:1, word:'長い', vg:[R3,'2'], r5:[KS6('2','1',11,'u'),R3,KS6('2','1',11,'d')], ans:`<span class="an63">${FRC('2',R3)}</span>`,
+  e:{g:6,m:6,c:6,x:7,r:8,d:8,v:9,h:10,f:10,f2:10,k:11,end:12},
+  head:ptag('プリント問題⑥-3'+UP('A'))+`<div class="uh p">${V('b')} ＝ 2，${V('B')} ＝ 60° の △${V('ABC')} の 外接円の 半径 ${RR} を 求めよ。</div>`});
+const todo = PG('', TODO([['プリントの続き',UP('No.18'),[[`⑥-3${UP('A')}`,'使う 1セットは どれ？']]],['演習プリント','<em>あとで 提出</em>',[['演習17','外接円の半径']]],['問題集','',[]]]));
+DECK = {title:'⑥-3 正弦定理（外接円の半径）', pages:[
+  {name:'表紙', html:coverF(KK, '外接円の <span class="mk">半径</span>', `正弦定理の つづき`, '1セットと 2R を「＝」で 結ぶ', fpol('辺と 角', '半径 '+RR, '1セット'), '外接円 と きたら 2R')},
+  {name:'外接円と 2R', html:PO}, {name:'1セットと 2R', html:TW}, {name:'セット探し ⑴', html:F1S}, {name:'セット探し ⑵', html:F2S}, {name:'例', html:EX}, {name:'今から やること', html:todo}, {name:'⑥-3A', html:Q1}
 ]};
 """

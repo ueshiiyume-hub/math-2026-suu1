@@ -547,3 +547,9 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .op6{font-weight:inherit;margin:0 .2em}.lh.show .op6{animation:lateon .3s var(--w,0s) backwards}
 .fn3.x10.gwv{font-size:30px;line-height:52px;z-index:4}.fn3.x6l{width:160px;text-align:right;font-size:28px!important}.x6l .xm{margin-left:-2px}.fn3.x6l .cxl{right:-5px}.ar6{z-index:4}.ar6 path{stroke-opacity:.8}.ar6.wv-on .dr{transition-duration:1.2s;transition-delay:.3s}.ar6.wv-on .hd{transition-delay:1.4s}
 .rl6{display:inline-flex;align-items:center;gap:12px}.rl6 u{text-decoration:none}.rl6 .o{color:#c96a10}.rl6 .b{color:#1f6fb2}
+/* ⑥-3 外接円：2R は 紫（sR）、使わない 数は 灰色（s0） */
+.sR{--e6:#7030a0;--g6:#7030a0;--p6:#e0d6ea}.s0{--e6:#8a8f9c;--p6:#e6e7ea}.b6:is(.sR,.s0){background:var(--p6);color:#2b2f3a}.w6.s0{fill:var(--e6);fill-opacity:.4}.a6.s0{color:#6b7080}
+.ci6{fill:none;stroke:#7f7f7f;stroke-width:3}.ci6.sv{stroke-dasharray:1;stroke-dashoffset:1}.ci6.sv.show{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s}.rl63{stroke:#7030a0;stroke-width:4;fill:none}.rl63.on,.rl63.d63{stroke-width:8}.o63{fill:#c00000}
+.fc6.s63>div{font-size:38px;gap:12px}.fc6.s63>div>span{gap:12px}.e63{justify-content:center}.an63{font-size:31px}
+:is(body.dark,[data-theme="dark"]) .rl63{stroke:#c79be8}:is(body.dark,[data-theme="dark"]) :is(.n4:not(.box),.two6) .ft6.sR{color:#d3aef0}:is(body.dark,[data-theme="dark"]) .ci6{stroke:#b9bccb}:is(body.dark,[data-theme="dark"]) .a6.s0{color:#c3c7d4}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .rl63{stroke:#c79be8}html:not([data-theme="light"]) :is(.n4:not(.box),.two6) .ft6.sR{color:#d3aef0}html:not([data-theme="light"]) .ci6{stroke:#b9bccb}html:not([data-theme="light"]) .a6.s0{color:#c3c7d4}}
