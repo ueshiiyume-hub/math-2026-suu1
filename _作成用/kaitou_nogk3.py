@@ -67,24 +67,27 @@ center(pg, '縦と横', [89.3, 221.6, 179.0, 244.2], 12)
 center(pg, Rm('tan'), [117.3, 271.6, 195.8, 294.2], 13)
 eq([293.8, 107.0, 418.8, 152.3], E, [Rm('tan '), 'A'], F('3', '10'), 13)
 eq([356.5, 156.1, 483.3, 187.2], E, None, '0.3')
-def warizan(r, s=15, w=14):
+def warizan(r, s=15, w=14, n=3, d=10, frame=True):
     """わり算の 筆算 3 ÷ 10（スライド ③-2 と 同じ、先生の 指示 2027-01-02）。r＝プリントの「3 ÷ 10 の筆算」の 欄。もとの pdf に 欄が まだ ない（Word で 書き出し 待ち）ときは 欄と 題も かく"""
-    if '筆算' not in src[2].get_text():
+    if frame and '筆算' not in src[2].get_text():
         pg.draw_rect(fz.Rect(*r), color=None, fill=(0.863, 0.902, 0.945)); COL[0] = (0, 0, 0); draw(pg, '3 ÷ 10 の筆算', r[0], r[1] - 6, 9); COL[0] = RED
-    x, y = r[0] + 14, r[1] + 30
+    x, y = r[0] + 14, r[1] + 30 * s / 15
     at = lambda t, i, yy: draw(pg, t, x + i * w + (w - measure(t, s)[0]) / 2, yy, s)
-    X3, X0 = 2.5, 3.9
-    at('0', X3, y); at('3', X0, y); at('1', 0, y + 22); at('0', .85, y + 22); at('3', X3, y + 22); at('0', X0, y + 22); at('3', X3, y + 44); at('0', X0, y + 44); at('0', X0, y + 69)
-    for yy in (y, y + 22): draw(pg, '.', x + 3.62 * w, yy, s)
+    X3, X0 = 2.5, 3.9; k = s / 15; L = 22 * k
+    for i, c in enumerate(str(d).rjust(2)):
+        if c != ' ': at(c, .85 * i, y + L)
+    for t, i, yy in (('0', X3, y), (str(n * 10 // d), X0, y), (str(n), X3, y + L), ('0', X0, y + L), (str(n), X3, y + 2 * L), ('0', X0, y + 2 * L), ('0', X0, y + 69 * k)): at(t, i, yy)
+    for yy in (y, y + L): draw(pg, '.', x + 3.62 * w, yy, s)
     bx = x + 2.05 * w
-    pg.draw_bezier((bx, y + 5), (bx + 6, y + 11), (bx + 6, y + 20), (bx, y + 27), color=RED, width=0.9); pg.draw_line((bx, y + 5), (x + 5.1 * w, y + 5), color=RED, width=0.9)
-    pg.draw_line((x + 2.3 * w, y + 49), (x + 5.1 * w, y + 49), color=RED, width=0.9)
-    piece([r[0], r[1] - 18, r[2], r[3]])
+    pg.draw_bezier((bx, y + 5 * k), (bx + 6 * k, y + 11 * k), (bx + 6 * k, y + 20 * k), (bx, y + 27 * k), color=RED, width=0.9); pg.draw_line((bx, y + 5 * k), (x + 5.1 * w, y + 5 * k), color=RED, width=0.9)
+    pg.draw_line((x + 2.3 * w, y + 49 * k), (x + 5.1 * w, y + 49 * k), color=RED, width=0.9)
+    piece([r[0], r[1] - 18 * frame, r[2], r[3]])
 warizan([420, 266, 535.5, 384])
 eq([346.4, 206.9, 505.3, 238.1], 415.5, [Rm('tan '), '17°'], '0.3057')
 center(pg, '17°', [360, 266.7, 403.9, 297.8], 13)
 memo(pg, [Rm('tan '), '16° = 0.2867，', Rm('tan '), '18° = 0.3249'], 345, 328, 8)
 def kaku(x, y, f, n, d, dec, a, v, ok, s=12):
+    memo(pg, f'{n} ÷ {d} の筆算', x + 34, 690, 8.5); warizan([x - 4, 692, x + 72, 762], 11, 10.5, int(n), int(d), False)
     y = lines(pg, [[Rm(f + ' '), 'A = ', F(n, d)], [Rm('      '), '= ' + dec], '表で一番近い値は', [Rm(f + ' '), f'{a} = {v}'], ['∠', 'A', 'は、約 ' + a]], x, y, s, 8)
     put(pg, f'（{ok}の間でもよい）', x - 4, y + 9, 10)          # 先生の 指示 12/31（スライド ③-2 と 同じ）
 memo(pg, '（16°から17°の間でもよい）', 345, 312, 9)

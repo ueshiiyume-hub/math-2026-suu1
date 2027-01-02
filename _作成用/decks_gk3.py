@@ -182,7 +182,13 @@ const prob = PG('', `<div class="uph">◎${PN}</div><div class="upl">図の 直�
   + PFIG('⑴', 30, 24, {tat:'2',yok:'5'}) + PFIG('⑵', 420, 50, {sha:'5',tat:'4'}) + PFIG('⑶', 790, 26, {sha:'10',yok:'9'})
   + `<div class="ukey low">まず <b>どの 三角比を 使うか</b> 選ぼう</div>`, 'uprob p3');
 const Q = (n, deg, side, k, u, f, a, b, v, d, o={}) => US({tag:PN, hd:`${n}　∠${UP('A')} の 大きさ`, deg, side, k, u, f, both:true, s:{k:1,u:1,w:2},
-  eq:[[FA(f), CF(f,a,b), 3], ['', String(v), 3]], more: NEAR(f,d,v,4,5,6) + FIN(d,6) + OKR(f,d,v,7), ...o});
+  eq:[[FA(f), CF(f,a,b), 3], ['', String(v), 4]], more: HISQ(+a,+b,4) + NEAR(f,d,v,5,6,7) + FIN(d,7) + OKR(f,d,v,8), ...o});
+/* 問の 答え合わせ用：1クリックで 全部（上から 順に 出る）。n ÷ d ＝ 0.q、n0 ＝ d × q */
+const HISQ = (n, d, a) => { const X=[14,40,82,126], q=n*10/d, b=(i,y,t,s,k='')=>`<b class="gwv ${k}" data-wa="${a}" data-wb="99" style="--d:${s}s;left:${X[i]}px;top:${y}px">${t}</b>`;
+  const pt=(y,s)=>`<b class="gwv pt" data-wa="${a}" data-wb="99" style="--d:${s}s;left:119px;top:${y}px">.</b>`;
+  return `<div class="hdv hq2 gwv" data-wa="${a}" data-wb="99"><u>${n} ÷ ${d} の 筆算</u>` + [...String(d).padStart(2)].map((c,i)=>c===' '?'':b(i,44,c,0)).join('') + b(2,44,n,0)
+    + `<svg width="170" height="150"><path d="M68 43 C80 54 80 76 69 88 M68 43 H160"/></svg>` + b(2,2,'0',.4)+pt(2,.4)+pt(44,.8)+b(3,44,'0',.8)+b(3,2,q,1.3)+b(2,84,n,1.8)+b(3,84,'0',1.8)
+    + `<i class="ln gwv" data-wa="${a}" data-wb="99" style="--d:2.1s"></i>`+b(3,126,'0',2.3)+`</div>`; };
 DECK = {title:'③-2 角度を求める', pages:[
   {name:'表紙', html:coverF(KK, '<span class="mk">角度</span>を 求める', '2つの 辺 → 角度', `${FN('sin')}・${FN('cos')}・${FN('tan')} の どれを 使う？`, fpol(`${CH('tat')} と ${CH('yok')}`, FN('tan'), '2辺で 決まる'), '使う 三角比を 選ぶ')},
   {name:'今回の ポイント', html:POINT(true)}, {name:'例', html:ex}, {name:PN, html:prob},
