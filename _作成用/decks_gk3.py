@@ -160,15 +160,23 @@ const NEAR = (f, d, v, a, b, c) => { const [p,q]=PAIR(f,d,v), R=k=>`<div class="
   return `<div class="unear lh" data-s="${a}"><div class="hd"><span>A</span><span>${FN(f)}A</span></div>${R(p)}<div class="btw"><em class="lh" data-s="${b}">← ${v}<i> は この 間</i></em></div>${R(q)}</div>`; };
 const OKR = (f, d, v, s, c='') => { const [p,q]=PAIR(f,d,v); return `<div class="uokr lh ${c}" data-s="${s}">「${p}° から ${q}° の 間」でも よい</div>`; };
 const FIN = (d, s) => `<div class="ufin an lh" data-s="${s}">∠${UP('A')} は 約 <b>${d}°</b></div>`;
+/* わり算の 筆算 3 ÷ 10（先生の 指示 1/2。プリントの 右下の 欄と 同じ）：a 10 ) 3 と 書く → a+1 3 に 10 は 入らない → 0. と 3.0 → a+2 30 に 10 は 3つ → 3・30・0 */
+const HISDIV = a => { const X=[14,40,82,126], b=(i,y,t,n,d=0,k='')=>`<b class="gwv ${k}" data-wa="${n}" data-wb="99" style="--d:${d}s;left:${X[i]}px;top:${y}px">${t}</b>`;
+  const pt=(y,d)=>`<b class="gwv pt" data-wa="${a+1}" data-wb="99" style="--d:${d}s;left:119px;top:${y}px">.</b>`, no=(y,n,t)=>`<em class="gwv" data-wa="${n}" data-wb="99" style="top:${y}px">${t}</em>`;
+  return `<div class="hdv gwv" data-wa="${a}" data-wb="99"><u>3 ÷ 10 の 筆算</u>`
+    + b(0,44,'1',a)+b(1,44,'0',a)+b(2,44,'3',a) + `<svg class="gwv" data-wa="${a}" data-wb="99" width="170" height="150"><path d="M68 43 C80 54 80 76 69 88 M68 43 H160"/></svg>`
+    + b(2,2,'0',a+1,.2)+pt(2,.7)+pt(44,1.2)+b(3,44,'0',a+1,1.6)
+    + b(3,2,'3',a+2,.2,'hr')+b(2,84,'3',a+2,.9)+b(3,84,'0',a+2,.9)+`<i class="ln gwv" data-wa="${a+2}" data-wb="99" style="--d:1.5s"></i>`+b(3,126,'0',a+2,1.8)
+    + no(6,a+1,'3 の 中に 10 は<br><strong>入らない</strong> → 0')+no(84,a+2,'30 の 中に 10 は<br><strong>3つ</strong>')+`</div>`; };
 const exS = {k:1,u:2,w:4};
 const ex = PG(`<div class="uh">例　∠${UP('A')} の 大きさ</div>`, ASK('tat','yok',3,4) + CARDS('tat','yok','tan',exS)
   + FRM('fmL',62.8,102,1.97,f=>FTRI(f,[92,177.1],[214,120.6],{tat:'3',yok:'10'},{tat:1,yok:2})
     + `<div class="fpn" style="left:0;top:${f.px(109.7)}px;width:${f.px(208)}px;height:${f.px(93)}px"></div>`
     + f.FB([89.3,221.6,179,244.2],'c-bl',2,'縦と横') + f.T(182,224.5,'がわかっている') + f.AR(152.3,253.2) + f.FB([117.3,271.6,195.8,294.2],'c-bl',4,FN('tan')) + f.T(199,274.5,'を使う。'))
-  + FRM('fmR b2',293.8,107,1.9,f=>f.FB([293.8,107,418.8,152.3],'c-bl bd',5,[FA('tan'),FRC('3','10')],363.5) + f.FB([356.5,156.1,483.3,187.2],'c-bl',6,['','0.3'],363.5)
-    + f.T(398,191,`一番近い ${FN('tan')}の値は・・・`,'sm') + f.FB([346.4,206.9,505.3,238.1],'c-bl',9,[`${FN('tan')}17°`,'0.3057'],415.5) + f.AR(345.8,245.2)
-    + f.FB([307.6,266.7,403.9,297.8],'c-an an2',10,'17°') + f.T(312,273.5,`∠<i class="v">A</i>は、約`,'mid'))
-  + NEAR('tan',17,0.3,7,8,9).replace('unear','unear nf') + `<div class="uask nr nf gwv" data-wa="8" data-wb="9">0.3 に 近いのは？</div>` + OKR('tan',17,0.3,11,'nf'), 'uform');
+  + FRM('fmR b2',293.8,107,1.9,f=>f.FB([293.8,107,418.8,152.3],'c-bl bd',5,[FA('tan'),FRC('3','10')],363.5) + f.FB([356.5,156.1,483.3,187.2],'c-bl',9,['','0.3'],363.5)
+    + f.T(398,191,`一番近い ${FN('tan')}の値は・・・`,'sm') + f.FB([346.4,206.9,505.3,238.1],'c-bl',12,[`${FN('tan')}17°`,'0.3057'],415.5) + f.AR(345.8,245.2)
+    + f.FB([307.6,266.7,403.9,297.8],'c-an an2',13,'17°') + f.T(312,273.5,`∠<i class="v">A</i>は、約`,'mid'))
+  + HISDIV(6) + NEAR('tan',17,0.3,10,11,12).replace('unear','unear nf') + `<div class="uask nr nf gwv" data-wa="11" data-wb="12">0.3 に 近いのは？</div>` + OKR('tan',17,0.3,14,'nf'), 'uform');
 const PN = 'プリント問題③-2';
 const prob = PG('', `<div class="uph">◎${PN}</div><div class="upl">図の 直角三角形 ${UP('ABC')} に おいて、∠${UP('A')} の 大きさは 約何度か 求めよ。</div>`
   + PFIG('⑴', 30, 24, {tat:'2',yok:'5'}) + PFIG('⑵', 420, 50, {sha:'5',tat:'4'}) + PFIG('⑶', 790, 26, {sha:'10',yok:'9'})

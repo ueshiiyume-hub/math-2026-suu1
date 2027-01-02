@@ -596,3 +596,13 @@ body.dark .h-man line,[data-theme="dark"] .h-man line{stroke:#c3cde0}body.dark .
 .gmv.show text:not(.gtag){animation:gmvt .4s 1.8s backwards}@keyframes gmvt{from{opacity:0}}
 .gcur{position:absolute;overflow:visible}.gcur .garr.rest.show .gdraw{transition-delay:1.5s}.gcur .gdraw{stroke-width:7}.gcur .rest .gdraw{stroke:#a9a6b8}
 .gbx.n1{min-width:78px}
+/* わり算の 筆算（HISDIV、③-2） */
+.hdv{position:absolute;left:874px;top:130px;width:298px;height:206px;border-radius:6px;background:#dce6f1;color:#c9405f;font-size:38px}
+.hdv u{position:absolute;left:12px;top:5px;font-size:20px;line-height:26px;font-weight:700;text-decoration:none;color:#3a3a50}
+.hdv>:not(u){margin-top:28px}.hdv b{position:absolute;width:28px;text-align:center;line-height:42px;font-weight:600}.hdv b.pt{width:0;margin-left:-4px}
+.hdv svg{position:absolute;left:0;top:0;overflow:visible}.hdv path{fill:none;stroke:#c9405f;stroke-width:3;stroke-linecap:round}
+.hdv .ln{position:absolute;left:74px;top:126px;width:88px;height:3px;background:#c9405f}
+.hdv em{position:absolute;left:170px;letter-spacing:-.03em;font-style:normal;font-size:17px;line-height:25px;font-weight:700;color:#3a3a50;white-space:nowrap}.hdv em strong{color:#c05a00}
+.hdv .gwv.wv-on{animation:lateon .25s var(--d,0s) backwards}
+.unear.nf{top:346px}.uask.nr.nf{top:520px}.portrait .tcard.uform .unear.nf{top:985px}.portrait .tcard.uform .uokr.nf{left:30px;top:1095px}.portrait .tcard.uform .uask.nr.nf{left:120px;top:1085px}
+.portrait .hdv{left:410px;top:770px}
